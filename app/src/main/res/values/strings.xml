@@ -292,7 +292,7 @@
     <string name="speed_test_date">Fecha</string>
     <string name="speed_test_error_no_network">No hay conexión de red. Conéctate para medir la velocidad.</string>
     <string name="speed_test_error_timeout">El servidor tardó demasiado en responder.</string>
-    <string name="speed_test_error_server_unreachable">No se pudo conectar con el servidor. Revisa los servidores en Ajustes.</string>
+    <string name="speed_test_error_server_unreachable">No se pudo conectar con el servidor. Elige otro en el desplegable.</string>
     <string name="speed_test_error_unexpected">La medición falló por un error inesperado.</string>
     <string name="speed_test_cancelled">Test cancelado.</string>
     <string name="speed_test_cancelled_background">Test cancelado porque la app pasó a segundo plano.</string>
