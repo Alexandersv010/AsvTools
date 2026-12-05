@@ -37,6 +37,18 @@ data object StabilityHistoryRoute
 @Serializable
 data class StabilityDetailRoute(val sessionId: Long)
 
+/** Test de bufferbloat: reposo, carga y recuperación. */
+@Serializable
+data object BufferbloatRoute
+
+/** Historial de resultados de bufferbloat. */
+@Serializable
+data object BufferbloatHistoryRoute
+
+/** Detalle de un resultado de bufferbloat guardado. */
+@Serializable
+data class BufferbloatDetailRoute(val resultId: Long)
+
 /** Historial de escaneos guardados. */
 @Serializable
 data object ScanHistoryRoute

@@ -330,6 +330,13 @@ class SpeedTestEngine @Inject constructor(
         }
     }
 
+    /**
+     * Abre una conexión de descarga con los mismos timeouts y cabeceras que
+     * usa el test de velocidad. El bufferbloat la reutiliza para saturar el
+     * enlace con varias descargas en paralelo.
+     */
+    fun openDownloadConnection(url: String): HttpURLConnection = openConnection(url)
+
     private fun openConnection(url: String): HttpURLConnection =
         (URL(url).openConnection() as HttpURLConnection).apply {
             requestMethod = "GET"

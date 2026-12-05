@@ -9,6 +9,9 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.alexandersv010.asvtools.BuildConfig
+import com.alexandersv010.asvtools.core.navigation.BufferbloatDetailRoute
+import com.alexandersv010.asvtools.core.navigation.BufferbloatHistoryRoute
+import com.alexandersv010.asvtools.core.navigation.BufferbloatRoute
 import com.alexandersv010.asvtools.core.navigation.DiscoveryRoute
 import com.alexandersv010.asvtools.core.navigation.HubRoute
 import com.alexandersv010.asvtools.core.navigation.NetworkScanRoute
@@ -36,6 +39,12 @@ import com.alexandersv010.asvtools.feature.networkscan.ScanDetailViewModel
 import com.alexandersv010.asvtools.feature.networkscan.ScanHistoryScreen
 import com.alexandersv010.asvtools.feature.networkscan.ScanHistoryViewModel
 import com.alexandersv010.asvtools.feature.networktools.NetworkToolsScreen
+import com.alexandersv010.asvtools.feature.networktools.bufferbloat.BufferbloatDetailScreen
+import com.alexandersv010.asvtools.feature.networktools.bufferbloat.BufferbloatDetailViewModel
+import com.alexandersv010.asvtools.feature.networktools.bufferbloat.BufferbloatHistoryScreen
+import com.alexandersv010.asvtools.feature.networktools.bufferbloat.BufferbloatHistoryViewModel
+import com.alexandersv010.asvtools.feature.networktools.bufferbloat.BufferbloatScreen
+import com.alexandersv010.asvtools.feature.networktools.bufferbloat.BufferbloatViewModel
 import com.alexandersv010.asvtools.feature.networktools.discovery.DiscoveryScreen
 import com.alexandersv010.asvtools.feature.networktools.discovery.DiscoveryViewModel
 import com.alexandersv010.asvtools.feature.networktools.portscan.PortScanScreen
@@ -180,6 +189,50 @@ fun AsvToolsApp(
                 onExportCsv = viewModel::exportCsv,
                 onExportHandled = viewModel::onExportHandled,
                 onDeleteSession = viewModel::deleteSession,
+                onDeleteErrorDismissed = viewModel::onDeleteErrorDismissed,
+            )
+        }
+
+        composable<BufferbloatRoute> {
+            val viewModel: BufferbloatViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+            BufferbloatScreen(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onStart = viewModel::startTest,
+                onCancel = viewModel::cancelTest,
+                onOpenHistory = { navController.navigate(BufferbloatHistoryRoute) },
+            )
+        }
+
+        composable<BufferbloatHistoryRoute> {
+            val viewModel: BufferbloatHistoryViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+            val exportState by viewModel.exportState.collectAsStateWithLifecycle()
+
+            BufferbloatHistoryScreen(
+                uiState = uiState,
+                exportState = exportState,
+                onBack = { navController.popBackStack() },
+                onOpenResult = { resultId ->
+                    navController.navigate(BufferbloatDetailRoute(resultId = resultId))
+                },
+                onExportCsv = viewModel::exportCsv,
+                onExportHandled = viewModel::onExportHandled,
+                onDeleteAll = viewModel::deleteAll,
+            )
+        }
+
+        composable<BufferbloatDetailRoute> {
+            val viewModel: BufferbloatDetailViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+            BufferbloatDetailScreen(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onDeleted = { navController.popBackStack() },
+                onDeleteResult = viewModel::deleteResult,
                 onDeleteErrorDismissed = viewModel::onDeleteErrorDismissed,
             )
         }

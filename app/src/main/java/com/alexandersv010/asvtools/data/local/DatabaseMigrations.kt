@@ -103,4 +103,38 @@ object DatabaseMigrations {
             )
         }
     }
+
+    /**
+     * Versión 4 → 5: añade el historial de bufferbloat. No se borra ni se
+     * transforma ningún dato anterior.
+     *
+     * El SQL coincide con [BufferbloatResultEntity]; Room valida el esquema al
+     * abrir la base de datos.
+     */
+    val MIGRATION_4_5: Migration = object : Migration(4, 5) {
+        override fun migrate(database: SupportSQLiteDatabase) {
+            database.execSQL(
+                """
+                CREATE TABLE IF NOT EXISTS `bufferbloat_results` (
+                    `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                    `timestamp` INTEGER NOT NULL,
+                    `host` TEXT NOT NULL,
+                    `loadServer` TEXT NOT NULL,
+                    `baselineMs` REAL NOT NULL,
+                    `loadedMs` REAL NOT NULL,
+                    `recoveryMs` REAL,
+                    `baselineP95Ms` REAL NOT NULL,
+                    `loadedP95Ms` REAL NOT NULL,
+                    `deltaMs` REAL NOT NULL,
+                    `increasePercent` REAL NOT NULL,
+                    `grade` TEXT NOT NULL,
+                    `reliable` INTEGER NOT NULL,
+                    `loadBytes` INTEGER NOT NULL,
+                    `baselineSamples` INTEGER NOT NULL,
+                    `loadedSamples` INTEGER NOT NULL
+                )
+                """.trimIndent(),
+            )
+        }
+    }
 }

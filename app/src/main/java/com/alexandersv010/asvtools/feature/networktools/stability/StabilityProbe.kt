@@ -19,13 +19,18 @@ data class StabilityProbeResult(
  *
  * Primero usa `InetAddress.isReachable` (ICMP si el sistema lo permite) con un
  * timeout corto; si no responde, prueba TCP 443 y luego TCP 53 cronometrados.
- * El total se queda alrededor de 1,5 s. Cuando no hay respuesta devuelve un
+ * Con [timeoutMs] de 500 ms el total se queda alrededor de 1,5 s. Bufferbloat
+ * usa 150 ms por método para poder tomar una muestra cada 500 ms sin que una
+ * lectura lenta desplace la siguiente. Cuando no hay respuesta devuelve un
  * método NONE y latencia null: es una muestra perdida, no un error fatal.
  */
 @Singleton
 class StabilityProbe @Inject constructor() {
 
-    suspend fun measure(host: String): StabilityProbeResult = withContext(Dispatchers.IO) {
+    suspend fun measure(
+        host: String,
+        timeoutMs: Int = DEFAULT_TIMEOUT_MS,
+    ): StabilityProbeResult = withContext(Dispatchers.IO) {
         val trimmedHost = host.trim()
         if (trimmedHost.isEmpty()) {
             return@withContext StabilityProbeResult(
@@ -36,7 +41,7 @@ class StabilityProbe @Inject constructor() {
 
         val icmpStart = System.nanoTime()
         val reachable = try {
-            InetAddress.getByName(trimmedHost).isReachable(ICMP_TIMEOUT_MS)
+            InetAddress.getByName(trimmedHost).isReachable(timeoutMs)
         } catch (_: Exception) {
             false
         }
@@ -49,7 +54,7 @@ class StabilityProbe @Inject constructor() {
         }
 
         for (port in TCP_PORTS) {
-            val latency = tcpConnect(host = trimmedHost, port = port)
+            val latency = tcpConnect(host = trimmedHost, port = port, timeoutMs = timeoutMs)
             if (latency != null) {
                 return@withContext StabilityProbeResult(
                     latencyMs = latency.coerceAtLeast(1L),
@@ -64,11 +69,11 @@ class StabilityProbe @Inject constructor() {
         )
     }
 
-    private fun tcpConnect(host: String, port: Int): Long? {
+    private fun tcpConnect(host: String, port: Int, timeoutMs: Int): Long? {
         val startedAt = System.nanoTime()
         return try {
             Socket().use { socket ->
-                socket.connect(InetSocketAddress(host, port), TCP_TIMEOUT_MS)
+                socket.connect(InetSocketAddress(host, port), timeoutMs)
             }
             elapsedMillis(startedAt)
         } catch (_: Exception) {
@@ -80,8 +85,7 @@ class StabilityProbe @Inject constructor() {
         (System.nanoTime() - startedAt) / 1_000_000L
 
     private companion object {
-        const val ICMP_TIMEOUT_MS = 500
-        const val TCP_TIMEOUT_MS = 500
+        const val DEFAULT_TIMEOUT_MS = 500
         val TCP_PORTS = listOf(443, 53)
     }
 }

@@ -1,5 +1,7 @@
 package com.alexandersv010.asvtools.data.di
 
+import com.alexandersv010.asvtools.data.repository.BufferbloatRepository
+import com.alexandersv010.asvtools.data.repository.RoomBufferbloatRepository
 import com.alexandersv010.asvtools.data.repository.RoomScanRepository
 import com.alexandersv010.asvtools.data.repository.RoomSpeedTestResultRepository
 import com.alexandersv010.asvtools.data.repository.RoomStabilityRepository
@@ -54,4 +56,10 @@ abstract class RepositoryModule {
     abstract fun bindStabilityRepository(
         implementation: RoomStabilityRepository,
     ): StabilityRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindBufferbloatRepository(
+        implementation: RoomBufferbloatRepository,
+    ): BufferbloatRepository
 }
