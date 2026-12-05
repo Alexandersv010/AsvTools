@@ -11,6 +11,8 @@ import androidx.navigation.compose.rememberNavController
 import com.alexandersv010.asvtools.BuildConfig
 import com.alexandersv010.asvtools.core.navigation.HubRoute
 import com.alexandersv010.asvtools.core.navigation.NetworkScanRoute
+import com.alexandersv010.asvtools.core.navigation.NetworkToolsRoute
+import com.alexandersv010.asvtools.core.navigation.PortScanRoute
 import com.alexandersv010.asvtools.core.navigation.ScanComparisonRoute
 import com.alexandersv010.asvtools.core.navigation.ScanDetailRoute
 import com.alexandersv010.asvtools.core.navigation.ScanHistoryRoute
@@ -29,6 +31,9 @@ import com.alexandersv010.asvtools.feature.networkscan.ScanDetailScreen
 import com.alexandersv010.asvtools.feature.networkscan.ScanDetailViewModel
 import com.alexandersv010.asvtools.feature.networkscan.ScanHistoryScreen
 import com.alexandersv010.asvtools.feature.networkscan.ScanHistoryViewModel
+import com.alexandersv010.asvtools.feature.networktools.NetworkToolsScreen
+import com.alexandersv010.asvtools.feature.networktools.portscan.PortScanScreen
+import com.alexandersv010.asvtools.feature.networktools.portscan.PortScanViewModel
 import com.alexandersv010.asvtools.feature.speedtest.SpeedTestHistoryScreen
 import com.alexandersv010.asvtools.feature.speedtest.SpeedTestHistoryViewModel
 import com.alexandersv010.asvtools.feature.speedtest.SpeedTestScreen
@@ -64,6 +69,13 @@ fun AsvToolsApp(
             )
         }
 
+        composable<NetworkToolsRoute> {
+            NetworkToolsScreen(
+                onBack = { navController.popBackStack() },
+                onOpenTool = { route -> navController.navigate(route) },
+            )
+        }
+
         composable<NetworkScanRoute> {
             val viewModel: NetworkScanViewModel = hiltViewModel()
             val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -79,6 +91,22 @@ fun AsvToolsApp(
                 onResumed = viewModel::onScreenResumed,
                 onAppMovedToBackground = viewModel::onAppMovedToBackground,
                 onSavedNoticeShown = viewModel::onSavedNoticeShown,
+            )
+        }
+
+        composable<PortScanRoute> {
+            val viewModel: PortScanViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+            PortScanScreen(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onHostChanged = viewModel::onHostChanged,
+                onDeviceSelected = viewModel::onDeviceSelected,
+                onAllCommonPortsToggled = viewModel::onAllCommonPortsToggled,
+                onPortToggled = viewModel::onPortToggled,
+                onScan = viewModel::startScan,
+                onCancel = viewModel::cancelScan,
             )
         }
 

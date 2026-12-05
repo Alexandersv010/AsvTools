@@ -9,9 +9,17 @@ import kotlinx.serialization.Serializable
 @Serializable
 data object HubRoute
 
+/** Herramientas de Red: índice agrupado por tipos. */
+@Serializable
+data object NetworkToolsRoute
+
 /** Analizador de red: escaneo de la red local. */
 @Serializable
 data object NetworkScanRoute
+
+/** Escáner de puertos TCP. */
+@Serializable
+data object PortScanRoute
 
 /** Historial de escaneos guardados. */
 @Serializable

@@ -22,12 +22,64 @@
     <string name="relative_days">hace %1$d d</string>
 
     <!-- Tarjetas del hub -->
+    <string name="tool_network_tools_title">Herramientas de Red</string>
+    <string name="tool_network_tools_description">Escáner, puertos, descubrimiento y diagnóstico de tu red en un solo sitio.</string>
     <string name="tool_network_scan_title">Analizador de red</string>
     <string name="tool_network_scan_description">Descubre los dispositivos de tu red local y compara los resultados entre escaneos.</string>
     <string name="tool_speed_test_title">Test de velocidad</string>
     <string name="tool_speed_test_description">Mide la descarga, la subida, el ping y el jitter de tu conexión.</string>
     <string name="tool_wifi_title">WiFi</string>
     <string name="tool_wifi_description">Consulta las redes cercanas y la información detallada de tu red actual.</string>
+
+    <!-- Herramientas de Red: índice -->
+    <string name="network_tools_title">Herramientas de Red</string>
+    <string name="network_tools_group_discovery">Descubrimiento</string>
+    <string name="network_tools_group_diagnostics">Diagnóstico</string>
+    <string name="network_tools_group_privacy">Privacidad</string>
+    <string name="network_tools_group_utilities">Utilidades</string>
+    <string name="network_tools_coming_soon">Próximamente</string>
+    <string name="network_tools_utilities_empty">Todavía no hay utilidades en esta sección. Llegarán en una próxima pieza.</string>
+    <string name="network_tool_port_scan_title">Escáner de puertos</string>
+    <string name="network_tool_port_scan_description">Comprueba qué puertos TCP están abiertos en un host.</string>
+    <string name="network_tool_mdns_title">mDNS / SSDP</string>
+    <string name="network_tool_mdns_description">Encuentra servicios y dispositivos que se anuncian en la red.</string>
+    <string name="network_tool_stability_title">Estabilidad</string>
+    <string name="network_tool_stability_description">Mide latencia, jitter y pérdida durante un rato.</string>
+    <string name="network_tool_bufferbloat_title">Bufferbloat</string>
+    <string name="network_tool_bufferbloat_description">Compara la latencia en reposo y bajo carga.</string>
+    <string name="network_tool_dns_title">Comprobador de DNS</string>
+    <string name="network_tool_dns_description">Mide resolutores y comprueba si hay fugas con VPN.</string>
+
+    <!-- Escáner de puertos -->
+    <string name="port_scan_title">Escáner de puertos</string>
+    <string name="port_scan_host_label">Host o IP</string>
+    <string name="port_scan_host_hint">IPv4 o nombre de host; sin http:// ni rutas.</string>
+    <string name="port_scan_host_invalid">Escribe una IPv4 o un nombre de host válido, sin espacios ni barras.</string>
+    <string name="port_scan_choose_last_scan">Elegir del último escaneo</string>
+    <string name="port_scan_no_last_scan">No hay dispositivos guardados. Escribe una IP o haz un análisis de red.</string>
+    <string name="port_scan_ports_title">Puertos</string>
+    <string name="port_scan_ports_hint">Selecciona los puertos TCP que quieres comprobar.</string>
+    <string name="port_scan_all_common">Todos los comunes</string>
+    <string name="port_scan_all_common_a11y">Seleccionar todos los puertos comunes</string>
+    <string name="port_scan_port_a11y">Puerto %1$d, %2$s</string>
+    <string name="port_scan_selected_count">%1$d de %2$d puertos seleccionados</string>
+    <string name="port_scan_no_ports">Selecciona al menos un puerto.</string>
+    <string name="port_scan_start">Escanear puertos</string>
+    <string name="port_scan_cancel">Cancelar escaneo</string>
+    <string name="port_scan_scanning">Escaneando puertos…</string>
+    <string name="port_scan_progress">%1$d de %2$d puertos</string>
+    <string name="port_scan_results_title">Puertos abiertos (%1$d)</string>
+    <string name="port_scan_results_empty">No se encontraron puertos abiertos.</string>
+    <string name="port_scan_results_empty_hint">El host puede estar apagado, filtrar los puertos o no ser accesible desde esta red.</string>
+    <string name="port_scan_result_port">Puerto %1$d · %2$s</string>
+    <string name="port_scan_result_a11y">Puerto %1$d abierto, servicio %2$s</string>
+    <string name="port_scan_banner">Banner: %1$s</string>
+    <string name="port_scan_no_banner">Sin banner</string>
+    <string name="port_scan_public_warning">Es una IP pública: solo funcionará si el host es accesible desde esta red y su firewall lo permite.</string>
+    <string name="port_scan_host_unreachable">No se pudo resolver el host. Revisa el nombre o la conexión.</string>
+    <string name="port_scan_failed">El escaneo falló. Inténtalo de nuevo.</string>
+    <string name="port_scan_cancelled">Escaneo cancelado.</string>
+    <string name="port_scan_timeout_note">Tiempo de espera: 1,2 s por puerto; se prueban 12 a la vez.</string>
 
     <!-- WiFi: red conectada -->
     <string name="wifi_connected_title">Red conectada</string>

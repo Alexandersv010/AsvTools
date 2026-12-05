@@ -56,7 +56,7 @@ class HubViewModel @Inject constructor(
         val latestSpeed = speedResults.firstOrNull()
 
         val statuses = mapOf(
-            ToolId.NETWORK_SCAN to (
+            ToolId.NETWORK_TOOLS to (
                 scan?.let { entity ->
                     HubToolStatus.LastScan(
                         timestamp = entity.timestamp,

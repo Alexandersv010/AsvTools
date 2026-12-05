@@ -1,11 +1,11 @@
 package com.alexandersv010.asvtools.core.tools
 
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Router
+import androidx.compose.material.icons.outlined.SettingsEthernet
 import androidx.compose.material.icons.outlined.Speed
 import androidx.compose.material.icons.outlined.Wifi
 import com.alexandersv010.asvtools.R
-import com.alexandersv010.asvtools.core.navigation.NetworkScanRoute
+import com.alexandersv010.asvtools.core.navigation.NetworkToolsRoute
 import com.alexandersv010.asvtools.core.navigation.SpeedTestRoute
 import com.alexandersv010.asvtools.core.navigation.WifiRoute
 
@@ -20,11 +20,11 @@ object ToolRegistry {
 
     val tools: List<Tool> = listOf(
         Tool(
-            id = ToolId.NETWORK_SCAN,
-            titleRes = R.string.tool_network_scan_title,
-            descriptionRes = R.string.tool_network_scan_description,
-            icon = Icons.Outlined.Router,
-            route = NetworkScanRoute,
+            id = ToolId.NETWORK_TOOLS,
+            titleRes = R.string.tool_network_tools_title,
+            descriptionRes = R.string.tool_network_tools_description,
+            icon = Icons.Outlined.SettingsEthernet,
+            route = NetworkToolsRoute,
         ),
         Tool(
             id = ToolId.SPEED_TEST,
