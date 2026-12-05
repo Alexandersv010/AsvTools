@@ -31,8 +31,8 @@ data class SpeedTestResultEntity(
     val serverUrl: String,
     /** Error del test, o null si terminó bien. */
     val error: String?,
-    /** Nombre visible del servidor usado (vacío en resultados anteriores a la 1.0.0). */
+    /** Nombre visible del servidor usado (vacío en resultados antiguos). */
     val serverName: String = "",
-    /** Host del servidor usado (vacío en resultados anteriores a la 1.0.0). */
+    /** Host del servidor usado (vacío en resultados antiguos). */
     val serverHost: String = "",
 )

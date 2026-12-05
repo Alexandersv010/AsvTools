@@ -47,7 +47,7 @@ jobs:
             echo "version_code=$version_code"
           } >> "$GITHUB_OUTPUT"
 
-      - name: Preparar firma de release (si hay secretos)
+      - name: Preparar firma de release
         id: signing
         shell: bash
         env:
@@ -65,6 +65,7 @@ jobs:
             echo "::error::SIGNING_KEY_BASE64 no es un keystore base64 válido"
             exit 1
           fi
+          test -s "$RUNNER_TEMP/signing/release.jks"
           echo "SIGNING_KEY_PATH=$RUNNER_TEMP/signing/release.jks" >> "$GITHUB_ENV"
 
       - name: Hacer gradlew ejecutable
@@ -88,6 +89,55 @@ jobs:
           echo "::error title=Gradle falló::./gradlew assembleDebug assembleRelease falló. Revisa el paso «Compilar APK debug y release» y reproduce el error en local."
           exit 1
 
+      - name: Exigir firma en tags
+        if: startsWith(github.ref, 'refs/tags/v') && steps.signing.outputs.present != 'true'
+        shell: bash
+        run: |
+          echo "::error title=Falta la firma::El tag $GITHUB_REF_NAME necesita los secretos SIGNING_KEY_BASE64, SIGNING_STORE_PASSWORD, SIGNING_KEY_ALIAS y SIGNING_KEY_PASSWORD. No se publica un release sin firmar."
+          exit 1
+
+      - name: Verificar y preparar la APK release firmada
+        id: signed
+        if: steps.gradle.outcome == 'success' && steps.signing.outputs.present == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK_DIR="app/build/outputs/apk/release"
+          APK="$APK_DIR/app-release.apk"
+
+          if [ ! -f "$APK" ]; then
+            echo "::error::No se generó la APK release firmada ($APK)."
+            ls -la "$APK_DIR" || true
+            exit 1
+          fi
+
+          SDK_ROOT="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-$HOME/.android-sdk}}"
+          APKSIGNER="$(find "$SDK_ROOT/build-tools" -type f -name apksigner 2>/dev/null | sort -V | tail -n1 || true)"
+          if [ -z "$APKSIGNER" ]; then
+            echo "::error::No se encontró apksigner en $SDK_ROOT/build-tools."
+            exit 1
+          fi
+
+          echo "Verificando la firma con $APKSIGNER"
+          "$APKSIGNER" verify --print-certs "$APK" | tee "$RUNNER_TEMP/apksigner-verify.txt"
+
+          OUTPUT="AsvTools-${{ steps.version.outputs.version_name }}.apk"
+          cp "$APK" "$OUTPUT"
+          echo "apk=$OUTPUT" >> "$GITHUB_OUTPUT"
+          echo "sha256=$(sha256sum "$OUTPUT" | awk '{print $1}')" >> "$GITHUB_OUTPUT"
+
+          {
+            echo "### APK release firmada"
+            echo ""
+            echo "- Archivo: \`$OUTPUT\`"
+            echo "- SHA-256: \`$(sha256sum "$OUTPUT" | awk '{print $1}')\`"
+            echo ""
+            echo "#### Certificado"
+            echo '```'
+            cat "$RUNNER_TEMP/apksigner-verify.txt"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
       - name: Subir APK debug
         if: steps.gradle.outcome == 'success'
         uses: actions/upload-artifact@v4
@@ -97,13 +147,22 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-      - name: Subir APK release (sin firmar por defecto)
+      - name: Subir APK release firmada
+        if: steps.signed.outputs.apk != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: asvtools-release-signed
+          path: ${{ steps.signed.outputs.apk }}
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Subir APK release sin firmar (si existe)
         if: steps.gradle.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
           name: asvtools-release-unsigned
-          path: app/build/outputs/apk/release/*.apk
-          if-no-files-found: error
+          path: app/build/outputs/apk/release/app-release-unsigned.apk
+          if-no-files-found: ignore
           retention-days: 30
 
       - name: Resumen del build
@@ -114,13 +173,13 @@ jobs:
             echo "### AsvTools ${{ steps.version.outputs.version_name }} (versionCode ${{ steps.version.outputs.version_code }})"
             echo ""
             echo "- Resultado de Gradle: **${{ steps.gradle.outcome }}**"
+            echo "- Secretos de firma: **${{ steps.signing.outputs.present }}**"
             if [ "${{ steps.gradle.outcome }}" = "success" ]; then
               echo "- Debug: \`app/build/outputs/apk/debug/app-debug.apk\`"
-              echo "- Release: \`app/build/outputs/apk/release/app-release-unsigned.apk\`"
-              if [ "${{ steps.signing.outputs.present }}" = "true" ]; then
-                echo "- Firma: aplicada con los secretos del repositorio."
+              if [ -n "${{ steps.signed.outputs.apk }}" ]; then
+                echo "- Release firmada: \`${{ steps.signed.outputs.apk }}\`"
               else
-                echo "- Firma: no configurada; release sin firmar."
+                echo "- Release sin firmar: \`app/build/outputs/apk/release/app-release-unsigned.apk\`"
               fi
             else
               echo "- Gradle falló: revisa el log del paso «Compilar APK debug y release»."
@@ -128,9 +187,9 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Publicar GitHub Release en tags v*
-        if: startsWith(github.ref, 'refs/tags/v') && steps.gradle.outcome == 'success'
+        if: startsWith(github.ref, 'refs/tags/v') && steps.gradle.outcome == 'success' && steps.signed.outputs.apk != ''
         uses: softprops/action-gh-release@v2
         with:
-          files: app/build/outputs/apk/debug/app-debug.apk
+          files: ${{ steps.signed.outputs.apk }}
           body_path: CHANGELOG.md
           generate_release_notes: false

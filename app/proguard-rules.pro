@@ -1,4 +1,4 @@
-# Reglas de ProGuard/R8 de AsvTools 1.0.0.
+# Reglas de ProGuard/R8 de AsvTools 1.1.0.
 # El release minifica y recorta recursos: estas reglas protegen lo que se
 # resuelve por nombre (Room, Hilt y las rutas @Serializable de Navigation).
 

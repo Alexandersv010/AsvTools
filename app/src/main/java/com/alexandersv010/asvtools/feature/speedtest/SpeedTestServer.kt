@@ -3,7 +3,7 @@ package com.alexandersv010.asvtools.feature.speedtest
 /**
  * Servidor del catálogo del test de velocidad.
  *
- * Solo se incluyen endpoints HTTP públicos comprobados con `curl` (descarga y
+ * Solo se incluyen endpoints HTTPS públicos comprobados con `curl` (descarga y
  * subida reales). [pingUrl] se usa para medir la latencia HTTP; el test mide la
  * latencia del handshake TCP contra [latencyHost] y [latencyPort] como antes.
  */
@@ -37,7 +37,7 @@ data class SpeedTestServer(
 /**
  * Catálogo de servidores del test de velocidad.
  *
- * Todos los Librespeed de esta lista respondieron a una descarga real de 5 MB
+ * Todos los Librespeed de esta lista respondieron por HTTPS a una descarga real de 5 MB
  * (`garbage.php?ckSize=5`) y a una subida real de 4 MB (`empty.php`) desde el
  * entorno de desarrollo. Cloudflare respondió a 5 MB y 4 MB. Los servidores que
  * fallaron (Rust backend, GARR de Bari/Bolonia, Bangalore o Singapur) no se

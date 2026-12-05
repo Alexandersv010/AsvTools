@@ -1,44 +1,149 @@
 # AsvTools
 
-[Repositorio en GitHub](https://github.com/Alexandersv010/AsvTools) · [Descargar la APK](https://github.com/Alexandersv010/AsvTools/actions/workflows/build-apk.yml) · versión **1.0.0**
+[Repositorio en GitHub](https://github.com/Alexandersv010/AsvTools) · [Descargar la APK](https://github.com/Alexandersv010/AsvTools/releases/latest) · versión **1.1.0** (versionCode 6)
 
 App Android de utilidades de red, creada por y para **Alexandersv010**.
 
 ## Qué es AsvTools
 
 AsvTools reúne en un solo sitio las herramientas de red que se usan a diario:
-descubrir qué hay en la red local, medir la velocidad de la conexión y leer las
-redes WiFi cercanas y la actual. Todo se ejecuta en el dispositivo, sin cuentas,
-sin servidores propios y sin enviar datos fuera. La interfaz, los comentarios y
-esta documentación están en español; los identificadores del código, en inglés.
+descubrir qué hay en la red local, analizar puertos, encontrar servicios
+mDNS/SSDP, medir la estabilidad y el bufferbloat de la conexión, comprobar el DNS
+y leer las redes WiFi cercanas y la actual. Todo se ejecuta en el dispositivo,
+sin cuentas, sin servidores propios y sin enviar datos fuera. La interfaz y esta
+documentación están en español; los identificadores del código, en inglés.
 
 ## Descargar la APK
 
-La APK se compila en la nube con GitHub Actions en cada push a `main`, en
-cada pull request, al lanzarlo a mano y en los tags `v*`. No hace falta
-instalar Android Studio ni el SDK para descargarla:
+La app se compila en la nube con GitHub Actions en cada push a `main`, en cada
+pull request, al lanzarlo a mano y en los tags `v*`. No hace falta instalar
+Android Studio ni el SDK para descargarla:
 
 1. Abre la pestaña **Actions** del repositorio y entra al workflow
    **Compilar APK**.
 2. Elige la ejecución más reciente en verde.
 3. Baja hasta **Artifacts** y descarga:
-   - `asvtools-debug-apk` → `app-debug.apk`, instalable en tu móvil (va
-     firmada con la clave de debug de Android).
-   - `asvtools-release-unsigned` → el APK de release; si configuraste los
-     secretos de firma, el archivo firmado se llama `app-release.apk`.
-4. Si la ejecución salió de un tag `v*`, también está en **Releases**, con la
-   APK de debug adjunta y las notas del `CHANGELOG.md`.
+   - `asvtools-release-signed` → `AsvTools-1.1.0.apk`, la **APK de release
+     firmada** que se instala en el móvil.
+   - `asvtools-release-unsigned` → el release sin firmar; solo se genera si la
+     ejecución no tenía los secretos de firma.
+   - `asvtools-debug-apk` → `app-debug.apk`, firmada con la clave de debug.
+4. Si la ejecución salió de un tag `v*`, el Release correspondiente también
+   lleva adjunta `AsvTools-1.1.0.apk`, con las notas del `CHANGELOG.md`.
 
 Enlace directo al workflow:
 <https://github.com/Alexandersv010/AsvTools/actions/workflows/build-apk.yml>
 
+El Release **v1.0.0** se conserva intacto; **v1.1.0** es el último.
+
+## Herramientas de Red
+
+AsvTools 1.1.0 añade el módulo **Herramientas de Red** al hub, junto al
+analizador de red, el test de velocidad y el lector WiFi.
+
+### Índice de Herramientas de Red
+
+| Herramienta | Qué hace | Dónde se ejecuta |
+| --- | --- | --- |
+| Escáner de puertos | Comprueba puertos TCP habituales de un host | Dispositivo y red local |
+| mDNS/SSDP | Descubre servicios y dispositivos anunciados en la red local | Multidifusión local |
+| Monitor de estabilidad | Registra latencia, pérdida y jitter de forma continuada | Servicio en primer plano |
+| Bufferbloat | Mide la latencia bajo carga de descarga y subida | Servidor de test HTTPS |
+| Comprobador de DNS | Compara la resolución del sistema, la del router y DoH | UDP/53 y HTTPS |
+
+### Escáner de puertos
+
+- Analiza un host IPv4 o un nombre de host y comprueba los puertos TCP
+  habituales.
+- Muestra qué puertos están abiertos, el tiempo de respuesta y el estado del
+  análisis, con progreso y cancelación.
+- Usa conexiones TCP normales: no necesita root, no abre sockets raw y no
+  intenta explotar ningún servicio.
+- El historial guarda el host, los puertos y el resultado para poder repetir el
+  análisis. Solo debe usarse en equipos propios o con autorización expresa.
+
+### mDNS/SSDP
+
+- Activa la multidifusión local (`CHANGE_WIFI_MULTICAST_STATE`) y escucha los
+  anuncios mDNS y SSDP de la red WiFi.
+- Lista los servicios encontrados, su nombre, su host y su dirección, para saber
+  qué hay en la red local sin escanear a ciegas.
+- Todo ocurre en la red local: no consulta Internet, no se conecta a los
+  servicios remotos y no modifica los dispositivos descubiertos.
+
+### Monitor de estabilidad
+
+- Ejecuta un servicio en primer plano (`FOREGROUND_SERVICE` y
+  `FOREGROUND_SERVICE_SPECIAL_USE`) con su notificación.
+- Registra la latencia medida por TCP y calcula pérdida y jitter sobre las
+  muestras.
+- Muestra el historial en la app, con resumen y **exportación a CSV** mediante
+  `FileProvider`, igual que los demás historiales.
+- El servicio se puede detener desde la app o desde la notificación; no deja el
+  proceso oculto.
+
+### Bufferbloat
+
+- Mide primero la latencia sin carga y después vuelve a medirla mientras genera
+  descargas y subidas en paralelo.
+- Compara la latencia base con la latencia bajo carga y calcula una nota **A–F**
+  para explicar el bufferbloat de forma comprensible.
+- Muestra la gráfica de las tres fases, el resultado y el historial, con
+  **exportación a CSV** y comparación entre pruebas.
+- Usa el servidor de velocidad HTTPS configurado; no hay tráfico HTTP sin TLS.
+
+### Comprobador de DNS
+
+- Resuelve un dominio con el DNS del sistema, con resolutores públicos conocidos
+  por UDP/53 y con DNS sobre HTTPS (DoH).
+- Compara las respuestas, detecta respuestas distintas o sospechosas y avisa de
+  un posible secuestro de DNS sin afirmar que lo sea con total certeza.
+- Muestra el detalle de cada resolución y permite **compartir el resultado como
+  texto**; no guarda las consultas en la base de datos.
+- No cambia la configuración DNS del dispositivo ni requiere root.
+
+## Permisos y por qué
+
+| Permiso | Para qué |
+| --- | --- |
+| `ACCESS_NETWORK_STATE` | Saber si hay red y de qué tipo (WiFi, datos, Ethernet) |
+| `ACCESS_WIFI_STATE` | Leer el estado y los datos de la WiFi |
+| `CHANGE_WIFI_STATE` | Lanzar escaneos de redes WiFi cercanas |
+| `CHANGE_WIFI_MULTICAST_STATE` | Recibir mDNS/SSDP en la red local |
+| `INTERNET` | Test de velocidad, comprobador DNS, escáner de puertos y consultas a servidores HTTPS |
+| `ACCESS_FINE_LOCATION` | Escanear WiFi en Android 12 y anteriores y leer el SSID |
+| `ACCESS_COARSE_LOCATION` | Apoyo a la ubicación aproximada |
+| `NEARBY_WIFI_DEVICES` | Escanear WiFi en Android 13+ sin ubicación (`neverForLocation`) |
+| `POST_NOTIFICATIONS` | Mostrar la notificación del monitor de estabilidad en Android 13+ |
+| `FOREGROUND_SERVICE` | Mantener el monitor de estabilidad en primer plano |
+| `FOREGROUND_SERVICE_SPECIAL_USE` | Declarar el uso especial del servicio del monitor |
+
+Los permisos se piden desde un helper reutilizable (`core/permissions`), siempre
+tras un diálogo que explica para qué se usan. El analizador de red se puede
+lanzar aunque se denieguen: en ese caso el SSID aparece como «WiFi» y la
+MAC/hostname pueden faltar. El lector WiFi los necesita: sin permiso o con la
+ubicación apagada, las redes salen sin nombre y la pantalla avisa con un botón
+para revisar los permisos o abrir la ubicación. No se guarda ni se envía nada
+fuera del dispositivo.
+
+## Seguridad de red: sin tráfico en claro
+
+La 1.1.0 **retira** `android:usesCleartextTraffic="true"` del manifiesto. Los
+servidores de velocidad incluidos usan **solo HTTPS**, el DNS sobre HTTPS usa
+TLS, mDNS/SSDP son multidifusión local y el escáner de puertos no habla HTTP.
+Los servidores personalizados de Ajustes deben ser **HTTPS**: no se admite `http`.
+
+No se añadió `networkSecurityConfig` porque no hay dominios HTTP concretos que
+permitir. Permitir HTTP en dominios arbitrarios exigiría un manifiesto de red
+abierto, justo lo que se quiere evitar.
+
 ## Capturas descritas (sin imágenes)
 
-- **Hub**: una cuadrícula de tarjetas (Analizador de red, Test de velocidad y
-  WiFi). Cada tarjeta muestra su estado real: «Último escaneo: hace 2 h · 7
-  dispositivos», «Último test: 320,4 ↓ / 120,1 ↑ Mbps · hace 5 min» o «Red
-  actual: Casa · señal buena». Abajo, en pequeño, la pista cuando no hay datos y
-  la versión de la app.
+- **Hub**: una cuadrícula de tarjetas (Analizador de red, Test de velocidad,
+  WiFi y Herramientas de Red). Cada tarjeta muestra su estado real: «Último
+  escaneo: hace 2 h · 7 dispositivos», «Último test: 320,4 ↓ / 120,1 ↑ Mbps ·
+  hace 5 min» o «Red actual: Casa · señal buena». Abajo, en pequeño, la pista
+  cuando no hay datos y la versión de la app.
 - **Analizador de red**: arriba el resumen de la red actual; debajo el botón de
   escanear, la barra de progreso con los hosts y la lista de dispositivos con
   icono, IP, fabricante y tipo estimado. En el historial, una fila por escaneo
@@ -51,35 +156,27 @@ Enlace directo al workflow:
   canal, banda, seguridad, señal), la lista de redes cercanas con barras de
   señal, filtros y agrupación mesh, el gráfico de congestión por canal y el
   detalle de cada red.
+- **Herramientas de Red**: un índice con las cinco herramientas, cada una con
+  su icono, una línea de descripción y su último resultado. Dentro, el escáner
+  de puertos muestra el host y la tabla de puertos; mDNS/SSDP, la lista de
+  servicios; estabilidad, la gráfica y el historial; bufferbloat, las tres fases
+  y la nota; DNS, las tres resoluciones comparadas.
 - **Ajustes**: tema (sistema/claro/oscuro), servidores del test de velocidad,
   estado de los permisos y versión.
 
 ## Versiones de Android soportadas
 
 - **Android 8.0 (API 26)** o posterior; objetivo **Android 15 (API 35)**.
-- Probado a nivel de compilación en API 26 a 35. Hay diferencias reales según la
-  versión y la ROM; cada herramienta explica abajo qué se degrada.
+- Compilación verificada con SDK 35. Hay diferencias reales según la versión y
+  la ROM; cada herramienta explica abajo qué se degrada.
 - Tema Material 3 con color semilla azul-cian tecnológico, modo claro y oscuro.
 
-## Permisos y por qué
+## Versiones
 
-| Permiso | Para qué |
-| --- | --- |
-| `ACCESS_NETWORK_STATE` | Saber si hay red y de qué tipo (WiFi, datos, Ethernet) |
-| `ACCESS_WIFI_STATE` | Leer el estado y los datos de la WiFi |
-| `CHANGE_WIFI_STATE` | Lanzar escaneos de redes WiFi cercanas |
-| `INTERNET` | Test de velocidad y consultas a los servidores configurados |
-| `ACCESS_FINE_LOCATION` | Escanear WiFi en Android 12 y anteriores y leer el SSID |
-| `ACCESS_COARSE_LOCATION` | Apoyo a la ubicación aproximada |
-| `NEARBY_WIFI_DEVICES` | Escanear WiFi en Android 13+ sin ubicación (`neverForLocation`) |
-
-Los permisos se piden desde un helper reutilizable (`core/permissions`), siempre
-tras un diálogo que explica para qué se usan. El analizador de red se puede
-lanzar aunque se denieguen: en ese caso el SSID aparece como «WiFi» y la
-MAC/hostname pueden faltar. El lector WiFi los necesita: sin permiso o con la
-ubicación apagada, las redes salen sin nombre y la pantalla avisa con un botón
-para revisar los permisos o abrir la ubicación. No se guarda ni se envía nada
-fuera del dispositivo.
+| Versión | versionCode | Fecha | Contenido |
+| --- | --- | --- | --- |
+| 1.1.0 | 6 | 2026-12-05 | Herramientas de Red, fuera el tráfico en claro, workflow con APK firmada |
+| 1.0.0 | 5 | 2026 | Analizador de red, test de velocidad y lector WiFi |
 
 ## Cada herramienta y sus límites reales
 
@@ -119,7 +216,7 @@ Sin librerías de terceros: solo `HttpURLConnection`, `Socket` y corrutinas.
    `https://speed.cloudflare.com/__up`, contando bytes escritos con flush. Misma
    ventana, pico y media.
 4. **Servidores**: se cambian en Ajustes (URL de descarga, URL de subida, host y
-   puerto de latencia), con validación básica y guardados en DataStore.
+   puerto de latencia), con validación **solo HTTPS** y guardados en DataStore.
 5. **Resultado**: se guarda en Room y se muestra con fecha, servidor y cifras;
    el historial compara con el test anterior con flechas y color.
 
@@ -168,9 +265,13 @@ rellenan `wifiStandard`; los routers mesh pueden usar BSSID distinto por banda.
 
 ## Exportar el historial a CSV
 
-- En el **historial de red** y en el **historial de velocidad** hay un botón
-  «Exportar CSV» (icono de descarga). Escribe un archivo en la caché de la app
-  (`exports/`) y abre el selector del sistema para compartirlo.
+- En el **historial de red**, en el **historial de velocidad**, en el historial
+  del **monitor de estabilidad** y en el del **bufferbloat** hay un botón
+  «Exportar CSV» (icono de descarga).
+- Escribe un archivo en la caché de la app (`exports/`) y abre el selector del
+  sistema para compartirlo con `FileProvider` (autoridad
+  `com.alexandersv010.asvtools.fileprovider`, carpeta `exports/` y permiso
+  temporal de lectura). Solo se comparte el CSV: nunca el resto de la caché.
 - Columnas del historial de red: `escaneo_id`, `fecha`, `red`,
   `puerta_de_enlace`, `ip_local`, `subred`, `duracion_ms`, `dispositivos`, `ip`,
   `mac`, `nombre`, `fabricante`, `tipo`, `primera_vez`, `ultima_vez`,
@@ -178,9 +279,6 @@ rellenan `wifiStandard`; los routers mesh pueden usar BSSID distinto por banda.
 - Columnas del historial de velocidad: `test_id`, `fecha`, `ping_ms`,
   `jitter_ms`, `descarga_mbps`, `descarga_pico_mbps`, `subida_mbps`,
   `subida_pico_mbps`, `servidor`, `error`.
-- El archivo se comparte con `FileProvider` (autoridad
-  `com.alexandersv010.asvtools.fileprovider`, carpeta `exports/` y permiso
-  temporal de lectura). Solo se comparte el CSV: nunca el resto de la caché.
 - Si la escritura falla, la pantalla muestra «No se pudo exportar el CSV.
   Inténtalo de nuevo.» y no hay crash.
 
@@ -190,6 +288,13 @@ Cada tarjeta del hub muestra su estado real desde Room (último escaneo y últim
 test, con Flow) y desde la red actual (WiFi, datos o Ethernet). Si una
 herramienta no tiene datos, la tarjeta dice «Sin datos todavía». En el pie, en
 pequeño, aparece una pista cuando no hay ningún dato y la versión de la app.
+
+## Emulación NFC (planificada para 1.2.0)
+
+La emulación de tarjetas NFC **no está incluida en la 1.1.0**. Está planificada
+para la **1.2.0**, cuando se añada la lectura y emulación controlada con
+`NfcAdapter` y `HostApduService`, siempre con avisos claros y sin simular pagos
+reales. La 1.1.0 no pide permisos NFC ni abre el adaptador.
 
 ## Cómo compilar
 
@@ -253,11 +358,19 @@ compilando.
    Sale en `app/build/outputs/apk/release/app-release.apk`. Sin
    `keystore.properties`, el archivo es `app-release-unsigned.apk`.
 
+Para comprobar el certificado:
+
+```bash
+apksigner verify --print-certs \
+  app/build/outputs/apk/release/app-release.apk
+```
+
 ### Firmar en GitHub Actions
 
-El workflow `build-apk.yml` decodifica el keystore desde los secretos y lo
-pasa a Gradle; si faltan, compila el release sin firmar. Configura estos
-cuatro secretos en **Settings → Secrets and variables → Actions**:
+El workflow `build-apk.yml` exige los secretos de firma en los **tags `v*`**:
+decodifica el keystore, lo pasa a Gradle, verifica la APK con `apksigner`,
+la renombra a `AsvTools-{versión}.apk` y la adjunta al Release. Configura
+estos cuatro secretos en **Settings → Secrets and variables → Actions**:
 
 | Secreto | Valor |
 | --- | --- |
@@ -280,6 +393,10 @@ rm release.jks.b64
 Borra el `.b64` después de subirlo: contiene la clave privada. Nunca lo
 commitees (`.gitignore` también lo excluye).
 
+Si faltan los secretos en un tag, el workflow **falla a propósito**: no publica
+un release sin firmar. En `main` sin secretos, el workflow sube el release sin
+firmar como artifact y el workflow sigue en verde.
+
 ## Cómo añadir una herramienta nueva en 5 pasos
 
 1. Crea su paquete en `feature/` con su pantalla (y su ViewModel si tiene
@@ -291,7 +408,7 @@ commitees (`.gitignore` también lo excluye).
    A partir de ahí aparece sola en el hub.
 5. Añade sus textos a `res/values/strings.xml` y, si tiene estado en el hub, un
    `HubToolStatus` y su texto en `HubScreen`. Si tiene historial, exporta su CSV
-   con `CsvShareManager` como los otros dos.
+   con `CsvShareManager` como los otros.
 
 ## Estructura de paquetes
 
@@ -329,12 +446,19 @@ app/src/main/java/com/alexandersv010/asvtools/
 │   │   ├── SpeedTestScreen       Velocímetro, fases y resultado
 │   │   ├── SpeedGauge            Arco del velocímetro con Canvas
 │   │   └── SpeedTestHistory*     Historial + exportar CSV
-│   └── wifi/                     Lector WiFi
-│       ├── data/                 WifiInfoProvider y WifiScanner
-│       ├── WifiModels            Bandas, seguridad, señal y derivaciones
-│       ├── WifiViewModel         Red, escaneo, filtros y cuenta atrás
-│       ├── WifiScreen            Resumen, lista, congestión y detalle
-│       └── WifiComponents        Tarjetas, filas, gráfico y diálogo
+│   ├── wifi/                     Lector WiFi
+│   │   ├── data/                 WifiInfoProvider y WifiScanner
+│   │   ├── WifiModels            Bandas, seguridad, señal y derivaciones
+│   │   ├── WifiViewModel         Red, escaneo, filtros y cuenta atrás
+│   │   ├── WifiScreen            Resumen, lista, congestión y detalle
+│   │   └── WifiComponents        Tarjetas, filas, gráfico y diálogo
+│   └── networktools/             Herramientas de Red
+│       ├── NetworkToolsScreen     Índice de las cinco herramientas
+│       ├── portscan/             Escáner de puertos
+│       ├── discovery/            mDNS/SSDP
+│       ├── stability/            Monitor de estabilidad + CSV
+│       ├── bufferbloat/           Bufferbloat + CSV
+│       └── dnstest/              Comprobador DNS
 ├── settings/                     Ajustes: tema, servidores y versión
 └── data/                         Persistencia local
     ├── di/                       Módulos de Hilt
@@ -353,33 +477,38 @@ tabla OUI en `res/raw/oui_prefixes.json`, icono adaptativo y
   `StateFlow<UiState>`, recogido con `collectAsStateWithLifecycle()`.
 - **Inyección de dependencias**: Hilt; los repositorios y el escaneo son
   inyectables y los módulos de `data/di` deciden la implementación.
-- **Persistencia**: Room para escaneos, dispositivos y tests de velocidad;
-  DataStore Preferences para el tema y los servidores del test.
+- **Persistencia**: Room para escaneos, dispositivos, tests de velocidad,
+  estabilidad y bufferbloat; DataStore Preferences para el tema y los servidores
+  del test.
 - **Concurrencia**: corrutinas con `Semaphore` para limitar pings y
   resoluciones; el trabajo pesado fuera del hilo principal y cancelable.
 - **Navegación**: rutas tipadas `@Serializable` con Navigation Compose.
 
-## Esquema de Room
+## Esquema de Room (versión 5)
 
 - `scans`: `id`, `timestamp`, `networkName`, `gatewayIp`, `localIp`,
   `subnetPrefix`, `deviceCount`, `durationMs`.
 - `devices`: `id`, `scanId` (FK con índice y borrado en cascada), `ip`, `mac`,
   `hostname`, `vendor`, `deviceType`, `isOnline`, `firstSeen`, `lastSeen`,
   `responseTimeMs`.
-- `speed_test_results` (versión 2): `id`, `timestamp`, `pingMs`, `jitterMs`,
-  `downloadMbps`, `downloadPeakMbps`, `uploadMbps`, `uploadPeakMbps`,
-  `serverUrl`, `error`.
+- `speed_test_results`: `id`, `timestamp`, `pingMs`, `jitterMs`, `downloadMbps`,
+  `downloadPeakMbps`, `uploadMbps`, `uploadPeakMbps`, `serverUrl`, `error`.
+- `stability_sessions`: sesión del monitor de estabilidad.
+- `stability_samples`: muestras de latencia, pérdida y jitter de cada sesión.
+- `bufferbloat_results`: latencia base, latencia bajo carga, nota A–F y fecha.
 
-La base va por la **versión 2**: la migración 1 → 2 crea `speed_test_results` y
-está declarada a mano (`DatabaseMigrations.MIGRATION_1_2`) y registrada en el
-builder. No se usa `fallbackToDestructiveMigration`: los datos se conservan.
+La base va por la **versión 5**. Las migraciones 2 → 3, 3 → 4 y 4 → 5 añaden las
+tablas de las Herramientas de Red y están declaradas a mano; no se usa
+`fallbackToDestructiveMigration`: los datos se conservan. La versión 2 creó
+`speed_test_results`; los historiales nuevos no cambian el esquema anterior.
 
 ## Aviso legal
 
-AsvTools es una herramienta para **tu propia red**. Escanear redes ajenas sin
-permiso no está bien y puede ser ilegal: no lo hagas. El análisis WiFi es
-pasivo (solo lee lo que el sistema expone) y no se conecta a redes ajenas, no
-captura tráfico ni descifra nada. Úsala solo en redes propias o con
-autorización expresa.
+AsvTools es una herramienta para **tu propia red**. Escanear puertos o redes
+ajenas sin permiso no está bien y puede ser ilegal: no lo hagas. El análisis WiFi
+es pasivo (solo lee lo que el sistema expone) y no se conecta a redes ajenas, no
+captura tráfico ni descifra nada. El escáner de puertos y el de mDNS/SSDP solo
+deben usarse en equipos propios o con autorización expresa. Úsala solo en redes
+propias o con permiso.
 
 Hecho con cariño para Alexandersv010.

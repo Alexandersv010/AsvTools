@@ -28,13 +28,19 @@ data class SpeedTestTargets(
     }
 }
 
-/** Validación básica de los campos de Ajustes. */
+/**
+ * Validación básica de los campos de Ajustes.
+ *
+ * Solo se admiten URLs HTTPS: la app ya no permite tráfico en claro global y
+ * los servidores incluidos usan TLS. Un servidor personalizado HTTP no se
+ * puede proteger por dominio porque el usuario puede escribir cualquiera.
+ */
 object SpeedTestTargetsValidation {
 
     fun isValidUrl(value: String): Boolean = try {
         val uri = URI(value.trim())
         val scheme = uri.scheme?.lowercase()
-        (scheme == "http" || scheme == "https") && !uri.host.isNullOrBlank()
+        scheme == "https" && !uri.host.isNullOrBlank()
     } catch (error: URISyntaxException) {
         false
     }

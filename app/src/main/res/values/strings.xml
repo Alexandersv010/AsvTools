@@ -399,7 +399,7 @@
 
     <!-- Ajustes: servidores del test -->
     <string name="settings_speedtest_header">Servidores del test de velocidad</string>
-    <string name="settings_speedtest_hint">El servidor se elige en el test de velocidad. Estas URLs son el servidor personalizado: si cambias alguna, aparecerá en el desplegable y tendrá prioridad al seleccionarlo.</string>
+    <string name="settings_speedtest_hint">El servidor se elige en el test de velocidad. Estas URLs son el servidor personalizado: deben usar HTTPS. Si cambias alguna, aparecerá en el desplegable y tendrá prioridad al seleccionarlo.</string>
     <string name="settings_download_url_label">URL de descarga</string>
     <string name="settings_upload_url_label">URL de subida</string>
     <string name="settings_latency_host_label">Host de latencia</string>
@@ -407,7 +407,7 @@
     <string name="settings_save_action">Guardar</string>
     <string name="settings_restore_defaults_action">Restaurar valores por defecto</string>
     <string name="settings_targets_saved">Servidores guardados.</string>
-    <string name="settings_invalid_url">Escribe una URL http(s) válida.</string>
+    <string name="settings_invalid_url">Escribe una URL HTTPS válida.</string>
     <string name="settings_invalid_host">Escribe un host sin espacios ni barras.</string>
     <string name="settings_invalid_port">Escribe un puerto entre 1 y 65535.</string>
 

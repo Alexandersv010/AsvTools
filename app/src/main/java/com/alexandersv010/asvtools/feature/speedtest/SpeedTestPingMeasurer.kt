@@ -80,6 +80,6 @@ class SpeedTestPingMeasurer @Inject constructor() {
     private companion object {
         const val SAMPLES = 2
         const val TIMEOUT_MS = 2_500
-        const val USER_AGENT = "AsvTools/1.0.0"
+        const val USER_AGENT = "AsvTools/1.1.0"
     }
 }
