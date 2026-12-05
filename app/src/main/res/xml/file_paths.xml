@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Solo se comparte la carpeta de CSV: nunca el resto de la caché ni datos. -->
+<paths>
+    <cache-path
+        name="exports"
+        path="exports/" />
+</paths>

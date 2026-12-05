@@ -1,0 +1,45 @@
+package com.alexandersv010.asvtools.core.navigation
+
+import kotlinx.serialization.Serializable
+
+// Rutas tipadas de la app. Cada pantalla tiene su propia ruta serializable,
+// así la navegación no depende de cadenas de texto sueltas.
+
+/** Hub de herramientas: pantalla de inicio. */
+@Serializable
+data object HubRoute
+
+/** Analizador de red: escaneo de la red local. */
+@Serializable
+data object NetworkScanRoute
+
+/** Historial de escaneos guardados. */
+@Serializable
+data object ScanHistoryRoute
+
+/** Detalle de un escaneo guardado. */
+@Serializable
+data class ScanDetailRoute(val scanId: Long)
+
+/** Comparación de dos escaneos; -1 significa "elige los dos últimos". */
+@Serializable
+data class ScanComparisonRoute(
+    val firstScanId: Long = -1L,
+    val secondScanId: Long = -1L,
+)
+
+/** Test de velocidad (pendiente de implementar en la siguiente pieza). */
+@Serializable
+data object SpeedTestRoute
+
+/** Historial de resultados del test de velocidad. */
+@Serializable
+data object SpeedTestHistoryRoute
+
+/** WiFi: redes cercanas e información de la red actual. */
+@Serializable
+data object WifiRoute
+
+/** Ajustes de la app. */
+@Serializable
+data object SettingsRoute

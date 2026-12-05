@@ -1,0 +1,187 @@
+package com.alexandersv010.asvtools.core.ui
+
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import com.alexandersv010.asvtools.BuildConfig
+import com.alexandersv010.asvtools.core.navigation.HubRoute
+import com.alexandersv010.asvtools.core.navigation.NetworkScanRoute
+import com.alexandersv010.asvtools.core.navigation.ScanComparisonRoute
+import com.alexandersv010.asvtools.core.navigation.ScanDetailRoute
+import com.alexandersv010.asvtools.core.navigation.ScanHistoryRoute
+import com.alexandersv010.asvtools.core.navigation.SettingsRoute
+import com.alexandersv010.asvtools.core.navigation.SpeedTestHistoryRoute
+import com.alexandersv010.asvtools.core.navigation.SpeedTestRoute
+import com.alexandersv010.asvtools.core.navigation.WifiRoute
+import com.alexandersv010.asvtools.core.permissions.rememberPermissionsRequest
+import com.alexandersv010.asvtools.feature.hub.HubScreen
+import com.alexandersv010.asvtools.feature.hub.HubViewModel
+import com.alexandersv010.asvtools.feature.networkscan.NetworkScanScreen
+import com.alexandersv010.asvtools.feature.networkscan.NetworkScanViewModel
+import com.alexandersv010.asvtools.feature.networkscan.ScanComparisonScreen
+import com.alexandersv010.asvtools.feature.networkscan.ScanComparisonViewModel
+import com.alexandersv010.asvtools.feature.networkscan.ScanDetailScreen
+import com.alexandersv010.asvtools.feature.networkscan.ScanDetailViewModel
+import com.alexandersv010.asvtools.feature.networkscan.ScanHistoryScreen
+import com.alexandersv010.asvtools.feature.networkscan.ScanHistoryViewModel
+import com.alexandersv010.asvtools.feature.speedtest.SpeedTestHistoryScreen
+import com.alexandersv010.asvtools.feature.speedtest.SpeedTestHistoryViewModel
+import com.alexandersv010.asvtools.feature.speedtest.SpeedTestScreen
+import com.alexandersv010.asvtools.feature.speedtest.SpeedTestViewModel
+import com.alexandersv010.asvtools.feature.wifi.WifiScreen
+import com.alexandersv010.asvtools.feature.wifi.WifiViewModel
+import com.alexandersv010.asvtools.settings.SettingsScreen
+import com.alexandersv010.asvtools.settings.SettingsViewModel
+
+/**
+ * Gráfico de navegación de AsvTools.
+ *
+ * El hub es el destino inicial. Cada herramienta tiene su pantalla; el
+ * analizador de red y el test de velocidad tienen además historial.
+ */
+@Composable
+fun AsvToolsApp(
+    navController: NavHostController = rememberNavController(),
+) {
+    NavHost(
+        navController = navController,
+        startDestination = HubRoute,
+    ) {
+        composable<HubRoute> {
+            val viewModel: HubViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+            HubScreen(
+                uiState = uiState,
+                onToolClick = { tool -> navController.navigate(tool.route) },
+                onSettingsClick = { navController.navigate(SettingsRoute) },
+                onScreenResumed = viewModel::refreshWifi,
+            )
+        }
+
+        composable<NetworkScanRoute> {
+            val viewModel: NetworkScanViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+            NetworkScanScreen(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onScanClick = viewModel::startScan,
+                onCancelScan = viewModel::cancelScan,
+                onRefreshNetwork = viewModel::refreshNetwork,
+                onOpenHistory = { navController.navigate(ScanHistoryRoute) },
+                onOpenComparison = { navController.navigate(ScanComparisonRoute()) },
+                onResumed = viewModel::onScreenResumed,
+                onAppMovedToBackground = viewModel::onAppMovedToBackground,
+                onSavedNoticeShown = viewModel::onSavedNoticeShown,
+            )
+        }
+
+        composable<ScanHistoryRoute> {
+            val viewModel: ScanHistoryViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+            val exportState by viewModel.exportState.collectAsStateWithLifecycle()
+
+            ScanHistoryScreen(
+                uiState = uiState,
+                exportState = exportState,
+                onBack = { navController.popBackStack() },
+                onOpenScan = { scanId -> navController.navigate(ScanDetailRoute(scanId = scanId)) },
+                onOpenComparison = { navController.navigate(ScanComparisonRoute()) },
+                onExportCsv = viewModel::exportCsv,
+                onExportHandled = viewModel::onExportHandled,
+            )
+        }
+
+        composable<ScanDetailRoute> {
+            val viewModel: ScanDetailViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+            ScanDetailScreen(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+            )
+        }
+
+        composable<ScanComparisonRoute> {
+            val viewModel: ScanComparisonViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+            ScanComparisonScreen(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onSelectFirst = viewModel::onFirstScanSelected,
+                onSelectSecond = viewModel::onSecondScanSelected,
+            )
+        }
+
+        composable<SpeedTestRoute> {
+            val viewModel: SpeedTestViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+            val targets by viewModel.targets.collectAsStateWithLifecycle()
+
+            SpeedTestScreen(
+                uiState = uiState,
+                targets = targets,
+                onBack = { navController.popBackStack() },
+                onStartTest = viewModel::startTest,
+                onCancelTest = viewModel::cancelTest,
+                onOpenHistory = { navController.navigate(SpeedTestHistoryRoute) },
+                onAppMovedToBackground = viewModel::onAppMovedToBackground,
+            )
+        }
+
+        composable<SpeedTestHistoryRoute> {
+            val viewModel: SpeedTestHistoryViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+            val exportState by viewModel.exportState.collectAsStateWithLifecycle()
+
+            SpeedTestHistoryScreen(
+                uiState = uiState,
+                exportState = exportState,
+                onBack = { navController.popBackStack() },
+                onExportCsv = viewModel::exportCsv,
+                onExportHandled = viewModel::onExportHandled,
+            )
+        }
+
+        composable<WifiRoute> {
+            val viewModel: WifiViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+            WifiScreen(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onRefresh = viewModel::refreshAll,
+                onScan = viewModel::scanNearby,
+                onFilterSelected = viewModel::onFilterSelected,
+                onNetworkSelected = viewModel::onNetworkSelected,
+                onScreenVisible = viewModel::onScreenVisible,
+                onScreenHidden = viewModel::onScreenHidden,
+                onAppMovedToBackground = viewModel::onAppMovedToBackground,
+            )
+        }
+
+        composable<SettingsRoute> {
+            val viewModel: SettingsViewModel = hiltViewModel()
+            val themeMode by viewModel.themeMode.collectAsStateWithLifecycle()
+            val speedTestTargets by viewModel.speedTestTargets.collectAsStateWithLifecycle()
+            val permissionsState = rememberPermissionsRequest()
+
+            SettingsScreen(
+                themeMode = themeMode,
+                speedTestTargets = speedTestTargets,
+                appVersion = BuildConfig.VERSION_NAME,
+                permissionsState = permissionsState,
+                onThemeModeSelected = viewModel::onThemeModeSelected,
+                onSpeedTestTargetsChanged = viewModel::onSpeedTestTargetsChanged,
+                onBack = { navController.popBackStack() },
+            )
+        }
+    }
+}

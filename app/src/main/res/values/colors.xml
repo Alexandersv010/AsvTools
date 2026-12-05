@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Colores de recursos: fondo del icono adaptativo y color del splash. -->
+<resources>
+    <color name="ic_launcher_background">#0B7EC8</color>
+    <color name="splash_background">#0B7EC8</color>
+</resources>

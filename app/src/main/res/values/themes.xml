@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tema base de la app (el color real lo decide Compose). -->
+<resources>
+    <style name="Theme.AsvTools" parent="android:Theme.Material.Light.NoActionBar">
+        <!-- Deja que Compose pinte detrás de las barras del sistema. -->
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+
+    <!-- Splash: mismo color semilla e icono; después entra el tema de Compose. -->
+    <style name="Theme.AsvTools.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/splash_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher</item>
+        <item name="postSplashScreenTheme">@style/Theme.AsvTools</item>
+    </style>
+</resources>

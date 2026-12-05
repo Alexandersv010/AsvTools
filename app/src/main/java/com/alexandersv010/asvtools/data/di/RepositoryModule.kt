@@ -1,0 +1,49 @@
+package com.alexandersv010.asvtools.data.di
+
+import com.alexandersv010.asvtools.data.repository.RoomScanRepository
+import com.alexandersv010.asvtools.data.repository.RoomSpeedTestResultRepository
+import com.alexandersv010.asvtools.data.repository.ScanRepository
+import com.alexandersv010.asvtools.data.repository.SpeedTestResultRepository
+import com.alexandersv010.asvtools.feature.speedtest.data.DataStoreSpeedTestTargetsRepository
+import com.alexandersv010.asvtools.feature.speedtest.data.SpeedTestTargetsRepository
+import com.alexandersv010.asvtools.settings.data.DataStoreThemeRepository
+import com.alexandersv010.asvtools.settings.data.ThemeRepository
+import dagger.Binds
+import dagger.Module
+import dagger.hilt.InstallIn
+import dagger.hilt.components.SingletonComponent
+import javax.inject.Singleton
+
+/**
+ * Módulo de Hilt que enlaza las interfaces con sus implementaciones.
+ *
+ * Las pantallas piden la interfaz; aquí se decide qué implementación usan.
+ */
+@Module
+@InstallIn(SingletonComponent::class)
+abstract class RepositoryModule {
+
+    @Binds
+    @Singleton
+    abstract fun bindThemeRepository(
+        implementation: DataStoreThemeRepository,
+    ): ThemeRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindScanRepository(
+        implementation: RoomScanRepository,
+    ): ScanRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindSpeedTestTargetsRepository(
+        implementation: DataStoreSpeedTestTargetsRepository,
+    ): SpeedTestTargetsRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindSpeedTestResultRepository(
+        implementation: RoomSpeedTestResultRepository,
+    ): SpeedTestResultRepository
+}

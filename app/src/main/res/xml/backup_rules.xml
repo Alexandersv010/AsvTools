@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copia de seguridad: excluye los ajustes locales (tema). -->
+<full-backup-content>
+    <exclude
+        domain="sharedpref"
+        path="asv_tools_settings.preferences_pb" />
+</full-backup-content>

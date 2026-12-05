@@ -1,0 +1,327 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Textos de la interfaz de AsvTools. Toda la UI está en español. -->
+<resources>
+    <string name="app_name">AsvTools</string>
+
+    <!-- Hub de herramientas -->
+    <string name="hub_title">AsvTools</string>
+    <string name="hub_settings_content_description">Ajustes</string>
+    <string name="hub_tools_header">Herramientas</string>
+    <string name="hub_status_no_data">Sin datos todavía</string>
+    <string name="hub_status_last_scan">Último escaneo: %1$s · %2$d dispositivos</string>
+    <string name="hub_status_last_speed">Último test: %1$s ↓ / %2$s ↑ Mbps · %3$s</string>
+    <string name="hub_status_wifi">Red actual: %1$s · señal %2$s</string>
+    <string name="hub_status_wifi_unknown">WiFi sin nombre</string>
+    <string name="hub_status_wifi_off">Sin WiFi</string>
+    <string name="hub_empty_hint">Sin datos todavía. Abre una herramienta para empezar.</string>
+
+    <!-- Tiempo relativo compartido -->
+    <string name="relative_seconds">hace %1$d s</string>
+    <string name="relative_minutes">hace %1$d min</string>
+    <string name="relative_hours">hace %1$d h</string>
+    <string name="relative_days">hace %1$d d</string>
+
+    <!-- Tarjetas del hub -->
+    <string name="tool_network_scan_title">Analizador de red</string>
+    <string name="tool_network_scan_description">Descubre los dispositivos de tu red local y compara los resultados entre escaneos.</string>
+    <string name="tool_speed_test_title">Test de velocidad</string>
+    <string name="tool_speed_test_description">Mide la descarga, la subida, el ping y el jitter de tu conexión.</string>
+    <string name="tool_wifi_title">WiFi</string>
+    <string name="tool_wifi_description">Consulta las redes cercanas y la información detallada de tu red actual.</string>
+
+    <!-- WiFi: red conectada -->
+    <string name="wifi_connected_title">Red conectada</string>
+    <string name="wifi_data_title">Sin WiFi</string>
+    <string name="wifi_no_network_title">Sin conexión de red</string>
+    <string name="wifi_no_network_hint">Conéctate a una WiFi o a una red de datos para ver sus datos.</string>
+    <string name="wifi_loading_connected">Leyendo la red actual…</string>
+    <string name="wifi_unavailable">No disponible</string>
+    <string name="wifi_open_settings_action">Abrir ajustes de WiFi</string>
+    <string name="wifi_open_location_action">Abrir ubicación</string>
+    <string name="wifi_permissions_action">Revisar permisos</string>
+
+    <!-- WiFi: resumen -->
+    <string name="wifi_ssid_label">SSID</string>
+    <string name="wifi_bssid_label">BSSID</string>
+    <string name="wifi_local_ip_label">IP local</string>
+    <string name="wifi_mask_label">Máscara</string>
+    <string name="wifi_gateway_label">Puerta de enlace</string>
+    <string name="wifi_dns1_label">DNS 1</string>
+    <string name="wifi_dns2_label">DNS 2</string>
+    <string name="wifi_dhcp_label">Servidor DHCP</string>
+    <string name="wifi_link_speed_label">Velocidad de enlace</string>
+    <string name="wifi_link_speed_value">%1$d Mbps</string>
+    <string name="wifi_frequency_label">Frecuencia</string>
+    <string name="wifi_frequency_value">%1$d MHz</string>
+    <string name="wifi_channel_label">Canal</string>
+    <string name="wifi_channel_value">Canal %1$d</string>
+    <string name="wifi_band_label">Banda</string>
+    <string name="wifi_channel_width_label">Ancho de canal</string>
+    <string name="wifi_channel_width_value">%1$d MHz</string>
+    <string name="wifi_security_label">Seguridad</string>
+    <string name="wifi_standard_label">Estándar WiFi</string>
+    <string name="wifi_signal_label">Señal</string>
+    <string name="wifi_signal_short">%1$d dBm</string>
+    <string name="wifi_signal_value">%1$d dBm (%2$d %%)</string>
+    <string name="wifi_signal_compact">%1$d dBm · %2$d %%</string>
+    <string name="wifi_transport_label">Tipo de red</string>
+    <string name="wifi_transport_wifi">WiFi</string>
+    <string name="wifi_transport_cellular">Datos móviles</string>
+    <string name="wifi_transport_ethernet">Ethernet</string>
+    <string name="wifi_transport_other">Otra red</string>
+    <string name="wifi_band_24">2,4 GHz</string>
+    <string name="wifi_band_5">5 GHz</string>
+    <string name="wifi_band_6">6 GHz</string>
+    <string name="wifi_band_unknown">Banda desconocida</string>
+    <string name="wifi_standard_4">Wi‑Fi 4 (802.11n)</string>
+    <string name="wifi_standard_5">Wi‑Fi 5 (802.11ac)</string>
+    <string name="wifi_standard_6">Wi‑Fi 6/6E (802.11ax)</string>
+    <string name="wifi_standard_7">Wi‑Fi 7 (802.11be)</string>
+    <string name="wifi_standard_wigig">WiGig (60 GHz)</string>
+    <string name="wifi_standard_legacy">Wi‑Fi 802.11 a/b/g</string>
+    <string name="wifi_standard_unknown">No disponible</string>
+    <string name="wifi_security_open">Abierta</string>
+    <string name="wifi_security_wep">WEP</string>
+    <string name="wifi_security_wpa">WPA</string>
+    <string name="wifi_security_wpa2">WPA2</string>
+    <string name="wifi_security_wpa3">WPA3</string>
+    <string name="wifi_security_wpa2_wpa3">WPA2/WPA3</string>
+    <string name="wifi_security_unknown">Desconocida</string>
+    <string name="wifi_quality_excellent">Excelente</string>
+    <string name="wifi_quality_good">Buena</string>
+    <string name="wifi_quality_fair">Regular</string>
+    <string name="wifi_quality_weak">Mala</string>
+
+    <!-- WiFi: redes cercanas -->
+    <string name="wifi_nearby_header">Redes cercanas</string>
+    <string name="wifi_nearby_scan_action">Escanear redes</string>
+    <string name="wifi_nearby_rescan_action">Escanear de nuevo</string>
+    <string name="wifi_nearby_retry">Reintentar</string>
+    <string name="wifi_nearby_retry_in">Reintentar en %1$d s</string>
+    <string name="wifi_nearby_hidden_ssid">Red oculta</string>
+    <string name="wifi_nearby_access_points">%1$d APs</string>
+    <string name="wifi_nearby_never_scanned">Todavía no se han escaneado las redes.</string>
+    <string name="wifi_nearby_last_update">Última actualización: %1$s</string>
+    <string name="wifi_filter_all">Todas</string>
+    <string name="wifi_filter_24">Solo 2,4 GHz</string>
+    <string name="wifi_filter_5">Solo 5 GHz</string>
+    <string name="wifi_filter_secure">Seguras</string>
+    <string name="wifi_filter_open">Abiertas</string>
+    <string name="wifi_channel_chart_title">Congestión por canal</string>
+    <string name="wifi_channel_chart_hint">La altura es el número de redes y la intensidad, su fuerza media.</string>
+
+    <!-- WiFi: detalle -->
+    <string name="wifi_detail_title">Detalle de la red</string>
+    <string name="wifi_detail_vendor">Fabricante</string>
+    <string name="wifi_detail_capabilities">Capacidades</string>
+    <string name="wifi_detail_distance">Distancia estimada</string>
+    <string name="wifi_detail_distance_value">≈ %1$s m</string>
+    <string name="wifi_detail_estimate_note">La distancia es una estimación por la potencia de la señal; puede variar mucho.</string>
+    <string name="wifi_detail_open_warning">Esta red está abierta: el tráfico no va cifrado.</string>
+    <string name="wifi_detail_wep_warning">Esta red usa WEP, que es inseguro. Evita conectarte.</string>
+
+    <!-- WiFi: avisos y ubicación -->
+    <string name="wifi_notice_permission">Faltan permisos para leer las redes WiFi. Android los exige para ver los SSID.</string>
+    <string name="wifi_notice_location_disabled">Activa los servicios de ubicación para escanear redes WiFi.</string>
+    <string name="wifi_notice_throttled">Android limita los escaneos (4 cada 2 minutos). Espera un poco y vuelve a intentarlo.</string>
+    <string name="wifi_notice_empty">No se encontraron redes cercanas.</string>
+    <string name="wifi_notice_failed">No se pudo completar el escaneo.</string>
+    <string name="wifi_permission_title">Permisos para leer el WiFi</string>
+    <string name="wifi_permission_message">Android exige el permiso de ubicación o de dispositivos cercanos para leer los SSID de las redes WiFi. AsvTools solo usa los datos del escaneo en el dispositivo: no los guarda ni los envía fuera.</string>
+    <string name="wifi_location_note">Android exige ubicación (o dispositivos cercanos en 13+) para ver los SSID. AsvTools no guarda ni envía nada fuera del dispositivo.</string>
+
+    <!-- Ajustes -->
+    <string name="settings_title">Ajustes</string>
+    <string name="settings_theme_header">Tema</string>
+    <string name="settings_theme_system">Sistema</string>
+    <string name="settings_theme_light">Claro</string>
+    <string name="settings_theme_dark">Oscuro</string>
+    <string name="settings_permissions_header">Permisos</string>
+    <string name="settings_about_header">Acerca de</string>
+    <string name="settings_version_label">Versión %1$s</string>
+
+    <!-- Acciones comunes -->
+    <string name="action_back">Volver</string>
+    <string name="action_close">Cerrar</string>
+    <string name="export_csv_action">Exportar CSV</string>
+    <string name="export_share_title">Compartir CSV</string>
+    <string name="export_error">No se pudo exportar el CSV. Inténtalo de nuevo.</string>
+
+    <!-- Permisos de la app -->
+    <string name="permissions_status_title">Permisos de red</string>
+    <string name="permissions_status_granted">Todos los permisos están concedidos.</string>
+    <string name="permissions_status_missing">Faltan permisos para usar las herramientas de red.</string>
+    <string name="permissions_request_action">Revisar permisos</string>
+    <string name="permissions_explanation_title">Por qué AsvTools necesita permisos</string>
+    <string name="permissions_explanation_message">AsvTools usa estos permisos solo para analizar tu red: descubrir dispositivos, medir la conexión y leer las redes WiFi cercanas. No se envían datos fuera del dispositivo.</string>
+    <string name="permission_dialog_confirm">Continuar</string>
+    <string name="permission_dialog_dismiss">Ahora no</string>
+
+    <!-- Analizador de red: red y resumen -->
+    <string name="network_scan_transport_wifi">WiFi</string>
+    <string name="network_scan_transport_ethernet">Ethernet</string>
+    <string name="network_scan_network_fallback">Red local</string>
+    <string name="network_scan_loading_network">Leyendo la red actual…</string>
+    <string name="network_scan_network_title">Red actual</string>
+    <string name="network_scan_network_name_label">Red</string>
+    <string name="network_scan_local_ip_label">IP local</string>
+    <string name="network_scan_gateway_label">Puerta de enlace</string>
+    <string name="network_scan_prefix_label">Máscara</string>
+    <string name="network_scan_devices_label">Dispositivos</string>
+
+    <!-- Analizador de red: escaneo -->
+    <string name="network_scan_scan_action">Escanear red</string>
+    <string name="network_scan_rescan_action">Escanear de nuevo</string>
+    <string name="network_scan_cancel_action">Cancelar escaneo</string>
+    <string name="network_scan_scanning_title">Escaneando la red…</string>
+    <string name="network_scan_progress_label">%1$d de %2$d hosts</string>
+    <string name="network_scan_found_label">%1$d encontrados</string>
+    <string name="network_scan_results_header">Dispositivos encontrados (%1$d)</string>
+    <string name="network_scan_results_empty">Ningún dispositivo respondió al escaneo.</string>
+    <string name="network_scan_empty_hint">Pulsa «Escanear red» para descubrir qué hay conectado a tu red.</string>
+    <string name="network_scan_retry">Reintentar</string>
+    <string name="network_scan_history_action">Historial</string>
+    <string name="network_scan_compare_action">Comparar</string>
+    <string name="network_scan_saved_message">Escaneo guardado en el historial.</string>
+    <string name="network_scan_saved_action">Ver historial</string>
+
+    <!-- Analizador de red: avisos -->
+    <string name="network_scan_notice_no_network">No hay conexión de red. Conéctate a una WiFi o a una Ethernet para escanear.</string>
+    <string name="network_scan_notice_not_local">La red actual (datos móviles o VPN) no permite escanear la red local. Conéctate a una WiFi o a una Ethernet.</string>
+    <string name="network_scan_notice_subnet_limited">Tu red es más grande que /24: solo se escanea tu bloque /24.</string>
+    <string name="network_scan_notice_hosts_capped">Se escanean como máximo 512 hosts.</string>
+    <string name="network_scan_notice_cancelled">Escaneo cancelado.</string>
+    <string name="network_scan_notice_cancelled_background">Escaneo cancelado porque la app pasó a segundo plano.</string>
+    <string name="network_scan_notice_failed">No se pudo completar el escaneo. Inténtalo de nuevo.</string>
+    <string name="network_scan_notice_save_failed">El escaneo terminó, pero no se pudo guardar en el historial.</string>
+
+    <!-- Permisos del analizador -->
+    <string name="network_scan_permission_title">Permisos para escanear la red</string>
+    <string name="network_scan_permission_message">Para descubrir los dispositivos de tu red y leer el nombre de la WiFi, AsvTools necesita permisos de ubicación, WiFi y dispositivos cercanos. No se guarda ni se envía nada fuera del dispositivo.</string>
+
+    <!-- Tipos de dispositivo -->
+    <string name="device_type_gateway">Router / puerta de enlace</string>
+    <string name="device_type_mobile">Móvil</string>
+    <string name="device_type_computer">Ordenador</string>
+    <string name="device_type_tv">Televisor</string>
+    <string name="device_type_printer">Impresora</string>
+    <string name="device_type_iot">Dispositivo IoT</string>
+    <string name="device_type_unknown">Desconocido</string>
+
+    <!-- Detalle de dispositivo -->
+    <string name="device_detail_title">Detalle del dispositivo</string>
+    <string name="device_detail_ip">IP</string>
+    <string name="device_detail_mac">MAC</string>
+    <string name="device_detail_hostname">Nombre</string>
+    <string name="device_detail_vendor">Fabricante</string>
+    <string name="device_detail_type">Tipo estimado</string>
+    <string name="device_detail_response_time">Tiempo de respuesta</string>
+    <string name="device_detail_first_seen">Visto por primera vez</string>
+    <string name="device_detail_last_seen">Visto por última vez</string>
+    <string name="device_detail_status">Estado</string>
+    <string name="device_detail_online">En línea</string>
+    <string name="device_detail_estimate_note">El tipo de dispositivo es una estimación.</string>
+    <string name="device_unknown_value">Desconocido</string>
+    <string name="device_unknown_short">—</string>
+    <string name="device_mac_unknown">MAC desconocida</string>
+    <string name="device_response_time">%1$d ms</string>
+
+    <!-- Historial de escaneos -->
+    <string name="scan_history_title">Historial de escaneos</string>
+    <string name="scan_history_loading">Cargando escaneos…</string>
+    <string name="scan_history_empty">Todavía no hay escaneos guardados.</string>
+    <string name="scan_history_empty_hint">Abre el analizador y escanea tu red para empezar el historial.</string>
+    <string name="scan_history_error">No se pudo leer el historial de escaneos.</string>
+    <string name="scan_history_device_count">%1$d dispositivos</string>
+
+    <!-- Detalle de escaneo -->
+    <string name="scan_detail_title">Detalle del escaneo</string>
+    <string name="scan_detail_loading">Cargando escaneo…</string>
+    <string name="scan_detail_missing">Este escaneo ya no existe.</string>
+    <string name="scan_detail_error">No se pudo cargar el escaneo.</string>
+    <string name="scan_detail_summary_title">Resumen</string>
+    <string name="scan_detail_date">Fecha</string>
+    <string name="scan_detail_network">Red</string>
+    <string name="scan_detail_gateway">Puerta de enlace</string>
+    <string name="scan_detail_local_ip">IP local</string>
+    <string name="scan_detail_subnet">Subred</string>
+    <string name="scan_detail_duration">Duración</string>
+    <string name="scan_detail_device_count">Dispositivos</string>
+    <string name="scan_detail_devices_header">Dispositivos (%1$d)</string>
+    <string name="scan_detail_devices_empty">Este escaneo no guardó dispositivos.</string>
+    <string name="scan_duration_value">%1$s s</string>
+
+    <!-- Test de velocidad -->
+    <string name="speed_test_unit_mbps">Mbps</string>
+    <string name="speed_test_phase_ready">Listo</string>
+    <string name="speed_test_phase_arrow">→</string>
+    <string name="speed_test_phase_latency">Latencia</string>
+    <string name="speed_test_phase_download">Descarga</string>
+    <string name="speed_test_phase_upload">Subida</string>
+    <string name="speed_test_phase_finished">Terminado</string>
+    <string name="speed_test_phase_cancelled">Cancelado</string>
+    <string name="speed_test_phase_failed">Fallido</string>
+    <string name="speed_test_start_action">Iniciar test</string>
+    <string name="speed_test_cancel_action">Cancelar test</string>
+    <string name="speed_test_repeat_action">Repetir test</string>
+    <string name="speed_test_history_action">Historial</string>
+    <string name="speed_test_server_label">Servidor: %1$s</string>
+    <string name="speed_test_server_label_short">Servidor</string>
+    <string name="speed_test_latency_note">La latencia se mide con el handshake TCP (no ICMP).</string>
+    <string name="speed_test_ready_hint">Pulsa «Iniciar test» para medir latencia, descarga y subida.</string>
+    <string name="speed_test_data_note">El test consume datos de tu tarifa; a más velocidad, más consumo.</string>
+    <string name="speed_test_result_title">Resultado</string>
+    <string name="speed_test_ping">Ping</string>
+    <string name="speed_test_jitter">Jitter</string>
+    <string name="speed_test_download">Descarga</string>
+    <string name="speed_test_upload">Subida</string>
+    <string name="speed_test_ping_value">%1$d ms</string>
+    <string name="speed_test_transfer_value">%1$s Mbps (pico %2$s Mbps)</string>
+    <string name="speed_test_date">Fecha</string>
+    <string name="speed_test_error_no_network">No hay conexión de red. Conéctate para medir la velocidad.</string>
+    <string name="speed_test_error_timeout">El servidor tardó demasiado en responder.</string>
+    <string name="speed_test_error_server_unreachable">No se pudo conectar con el servidor. Revisa los servidores en Ajustes.</string>
+    <string name="speed_test_error_unexpected">La medición falló por un error inesperado.</string>
+    <string name="speed_test_cancelled">Test cancelado.</string>
+    <string name="speed_test_cancelled_background">Test cancelado porque la app pasó a segundo plano.</string>
+
+    <!-- Historial de velocidad -->
+    <string name="speed_history_title">Historial de velocidad</string>
+    <string name="speed_history_empty">Todavía no hay tests guardados.</string>
+    <string name="speed_history_empty_hint">Haz un test de velocidad para empezar el historial.</string>
+    <string name="speed_history_error">No se pudo leer el historial.</string>
+    <string name="speed_history_download_line">↓ %1$s Mbps</string>
+    <string name="speed_history_upload_line">↑ %1$s Mbps</string>
+    <string name="speed_history_ping_line">%1$d ms</string>
+    <string name="speed_history_delta_up">▲ %1$s %% en %2$s</string>
+    <string name="speed_history_delta_down">▼ %1$s %% en %2$s</string>
+    <string name="speed_history_delta_download">descarga</string>
+    <string name="speed_history_delta_upload">subida</string>
+
+    <!-- Ajustes: servidores del test -->
+    <string name="settings_speedtest_header">Servidores del test de velocidad</string>
+    <string name="settings_speedtest_hint">Por defecto se usa Cloudflare. Cambia la descarga, la subida, el host de latencia y su puerto si usas otro servidor.</string>
+    <string name="settings_download_url_label">URL de descarga</string>
+    <string name="settings_upload_url_label">URL de subida</string>
+    <string name="settings_latency_host_label">Host de latencia</string>
+    <string name="settings_latency_port_label">Puerto de latencia</string>
+    <string name="settings_save_action">Guardar</string>
+    <string name="settings_restore_defaults_action">Restaurar valores por defecto</string>
+    <string name="settings_targets_saved">Servidores guardados.</string>
+    <string name="settings_invalid_url">Escribe una URL http(s) válida.</string>
+    <string name="settings_invalid_host">Escribe un host sin espacios ni barras.</string>
+    <string name="settings_invalid_port">Escribe un puerto entre 1 y 65535.</string>
+
+    <!-- Comparación de escaneos -->
+    <string name="comparison_title">Comparar escaneos</string>
+    <string name="comparison_loading">Comparando…</string>
+    <string name="comparison_not_enough">Necesitas al menos dos escaneos guardados para comparar.</string>
+    <string name="comparison_first_scan">Escaneo anterior</string>
+    <string name="comparison_second_scan">Escaneo reciente</string>
+    <string name="comparison_new_header">Nuevos (%1$d)</string>
+    <string name="comparison_missing_header">Desaparecidos (%1$d)</string>
+    <string name="comparison_unchanged_header">Presentes en ambos (%1$d)</string>
+    <string name="comparison_empty_group">Ninguno</string>
+    <string name="comparison_error">No se pudo comparar los escaneos.</string>
+    <string name="comparison_note">Los dispositivos se comparan por su IP.</string>
+</resources>

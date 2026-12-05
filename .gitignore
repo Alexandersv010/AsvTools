@@ -1,0 +1,25 @@
+# Salidas de Gradle y de Android Studio
+.gradle/
+build/
+*/build/
+app/build/
+# Los esquemas de Room se generan al compilar
+app/schemas/
+
+# Configuración local del IDE
+.idea/
+*.iml
+local.properties
+captures/
+.cxx/
+.kotlin/
+
+# Firma: nunca se suben keystores, contraseñas ni su base64
+keystore.properties
+*.jks
+*.keystore
+*.b64
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
