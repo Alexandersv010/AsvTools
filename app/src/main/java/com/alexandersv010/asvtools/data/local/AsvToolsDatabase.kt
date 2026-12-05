@@ -9,9 +9,9 @@ import com.alexandersv010.asvtools.data.local.entity.SpeedTestResultEntity
 /**
  * Base de datos local de AsvTools.
  *
- * Versión 2: escaneos de red, sus dispositivos y resultados del test de
- * velocidad. La migración 1 → 2 está en [DatabaseMigrations] y se registra en
- * el builder de Hilt.
+ * Versión 3: escaneos de red, sus dispositivos y resultados del test de
+ * velocidad con el servidor usado. Las migraciones 1 → 2 y 2 → 3 están en
+ * [DatabaseMigrations] y se registran en el builder de Hilt.
  */
 @Database(
     entities = [
@@ -19,7 +19,7 @@ import com.alexandersv010.asvtools.data.local.entity.SpeedTestResultEntity
         DeviceEntity::class,
         SpeedTestResultEntity::class,
     ],
-    version = 2,
+    version = 3,
     exportSchema = true,
 )
 abstract class AsvToolsDatabase : RoomDatabase() {

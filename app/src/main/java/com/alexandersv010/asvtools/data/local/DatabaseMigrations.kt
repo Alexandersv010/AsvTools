@@ -38,4 +38,20 @@ object DatabaseMigrations {
             )
         }
     }
+
+    /**
+     * Versión 2 → 3: guarda el nombre y el host del servidor usado en cada
+     * resultado del test de velocidad. Las filas antiguas se conservan con
+     * cadena vacía (la UI las muestra como «Servidor no registrado»).
+     */
+    val MIGRATION_2_3: Migration = object : Migration(2, 3) {
+        override fun migrate(database: SupportSQLiteDatabase) {
+            database.execSQL(
+                "ALTER TABLE `speed_test_results` ADD COLUMN `serverName` TEXT NOT NULL DEFAULT ''",
+            )
+            database.execSQL(
+                "ALTER TABLE `speed_test_results` ADD COLUMN `serverHost` TEXT NOT NULL DEFAULT ''",
+            )
+        }
+    }
 }

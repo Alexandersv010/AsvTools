@@ -123,15 +123,18 @@ fun AsvToolsApp(
         composable<SpeedTestRoute> {
             val viewModel: SpeedTestViewModel = hiltViewModel()
             val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-            val targets by viewModel.targets.collectAsStateWithLifecycle()
+            val serverSelection by viewModel.serverSelection.collectAsStateWithLifecycle()
 
             SpeedTestScreen(
                 uiState = uiState,
-                targets = targets,
+                serverSelection = serverSelection,
                 onBack = { navController.popBackStack() },
                 onStartTest = viewModel::startTest,
                 onCancelTest = viewModel::cancelTest,
                 onOpenHistory = { navController.navigate(SpeedTestHistoryRoute) },
+                onServerSelected = viewModel::onServerSelected,
+                onRefreshServerPings = viewModel::refreshServerPings,
+                onChangeServer = viewModel::chooseAnotherServer,
                 onAppMovedToBackground = viewModel::onAppMovedToBackground,
             )
         }

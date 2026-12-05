@@ -17,26 +17,40 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
+import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.History
 import androidx.compose.material.icons.outlined.PlayArrow
+import androidx.compose.material.icons.outlined.Refresh
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExposedDropdownMenuBox
+import androidx.compose.material3.ExposedDropdownMenuDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.MenuAnchorType
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -54,11 +68,14 @@ import com.alexandersv010.asvtools.core.ui.findActivity
 @Composable
 fun SpeedTestScreen(
     uiState: SpeedTestUiState,
-    targets: SpeedTestTargets,
+    serverSelection: SpeedTestServerSelectionUiState,
     onBack: () -> Unit,
     onStartTest: () -> Unit,
     onCancelTest: () -> Unit,
     onOpenHistory: () -> Unit,
+    onServerSelected: (String) -> Unit,
+    onRefreshServerPings: () -> Unit,
+    onChangeServer: () -> Unit,
     onAppMovedToBackground: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -109,20 +126,20 @@ fun SpeedTestScreen(
                 .padding(16.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
+            SpeedTestServerSelector(
+                selection = serverSelection,
+                enabled = !uiState.isRunning,
+                onServerSelected = onServerSelected,
+                onRefreshPings = onRefreshServerPings,
+            )
+
+            Spacer(modifier = Modifier.height(12.dp))
             SpeedGauge(
                 mbps = animatedMbps.toDouble(),
                 phaseLabel = stringResource(id = uiState.phase.labelRes()),
             )
 
             Spacer(modifier = Modifier.height(4.dp))
-            Text(
-                text = stringResource(
-                    id = R.string.speed_test_server_label,
-                    uiState.serverUrl ?: "${targets.latencyHost}:${targets.latencyPort}",
-                ),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
             Text(
                 text = stringResource(id = R.string.speed_test_latency_note),
                 style = MaterialTheme.typography.bodySmall,
@@ -144,6 +161,9 @@ fun SpeedTestScreen(
             if (uiState.phase == SpeedTestPhase.FAILED && error != null) {
                 Spacer(modifier = Modifier.height(12.dp))
                 SpeedNoticeBanner(text = stringResource(id = error.messageRes()))
+                TextButton(onClick = onChangeServer) {
+                    Text(text = stringResource(id = R.string.speed_test_server_change_action))
+                }
             }
 
             if (uiState.phase == SpeedTestPhase.CANCELLED) {
@@ -171,6 +191,7 @@ fun SpeedTestScreen(
 
             Button(
                 onClick = if (uiState.isRunning) onCancelTest else onStartTest,
+                enabled = uiState.isRunning || serverSelection.effectiveServer != null,
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(56.dp),
@@ -216,6 +237,216 @@ fun SpeedTestScreen(
                 SpeedResultCard(uiState = uiState)
             }
         }
+    }
+}
+
+/**
+ * Desplegable de servidores al estilo Speedtest: «Automático» o uno fijado,
+ * con nombre, región y ping ordenados de menor a mayor. Mientras llegan los
+ * pings se muestra el estado de carga; un servidor caído no rompe la lista.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun SpeedTestServerSelector(
+    selection: SpeedTestServerSelectionUiState,
+    enabled: Boolean,
+    onServerSelected: (String) -> Unit,
+    onRefreshPings: () -> Unit,
+) {
+    var expanded by remember { mutableStateOf(false) }
+
+    val selectedItem = selection.servers.firstOrNull { item ->
+        item.server.id == selection.selectedServerId
+    }
+    val isAuto = selection.selectedServerId == SpeedTestServerCatalog.AUTO_ID
+    val autoLabel = stringResource(id = R.string.speed_test_server_auto)
+    val displayName = if (isAuto) autoLabel else selectedItem?.server?.name ?: autoLabel
+    val displayPing = if (isAuto) {
+        selection.bestServer?.let { best ->
+            selection.servers.firstOrNull { item -> item.server.id == best.id }?.pingMs
+        }
+    } else {
+        selectedItem?.pingMs
+    }
+    val pingText = when {
+        displayPing != null -> stringResource(id = R.string.speed_test_server_ping_value, displayPing)
+        selection.isPinging -> stringResource(id = R.string.speed_test_server_ping_loading)
+        else -> stringResource(id = R.string.speed_test_server_ping_unknown)
+    }
+    val selectorDescription = stringResource(id = R.string.speed_test_server_selector_a11y)
+
+    ExposedDropdownMenuBox(
+        expanded = expanded,
+        onExpandedChange = { newExpanded ->
+            if (enabled) expanded = newExpanded
+        },
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        OutlinedTextField(
+            value = displayName,
+            onValueChange = {},
+            readOnly = true,
+            enabled = enabled,
+            singleLine = true,
+            label = { Text(text = stringResource(id = R.string.speed_test_server_label_short)) },
+            trailingIcon = {
+                ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded)
+            },
+            supportingText = {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                ) {
+                    Text(
+                        text = if (isAuto) {
+                            stringResource(id = R.string.speed_test_server_auto_hint)
+                        } else {
+                            selectedItem?.server?.region.orEmpty()
+                        },
+                    )
+                    Text(text = pingText)
+                }
+            },
+            modifier = Modifier
+                .menuAnchor(MenuAnchorType.PrimaryNotEditable, enabled = enabled)
+                .fillMaxWidth()
+                .semantics { contentDescription = selectorDescription },
+        )
+
+        ExposedDropdownMenu(
+            expanded = expanded,
+            onDismissRequest = { expanded = false },
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    text = stringResource(id = R.string.speed_test_server_list_header),
+                    style = MaterialTheme.typography.titleSmall,
+                    modifier = Modifier.weight(1f),
+                )
+                if (selection.isPinging) {
+                    CircularProgressIndicator(
+                        modifier = Modifier.size(18.dp),
+                        strokeWidth = 2.dp,
+                    )
+                }
+                IconButton(
+                    onClick = onRefreshPings,
+                    enabled = !selection.isPinging,
+                ) {
+                    Icon(
+                        imageVector = Icons.Outlined.Refresh,
+                        contentDescription = stringResource(
+                            id = R.string.speed_test_server_refresh_a11y,
+                        ),
+                    )
+                }
+            }
+
+            DropdownMenuItem(
+                text = {
+                    Column {
+                        Text(text = stringResource(id = R.string.speed_test_server_auto))
+                        Text(
+                            text = stringResource(id = R.string.speed_test_server_auto_hint),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                },
+                onClick = {
+                    onServerSelected(SpeedTestServerCatalog.AUTO_ID)
+                    expanded = false
+                },
+                trailingIcon = if (isAuto) {
+                    {
+                        Icon(
+                            imageVector = Icons.Outlined.Check,
+                            contentDescription = null,
+                        )
+                    }
+                } else {
+                    null
+                },
+            )
+
+            if (selection.servers.isEmpty()) {
+                DropdownMenuItem(
+                    text = {
+                        Text(text = stringResource(id = R.string.speed_test_server_ping_loading))
+                    },
+                    onClick = {},
+                    enabled = false,
+                )
+            }
+
+            selection.servers.forEach { item ->
+                val selected = item.server.id == selection.selectedServerId
+                DropdownMenuItem(
+                    text = {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(text = item.server.name)
+                                Text(
+                                    text = item.server.region,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
+                            Text(
+                                text = item.pingMs?.let { ping ->
+                                    stringResource(
+                                        id = R.string.speed_test_server_ping_value,
+                                        ping,
+                                    )
+                                } ?: if (selection.isPinging) {
+                                    stringResource(id = R.string.speed_test_server_ping_loading)
+                                } else {
+                                    stringResource(id = R.string.speed_test_server_ping_unknown)
+                                },
+                                style = MaterialTheme.typography.labelMedium,
+                            )
+                        }
+                    },
+                    onClick = {
+                        onServerSelected(item.server.id)
+                        expanded = false
+                    },
+                    trailingIcon = if (selected) {
+                        {
+                            Icon(
+                                imageVector = Icons.Outlined.Check,
+                                contentDescription = null,
+                            )
+                        }
+                    } else {
+                        null
+                    },
+                )
+            }
+        }
+    }
+
+    val effective = selection.effectiveServer
+    if (effective != null && !effective.supportsUpload) {
+        Spacer(modifier = Modifier.height(6.dp))
+        Text(
+            text = stringResource(id = R.string.speed_test_server_only_download),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.error,
+        )
+    }
+
+    if (selection.isPinging) {
+        Spacer(modifier = Modifier.height(6.dp))
+        LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
     }
 }
 
@@ -292,17 +523,26 @@ private fun SpeedResultCard(uiState: SpeedTestUiState) {
             )
             SpeedResultRow(
                 label = stringResource(id = R.string.speed_test_upload),
-                value = uiState.uploadMbps?.let { upload ->
-                    stringResource(
-                        id = R.string.speed_test_transfer_value,
-                        formatMbps(upload),
-                        formatMbps(uiState.uploadPeakMbps ?: 0.0),
-                    )
-                } ?: stringResource(id = R.string.device_unknown_short),
+                value = if (uiState.uploadSkipped) {
+                    stringResource(id = R.string.speed_test_upload_unavailable)
+                } else {
+                    uiState.uploadMbps?.let { upload ->
+                        stringResource(
+                            id = R.string.speed_test_transfer_value,
+                            formatMbps(upload),
+                            formatMbps(uiState.uploadPeakMbps ?: 0.0),
+                        )
+                    } ?: stringResource(id = R.string.device_unknown_short)
+                },
             )
             SpeedResultRow(
                 label = stringResource(id = R.string.speed_test_server_label_short),
-                value = uiState.serverUrl
+                value = uiState.serverName
+                    ?: stringResource(id = R.string.device_unknown_short),
+            )
+            SpeedResultRow(
+                label = stringResource(id = R.string.speed_test_server_host_label),
+                value = uiState.serverHost
                     ?: stringResource(id = R.string.device_unknown_short),
             )
             SpeedResultRow(

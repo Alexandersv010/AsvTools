@@ -162,10 +162,14 @@ private fun SpeedTestHistoryRow(
                     fontFamily = FontFamily.Monospace,
                 )
                 Text(
-                    text = stringResource(
-                        id = R.string.speed_history_upload_line,
-                        formatMbps(result.uploadMbps),
-                    ),
+                    text = if (result.uploadMbps > 0.0) {
+                        stringResource(
+                            id = R.string.speed_history_upload_line,
+                            formatMbps(result.uploadMbps),
+                        )
+                    } else {
+                        stringResource(id = R.string.speed_history_only_download)
+                    },
                     style = MaterialTheme.typography.bodyMedium,
                     fontFamily = FontFamily.Monospace,
                 )
@@ -176,6 +180,23 @@ private fun SpeedTestHistoryRow(
                     ),
                     style = MaterialTheme.typography.bodyMedium,
                     fontFamily = FontFamily.Monospace,
+                )
+            }
+
+            Spacer(modifier = Modifier.height(6.dp))
+            Text(
+                text = stringResource(
+                    id = R.string.speed_history_server_line,
+                    result.serverName.ifBlank { result.serverUrl },
+                ),
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            if (result.serverHost.isNotBlank()) {
+                Text(
+                    text = result.serverHost,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
 

@@ -17,6 +17,8 @@ internal object SpeedTestCsv {
         "subida_mbps",
         "subida_pico_mbps",
         "servidor",
+        "servidor_nombre",
+        "servidor_host",
         "error",
     )
 
@@ -32,6 +34,8 @@ internal object SpeedTestCsv {
                 csvNumber(result.uploadMbps),
                 csvNumber(result.uploadPeakMbps),
                 result.serverUrl,
+                result.serverName,
+                result.serverHost,
                 result.error.orEmpty(),
             )
         }

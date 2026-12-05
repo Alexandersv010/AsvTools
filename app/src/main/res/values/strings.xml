@@ -267,6 +267,18 @@
     <string name="speed_test_history_action">Historial</string>
     <string name="speed_test_server_label">Servidor: %1$s</string>
     <string name="speed_test_server_label_short">Servidor</string>
+    <string name="speed_test_server_auto">Automático (mejor servidor)</string>
+    <string name="speed_test_server_auto_hint">Se elige el de menor ping</string>
+    <string name="speed_test_server_ping_value">%1$d ms</string>
+    <string name="speed_test_server_ping_loading">Midiendo…</string>
+    <string name="speed_test_server_ping_unknown">Sin respuesta</string>
+    <string name="speed_test_server_list_header">Servidores</string>
+    <string name="speed_test_server_refresh_a11y">Actualizar el ping de los servidores</string>
+    <string name="speed_test_server_selector_a11y">Selector de servidor del test de velocidad</string>
+    <string name="speed_test_server_only_download">Este servidor solo permite descarga: se omitirá la subida.</string>
+    <string name="speed_test_server_change_action">Cambiar de servidor</string>
+    <string name="speed_test_server_host_label">Host</string>
+    <string name="speed_test_upload_unavailable">Solo descarga</string>
     <string name="speed_test_latency_note">La latencia se mide con el handshake TCP (no ICMP).</string>
     <string name="speed_test_ready_hint">Pulsa «Iniciar test» para medir latencia, descarga y subida.</string>
     <string name="speed_test_data_note">El test consume datos de tu tarifa; a más velocidad, más consumo.</string>
@@ -293,6 +305,8 @@
     <string name="speed_history_download_line">↓ %1$s Mbps</string>
     <string name="speed_history_upload_line">↑ %1$s Mbps</string>
     <string name="speed_history_ping_line">%1$d ms</string>
+    <string name="speed_history_server_line">Servidor: %1$s</string>
+    <string name="speed_history_only_download">Solo descarga</string>
     <string name="speed_history_delta_up">▲ %1$s %% en %2$s</string>
     <string name="speed_history_delta_down">▼ %1$s %% en %2$s</string>
     <string name="speed_history_delta_download">descarga</string>
@@ -300,7 +314,7 @@
 
     <!-- Ajustes: servidores del test -->
     <string name="settings_speedtest_header">Servidores del test de velocidad</string>
-    <string name="settings_speedtest_hint">Por defecto se usa Cloudflare. Cambia la descarga, la subida, el host de latencia y su puerto si usas otro servidor.</string>
+    <string name="settings_speedtest_hint">El servidor se elige en el test de velocidad. Estas URLs son el servidor personalizado: si cambias alguna, aparecerá en el desplegable y tendrá prioridad al seleccionarlo.</string>
     <string name="settings_download_url_label">URL de descarga</string>
     <string name="settings_upload_url_label">URL de subida</string>
     <string name="settings_latency_host_label">Host de latencia</string>

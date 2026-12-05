@@ -38,6 +38,12 @@ data class SpeedTestUiState(
     val cancelledByBackground: Boolean = false,
     /** Servidor usado en este test, para la tarjeta de resultado. */
     val serverUrl: String? = null,
+    /** Nombre visible del servidor usado. */
+    val serverName: String? = null,
+    /** Host del servidor usado. */
+    val serverHost: String? = null,
+    /** Si el servidor solo permite descarga y se omitió la subida. */
+    val uploadSkipped: Boolean = false,
     /** Id del resultado guardado en Room. */
     val savedResultId: Long? = null,
     /** Momento en que terminó el test, en epoch millis. */

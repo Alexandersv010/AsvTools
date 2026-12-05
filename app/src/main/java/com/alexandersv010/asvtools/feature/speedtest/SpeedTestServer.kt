@@ -1,0 +1,193 @@
+package com.alexandersv010.asvtools.feature.speedtest
+
+/**
+ * Servidor del catálogo del test de velocidad.
+ *
+ * Solo se incluyen endpoints HTTP públicos comprobados con `curl` (descarga y
+ * subida reales). [pingUrl] se usa para medir la latencia HTTP; el test mide la
+ * latencia del handshake TCP contra [latencyHost] y [latencyPort] como antes.
+ */
+data class SpeedTestServer(
+    /** Id estable: se guarda en DataStore para recordar la elección. */
+    val id: String,
+    /** Nombre visible, por ejemplo «Clouvider · Ámsterdam». */
+    val name: String,
+    /** País o región visible. */
+    val region: String,
+    /** Endpoint de descarga, ya con el tamaño de payload. */
+    val downloadUrl: String,
+    /** Endpoint de subida (POST), o null si el servidor solo permite descarga. */
+    val uploadUrl: String?,
+    /** Endpoint ligero para medir el ping HTTP del desplegable. */
+    val pingUrl: String,
+    /** Host del handshake TCP para la latencia del test. */
+    val latencyHost: String,
+    /** Puerto del handshake TCP. */
+    val latencyPort: Int = 443,
+    /** Si viene de las URLs manuales de Ajustes. */
+    val isCustom: Boolean = false,
+) {
+    val supportsUpload: Boolean get() = uploadUrl != null
+
+    /** Host visible; incluye el puerto solo cuando no es el 443 habitual. */
+    val hostLabel: String
+        get() = if (latencyPort == 443) latencyHost else "$latencyHost:$latencyPort"
+}
+
+/**
+ * Catálogo de servidores del test de velocidad.
+ *
+ * Todos los Librespeed de esta lista respondieron a una descarga real de 5 MB
+ * (`garbage.php?ckSize=5`) y a una subida real de 4 MB (`empty.php`) desde el
+ * entorno de desarrollo. Cloudflare respondió a 5 MB y 4 MB. Los servidores que
+ * fallaron (Rust backend, GARR de Bari/Bolonia, Bangalore o Singapur) no se
+ * incluyen.
+ */
+object SpeedTestServerCatalog {
+
+    /** Opción por defecto: elige el servidor con menos ping. */
+    const val AUTO_ID = "auto"
+
+    /** Id del servidor formado con las URLs manuales de Ajustes. */
+    const val CUSTOM_ID = "custom"
+
+    val servers: List<SpeedTestServer> = listOf(
+        SpeedTestServer(
+            id = "cloudflare",
+            name = "Cloudflare",
+            region = "Global",
+            downloadUrl = "https://speed.cloudflare.com/__down?bytes=25000000",
+            uploadUrl = "https://speed.cloudflare.com/__up",
+            pingUrl = "https://speed.cloudflare.com/__down?bytes=1",
+            latencyHost = "speed.cloudflare.com",
+        ),
+        SpeedTestServer(
+            id = "clouvider-ams",
+            name = "Clouvider · Ámsterdam",
+            region = "Países Bajos",
+            downloadUrl = "https://ams.speedtest.clouvider.net/backend/garbage.php?ckSize=25",
+            uploadUrl = "https://ams.speedtest.clouvider.net/backend/empty.php",
+            pingUrl = "https://ams.speedtest.clouvider.net/backend/empty.php",
+            latencyHost = "ams.speedtest.clouvider.net",
+        ),
+        SpeedTestServer(
+            id = "sharktech-ams",
+            name = "Sharktech · Ámsterdam",
+            region = "Países Bajos",
+            downloadUrl = "https://amsspeed.sharktech.net/backend/garbage.php?ckSize=25",
+            uploadUrl = "https://amsspeed.sharktech.net/backend/empty.php",
+            pingUrl = "https://amsspeed.sharktech.net/backend/empty.php",
+            latencyHost = "amsspeed.sharktech.net",
+        ),
+        SpeedTestServer(
+            id = "clouvider-atl",
+            name = "Clouvider · Atlanta",
+            region = "Estados Unidos",
+            downloadUrl = "https://atl.speedtest.clouvider.net/backend/garbage.php?ckSize=25",
+            uploadUrl = "https://atl.speedtest.clouvider.net/backend/empty.php",
+            pingUrl = "https://atl.speedtest.clouvider.net/backend/empty.php",
+            latencyHost = "atl.speedtest.clouvider.net",
+        ),
+        SpeedTestServer(
+            id = "sharktech-chi",
+            name = "Sharktech · Chicago",
+            region = "Estados Unidos",
+            downloadUrl = "https://chispeed.sharktech.net/backend/garbage.php?ckSize=25",
+            uploadUrl = "https://chispeed.sharktech.net/backend/empty.php",
+            pingUrl = "https://chispeed.sharktech.net/backend/empty.php",
+            latencyHost = "chispeed.sharktech.net",
+        ),
+        SpeedTestServer(
+            id = "sharktech-den",
+            name = "Sharktech · Denver",
+            region = "Estados Unidos",
+            downloadUrl = "https://denspeed.sharktech.net/backend/garbage.php?ckSize=25",
+            uploadUrl = "https://denspeed.sharktech.net/backend/empty.php",
+            pingUrl = "https://denspeed.sharktech.net/backend/empty.php",
+            latencyHost = "denspeed.sharktech.net",
+        ),
+        SpeedTestServer(
+            id = "clouvider-fra",
+            name = "Clouvider · Fráncfort",
+            region = "Alemania",
+            downloadUrl = "https://fra.speedtest.clouvider.net/backend/garbage.php?ckSize=25",
+            uploadUrl = "https://fra.speedtest.clouvider.net/backend/empty.php",
+            pingUrl = "https://fra.speedtest.clouvider.net/backend/empty.php",
+            latencyHost = "fra.speedtest.clouvider.net",
+        ),
+        SpeedTestServer(
+            id = "sharktech-las",
+            name = "Sharktech · Las Vegas",
+            region = "Estados Unidos",
+            downloadUrl = "https://lasspeed.sharktech.net/backend/garbage.php?ckSize=25",
+            uploadUrl = "https://lasspeed.sharktech.net/backend/empty.php",
+            pingUrl = "https://lasspeed.sharktech.net/backend/empty.php",
+            latencyHost = "lasspeed.sharktech.net",
+        ),
+        SpeedTestServer(
+            id = "clouvider-lon",
+            name = "Clouvider · Londres",
+            region = "Reino Unido",
+            downloadUrl = "https://lon.speedtest.clouvider.net/backend/garbage.php?ckSize=25",
+            uploadUrl = "https://lon.speedtest.clouvider.net/backend/empty.php",
+            pingUrl = "https://lon.speedtest.clouvider.net/backend/empty.php",
+            latencyHost = "lon.speedtest.clouvider.net",
+        ),
+        SpeedTestServer(
+            id = "clouvider-nyc",
+            name = "Clouvider · Nueva York",
+            region = "Estados Unidos",
+            downloadUrl = "https://nyc.speedtest.clouvider.net/backend/garbage.php?ckSize=25",
+            uploadUrl = "https://nyc.speedtest.clouvider.net/backend/empty.php",
+            pingUrl = "https://nyc.speedtest.clouvider.net/backend/empty.php",
+            latencyHost = "nyc.speedtest.clouvider.net",
+        ),
+    )
+
+    /**
+     * Servidor con las URLs manuales de Ajustes, o null si siguen siendo las
+     * de Cloudflare. Así el servidor personalizado solo aparece si el usuario
+     * cambió algo y, al seleccionarlo, tiene prioridad.
+     */
+    fun customServer(targets: SpeedTestTargets): SpeedTestServer? {
+        val defaults = SpeedTestTargets()
+        val isDefault = targets.downloadUrl == defaults.downloadUrl &&
+            targets.uploadUrl == defaults.uploadUrl &&
+            targets.latencyHost == defaults.latencyHost &&
+            targets.latencyPort == defaults.latencyPort
+        if (isDefault) return null
+
+        return SpeedTestServer(
+            id = CUSTOM_ID,
+            name = "Personalizado",
+            region = "Ajustes",
+            downloadUrl = targets.downloadUrl,
+            uploadUrl = targets.uploadUrl
+                .takeIf { url -> SpeedTestTargetsValidation.isValidUrl(url) },
+            pingUrl = targets.downloadUrl,
+            latencyHost = targets.latencyHost,
+            latencyPort = targets.latencyPort,
+            isCustom = true,
+        )
+    }
+}
+
+/** Estado de una entrada del desplegable, con su ping ya medido o null. */
+data class SpeedTestServerItem(
+    val server: SpeedTestServer,
+    val pingMs: Long? = null,
+)
+
+/** Estado de la selección de servidor del test de velocidad. */
+data class SpeedTestServerSelectionUiState(
+    /** Servidores ordenados por ping; los que no responden, al final. */
+    val servers: List<SpeedTestServerItem> = emptyList(),
+    /** Id elegido por el usuario: «auto», un servidor del catálogo o «custom». */
+    val selectedServerId: String = SpeedTestServerCatalog.AUTO_ID,
+    /** Servidor que se usará al lanzar el test (auto resuelto o el fijado). */
+    val effectiveServer: SpeedTestServer? = null,
+    /** Servidor con menor ping, solo entre los que respondieron. */
+    val bestServer: SpeedTestServer? = null,
+    /** Si queda algún ping en curso. */
+    val isPinging: Boolean = false,
+)

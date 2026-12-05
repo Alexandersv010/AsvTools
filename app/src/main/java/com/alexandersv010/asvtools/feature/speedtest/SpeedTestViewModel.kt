@@ -14,6 +14,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -22,20 +23,27 @@ import kotlinx.coroutines.withContext
 /**
  * ViewModel del test de velocidad.
  *
- * Lanza las tres fases en un solo job (no se pueden solapar dos tests), publica
- * el progreso con StateFlow (el test sobrevive a la rotación) y guarda el
- * resultado en Room al terminar. Si la app pasa a segundo plano o el usuario
- * cancela, el job se detiene de verdad.
+ * - Mantiene el catálogo de servidores y el ping de cada uno en segundo plano.
+ * - «Automático» usa el servidor con menor ping; si el usuario fija uno, se
+ *   respeta y se guarda en DataStore.
+ * - El test usa el servidor elegido para descarga y subida; si el servidor no
+ *   admite subida, esa fase se omite con un aviso.
+ * - El resultado se guarda en Room con nombre y host del servidor.
  */
 @HiltViewModel
 class SpeedTestViewModel @Inject constructor(
     private val engine: SpeedTestEngine,
     private val targetsRepository: SpeedTestTargetsRepository,
     private val resultRepository: SpeedTestResultRepository,
+    private val pingMeasurer: SpeedTestPingMeasurer,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(SpeedTestUiState())
     val uiState: StateFlow<SpeedTestUiState> = _uiState.asStateFlow()
+
+    private val _serverSelection = MutableStateFlow(SpeedTestServerSelectionUiState())
+    val serverSelection: StateFlow<SpeedTestServerSelectionUiState> =
+        _serverSelection.asStateFlow()
 
     /** Servidores configurados en Ajustes (se usan al empezar el test). */
     val targets: StateFlow<SpeedTestTargets> = targetsRepository.targets.stateIn(
@@ -47,24 +55,96 @@ class SpeedTestViewModel @Inject constructor(
     private var testJob: Job? = null
     private var cancelledByBackground = false
 
+    private var currentTargets = SpeedTestTargets()
+    private var currentCatalog: List<SpeedTestServer> = SpeedTestServerCatalog.servers
+    private var savedServerId = SpeedTestServerCatalog.AUTO_ID
+    private var lastCustomKey: String? = null
+
+    /** Ping de cada servidor intentado; null si no respondió. */
+    private val pingCache = mutableMapOf<String, Long?>()
+    private val pingJobs = mutableMapOf<String, Job>()
+    private val pingingIds = mutableSetOf<String>()
+
+    init {
+        viewModelScope.launch {
+            combine(
+                targetsRepository.targets,
+                targetsRepository.selectedServerId,
+            ) { targets, serverId -> targets to serverId }
+                .collect { (targets, serverId) ->
+                    currentTargets = targets
+                    savedServerId = serverId
+                    rebuildServers(targets)
+                }
+        }
+    }
+
+    /** El usuario elige «auto» o un servidor concreto del desplegable. */
+    fun onServerSelected(serverId: String) {
+        if (_uiState.value.isRunning) return
+        if (serverId != SpeedTestServerCatalog.AUTO_ID &&
+            currentCatalog.none { server -> server.id == serverId }
+        ) {
+            return
+        }
+
+        savedServerId = serverId
+        viewModelScope.launch {
+            targetsRepository.saveSelectedServerId(serverId)
+        }
+        publishSelection()
+
+        if (_uiState.value.phase == SpeedTestPhase.FAILED ||
+            _uiState.value.phase == SpeedTestPhase.CANCELLED
+        ) {
+            _uiState.value = SpeedTestUiState()
+        }
+    }
+
+    /** Vuelve al estado inicial para elegir otro servidor tras un fallo. */
+    fun chooseAnotherServer() {
+        if (_uiState.value.isRunning) return
+        _uiState.value = SpeedTestUiState()
+    }
+
+    /** Vuelve a medir el ping de todos los servidores (botón de refrescar). */
+    fun refreshServerPings() {
+        if (_uiState.value.isRunning) return
+
+        pingJobs.values.forEach { job -> job.cancel() }
+        pingJobs.clear()
+        pingingIds.clear()
+        pingCache.clear()
+        rebuildServers(currentTargets)
+    }
+
     /** Lanza un test completo; si ya hay uno en marcha, no hace nada. */
     fun startTest() {
         if (testJob?.isActive == true) return
 
-        val currentTargets = targets.value
+        val server = _serverSelection.value.effectiveServer ?: return
+        val serverTargets = SpeedTestTargets(
+            downloadUrl = server.downloadUrl,
+            uploadUrl = server.uploadUrl.orEmpty(),
+            latencyHost = server.latencyHost,
+            latencyPort = server.latencyPort,
+        )
+        val uploadSupported = server.supportsUpload
         cancelledByBackground = false
 
         _uiState.value = SpeedTestUiState(
             phase = SpeedTestPhase.LATENCY,
             phaseProgress = 0f,
-            serverUrl = "${currentTargets.latencyHost}:${currentTargets.latencyPort}",
+            serverUrl = server.hostLabel,
+            serverName = server.name,
+            serverHost = server.hostLabel,
         )
 
         testJob = viewModelScope.launch {
             val startedAt = System.currentTimeMillis()
 
             try {
-                val latency = engine.measureLatency(currentTargets) { progress ->
+                val latency = engine.measureLatency(serverTargets) { progress ->
                     _uiState.update { state ->
                         state.copy(
                             phase = SpeedTestPhase.LATENCY,
@@ -86,7 +166,7 @@ class SpeedTestViewModel @Inject constructor(
                     )
                 }
 
-                val download = engine.measureDownload(currentTargets) { progress ->
+                val download = engine.measureDownload(serverTargets) { progress ->
                     _uiState.update { state ->
                         state.copy(
                             phase = SpeedTestPhase.DOWNLOAD,
@@ -97,27 +177,35 @@ class SpeedTestViewModel @Inject constructor(
                     }
                 }
 
-                _uiState.update { state ->
-                    state.copy(
-                        phase = SpeedTestPhase.UPLOAD,
-                        phaseProgress = 0f,
-                        downloadMbps = download.averageMbps,
-                        downloadPeakMbps = download.peakMbps,
-                        instantMbps = 0.0,
-                        peakMbps = 0.0,
-                    )
-                }
-
-                val upload = engine.measureUpload(currentTargets) { progress ->
+                val upload = if (uploadSupported) {
                     _uiState.update { state ->
                         state.copy(
                             phase = SpeedTestPhase.UPLOAD,
-                            phaseProgress = progress.fraction,
-                            instantMbps = progress.instantMbps,
-                            peakMbps = progress.peakMbps,
+                            phaseProgress = 0f,
+                            downloadMbps = download.averageMbps,
+                            downloadPeakMbps = download.peakMbps,
+                            instantMbps = 0.0,
+                            peakMbps = 0.0,
                         )
                     }
+
+                    engine.measureUpload(serverTargets) { progress ->
+                        _uiState.update { state ->
+                            state.copy(
+                                phase = SpeedTestPhase.UPLOAD,
+                                phaseProgress = progress.fraction,
+                                instantMbps = progress.instantMbps,
+                                peakMbps = progress.peakMbps,
+                            )
+                        }
+                    }
+                } else {
+                    // Servidor de solo descarga: no se lanza la fase de subida.
+                    null
                 }
+
+                val uploadMbps = upload?.averageMbps ?: 0.0
+                val uploadPeakMbps = upload?.peakMbps ?: 0.0
 
                 val result = SpeedTestResultEntity(
                     timestamp = startedAt,
@@ -125,10 +213,12 @@ class SpeedTestViewModel @Inject constructor(
                     jitterMs = latency.jitterMs,
                     downloadMbps = download.averageMbps,
                     downloadPeakMbps = download.peakMbps,
-                    uploadMbps = upload.averageMbps,
-                    uploadPeakMbps = upload.peakMbps,
-                    serverUrl = "${currentTargets.latencyHost}:${currentTargets.latencyPort}",
+                    uploadMbps = uploadMbps,
+                    uploadPeakMbps = uploadPeakMbps,
+                    serverUrl = server.hostLabel,
                     error = null,
+                    serverName = server.name,
+                    serverHost = server.hostLabel,
                 )
 
                 val savedId = withContext(Dispatchers.IO) {
@@ -138,11 +228,12 @@ class SpeedTestViewModel @Inject constructor(
                 _uiState.update { state ->
                     state.copy(
                         phase = SpeedTestPhase.FINISHED,
-                        instantMbps = upload.averageMbps,
-                        peakMbps = upload.peakMbps,
+                        instantMbps = uploadMbps,
+                        peakMbps = uploadPeakMbps,
                         phaseProgress = 1f,
-                        uploadMbps = upload.averageMbps,
-                        uploadPeakMbps = upload.peakMbps,
+                        uploadMbps = uploadMbps,
+                        uploadPeakMbps = uploadPeakMbps,
+                        uploadSkipped = !uploadSupported,
                         savedResultId = savedId,
                         completedAt = System.currentTimeMillis(),
                     )
@@ -191,5 +282,90 @@ class SpeedTestViewModel @Inject constructor(
         cancelledByBackground = true
         testJob?.cancel()
         engine.cancelActiveTransfer()
+    }
+
+    private fun rebuildServers(targets: SpeedTestTargets) {
+        val custom = SpeedTestServerCatalog.customServer(targets)
+        val customKey = custom?.let { server ->
+            listOf(
+                server.downloadUrl,
+                server.uploadUrl.orEmpty(),
+                server.latencyHost,
+                server.latencyPort.toString(),
+            ).joinToString(separator = "|")
+        }
+        if (customKey != lastCustomKey) {
+            lastCustomKey = customKey
+            pingCache.remove(SpeedTestServerCatalog.CUSTOM_ID)
+            pingJobs.remove(SpeedTestServerCatalog.CUSTOM_ID)?.cancel()
+            pingingIds.remove(SpeedTestServerCatalog.CUSTOM_ID)
+        }
+
+        currentCatalog = if (custom != null) {
+            SpeedTestServerCatalog.servers + custom
+        } else {
+            SpeedTestServerCatalog.servers
+        }
+
+        val knownIds = currentCatalog.map { server -> server.id }.toSet()
+        pingCache.keys.retainAll(knownIds)
+        pingingIds.retainAll(knownIds)
+        publishSelection()
+
+        currentCatalog.forEach { server ->
+            if (!pingCache.containsKey(server.id)) startPing(server)
+        }
+    }
+
+    private fun startPing(server: SpeedTestServer) {
+        if (pingJobs[server.id]?.isActive == true) return
+
+        pingingIds.add(server.id)
+        publishSelection()
+
+        val job = viewModelScope.launch {
+            try {
+                val ping = pingMeasurer.measure(server)
+                pingCache[server.id] = ping
+            } finally {
+                pingingIds.remove(server.id)
+                pingJobs.remove(server.id)
+                publishSelection()
+            }
+        }
+        pingJobs[server.id] = job
+    }
+
+    private fun publishSelection() {
+        val items = currentCatalog.map { server ->
+            SpeedTestServerItem(server = server, pingMs = pingCache[server.id])
+        }
+        val ordered = items.sortedWith(
+            compareBy<SpeedTestServerItem> { item -> item.pingMs == null }
+                .thenBy { item -> item.pingMs ?: Long.MAX_VALUE }
+                .thenBy { item -> item.server.name.lowercase() },
+        )
+
+        val best = ordered.firstOrNull { item -> item.pingMs != null }?.server
+        val hasSaved = savedServerId != SpeedTestServerCatalog.AUTO_ID &&
+            ordered.any { item -> item.server.id == savedServerId }
+        val effective = if (hasSaved) {
+            ordered.first { item -> item.server.id == savedServerId }.server
+        } else {
+            // Sin pings aún, se usa Cloudflare para que el test siga disponible.
+            best ?: SpeedTestServerCatalog.servers.first()
+        }
+
+        _serverSelection.value = SpeedTestServerSelectionUiState(
+            servers = ordered,
+            selectedServerId = if (hasSaved) {
+                savedServerId
+            } else {
+                SpeedTestServerCatalog.AUTO_ID
+            },
+            effectiveServer = effective,
+            bestServer = best,
+            isPinging = pingingIds.isNotEmpty(),
+        )
     }
 }
