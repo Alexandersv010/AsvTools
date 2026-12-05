@@ -9,6 +9,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.alexandersv010.asvtools.BuildConfig
+import com.alexandersv010.asvtools.core.navigation.DiscoveryRoute
 import com.alexandersv010.asvtools.core.navigation.HubRoute
 import com.alexandersv010.asvtools.core.navigation.NetworkScanRoute
 import com.alexandersv010.asvtools.core.navigation.NetworkToolsRoute
@@ -32,6 +33,8 @@ import com.alexandersv010.asvtools.feature.networkscan.ScanDetailViewModel
 import com.alexandersv010.asvtools.feature.networkscan.ScanHistoryScreen
 import com.alexandersv010.asvtools.feature.networkscan.ScanHistoryViewModel
 import com.alexandersv010.asvtools.feature.networktools.NetworkToolsScreen
+import com.alexandersv010.asvtools.feature.networktools.discovery.DiscoveryScreen
+import com.alexandersv010.asvtools.feature.networktools.discovery.DiscoveryViewModel
 import com.alexandersv010.asvtools.feature.networktools.portscan.PortScanScreen
 import com.alexandersv010.asvtools.feature.networktools.portscan.PortScanViewModel
 import com.alexandersv010.asvtools.feature.speedtest.SpeedTestHistoryScreen
@@ -107,6 +110,18 @@ fun AsvToolsApp(
                 onPortToggled = viewModel::onPortToggled,
                 onScan = viewModel::startScan,
                 onCancel = viewModel::cancelScan,
+            )
+        }
+
+        composable<DiscoveryRoute> {
+            val viewModel: DiscoveryViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+            DiscoveryScreen(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onSearch = viewModel::startDiscovery,
+                onCancel = viewModel::cancelDiscovery,
             )
         }
 

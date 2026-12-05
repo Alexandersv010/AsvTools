@@ -81,6 +81,39 @@
     <string name="port_scan_cancelled">Escaneo cancelado.</string>
     <string name="port_scan_timeout_note">Tiempo de espera: 1,2 s por puerto; se prueban 12 a la vez.</string>
 
+    <!-- Descubrimiento mDNS/SSDP -->
+    <string name="discovery_title">Descubrimiento</string>
+    <string name="discovery_intro_title">Dispositivos y servicios</string>
+    <string name="discovery_intro_body">Busca anuncios mDNS (Bonjour) y SSDP/UPnP en la red local durante unos segundos.</string>
+    <string name="discovery_search_action">Buscar dispositivos y servicios</string>
+    <string name="discovery_search_again_action">Buscar de nuevo</string>
+    <string name="discovery_search_a11y">Buscar dispositivos y servicios en la red local</string>
+    <string name="discovery_cancel_action">Cancelar búsqueda</string>
+    <string name="discovery_cancel_a11y">Cancelar la búsqueda de dispositivos y servicios</string>
+    <string name="discovery_searching_title">Buscando dispositivos y servicios…</string>
+    <string name="discovery_searching_body">Escuchando mDNS y SSDP. Se detiene solo al terminar; puedes cancelar.</string>
+    <string name="discovery_initial_title">Sin búsqueda todavía</string>
+    <string name="discovery_initial_body">Pulsa el botón para descubrir dispositivos y servicios. Necesitas estar en la misma red local.</string>
+    <string name="discovery_results_summary">%1$d dispositivos · %2$d servicios</string>
+    <string name="discovery_empty_title">No se encontraron dispositivos ni servicios.</string>
+    <string name="discovery_empty_body">La red puede bloquear el multicast, no haber respondedores o estar en datos móviles. Prueba en WiFi y repite.</string>
+    <string name="discovery_error_title">No se pudo completar la búsqueda.</string>
+    <string name="discovery_error_body">Revisa que estés en WiFi y que la red permita multicast; vuelve a intentarlo.</string>
+    <string name="discovery_cancelled">Búsqueda cancelada.</string>
+    <string name="discovery_device_ip">IP: %1$s</string>
+    <string name="discovery_device_host">Host: %1$s</string>
+    <string name="discovery_device_mac">MAC: %1$s</string>
+    <string name="discovery_device_vendor">Fabricante: %1$s</string>
+    <string name="discovery_device_ssdp_server">SSDP: %1$s</string>
+    <string name="discovery_device_services">Servicios: %1$d</string>
+    <string name="discovery_service_type">Tipo: %1$s</string>
+    <string name="discovery_service_port">Puerto: %1$d</string>
+    <string name="discovery_service_port_unknown">Puerto: —</string>
+    <string name="discovery_service_model">Modelo: %1$s</string>
+    <string name="discovery_service_version">Versión: %1$s</string>
+    <string name="discovery_service_txt">TXT: %1$s</string>
+    <string name="discovery_service_unknown">Servicio sin tipo</string>
+
     <!-- WiFi: red conectada -->
     <string name="wifi_connected_title">Red conectada</string>
     <string name="wifi_data_title">Sin WiFi</string>

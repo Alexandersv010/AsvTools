@@ -10,6 +10,7 @@ import androidx.compose.material.icons.outlined.SettingsEthernet
 import androidx.compose.material.icons.outlined.Speed
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.alexandersv010.asvtools.R
+import com.alexandersv010.asvtools.core.navigation.DiscoveryRoute
 import com.alexandersv010.asvtools.core.navigation.NetworkScanRoute
 import com.alexandersv010.asvtools.core.navigation.PortScanRoute
 
@@ -78,6 +79,7 @@ object NetworkToolsCatalog {
                     titleRes = R.string.network_tool_mdns_title,
                     descriptionRes = R.string.network_tool_mdns_description,
                     icon = Icons.Outlined.Sensors,
+                    route = DiscoveryRoute,
                 ),
             ),
         ),

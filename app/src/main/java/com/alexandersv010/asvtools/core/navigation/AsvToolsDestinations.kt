@@ -21,6 +21,10 @@ data object NetworkScanRoute
 @Serializable
 data object PortScanRoute
 
+/** Descubrimiento mDNS/Bonjour y SSDP/UPnP. */
+@Serializable
+data object DiscoveryRoute
+
 /** Historial de escaneos guardados. */
 @Serializable
 data object ScanHistoryRoute
