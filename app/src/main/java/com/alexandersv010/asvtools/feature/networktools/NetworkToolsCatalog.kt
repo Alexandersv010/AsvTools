@@ -13,6 +13,7 @@ import com.alexandersv010.asvtools.R
 import com.alexandersv010.asvtools.core.navigation.DiscoveryRoute
 import com.alexandersv010.asvtools.core.navigation.NetworkScanRoute
 import com.alexandersv010.asvtools.core.navigation.PortScanRoute
+import com.alexandersv010.asvtools.core.navigation.StabilityRoute
 
 /** Herramientas de la sección, con identidad estable para las claves de la UI. */
 enum class NetworkToolId {
@@ -50,9 +51,9 @@ data class NetworkToolsGroup(
 /**
  * Catálogo de la sección «Herramientas de Red».
  *
- * La pieza 1 deja disponibles el analizador de red y el escáner de puertos.
- * mDNS/SSDP, estabilidad, bufferbloat y DNS aparecen deshabilitados hasta que
- * existan sus piezas; Utilidades se muestra vacía a propósito.
+ * El analizador de red, el escáner de puertos, mDNS/SSDP y estabilidad ya
+ * están disponibles. bufferbloat y DNS aparecen deshabilitados hasta que existan
+ * sus piezas; Utilidades se muestra vacía a propósito.
  */
 object NetworkToolsCatalog {
 
@@ -91,6 +92,7 @@ object NetworkToolsCatalog {
                     titleRes = R.string.network_tool_stability_title,
                     descriptionRes = R.string.network_tool_stability_description,
                     icon = Icons.AutoMirrored.Outlined.ShowChart,
+                    route = StabilityRoute,
                 ),
                 NetworkTool(
                     id = NetworkToolId.BUFFERBLOAT,

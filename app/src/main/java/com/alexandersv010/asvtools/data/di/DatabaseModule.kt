@@ -6,6 +6,7 @@ import com.alexandersv010.asvtools.data.local.AsvToolsDatabase
 import com.alexandersv010.asvtools.data.local.DatabaseMigrations
 import com.alexandersv010.asvtools.data.local.ScanDao
 import com.alexandersv010.asvtools.data.local.SpeedTestDao
+import com.alexandersv010.asvtools.data.local.StabilityDao
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -16,8 +17,8 @@ import javax.inject.Singleton
 /**
  * Módulo de Hilt que crea la base de datos Room y expone sus DAO.
  *
- * Las migraciones 1 → 2 y 2 → 3 son explícitas: no hay borrado destructivo
- * de datos.
+ * Las migraciones 1 → 2, 2 → 3 y 3 → 4 son explícitas: no hay borrado
+ * destructivo de datos.
  */
 @Module
 @InstallIn(SingletonComponent::class)
@@ -34,6 +35,7 @@ object DatabaseModule {
             .addMigrations(
                 DatabaseMigrations.MIGRATION_1_2,
                 DatabaseMigrations.MIGRATION_2_3,
+                DatabaseMigrations.MIGRATION_3_4,
             )
             .build()
 
@@ -42,4 +44,7 @@ object DatabaseModule {
 
     @Provides
     fun provideSpeedTestDao(database: AsvToolsDatabase): SpeedTestDao = database.speedTestDao()
+
+    @Provides
+    fun provideStabilityDao(database: AsvToolsDatabase): StabilityDao = database.stabilityDao()
 }

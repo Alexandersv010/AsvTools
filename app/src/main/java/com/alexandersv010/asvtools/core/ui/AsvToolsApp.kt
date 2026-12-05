@@ -20,6 +20,9 @@ import com.alexandersv010.asvtools.core.navigation.ScanHistoryRoute
 import com.alexandersv010.asvtools.core.navigation.SettingsRoute
 import com.alexandersv010.asvtools.core.navigation.SpeedTestHistoryRoute
 import com.alexandersv010.asvtools.core.navigation.SpeedTestRoute
+import com.alexandersv010.asvtools.core.navigation.StabilityDetailRoute
+import com.alexandersv010.asvtools.core.navigation.StabilityHistoryRoute
+import com.alexandersv010.asvtools.core.navigation.StabilityRoute
 import com.alexandersv010.asvtools.core.navigation.WifiRoute
 import com.alexandersv010.asvtools.core.permissions.rememberPermissionsRequest
 import com.alexandersv010.asvtools.feature.hub.HubScreen
@@ -37,6 +40,12 @@ import com.alexandersv010.asvtools.feature.networktools.discovery.DiscoveryScree
 import com.alexandersv010.asvtools.feature.networktools.discovery.DiscoveryViewModel
 import com.alexandersv010.asvtools.feature.networktools.portscan.PortScanScreen
 import com.alexandersv010.asvtools.feature.networktools.portscan.PortScanViewModel
+import com.alexandersv010.asvtools.feature.networktools.stability.StabilityDetailScreen
+import com.alexandersv010.asvtools.feature.networktools.stability.StabilityDetailViewModel
+import com.alexandersv010.asvtools.feature.networktools.stability.StabilityHistoryScreen
+import com.alexandersv010.asvtools.feature.networktools.stability.StabilityHistoryViewModel
+import com.alexandersv010.asvtools.feature.networktools.stability.StabilityScreen
+import com.alexandersv010.asvtools.feature.networktools.stability.StabilityViewModel
 import com.alexandersv010.asvtools.feature.speedtest.SpeedTestHistoryScreen
 import com.alexandersv010.asvtools.feature.speedtest.SpeedTestHistoryViewModel
 import com.alexandersv010.asvtools.feature.speedtest.SpeedTestScreen
@@ -122,6 +131,56 @@ fun AsvToolsApp(
                 onBack = { navController.popBackStack() },
                 onSearch = viewModel::startDiscovery,
                 onCancel = viewModel::cancelDiscovery,
+            )
+        }
+
+        composable<StabilityRoute> {
+            val viewModel: StabilityViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+            StabilityScreen(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onHostChanged = viewModel::onHostChanged,
+                onUseGateway = viewModel::onUseGateway,
+                onUseLastScan = viewModel::onUseLastScan,
+                onIntervalSelected = viewModel::onIntervalSelected,
+                onStartService = viewModel::startWithService,
+                onStartLocal = viewModel::startLocal,
+                onStop = viewModel::stop,
+                onOpenHistory = { navController.navigate(StabilityHistoryRoute) },
+                onAppMovedToBackground = viewModel::onAppMovedToBackground,
+            )
+        }
+
+        composable<StabilityHistoryRoute> {
+            val viewModel: StabilityHistoryViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+            StabilityHistoryScreen(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onOpenSession = { sessionId ->
+                    navController.navigate(StabilityDetailRoute(sessionId = sessionId))
+                },
+                onDeleteAll = viewModel::deleteAll,
+            )
+        }
+
+        composable<StabilityDetailRoute> {
+            val viewModel: StabilityDetailViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+            val exportState by viewModel.exportState.collectAsStateWithLifecycle()
+
+            StabilityDetailScreen(
+                uiState = uiState,
+                exportState = exportState,
+                onBack = { navController.popBackStack() },
+                onDeleted = { navController.popBackStack() },
+                onExportCsv = viewModel::exportCsv,
+                onExportHandled = viewModel::onExportHandled,
+                onDeleteSession = viewModel::deleteSession,
+                onDeleteErrorDismissed = viewModel::onDeleteErrorDismissed,
             )
         }
 

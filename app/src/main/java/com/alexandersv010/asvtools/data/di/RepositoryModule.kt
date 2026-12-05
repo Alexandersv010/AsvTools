@@ -2,8 +2,10 @@ package com.alexandersv010.asvtools.data.di
 
 import com.alexandersv010.asvtools.data.repository.RoomScanRepository
 import com.alexandersv010.asvtools.data.repository.RoomSpeedTestResultRepository
+import com.alexandersv010.asvtools.data.repository.RoomStabilityRepository
 import com.alexandersv010.asvtools.data.repository.ScanRepository
 import com.alexandersv010.asvtools.data.repository.SpeedTestResultRepository
+import com.alexandersv010.asvtools.data.repository.StabilityRepository
 import com.alexandersv010.asvtools.feature.speedtest.data.DataStoreSpeedTestTargetsRepository
 import com.alexandersv010.asvtools.feature.speedtest.data.SpeedTestTargetsRepository
 import com.alexandersv010.asvtools.settings.data.DataStoreThemeRepository
@@ -46,4 +48,10 @@ abstract class RepositoryModule {
     abstract fun bindSpeedTestResultRepository(
         implementation: RoomSpeedTestResultRepository,
     ): SpeedTestResultRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindStabilityRepository(
+        implementation: RoomStabilityRepository,
+    ): StabilityRepository
 }

@@ -21,6 +21,11 @@
         android:usesPermissionFlags="neverForLocation"
         tools:targetApi="tiramisu" />
 
+    <!-- Monitor de estabilidad: servicio en primer plano y su notificación -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+
     <application
         android:name=".AsvToolsApplication"
         android:allowBackup="true"
@@ -44,6 +49,18 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/file_paths" />
         </provider>
+
+        <!-- El monitor sigue midiendo con la app en segundo plano; la
+             notificación persistente es la que permite parar y guardar. -->
+        <service
+            android:name=".feature.networktools.stability.StabilityMonitorService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse"
+            android:stopWithTask="false">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="network latency and stability monitoring" />
+        </service>
 
         <activity
             android:name=".MainActivity"

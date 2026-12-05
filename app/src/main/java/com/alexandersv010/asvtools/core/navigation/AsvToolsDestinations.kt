@@ -25,6 +25,18 @@ data object PortScanRoute
 @Serializable
 data object DiscoveryRoute
 
+/** Monitor de estabilidad: latencia, jitter, pérdida e historial. */
+@Serializable
+data object StabilityRoute
+
+/** Historial de sesiones del monitor de estabilidad. */
+@Serializable
+data object StabilityHistoryRoute
+
+/** Detalle de una sesión de estabilidad guardada. */
+@Serializable
+data class StabilityDetailRoute(val sessionId: Long)
+
 /** Historial de escaneos guardados. */
 @Serializable
 data object ScanHistoryRoute

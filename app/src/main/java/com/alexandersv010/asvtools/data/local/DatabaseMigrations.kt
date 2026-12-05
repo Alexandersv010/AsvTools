@@ -54,4 +54,53 @@ object DatabaseMigrations {
             )
         }
     }
+
+    /**
+     * Versión 3 → 4: añade las sesiones del monitor de estabilidad y sus
+     * muestras. No se borra ni se transforma ningún dato anterior.
+     *
+     * El SQL coincide con las entidades [StabilitySessionEntity] y
+     * [StabilitySampleEntity]; Room valida el esquema al abrir la base.
+     */
+    val MIGRATION_3_4: Migration = object : Migration(3, 4) {
+        override fun migrate(database: SupportSQLiteDatabase) {
+            database.execSQL(
+                """
+                CREATE TABLE IF NOT EXISTS `stability_sessions` (
+                    `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                    `startedAt` INTEGER NOT NULL,
+                    `endedAt` INTEGER NOT NULL,
+                    `host` TEXT NOT NULL,
+                    `method` TEXT NOT NULL,
+                    `intervalMs` INTEGER NOT NULL,
+                    `sampleCount` INTEGER NOT NULL,
+                    `lostCount` INTEGER NOT NULL,
+                    `lossPercent` REAL NOT NULL,
+                    `averageMs` REAL,
+                    `minMs` INTEGER,
+                    `maxMs` INTEGER,
+                    `jitterMs` REAL,
+                    `quality` TEXT NOT NULL
+                )
+                """.trimIndent(),
+            )
+            database.execSQL(
+                """
+                CREATE TABLE IF NOT EXISTS `stability_samples` (
+                    `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                    `sessionId` INTEGER NOT NULL,
+                    `timestamp` INTEGER NOT NULL,
+                    `latencyMs` INTEGER,
+                    `method` TEXT NOT NULL,
+                    FOREIGN KEY(`sessionId`) REFERENCES `stability_sessions`(`id`)
+                        ON UPDATE NO ACTION ON DELETE CASCADE
+                )
+                """.trimIndent(),
+            )
+            database.execSQL(
+                "CREATE INDEX IF NOT EXISTS `index_stability_samples_sessionId` " +
+                    "ON `stability_samples` (`sessionId`)",
+            )
+        }
+    }
 }
