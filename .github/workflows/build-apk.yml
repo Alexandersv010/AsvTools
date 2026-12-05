@@ -77,7 +77,9 @@ jobs:
           SIGNING_STORE_PASSWORD: ${{ secrets.SIGNING_STORE_PASSWORD }}
           SIGNING_KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
           SIGNING_KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
-        run: ./gradlew assembleDebug assembleRelease --no-daemon
+        # Un solo worker: evita que kspDebugKotlin y kspReleaseKotlin escriban
+        # el mismo esquema de Room a la vez ("Empty schema file").
+        run: ./gradlew assembleDebug assembleRelease --no-daemon --max-workers=1
 
       - name: Fallar con diagnóstico si Gradle falló
         if: steps.gradle.outcome != 'success'
