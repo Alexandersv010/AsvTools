@@ -48,7 +48,7 @@
     <string name="network_tool_bufferbloat_title">Bufferbloat</string>
     <string name="network_tool_bufferbloat_description">Compara la latencia en reposo y bajo carga.</string>
     <string name="network_tool_dns_title">Comprobador de DNS</string>
-    <string name="network_tool_dns_description">Mide resolutores y comprueba si hay fugas con VPN.</string>
+    <string name="network_tool_dns_description">Compara tu DNS con resolutores públicos y busca posibles secuestros.</string>
 
     <!-- Escáner de puertos -->
     <string name="port_scan_title">Escáner de puertos</string>
@@ -590,4 +590,63 @@
     <string name="bufferbloat_detail_delete_title">¿Borrar este resultado?</string>
     <string name="bufferbloat_detail_delete_message">Se borrará este resultado de bufferbloat. No se puede deshacer.</string>
     <string name="bufferbloat_detail_delete_error">No se pudo borrar el resultado.</string>
+
+    <!-- Comprobador de DNS -->
+    <string name="dns_resolver_system">DNS del sistema %1$d</string>
+    <string name="dns_resolver_router">DNS del router</string>
+    <string name="dns_resolver_google">Google</string>
+    <string name="dns_resolver_cloudflare">Cloudflare</string>
+    <string name="dns_resolver_quad9">Quad9</string>
+    <string name="dns_resolver_opendns">OpenDNS</string>
+    <string name="dns_resolver_adguard">AdGuard</string>
+    <string name="dns_resolver_cloudflare_doh">Cloudflare DoH</string>
+    <string name="dns_resolver_google_doh">Google DoH</string>
+
+    <string name="dns_title">Comprobador de DNS</string>
+    <string name="dns_intro_title">Compara tu DNS con resolutores públicos</string>
+    <string name="dns_intro_body">Consulta el DNS actual y hasta 9 resolutores públicos, incluidos Cloudflare y Google por DoH. Hace 3 consultas A por resolutor con dominios populares distintos.</string>
+    <string name="dns_start">Analizar DNS</string>
+    <string name="dns_start_again">Volver a analizar</string>
+    <string name="dns_start_a11y">Analizar los resolutores DNS</string>
+    <string name="dns_analyzing_title">Analizando resolutores</string>
+    <string name="dns_analyzing_body">Analizando %1$d de %2$d resolutores…</string>
+    <string name="dns_analyzing_preparing">Preparando la comparación…</string>
+    <string name="dns_progress_a11y">Progreso del análisis de DNS</string>
+    <string name="dns_cancel">Cancelar</string>
+    <string name="dns_cancel_a11y">Cancelar el análisis de DNS</string>
+    <string name="dns_system_title">DNS actual del dispositivo</string>
+    <string name="dns_system_loading">Leyendo los servidores DNS del sistema…</string>
+    <string name="dns_no_system_dns">No hay servidores DNS configurados en las redes activas.</string>
+    <string name="dns_router_detected">Router/gateway detectado: %1$s</string>
+    <string name="dns_no_router">No se pudo identificar el DNS del gateway.</string>
+    <string name="dns_system_line">%1$s · %2$s</string>
+    <string name="dns_current_badge">Actual</string>
+    <string name="dns_recommended_badge">Recomendado</string>
+    <string name="dns_fastest_badge">Más rápido</string>
+    <string name="dns_slowest_badge">Más lento</string>
+    <string name="dns_private_badge">IP privada</string>
+    <string name="dns_router_badge">Router</string>
+    <string name="dns_doh_badge">DoH</string>
+    <string name="dns_verdict_title">Veredicto</string>
+    <string name="dns_verdict_current_fastest">Tu DNS actual es el más rápido: %1$s de media.</string>
+    <string name="dns_verdict_improve">Tu DNS tarda %1$s; el más rápido es %2$s con %3$s. Cambiar reduciría %4$s.</string>
+    <string name="dns_verdict_no_current">No hay DNS del sistema. El más rápido es %1$s con %2$s.</string>
+    <string name="dns_verdict_current_failed">Tu DNS actual no respondió. El más rápido es %1$s con %2$s.</string>
+    <string name="dns_warning_slow">Tu DNS actual está entre los tres más lentos.</string>
+    <string name="dns_warning_hijack">Posible DNS secuestrado: %1$s devolvió %2$s y Cloudflare %3$s para %4$s.</string>
+    <string name="dns_results_title">Resolutores ordenados por latencia media</string>
+    <string name="dns_results_empty">Ningún resolutor respondió.</string>
+    <string name="dns_metrics">%1$s media · %2$s mín · %3$s P95</string>
+    <string name="dns_failures">Fallos: %1$d de %2$d</string>
+    <string name="dns_no_response">Sin respuesta</string>
+    <string name="dns_error_title">No se pudo completar el análisis</string>
+    <string name="dns_error_no_network">No hay conexión de red. Conéctate para consultar los resolutores.</string>
+    <string name="dns_error_no_response">Ningún resolutor respondió. Comprueba la conexión y vuelve a intentarlo.</string>
+    <string name="dns_error_unexpected">El análisis falló por un error inesperado.</string>
+    <string name="dns_cancelled">Análisis cancelado. Los resultados parciales se descartaron.</string>
+    <string name="dns_share_action">Compartir resultado</string>
+    <string name="dns_share_a11y">Compartir el resultado del análisis de DNS</string>
+    <string name="dns_share_subject">Resultado del comprobador de DNS</string>
+    <string name="dns_share_header">Comprobador de DNS de AsvTools</string>
+    <string name="dns_share_line">%1$d. %2$s (%3$s): media %4$s · mín %5$s · P95 %6$s · fallos %7$d de %8$d</string>
 </resources>

@@ -13,6 +13,7 @@ import com.alexandersv010.asvtools.core.navigation.BufferbloatDetailRoute
 import com.alexandersv010.asvtools.core.navigation.BufferbloatHistoryRoute
 import com.alexandersv010.asvtools.core.navigation.BufferbloatRoute
 import com.alexandersv010.asvtools.core.navigation.DiscoveryRoute
+import com.alexandersv010.asvtools.core.navigation.DnsTestRoute
 import com.alexandersv010.asvtools.core.navigation.HubRoute
 import com.alexandersv010.asvtools.core.navigation.NetworkScanRoute
 import com.alexandersv010.asvtools.core.navigation.NetworkToolsRoute
@@ -47,6 +48,8 @@ import com.alexandersv010.asvtools.feature.networktools.bufferbloat.BufferbloatS
 import com.alexandersv010.asvtools.feature.networktools.bufferbloat.BufferbloatViewModel
 import com.alexandersv010.asvtools.feature.networktools.discovery.DiscoveryScreen
 import com.alexandersv010.asvtools.feature.networktools.discovery.DiscoveryViewModel
+import com.alexandersv010.asvtools.feature.networktools.dnstest.DnsTestScreen
+import com.alexandersv010.asvtools.feature.networktools.dnstest.DnsTestViewModel
 import com.alexandersv010.asvtools.feature.networktools.portscan.PortScanScreen
 import com.alexandersv010.asvtools.feature.networktools.portscan.PortScanViewModel
 import com.alexandersv010.asvtools.feature.networktools.stability.StabilityDetailScreen
@@ -234,6 +237,20 @@ fun AsvToolsApp(
                 onDeleted = { navController.popBackStack() },
                 onDeleteResult = viewModel::deleteResult,
                 onDeleteErrorDismissed = viewModel::onDeleteErrorDismissed,
+            )
+        }
+
+        composable<DnsTestRoute> {
+            val viewModel: DnsTestViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+            DnsTestScreen(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onStart = viewModel::startTest,
+                onCancel = viewModel::cancelTest,
+                onShare = viewModel::shareResult,
+                onShareHandled = viewModel::onShareHandled,
             )
         }
 

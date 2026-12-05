@@ -12,6 +12,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import com.alexandersv010.asvtools.R
 import com.alexandersv010.asvtools.core.navigation.BufferbloatRoute
 import com.alexandersv010.asvtools.core.navigation.DiscoveryRoute
+import com.alexandersv010.asvtools.core.navigation.DnsTestRoute
 import com.alexandersv010.asvtools.core.navigation.NetworkScanRoute
 import com.alexandersv010.asvtools.core.navigation.PortScanRoute
 import com.alexandersv010.asvtools.core.navigation.StabilityRoute
@@ -52,9 +53,9 @@ data class NetworkToolsGroup(
 /**
  * Catálogo de la sección «Herramientas de Red».
  *
- * El analizador de red, el escáner de puertos, mDNS/SSDP, estabilidad y
- * bufferbloat ya están disponibles. DNS aparece deshabilitado hasta que exista
- * su pieza; Utilidades se muestra vacía a propósito.
+ * El analizador de red, el escáner de puertos, mDNS/SSDP, estabilidad,
+ * bufferbloat y DNS ya están disponibles. Utilidades se muestra vacía a
+ * propósito.
  */
 object NetworkToolsCatalog {
 
@@ -112,6 +113,7 @@ object NetworkToolsCatalog {
                     titleRes = R.string.network_tool_dns_title,
                     descriptionRes = R.string.network_tool_dns_description,
                     icon = Icons.Outlined.Dns,
+                    route = DnsTestRoute,
                 ),
             ),
         ),

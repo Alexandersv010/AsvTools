@@ -49,6 +49,10 @@ data object BufferbloatHistoryRoute
 @Serializable
 data class BufferbloatDetailRoute(val resultId: Long)
 
+/** Comprobador de DNS: resolutores actuales, públicos y DoH. */
+@Serializable
+data object DnsTestRoute
+
 /** Historial de escaneos guardados. */
 @Serializable
 data object ScanHistoryRoute
