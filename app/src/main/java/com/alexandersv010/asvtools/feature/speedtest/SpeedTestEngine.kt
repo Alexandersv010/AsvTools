@@ -432,6 +432,6 @@ class SpeedTestEngine @Inject constructor(
         const val CONNECT_TIMEOUT_MS = 8000
         const val READ_TIMEOUT_MS = 15_000
 
-        const val USER_AGENT = "AsvTools/1.1.0"
+        const val USER_AGENT = "AsvTools/1.2.0"
     }
 }

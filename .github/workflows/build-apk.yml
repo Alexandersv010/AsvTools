@@ -90,11 +90,25 @@ jobs:
           exit 1
 
       - name: Exigir firma en tags
-        if: startsWith(github.ref, 'refs/tags/v') && steps.signing.outputs.present != 'true'
+        if: startsWith(github.ref, 'refs/tags/v')
         shell: bash
+        env:
+          SIGNING_KEY_BASE64: ${{ secrets.SIGNING_KEY_BASE64 }}
+          SIGNING_STORE_PASSWORD: ${{ secrets.SIGNING_STORE_PASSWORD }}
+          SIGNING_KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
+          SIGNING_KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
         run: |
-          echo "::error title=Falta la firma::El tag $GITHUB_REF_NAME necesita los secretos SIGNING_KEY_BASE64, SIGNING_STORE_PASSWORD, SIGNING_KEY_ALIAS y SIGNING_KEY_PASSWORD. No se publica un release sin firmar."
-          exit 1
+          set -euo pipefail
+          missing=()
+          for name in SIGNING_KEY_BASE64 SIGNING_STORE_PASSWORD SIGNING_KEY_ALIAS SIGNING_KEY_PASSWORD; do
+            if [ -z "${!name:-}" ]; then
+              missing+=("$name")
+            fi
+          done
+          if [ ${#missing[@]} -gt 0 ]; then
+            echo "::error title=Falta la firma::El tag $GITHUB_REF_NAME necesita estos secretos y falta alguno: ${missing[*]}. No se publica un release sin firmar."
+            exit 1
+          fi
 
       - name: Verificar y preparar la APK release firmada
         id: signed

@@ -1,15 +1,15 @@
 # AsvTools
 
-[Repositorio en GitHub](https://github.com/Alexandersv010/AsvTools) · [Descargar la APK](https://github.com/Alexandersv010/AsvTools/releases/latest) · versión **1.1.0** (versionCode 6)
+[Repositorio en GitHub](https://github.com/Alexandersv010/AsvTools) · [Descargar la APK](https://github.com/Alexandersv010/AsvTools/releases/latest) · versión **1.2.0** (versionCode 7)
 
-App Android de utilidades de red, creada por y para **Alexandersv010**.
+App Android de utilidades de red y NFC, creada por y para **Alexandersv010**.
 
 ## Qué es AsvTools
 
 AsvTools reúne en un solo sitio las herramientas de red que se usan a diario:
 descubrir qué hay en la red local, analizar puertos, encontrar servicios
-mDNS/SSDP, medir la estabilidad y el bufferbloat de la conexión, comprobar el DNS
-y leer las redes WiFi cercanas y la actual. Todo se ejecuta en el dispositivo,
+mDNS/SSDP, medir la estabilidad y el bufferbloat de la conexión, comprobar el DNS, leer las redes WiFi cercanas y la actual y leer, escribir y
+emular etiquetas NFC. Todo se ejecuta en el dispositivo,
 sin cuentas, sin servidores propios y sin enviar datos fuera. La interfaz y esta
 documentación están en español; los identificadores del código, en inglés.
 
@@ -23,18 +23,18 @@ Android Studio ni el SDK para descargarla:
    **Compilar APK**.
 2. Elige la ejecución más reciente en verde.
 3. Baja hasta **Artifacts** y descarga:
-   - `asvtools-release-signed` → `AsvTools-1.1.0.apk`, la **APK de release
+   - `asvtools-release-signed` → `AsvTools-1.2.0.apk`, la **APK de release
      firmada** que se instala en el móvil.
    - `asvtools-release-unsigned` → el release sin firmar; solo se genera si la
      ejecución no tenía los secretos de firma.
    - `asvtools-debug-apk` → `app-debug.apk`, firmada con la clave de debug.
 4. Si la ejecución salió de un tag `v*`, el Release correspondiente también
-   lleva adjunta `AsvTools-1.1.0.apk`, con las notas del `CHANGELOG.md`.
+   lleva adjunta `AsvTools-1.2.0.apk`, con las notas del `CHANGELOG.md`.
 
 Enlace directo al workflow:
 <https://github.com/Alexandersv010/AsvTools/actions/workflows/build-apk.yml>
 
-El Release **v1.0.0** se conserva intacto; **v1.1.0** es el último.
+Los Releases **v1.0.0** y **v1.1.0** se conservan intactos; **v1.2.0** es el último.
 
 ## Herramientas de Red
 
@@ -117,6 +117,7 @@ analizador de red, el test de velocidad y el lector WiFi.
 | `POST_NOTIFICATIONS` | Mostrar la notificación del monitor de estabilidad en Android 13+ |
 | `FOREGROUND_SERVICE` | Mantener el monitor de estabilidad en primer plano |
 | `FOREGROUND_SERVICE_SPECIAL_USE` | Declarar el uso especial del servicio del monitor |
+| `NFC` | Leer y escribir etiquetas y emular una Type 4 con HCE (`uses-feature` opcional) |
 
 Los permisos se piden desde un helper reutilizable (`core/permissions`), siempre
 tras un diálogo que explica para qué se usan. El analizador de red se puede
@@ -156,6 +157,10 @@ abierto, justo lo que se quiere evitar.
   canal, banda, seguridad, señal), la lista de redes cercanas con barras de
   señal, filtros y agrupación mesh, el gráfico de congestión por canal y el
   detalle de cada red.
+- **NFC**: índice con lector, escritor y emulador. El lector muestra la ficha de
+  la etiqueta y una tarjeta por registro; el escritor, el formulario, la
+  previsualización del NDEF y la hoja de confirmación; el emulador, el contenido
+  elegido y el estado «esperando un lector…» con los SELECT recibidos.
 - **Herramientas de Red**: un índice con las cinco herramientas, cada una con
   su icono, una línea de descripción y su último resultado. Dentro, el escáner
   de puertos muestra el host y la tabla de puertos; mDNS/SSDP, la lista de
@@ -175,6 +180,7 @@ abierto, justo lo que se quiere evitar.
 
 | Versión | versionCode | Fecha | Contenido |
 | --- | --- | --- | --- |
+| 1.2.0 | 7 | 2026-12-06 | Herramientas NFC: lector, escritor y emulador; historial con origen; Room 7 |
 | 1.1.0 | 6 | 2026-12-05 | Herramientas de Red, fuera el tráfico en claro, workflow con APK firmada |
 | 1.0.0 | 5 | 2026 | Analizador de red, test de velocidad y lector WiFi |
 
@@ -266,8 +272,8 @@ rellenan `wifiStandard`; los routers mesh pueden usar BSSID distinto por banda.
 ## Exportar el historial a CSV
 
 - En el **historial de red**, en el **historial de velocidad**, en el historial
-  del **monitor de estabilidad** y en el del **bufferbloat** hay un botón
-  «Exportar CSV» (icono de descarga).
+  del **monitor de estabilidad**, en el del **bufferbloat** y en el **historial
+  NFC** hay un botón «Exportar CSV» (icono de descarga).
 - Escribe un archivo en la caché de la app (`exports/`) y abre el selector del
   sistema para compartirlo con `FileProvider` (autoridad
   `com.alexandersv010.asvtools.fileprovider`, carpeta `exports/` y permiso
@@ -279,6 +285,9 @@ rellenan `wifiStandard`; los routers mesh pueden usar BSSID distinto por banda.
 - Columnas del historial de velocidad: `test_id`, `fecha`, `ping_ms`,
   `jitter_ms`, `descarga_mbps`, `descarga_pico_mbps`, `subida_mbps`,
   `subida_pico_mbps`, `servidor`, `error`.
+- Columnas del historial NFC: `etiqueta_id`, `fecha`, `origen`, `tipo`,
+  `resumen`, `uid`, `tecnologias`, `capacidad_bytes`, `escribible`,
+  `contenido`.
 - Si la escritura falla, la pantalla muestra «No se pudo exportar el CSV.
   Inténtalo de nuevo.» y no hay crash.
 
@@ -289,12 +298,68 @@ test, con Flow) y desde la red actual (WiFi, datos o Ethernet). Si una
 herramienta no tiene datos, la tarjeta dice «Sin datos todavía». En el pie, en
 pequeño, aparece una pista cuando no hay ningún dato y la versión de la app.
 
-## Emulación NFC (planificada para 1.2.0)
+## Herramientas NFC
 
-La emulación de tarjetas NFC **no está incluida en la 1.1.0**. Está planificada
-para la **1.2.0**, cuando se añada la lectura y emulación controlada con
-`NfcAdapter` y `HostApduService`, siempre con avisos claros y sin simular pagos
-reales. La 1.1.0 no pide permisos NFC ni abre el adaptador.
+La sección NFC del hub abre tres herramientas que comparten el parser y el
+constructor de NDEF. Todo ocurre en el dispositivo y el historial vive en Room.
+Los permisos `NFC` están declarados y el hardware NFC es opcional: en un móvil
+sin NFC las pantallas lo explican y el resto de la app sigue funcionando.
+
+### Lector
+
+- Interpreta URI, texto (UTF-8/UTF-16 con idioma), Smart Poster, WiFi en formato
+  WSC y en el formato propio de AsvTools, vCard y MIME genérico; lo que no
+  entiende se muestra con su TNF, tipo y tamaño.
+- Usa `enableReaderMode` con NFC-A/B/F/V y lo desactiva al salir: no retiene el
+  lector en segundo plano.
+- El guardado es explícito («Guardar en historial»); además se puede compartir,
+  copiar y exportar el historial a CSV.
+
+### Escritor
+
+- Contenidos: URL (si falta el esquema se añade `https://`), WiFi WSC (SSID,
+  contraseña, WPA/WPA2/WPA3/abierta y aviso de red oculta), vCard (nombre,
+  teléfono, correo, empresa y web), texto plano y «Abrir AsvTools»
+  (`asvtools://open`).
+- La previsualización es exacta: construye el `NdefMessage`, lo vuelve a parsear
+  con el parser del lector y muestra tipo, tamaño y resumen.
+- Antes de escribir pide confirmación con el contenido y el aviso de que
+  sobrescribe la etiqueta; nunca escribe sin pulsar el botón y acercarla.
+- Escribe con `Ndef` (conexión, comprobación de `maxSize`, `writeNdefMessage` y
+  `close` en `finally`); si no hay NDEF usa `NdefFormatable`. Una etiqueta
+  bloqueada o demasiado pequeña se explica sin escribir nada, con timeout y
+  reintento manual.
+- Bloqueo opcional como solo lectura (`makeReadOnly`), apagado por defecto,
+  escondido en «Opciones avanzadas» y con una segunda confirmación irreversible.
+- La espera usa `enableForegroundDispatch` con un `PendingIntent` propio y se
+  apaga al salir; nunca convive con el reader mode del lector.
+
+### Emulador Type 4
+
+- El móvil se comporta como una etiqueta **NFC Forum Type 4** con el NDEF
+  elegido, mediante un `HostApduService` y el AID `D2760000850101` en el grupo
+  `other` (nunca `payment`).
+- Responde SELECT del AID (solo `9000`, sin FCI, por compatibilidad con iOS),
+  SELECT del CC y del fichero NDEF, y READ BINARY con offset y longitud. El
+  resto de comandos se rechazan y **no implementa escritura**.
+- El CC se anuncia como versión 2.0, MLe `003B`, MLc `0034` y acceso de
+  escritura `00`: la etiqueta es de solo lectura.
+- Máximo **1022 bytes** de NDEF. Solo funciona con AsvTools abierta, la pantalla
+  encendida, el móvil desbloqueado y el NFC activado; al salir o pausar se
+  suelta el servicio preferido. La pantalla cuenta los SELECT recibidos.
+- El último contenido emulado se guarda en DataStore y reaparece seleccionado.
+
+### Historial y límites
+
+- Cada lectura guardada y cada escritura correcta van a `nfc_tags`; la columna
+  `origin` distingue **leída** de **escrita** en el historial, el detalle y el
+  CSV (`origen`).
+- El emulador es solo ISO-DEP sobre NFC-A/B: **no** emula Type 2 ni MIFARE
+  Ultralight/Classic, **no** clona tarjetas de hotel, portal, gimnasio ni
+  transporte y **no** sirve para pagos ni tarjetas bancarias. Hay que mantener
+  el móvil a pocos centímetros del lector.
+- Escribir y emular no se pueden usar a la vez: el emulador no acepta
+  escrituras y el escritor usa el foreground dispatch, no el servicio HCE.
 
 ## Cómo compilar
 
@@ -452,13 +517,18 @@ app/src/main/java/com/alexandersv010/asvtools/
 │   │   ├── WifiViewModel         Red, escaneo, filtros y cuenta atrás
 │   │   ├── WifiScreen            Resumen, lista, congestión y detalle
 │   │   └── WifiComponents        Tarjetas, filas, gráfico y diálogo
-│   └── networktools/             Herramientas de Red
-│       ├── NetworkToolsScreen     Índice de las cinco herramientas
-│       ├── portscan/             Escáner de puertos
-│       ├── discovery/            mDNS/SSDP
-│       ├── stability/            Monitor de estabilidad + CSV
-│       ├── bufferbloat/           Bufferbloat + CSV
-│       └── dnstest/              Comprobador DNS
+│   ├── networktools/             Herramientas de Red
+│   │   ├── NetworkToolsScreen     Índice de las cinco herramientas
+│   │   ├── portscan/             Escáner de puertos
+│   │   ├── discovery/            mDNS/SSDP
+│   │   ├── stability/            Monitor de estabilidad + CSV
+│   │   ├── bufferbloat/          Bufferbloat + CSV
+│   │   └── dnstest/              Comprobador DNS
+│   └── nfc/                      Herramientas NFC
+│       ├── NfcToolsScreen        Índice de las tres herramientas
+│       ├── reader/               Lector, parser y formato
+│       ├── writer/               Escritor NDEF y confirmación
+│       └── emulator/             Emulador Type 4 con HCE
 ├── settings/                     Ajustes: tema, servidores y versión
 └── data/                         Persistencia local
     ├── di/                       Módulos de Hilt
@@ -478,13 +548,13 @@ tabla OUI en `res/raw/oui_prefixes.json`, icono adaptativo y
 - **Inyección de dependencias**: Hilt; los repositorios y el escaneo son
   inyectables y los módulos de `data/di` deciden la implementación.
 - **Persistencia**: Room para escaneos, dispositivos, tests de velocidad,
-  estabilidad y bufferbloat; DataStore Preferences para el tema y los servidores
-  del test.
+  estabilidad, bufferbloat y etiquetas NFC; DataStore Preferences para el tema,
+  los servidores del test y el último contenido emulado.
 - **Concurrencia**: corrutinas con `Semaphore` para limitar pings y
   resoluciones; el trabajo pesado fuera del hilo principal y cancelable.
 - **Navegación**: rutas tipadas `@Serializable` con Navigation Compose.
 
-## Esquema de Room (versión 5)
+## Esquema de Room (versión 7)
 
 - `scans`: `id`, `timestamp`, `networkName`, `gatewayIp`, `localIp`,
   `subnetPrefix`, `deviceCount`, `durationMs`.
@@ -496,11 +566,13 @@ tabla OUI en `res/raw/oui_prefixes.json`, icono adaptativo y
 - `stability_sessions`: sesión del monitor de estabilidad.
 - `stability_samples`: muestras de latencia, pérdida y jitter de cada sesión.
 - `bufferbloat_results`: latencia base, latencia bajo carga, nota A–F y fecha.
+- `nfc_tags`: `id`, `timestamp`, `type`, `summary`, `content`, `technologies`,
+  `capacityBytes`, `isWritable`, `uid` y `origin` (`READ`/`WRITE`).
 
-La base va por la **versión 5**. Las migraciones 2 → 3, 3 → 4 y 4 → 5 añaden las
-tablas de las Herramientas de Red y están declaradas a mano; no se usa
-`fallbackToDestructiveMigration`: los datos se conservan. La versión 2 creó
-`speed_test_results`; los historiales nuevos no cambian el esquema anterior.
+La base va por la **versión 7**. Las migraciones 2 → 3, 3 → 4 y 4 → 5 añaden las
+tablas de las Herramientas de Red; la 5 → 6 crea `nfc_tags` y la 6 → 7 añade
+`origin` con valor por defecto `READ`. Todas están declaradas a mano y no se usa
+`fallbackToDestructiveMigration`: los datos se conservan.
 
 ## Aviso legal
 
