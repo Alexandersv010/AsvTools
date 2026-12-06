@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.alexandersv010.asvtools.data.local.entity.QrScanEntity
 import com.alexandersv010.asvtools.data.repository.QrScanRepository
+import com.google.zxing.BarcodeFormat
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -23,12 +24,20 @@ data class QrScanResult(
     val timestamp: Long,
 )
 
+/** Formatos que se decodifican: todos o solo QR (más rápido). */
+enum class CodesFormatMode(val formats: List<BarcodeFormat>) {
+    ALL(BarcodeFormats.all),
+    QR_ONLY(BarcodeFormats.qrOnly),
+}
+
 /** Estado del lector de códigos. */
 data class CodesScannerUiState(
     val isTorchOn: Boolean = false,
     /** Lectura actual; mientras no sea null la cámara está congelada. */
     val scan: QrScanResult? = null,
     val saveFailed: Boolean = false,
+    /** Filtro de formatos elegido por el usuario. */
+    val formatMode: CodesFormatMode = CodesFormatMode.ALL,
 )
 
 /**
@@ -65,11 +74,13 @@ class CodesScannerViewModel @Inject constructor(
             content = QrContentDetector.detect(raw),
             timestamp = now,
         )
-        mutableUiState.value = CodesScannerUiState(
-            isTorchOn = false,
-            scan = scan,
-            saveFailed = false,
-        )
+        mutableUiState.update { state ->
+            state.copy(
+                isTorchOn = false,
+                scan = scan,
+                saveFailed = false,
+            )
+        }
 
         viewModelScope.launch {
             val saved = runCatching {
@@ -91,6 +102,10 @@ class CodesScannerViewModel @Inject constructor(
 
     fun setTorch(enabled: Boolean) {
         mutableUiState.update { state -> state.copy(isTorchOn = enabled) }
+    }
+
+    fun setFormatMode(mode: CodesFormatMode) {
+        mutableUiState.update { state -> state.copy(formatMode = mode) }
     }
 
     /** Cierra la ficha y vuelve a encender la cámara. */

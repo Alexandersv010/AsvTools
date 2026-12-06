@@ -1,58 +1,51 @@
 package com.alexandersv010.asvtools.feature.codes.scanner
 
-import com.google.mlkit.vision.barcode.common.Barcode
-import com.google.mlkit.vision.barcode.BarcodeScannerOptions
+import com.google.zxing.BarcodeFormat
 
 /**
  * Formatos que lee el escáner y sus nombres estables.
  *
  * El nombre estable (QR_CODE, EAN_13…) es el que se guarda en Room y se exporta
  * al CSV, así que no cambia con el idioma. La etiqueta visible es solo para la
- * interfaz.
+ * interfaz. Los nombres coinciden con los que ya había en el historial.
  */
 object BarcodeFormats {
 
-    /** Todos los formatos pedidos: 2D, 1D de comercio y de uso general. */
-    val supported: List<Int> = listOf(
-        Barcode.FORMAT_QR_CODE,
-        Barcode.FORMAT_DATA_MATRIX,
-        Barcode.FORMAT_AZTEC,
-        Barcode.FORMAT_PDF417,
-        Barcode.FORMAT_CODE_39,
-        Barcode.FORMAT_CODE_93,
-        Barcode.FORMAT_CODE_128,
-        Barcode.FORMAT_CODABAR,
-        Barcode.FORMAT_ITF,
-        Barcode.FORMAT_EAN_13,
-        Barcode.FORMAT_EAN_8,
-        Barcode.FORMAT_UPC_A,
-        Barcode.FORMAT_UPC_E,
+    /** Todos los formatos: 2D, 1D de comercio y de uso general. */
+    val all: List<BarcodeFormat> = listOf(
+        BarcodeFormat.QR_CODE,
+        BarcodeFormat.DATA_MATRIX,
+        BarcodeFormat.AZTEC,
+        BarcodeFormat.PDF_417,
+        BarcodeFormat.CODE_39,
+        BarcodeFormat.CODE_93,
+        BarcodeFormat.CODE_128,
+        BarcodeFormat.CODABAR,
+        BarcodeFormat.ITF,
+        BarcodeFormat.EAN_13,
+        BarcodeFormat.EAN_8,
+        BarcodeFormat.UPC_A,
+        BarcodeFormat.UPC_E,
     )
 
-    /** Opciones de ML Kit restringidas a [supported]. */
-    fun options(): BarcodeScannerOptions =
-        BarcodeScannerOptions.Builder()
-            .setBarcodeFormats(
-                supported[0],
-                *supported.drop(1).toIntArray(),
-            )
-            .build()
+    /** Modo rápido: solo QR. */
+    val qrOnly: List<BarcodeFormat> = listOf(BarcodeFormat.QR_CODE)
 
     /** Nombre estable del formato, para historial y CSV. */
-    fun nameOf(format: Int): String = when (format) {
-        Barcode.FORMAT_QR_CODE -> "QR_CODE"
-        Barcode.FORMAT_DATA_MATRIX -> "DATA_MATRIX"
-        Barcode.FORMAT_AZTEC -> "AZTEC"
-        Barcode.FORMAT_PDF417 -> "PDF417"
-        Barcode.FORMAT_CODE_39 -> "CODE_39"
-        Barcode.FORMAT_CODE_93 -> "CODE_93"
-        Barcode.FORMAT_CODE_128 -> "CODE_128"
-        Barcode.FORMAT_CODABAR -> "CODABAR"
-        Barcode.FORMAT_ITF -> "ITF"
-        Barcode.FORMAT_EAN_13 -> "EAN_13"
-        Barcode.FORMAT_EAN_8 -> "EAN_8"
-        Barcode.FORMAT_UPC_A -> "UPC_A"
-        Barcode.FORMAT_UPC_E -> "UPC_E"
+    fun nameOf(format: BarcodeFormat): String = when (format) {
+        BarcodeFormat.QR_CODE -> "QR_CODE"
+        BarcodeFormat.DATA_MATRIX -> "DATA_MATRIX"
+        BarcodeFormat.AZTEC -> "AZTEC"
+        BarcodeFormat.PDF_417 -> "PDF417"
+        BarcodeFormat.CODE_39 -> "CODE_39"
+        BarcodeFormat.CODE_93 -> "CODE_93"
+        BarcodeFormat.CODE_128 -> "CODE_128"
+        BarcodeFormat.CODABAR -> "CODABAR"
+        BarcodeFormat.ITF -> "ITF"
+        BarcodeFormat.EAN_13 -> "EAN_13"
+        BarcodeFormat.EAN_8 -> "EAN_8"
+        BarcodeFormat.UPC_A -> "UPC_A"
+        BarcodeFormat.UPC_E -> "UPC_E"
         else -> "OTHER"
     }
 

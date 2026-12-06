@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
@@ -32,6 +33,7 @@ import androidx.compose.material.icons.outlined.FlashOn
 import androidx.compose.material.icons.outlined.History
 import androidx.compose.material.icons.outlined.PhotoLibrary
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
@@ -83,6 +85,7 @@ fun CodesScannerScreen(
     onOpenHistory: () -> Unit,
     onTorchChanged: (Boolean) -> Unit,
     onBarcodeDetected: (format: String, raw: String) -> Unit,
+    onFormatModeChanged: (CodesFormatMode) -> Unit,
     onClearScan: () -> Unit,
     onSaveNoticeShown: () -> Unit,
     modifier: Modifier = Modifier,
@@ -122,17 +125,16 @@ fun CodesScannerScreen(
             isDecoding = true
             imageError = false
 
-            val barcode = runCatching { BarcodeImageReader.read(context, uri) }
-                .getOrNull()
-                ?.firstOrNull()
+            val scan = runCatching {
+                BarcodeImageReader.read(context, uri, uiState.formatMode.formats)
+            }.getOrNull()
             isDecoding = false
 
-            val raw = barcode?.rawValue ?: barcode?.displayValue
-            if (barcode == null || raw.isNullOrBlank()) {
+            if (scan == null || scan.text.isBlank()) {
                 imageError = true
                 snackbarHostState.showSnackbar(noCodeMessage)
             } else {
-                onBarcodeDetected(BarcodeFormats.nameOf(barcode.format), raw)
+                onBarcodeDetected(scan.format, scan.text)
             }
         }
     }
@@ -195,6 +197,31 @@ fun CodesScannerScreen(
                 )
             }
 
+            if (uiState.scan == null) {
+                item(key = "formats") {
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text(
+                            text = stringResource(id = R.string.codes_formats_label),
+                            style = MaterialTheme.typography.labelLarge,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                        FilterChip(
+                            selected = uiState.formatMode == CodesFormatMode.ALL,
+                            onClick = { onFormatModeChanged(CodesFormatMode.ALL) },
+                            label = { Text(stringResource(id = R.string.codes_formats_all)) },
+                        )
+                        FilterChip(
+                            selected = uiState.formatMode == CodesFormatMode.QR_ONLY,
+                            onClick = { onFormatModeChanged(CodesFormatMode.QR_ONLY) },
+                            label = { Text(stringResource(id = R.string.codes_formats_qr_only)) },
+                        )
+                    }
+                }
+            }
+
             when {
                 !hasCamera -> item(key = "no-camera") {
                     NfcMessageCard(
@@ -237,9 +264,8 @@ fun CodesScannerScreen(
                 else -> item(key = "camera") {
                     CameraWithGuide(
                         torchOn = uiState.isTorchOn,
-                        onBarcode = { format, raw ->
-                            onBarcodeDetected(BarcodeFormats.nameOf(format), raw)
-                        },
+                        formats = uiState.formatMode.formats,
+                        onBarcode = { scan -> onBarcodeDetected(scan.format, scan.text) },
                         onError = { cameraError = true },
                     )
                 }
@@ -298,7 +324,8 @@ fun CodesScannerScreen(
 @Composable
 private fun CameraWithGuide(
     torchOn: Boolean,
-    onBarcode: (format: Int, raw: String) -> Unit,
+    formats: List<com.google.zxing.BarcodeFormat>,
+    onBarcode: (ZxingScan) -> Unit,
     onError: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -315,6 +342,7 @@ private fun CameraWithGuide(
     ) {
         BarcodeCameraPreview(
             torchOn = torchOn,
+            formats = formats,
             onBarcode = onBarcode,
             onError = onError,
             modifier = Modifier.fillMaxSize(),

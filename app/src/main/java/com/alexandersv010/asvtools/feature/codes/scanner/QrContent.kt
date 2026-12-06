@@ -95,7 +95,7 @@ sealed interface QrContent {
 /**
  * Detecta qué hay dentro del valor crudo de un código.
  *
- * Es independiente de Android y de ML Kit: recibe el texto y devuelve la
+ * Es independiente de Android y del decodificador: recibe el texto y devuelve la
  * variante que corresponde. La vCard reutiliza el parser del lector NFC; el
  * WiFi de un QR usa el formato textual `WIFI:`, no el binario WSC de NFC, así
  * que se interpreta aquí.

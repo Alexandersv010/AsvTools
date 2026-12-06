@@ -15,7 +15,7 @@ data class QrScanEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0L,
     /** Momento de la lectura en epoch millis. */
     val timestamp: Long,
-    /** Formato del código, por nombre estable de ML Kit. */
+    /** Formato del código, por nombre estable (QR_CODE, EAN_13…). */
     val format: String,
     /** Contenido crudo tal cual lo devolvió el lector. */
     val value: String,

@@ -139,11 +139,11 @@ dependencies {
     implementation(libs.androidx.datastore.preferences)
     implementation(libs.accompanist.permissions)
 
-    // Cámara (CameraX) y lectura de códigos con el modelo empaquetado de ML Kit
+    // Cámara (CameraX) y lectura de códigos con ZXing (Java puro)
     implementation(libs.androidx.camera.camera2)
     implementation(libs.androidx.camera.lifecycle)
     implementation(libs.androidx.camera.view)
-    implementation(libs.mlkit.barcode.scanning)
+    implementation(libs.zxing.core)
 
     // Solo para depurar: previsualizaciones de Compose
     debugImplementation(libs.androidx.compose.ui.tooling)

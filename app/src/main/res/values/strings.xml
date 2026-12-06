@@ -932,6 +932,9 @@
 
     <string name="codes_scanner_title">Lector de códigos</string>
     <string name="codes_scanner_intro">Apunta al código dentro del recuadro. También puedes leer una foto de la galería.</string>
+    <string name="codes_formats_label">Formatos</string>
+    <string name="codes_formats_all">Todos</string>
+    <string name="codes_formats_qr_only">Solo QR</string>
     <string name="codes_permission_title">Permiso de cámara</string>
     <string name="codes_permission_body">La cámara solo se usa para leer códigos. No se guardan imágenes ni se envía nada a internet.</string>
     <string name="codes_permission_rationale">Concede el permiso de cámara para enfocar un código QR o de barras.</string>

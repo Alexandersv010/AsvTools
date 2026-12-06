@@ -2,9 +2,7 @@ package com.alexandersv010.asvtools.feature.codes.scanner
 
 import androidx.camera.core.Camera
 import androidx.camera.core.CameraSelector
-import androidx.camera.core.ExperimentalGetImage
 import androidx.camera.core.ImageAnalysis
-import androidx.camera.core.ImageProxy
 import androidx.camera.core.Preview
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.camera.view.PreviewView
@@ -14,6 +12,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -22,27 +21,30 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.LocalLifecycleOwner
-import com.google.mlkit.vision.barcode.BarcodeScanner
-import com.google.mlkit.vision.barcode.BarcodeScanning
-import com.google.mlkit.vision.common.InputImage
+import com.google.zxing.BarcodeFormat
+import java.util.concurrent.Executors
 
 /**
- * Vista previa de la cámara con análisis de códigos en vivo.
+ * Vista previa de la cámara con decodificación ZXing en vivo.
  *
- * La cámara se enlaza al ciclo de vida de la pantalla y se desenlaza al pausar
- * ([Lifecycle.Event.ON_PAUSE]) o al salir del composable: nunca queda abierta en
- * segundo plano. El analizador usa `STRATEGY_KEEP_ONLY_LATEST` para no acumular
- * fotogramas y cierra cada [ImageProxy] al terminar de procesarlo.
+ * El analyzer corre en un executor propio de un solo hilo, nunca en el hilo
+ * principal: el preview no se bloquea aunque un fotograma tarde. Usa
+ * `STRATEGY_KEEP_ONLY_LATEST` para que solo se analice el frame más reciente y
+ * cierra cada `ImageProxy` al terminar. La cámara se desenlaza al pausar
+ * ([Lifecycle.Event.ON_PAUSE]) y al salir del composable.
  */
 @Composable
 internal fun BarcodeCameraPreview(
     torchOn: Boolean,
-    onBarcode: (format: Int, raw: String) -> Unit,
+    formats: List<BarcodeFormat>,
+    onBarcode: (ZxingScan) -> Unit,
     onError: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
+    val currentFormats by rememberUpdatedState(formats)
+    val currentOnBarcode by rememberUpdatedState(onBarcode)
 
     val previewView = remember {
         PreviewView(context).apply {
@@ -50,7 +52,6 @@ internal fun BarcodeCameraPreview(
             implementationMode = PreviewView.ImplementationMode.COMPATIBLE
         }
     }
-    val scanner = remember { BarcodeScanning.getClient(BarcodeFormats.options()) }
     var camera by remember { mutableStateOf<Camera?>(null) }
     var resumed by remember {
         mutableStateOf(lifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))
@@ -59,16 +60,13 @@ internal fun BarcodeCameraPreview(
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { resumed = true }
     LifecycleEventEffect(Lifecycle.Event.ON_PAUSE) { resumed = false }
 
-    DisposableEffect(Unit) {
-        onDispose { scanner.close() }
-    }
-
     DisposableEffect(resumed, lifecycleOwner) {
         if (!resumed) {
             return@DisposableEffect onDispose { }
         }
 
-        val executor = ContextCompat.getMainExecutor(context)
+        val mainExecutor = ContextCompat.getMainExecutor(context)
+        val analysisExecutor = Executors.newSingleThreadExecutor()
         val future = ProcessCameraProvider.getInstance(context)
         var provider: ProcessCameraProvider? = null
         var analysis: ImageAnalysis? = null
@@ -89,14 +87,17 @@ internal fun BarcodeCameraPreview(
                         .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
                         .build()
                     imageAnalysis.setAnalyzer(
-                        executor,
+                        analysisExecutor,
                         ImageAnalysis.Analyzer { imageProxy ->
-                            analyzeFrame(
-                                imageProxy = imageProxy,
-                                scanner = scanner,
-                                isActive = { !disposed },
-                                onBarcode = onBarcode,
-                            )
+                            try {
+                                val scan = ZxingDecoder.decodeImageProxy(
+                                    image = imageProxy,
+                                    formats = currentFormats,
+                                )
+                                if (scan != null && !disposed) currentOnBarcode(scan)
+                            } finally {
+                                imageProxy.close()
+                            }
                         },
                     )
                     analysis = imageAnalysis
@@ -112,12 +113,13 @@ internal fun BarcodeCameraPreview(
                     onError()
                 }
             },
-            executor,
+            mainExecutor,
         )
 
         onDispose {
             disposed = true
             analysis?.clearAnalyzer()
+            analysisExecutor.shutdown()
             provider?.unbindAll()
             camera = null
         }
@@ -132,28 +134,4 @@ internal fun BarcodeCameraPreview(
         factory = { previewView },
         modifier = modifier,
     )
-}
-
-@OptIn(ExperimentalGetImage::class)
-private fun analyzeFrame(
-    imageProxy: ImageProxy,
-    scanner: BarcodeScanner,
-    isActive: () -> Boolean,
-    onBarcode: (format: Int, raw: String) -> Unit,
-) {
-    val mediaImage = imageProxy.image
-    if (mediaImage == null) {
-        imageProxy.close()
-        return
-    }
-
-    val input = InputImage.fromMediaImage(mediaImage, imageProxy.imageInfo.rotationDegrees)
-    scanner.process(input)
-        .addOnSuccessListener { barcodes ->
-            if (!isActive()) return@addOnSuccessListener
-            val barcode = barcodes.firstOrNull() ?: return@addOnSuccessListener
-            val raw = barcode.rawValue ?: barcode.displayValue ?: return@addOnSuccessListener
-            onBarcode(barcode.format, raw)
-        }
-        .addOnCompleteListener { imageProxy.close() }
 }

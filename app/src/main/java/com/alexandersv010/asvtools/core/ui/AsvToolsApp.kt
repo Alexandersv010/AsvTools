@@ -453,6 +453,7 @@ fun AsvToolsApp(
                 onOpenHistory = { navController.navigate(CodesHistoryRoute) },
                 onTorchChanged = viewModel::setTorch,
                 onBarcodeDetected = viewModel::onBarcode,
+                onFormatModeChanged = viewModel::setFormatMode,
                 onClearScan = viewModel::clearScan,
                 onSaveNoticeShown = viewModel::onSaveNoticeShown,
             )

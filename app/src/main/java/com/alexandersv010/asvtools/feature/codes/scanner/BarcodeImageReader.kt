@@ -1,38 +1,61 @@
 package com.alexandersv010.asvtools.feature.codes.scanner
 
 import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.net.Uri
-import com.google.mlkit.vision.barcode.BarcodeScanning
-import com.google.mlkit.vision.barcode.common.Barcode
-import com.google.mlkit.vision.common.InputImage
-import kotlin.coroutines.resume
-import kotlin.coroutines.resumeWithException
-import kotlinx.coroutines.suspendCancellableCoroutine
+import com.google.zxing.BarcodeFormat
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 /**
- * Lee códigos de una imagen de la galería.
+ * Lee un código de una imagen de la galería.
  *
- * Crea un cliente temporal de ML Kit y lo cierra al terminar, así no queda un
- * motor abierto cuando la pantalla solo se usa para decodificar una foto. El
- * selector del sistema devuelve la URI: no hace falta permiso de almacenamiento.
+ * Carga el bitmap muestreado (nunca la foto completa a resolución original) y
+ * lo decodifica con ZXing en IO. El selector del sistema cede la URI, así que
+ * no hace falta permiso de almacenamiento.
  */
 internal object BarcodeImageReader {
 
-    suspend fun read(context: Context, uri: Uri): List<Barcode> {
-        val scanner = BarcodeScanning.getClient(BarcodeFormats.options())
-        return try {
-            val image = InputImage.fromFilePath(context, uri)
-            suspendCancellableCoroutine { continuation ->
-                scanner.process(image)
-                    .addOnSuccessListener { barcodes ->
-                        if (continuation.isActive) continuation.resume(barcodes)
-                    }
-                    .addOnFailureListener { error ->
-                        if (continuation.isActive) continuation.resumeWithException(error)
-                    }
-            }
+    private const val MAX_LOAD_SIDE = 2048
+
+    suspend fun read(
+        context: Context,
+        uri: Uri,
+        formats: List<BarcodeFormat>,
+    ): ZxingScan? = withContext(Dispatchers.IO) {
+        val bitmap = loadSampledBitmap(context, uri) ?: return@withContext null
+        try {
+            ZxingDecoder.decodeBitmap(bitmap, formats)
         } finally {
-            scanner.close()
+            bitmap.recycle()
+        }
+    }
+
+    private fun loadSampledBitmap(context: Context, uri: Uri): Bitmap? {
+        return try {
+            val resolver = context.contentResolver
+
+            val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+            resolver.openInputStream(uri)?.use { stream ->
+                BitmapFactory.decodeStream(stream, null, bounds)
+            }
+
+            if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return null
+
+            var sampleSize = 1
+            while (maxOf(bounds.outWidth, bounds.outHeight) / sampleSize > MAX_LOAD_SIDE) {
+                sampleSize *= 2
+            }
+
+            val options = BitmapFactory.Options().apply { inSampleSize = sampleSize }
+            resolver.openInputStream(uri)?.use { stream ->
+                BitmapFactory.decodeStream(stream, null, options)
+            }
+        } catch (_: Exception) {
+            null
+        } catch (_: OutOfMemoryError) {
+            null
         }
     }
 }
