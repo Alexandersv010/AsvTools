@@ -18,6 +18,7 @@ import com.alexandersv010.asvtools.core.navigation.HubRoute
 import com.alexandersv010.asvtools.core.navigation.NetworkScanRoute
 import com.alexandersv010.asvtools.core.navigation.NetworkToolsRoute
 import com.alexandersv010.asvtools.core.navigation.NfcDetailRoute
+import com.alexandersv010.asvtools.core.navigation.NfcEmulatorRoute
 import com.alexandersv010.asvtools.core.navigation.NfcHistoryRoute
 import com.alexandersv010.asvtools.core.navigation.NfcReaderRoute
 import com.alexandersv010.asvtools.core.navigation.NfcToolsRoute
@@ -64,6 +65,8 @@ import com.alexandersv010.asvtools.feature.networktools.stability.StabilityHisto
 import com.alexandersv010.asvtools.feature.networktools.stability.StabilityScreen
 import com.alexandersv010.asvtools.feature.networktools.stability.StabilityViewModel
 import com.alexandersv010.asvtools.feature.nfc.NfcToolsScreen
+import com.alexandersv010.asvtools.feature.nfc.emulator.NfcEmulatorScreen
+import com.alexandersv010.asvtools.feature.nfc.emulator.NfcEmulatorViewModel
 import com.alexandersv010.asvtools.feature.nfc.history.NfcDetailScreen
 import com.alexandersv010.asvtools.feature.nfc.history.NfcDetailViewModel
 import com.alexandersv010.asvtools.feature.nfc.history.NfcHistoryScreen
@@ -377,6 +380,20 @@ fun AsvToolsApp(
                 onBackToForm = viewModel::backToForm,
                 onConfirmLock = viewModel::confirmLock,
                 onDismissLock = viewModel::dismissLockConfirmation,
+            )
+        }
+
+        composable<NfcEmulatorRoute> {
+            val viewModel: NfcEmulatorViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+            NfcEmulatorScreen(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onDraftChanged = viewModel::updateDraft,
+                onStart = viewModel::startEmulation,
+                onStop = viewModel::stopEmulation,
+                onErrorDismissed = viewModel::dismissError,
             )
         }
 

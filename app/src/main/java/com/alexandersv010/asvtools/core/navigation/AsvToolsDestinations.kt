@@ -88,6 +88,10 @@ data object NfcReaderRoute
 @Serializable
 data object NfcWriterRoute
 
+/** Emulador de etiqueta NFC Type 4. */
+@Serializable
+data object NfcEmulatorRoute
+
 /** Historial de etiquetas NFC guardadas. */
 @Serializable
 data object NfcHistoryRoute

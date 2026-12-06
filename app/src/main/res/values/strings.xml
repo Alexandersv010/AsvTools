@@ -822,6 +822,44 @@
     <string name="nfc_wifi_hidden_yes">Sí</string>
     <string name="nfc_wifi_hidden_no">No</string>
 
+    <!-- NFC: emulador Type 4 -->
+    <string name="nfc_emulator_title">Emulador NFC</string>
+    <string name="nfc_emulator_no_hardware_title">Este móvil no tiene NFC</string>
+    <string name="nfc_emulator_no_hardware_body">Sin hardware NFC no se puede emular una etiqueta en este dispositivo.</string>
+    <string name="nfc_emulator_no_hce_title">Este móvil no admite emulación de tarjetas</string>
+    <string name="nfc_emulator_no_hce_body">El dispositivo tiene NFC pero no expone la emulación de tarjetas (HCE), así que no puede comportarse como una etiqueta. El lector y el escritor siguen funcionando.</string>
+    <string name="nfc_emulator_disabled_title">El NFC está desactivado</string>
+    <string name="nfc_emulator_disabled_body">Activa el NFC para poder emitir la etiqueta.</string>
+
+    <string name="nfc_emulator_intro_title">Emular una etiqueta Type 4</string>
+    <string name="nfc_emulator_intro_body">El móvil se comportará como una etiqueta NDEF mientras esta pantalla esté abierta. Necesita la app en primer plano, la pantalla encendida, el móvil desbloqueado y el NFC activado.</string>
+    <string name="nfc_emulator_start">Empezar a emular</string>
+    <string name="nfc_emulator_stop">Parar</string>
+    <string name="nfc_emulator_active_title">Emitiendo etiqueta Type 4</string>
+    <string name="nfc_emulator_active_content">%1$s · %2$d bytes de NDEF</string>
+    <string name="nfc_emulator_waiting">Esperando un lector…</string>
+    <string name="nfc_emulator_reader_connected">Lector conectado</string>
+    <string name="nfc_emulator_select_count">SELECT recibidos: %1$d</string>
+    <string name="nfc_emulator_read_only">Se anuncia como solo lectura: no acepta escrituras.</string>
+
+    <string name="nfc_emulator_error_not_preferred">No se pudo marcar el servicio como preferido. Otra app puede estar usando la emulación de tarjeta; ciérrala y vuelve a intentarlo.</string>
+    <string name="nfc_emulator_error_start">No se pudo iniciar la emulación en este dispositivo.</string>
+    <string name="nfc_emulator_error_too_large">El contenido no cabe: el máximo del emulador es %1$d bytes de NDEF.</string>
+    <string name="nfc_emulator_dismiss_error">Descartar</string>
+
+    <string name="nfc_emulator_help_title">Límites del emulador</string>
+    <string name="nfc_emulator_help_iso">Solo ISO-DEP sobre NFC-A/B. No emula Type 2 ni MIFARE Ultralight/Classic.</string>
+    <string name="nfc_emulator_help_no_clone">No clona tarjetas de hotel, portal, gimnasio ni transporte: solo emite un NDEF propio.</string>
+    <string name="nfc_emulator_help_no_payment">No sirve para pagos ni para emular tarjetas bancarias.</string>
+    <string name="nfc_emulator_help_size">Máximo %1$d bytes de NDEF (pocos KB).</string>
+    <string name="nfc_emulator_help_distance">Hay que acercar el móvil al lector, a pocos centímetros.</string>
+    <string name="nfc_emulator_help_foreground">El servicio se apaga al salir de esta pantalla o al apagar la pantalla; no funciona en segundo plano.</string>
+    <string name="nfc_emulator_help_aid">AID D2760000850101 en el grupo «other»; nunca se registra como pago.</string>
+
+    <string name="nfc_emulator_service_description">Emula una etiqueta NFC Type 4 con el contenido elegido en AsvTools.</string>
+    <string name="nfc_emulator_aid_description">Etiqueta NDEF Type 4</string>
+    <string name="nfc_emulator_aid_group_description">Etiquetas NDEF de AsvTools</string>
+
     <!-- Comprobador de DNS -->
     <string name="dns_resolver_system">DNS del sistema %1$d</string>
     <string name="dns_resolver_router">DNS del router</string>

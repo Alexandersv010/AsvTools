@@ -55,6 +55,21 @@
                 android:resource="@xml/file_paths" />
         </provider>
 
+        <!-- Emulador NFC: HostApduService del NFC Forum Type 4 Tag.
+             El AID vive en res/xml/apduservice.xml, grupo "other" (nunca payment).
+             requireDeviceUnlock="true" en ese XML exige el móvil desbloqueado. -->
+        <service
+            android:name=".feature.nfc.emulator.AsvHceService"
+            android:exported="true"
+            android:permission="android.permission.BIND_NFC_SERVICE">
+            <intent-filter>
+                <action android:name="android.nfc.cardemulation.action.HOST_APDU_SERVICE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.nfc.cardemulation.host_apdu_service"
+                android:resource="@xml/apduservice" />
+        </service>
+
         <!-- El monitor sigue midiendo con la app en segundo plano; la
              notificación persistente es la que permite parar y guardar. -->
         <service

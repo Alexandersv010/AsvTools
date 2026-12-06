@@ -4,6 +4,7 @@ import androidx.annotation.StringRes
 import com.alexandersv010.asvtools.R
 import com.alexandersv010.asvtools.feature.nfc.reader.NfcRecord
 import com.alexandersv010.asvtools.feature.nfc.reader.NfcTagKind
+import kotlinx.serialization.Serializable
 
 /** Contenido que el escritor sabe grabar. */
 enum class NfcWriteType {
@@ -54,6 +55,7 @@ internal fun WifiSecurity.labelRes(): Int = when (this) {
  * Cada tipo usa su subconjunto; mantener los campos juntos evita perder lo
  * escrito al cambiar de tipo y deja el formulario como una copia inmutable.
  */
+@Serializable
 data class NfcWriteDraft(
     val type: NfcWriteType = NfcWriteType.URL,
     val url: String = "",
