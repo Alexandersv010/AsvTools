@@ -8,6 +8,7 @@ import androidx.compose.material.icons.outlined.Smartphone
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.alexandersv010.asvtools.R
 import com.alexandersv010.asvtools.core.navigation.NfcReaderRoute
+import com.alexandersv010.asvtools.core.navigation.NfcWriterRoute
 
 /** Identidad estable de cada herramienta de la sección NFC. */
 enum class NfcToolId {
@@ -35,8 +36,8 @@ data class NfcTool(
 /**
  * Catálogo de la sección «NFC».
  *
- * El lector está disponible en esta pieza; el escritor y el emulador llegarán
- * en las siguientes y se anuncian sin abrir pantallas falsas.
+ * El lector y el escritor están disponibles; el emulador llegará en la última
+ * pieza y se anuncia sin abrir una pantalla falsa.
  */
 object NfcToolsCatalog {
 
@@ -53,6 +54,7 @@ object NfcToolsCatalog {
             titleRes = R.string.tool_nfc_writer_title,
             descriptionRes = R.string.tool_nfc_writer_description,
             icon = Icons.Outlined.Edit,
+            route = NfcWriterRoute,
         ),
         NfcTool(
             id = NfcToolId.EMULATOR,

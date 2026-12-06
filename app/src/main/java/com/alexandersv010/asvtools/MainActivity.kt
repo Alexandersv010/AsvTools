@@ -1,5 +1,6 @@
 package com.alexandersv010.asvtools
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -10,6 +11,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.alexandersv010.asvtools.core.theme.AsvToolsTheme
 import com.alexandersv010.asvtools.core.ui.AsvToolsApp
+import com.alexandersv010.asvtools.feature.nfc.writer.NfcWriteDispatcher
 import com.alexandersv010.asvtools.settings.SettingsViewModel
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -39,5 +41,18 @@ class MainActivity : ComponentActivity() {
                 AsvToolsApp()
             }
         }
+    }
+
+    /**
+     * El foreground dispatch del escritor entrega aquí la etiqueta.
+     *
+     * `singleTop` evita crear otra actividad mientras se espera, así que el
+     * Tag llega como intent nuevo y se publica en el flujo del escritor. Un
+     * intent de `asvtools://open` no trae etiqueta y se ignora.
+     */
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        NfcWriteDispatcher.publish(intent)
     }
 }

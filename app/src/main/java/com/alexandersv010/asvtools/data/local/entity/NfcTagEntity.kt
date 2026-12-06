@@ -1,5 +1,6 @@
 package com.alexandersv010.asvtools.data.local.entity
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 
@@ -13,7 +14,8 @@ import androidx.room.PrimaryKey
  * comas.
  *
  * [isWritable] es null cuando la etiqueta no tiene NDEF: en ese caso no se
- * puede saber si es escribible.
+ * puede saber si es escribible. [origin] distingue una lectura de una escritura
+ * del propio usuario en el historial compartido.
  */
 @Entity(tableName = "nfc_tags")
 data class NfcTagEntity(
@@ -34,4 +36,12 @@ data class NfcTagEntity(
     val isWritable: Boolean?,
     /** UID en hexadecimal con dos puntos entre bytes. */
     val uid: String,
-)
+    /** [ORIGIN_READ] si se leyó, [ORIGIN_WRITE] si la grabó esta app. */
+    @ColumnInfo(defaultValue = "READ")
+    val origin: String = ORIGIN_READ,
+) {
+    companion object {
+        const val ORIGIN_READ = "READ"
+        const val ORIGIN_WRITE = "WRITE"
+    }
+}

@@ -29,6 +29,10 @@ interface NfcTagDao {
     @Query("DELETE FROM nfc_tags WHERE id = :tagId")
     suspend fun deleteTag(tagId: Long)
 
+    /** Marca una etiqueta escrita como ya no escribible (tras bloquearla). */
+    @Query("UPDATE nfc_tags SET isWritable = 0 WHERE id = :tagId")
+    suspend fun markNotWritable(tagId: Long)
+
     /** Borra todo el historial. */
     @Query("DELETE FROM nfc_tags")
     suspend fun deleteAll()

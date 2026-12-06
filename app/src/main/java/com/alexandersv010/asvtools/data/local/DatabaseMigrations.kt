@@ -165,4 +165,19 @@ object DatabaseMigrations {
             )
         }
     }
+
+    /**
+     * Versión 6 → 7: distingue lecturas de escrituras en el historial NFC.
+     *
+     * Las filas anteriores son lecturas, así que el valor por defecto es
+     * `READ`; las escrituras del escritor se insertan con `WRITE`. No se borra
+     * ni se transforma ningún dato.
+     */
+    val MIGRATION_6_7: Migration = object : Migration(6, 7) {
+        override fun migrate(database: SupportSQLiteDatabase) {
+            database.execSQL(
+                "ALTER TABLE `nfc_tags` ADD COLUMN `origin` TEXT NOT NULL DEFAULT 'READ'",
+            )
+        }
+    }
 }

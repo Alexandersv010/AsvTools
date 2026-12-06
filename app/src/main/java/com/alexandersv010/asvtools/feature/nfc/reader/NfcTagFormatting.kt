@@ -80,13 +80,23 @@ internal object NfcTagFormatter {
 
         if (scan.records.isNotEmpty()) {
             appendLine()
-            scan.records.forEachIndexed { index, record ->
-                appendLine("${index + 1}) ${recordName(record)}")
-                describeRecord(record).lineSequence()
-                    .filter { line -> line.isNotBlank() }
-                    .forEach { line -> appendLine("   $line") }
-                if (index != scan.records.lastIndex) appendLine()
-            }
+            append(describeRecords(scan.records))
+        }
+    }
+
+    /**
+     * Serializa solo los registros.
+     *
+     * Lo usa el escritor para guardar en el historial lo que acaba de grabar,
+     * con el mismo formato que el contenido de una lectura.
+     */
+    fun describeRecords(records: List<NfcRecord>): String = buildString {
+        records.forEachIndexed { index, record ->
+            appendLine("${index + 1}) ${recordName(record)}")
+            describeRecord(record).lineSequence()
+                .filter { line -> line.isNotBlank() }
+                .forEach { line -> appendLine("   $line") }
+            if (index != records.lastIndex) appendLine()
         }
     }
 
@@ -133,7 +143,10 @@ internal object NfcTagFormatter {
             appendLine("Clave: ${record.networkKey ?: "—"}")
             appendLine("Autenticación: ${record.authentication ?: "—"}")
             appendLine("Cifrado: ${record.encryption ?: "—"}")
-            if (record.asvToolsFormat) append("Formato: AsvTools")
+            if (record.asvToolsFormat) {
+                appendLine("Formato: AsvTools")
+                append("Red oculta: ${if (record.hidden) "sí" else "no"}")
+            }
         }
 
         is NfcRecord.VCard -> buildString {

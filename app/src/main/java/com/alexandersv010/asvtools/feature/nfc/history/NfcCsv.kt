@@ -11,6 +11,7 @@ internal object NfcCsv {
     val header = listOf(
         "etiqueta_id",
         "fecha",
+        "origen",
         "tipo",
         "resumen",
         "uid",
@@ -24,6 +25,7 @@ internal object NfcCsv {
         listOf(
             tag.id.toString(),
             csvDate(tag.timestamp),
+            if (tag.origin == NfcTagEntity.ORIGIN_WRITE) "escrita" else "leida",
             NfcTagFormatter.kindName(nfcTagKindOf(tag.type)),
             tag.summary,
             tag.uid,

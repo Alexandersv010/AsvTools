@@ -1,12 +1,9 @@
 package com.alexandersv010.asvtools.feature.nfc.reader
 
 import android.content.Context
-import android.content.ContextWrapper
 import android.content.Intent
 import android.nfc.NfcAdapter
 import android.nfc.Tag
-import android.provider.Settings
-import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -57,6 +54,8 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.alexandersv010.asvtools.R
+import com.alexandersv010.asvtools.feature.nfc.findComponentActivity
+import com.alexandersv010.asvtools.feature.nfc.openNfcSettings
 import kotlinx.coroutines.launch
 
 /**
@@ -357,20 +356,6 @@ private fun NfcNoticeCard(
     }
 }
 
-/** Abre los ajustes de NFC; si el dispositivo no los expone, los de conectividad. */
-private fun Context.openNfcSettings() {
-    val nfcSettings = Intent(Settings.ACTION_NFC_SETTINGS)
-        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-    val opened = runCatching { startActivity(nfcSettings) }.isSuccess
-    if (!opened) {
-        runCatching {
-            startActivity(
-                Intent(Settings.ACTION_WIRELESS_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
-            )
-        }
-    }
-}
-
 /** Comparte texto plano con el selector del sistema. */
 private fun Context.shareText(text: String, subject: String, chooserTitle: String) {
     val send = Intent(Intent.ACTION_SEND).apply {
@@ -379,14 +364,4 @@ private fun Context.shareText(text: String, subject: String, chooserTitle: Strin
         putExtra(Intent.EXTRA_TEXT, text)
     }
     runCatching { startActivity(Intent.createChooser(send, chooserTitle)) }
-}
-
-/** Activity que aloja la composición; el reader mode la necesita. */
-private fun Context.findComponentActivity(): ComponentActivity? {
-    var current: Context? = this
-    while (current is ContextWrapper) {
-        if (current is ComponentActivity) return current
-        current = current.baseContext
-    }
-    return current as? ComponentActivity
 }

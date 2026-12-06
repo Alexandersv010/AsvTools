@@ -55,6 +55,8 @@ sealed interface NfcRecord {
         val encryption: String?,
         /** True si la etiqueta usa el MIME propio de AsvTools. */
         val asvToolsFormat: Boolean,
+        /** Solo el formato de AsvTools puede indicar que la red es oculta. */
+        val hidden: Boolean = false,
     ) : NfcRecord
 
     /** Tarjeta de contacto vCard. */
@@ -96,6 +98,13 @@ data class NfcTagScan(
     val capacityBytes: Int,
     val isWritable: Boolean?,
     val hasNdef: Boolean,
+    val records: List<NfcRecord>,
+    val kind: NfcTagKind,
+    val summary: String,
+)
+
+/** Contenido interpretado de un NdefMessage, sin datos de la etiqueta física. */
+data class NfcMessageContent(
     val records: List<NfcRecord>,
     val kind: NfcTagKind,
     val summary: String,

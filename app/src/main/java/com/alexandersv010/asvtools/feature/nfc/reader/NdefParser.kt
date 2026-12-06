@@ -7,6 +7,7 @@ import android.nfc.tech.Ndef
 import java.util.Locale
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.booleanOrNull
 import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.jsonPrimitive
 
@@ -28,7 +29,7 @@ object NdefParser {
      * MIME propio de AsvTools para etiquetas WiFi.
      *
      * Su payload es el JSON UTF-8 `{"ssid":"…","password":"…","auth":"…"}`.
-     * El escritor de la próxima pieza usará este mismo formato.
+     * El escritor usa este mismo MIME para el aviso de red oculta.
      */
     const val ASVTOOLS_WIFI_MIME = "application/vnd.asvtools.wifi"
 
@@ -44,8 +45,9 @@ object NdefParser {
     /**
      * Prefijos abreviados del primer byte de un registro URI (NFC Forum).
      * El índice 0 es el prefijo vacío; del 0x01 al 0x0E están los clásicos.
+     * El escritor reutiliza esta misma tabla para codificar sus URL.
      */
-    private val URI_PREFIXES = listOf(
+    internal val URI_PREFIXES = listOf(
         "",
         "http://www.",
         "https://www.",
@@ -114,14 +116,7 @@ object NdefParser {
             }
         }
 
-        val records = message?.records?.map { record -> parseRecord(record, depth = 0) }.orEmpty()
-        val kind = when {
-            ndef == null -> NfcTagKind.NOT_NDEF
-            records.isEmpty() -> NfcTagKind.EMPTY
-            else -> records.firstOrNull { record -> record !is NfcRecord.Empty }
-                ?.let { record -> kindOf(record) }
-                ?: NfcTagKind.EMPTY
-        }
+        val content = message?.let { parsedMessage -> parseMessage(parsedMessage) }
 
         return NfcTagScan(
             uid = uid,
@@ -129,6 +124,29 @@ object NdefParser {
             capacityBytes = capacityBytes,
             isWritable = isWritable,
             hasNdef = ndef != null,
+            records = content?.records.orEmpty(),
+            kind = if (ndef == null) NfcTagKind.NOT_NDEF else (content?.kind ?: NfcTagKind.EMPTY),
+            summary = content?.summary.orEmpty(),
+        )
+    }
+
+    /**
+     * Interpreta un [NdefMessage] ya construido.
+     *
+     * Lo usan la lectura de una etiqueta y la previsualización del escritor:
+     * el escritor construye el mensaje y lo vuelve a parsear aquí, así lo que
+     * se enseña es exactamente lo que se va a grabar.
+     */
+    fun parseMessage(message: NdefMessage): NfcMessageContent {
+        val records = message.records.map { record -> parseRecord(record, depth = 0) }
+        val kind = when {
+            records.isEmpty() -> NfcTagKind.EMPTY
+            else -> records.firstOrNull { record -> record !is NfcRecord.Empty }
+                ?.let { record -> kindOf(record) }
+                ?: NfcTagKind.EMPTY
+        }
+
+        return NfcMessageContent(
             records = records,
             kind = kind,
             summary = summaryOf(records),
@@ -344,6 +362,7 @@ object NdefParser {
             authentication = json["auth"]?.jsonPrimitive?.contentOrNull,
             encryption = json["encryption"]?.jsonPrimitive?.contentOrNull,
             asvToolsFormat = true,
+            hidden = json["hidden"]?.jsonPrimitive?.booleanOrNull ?: false,
         )
     }.getOrNull()
 

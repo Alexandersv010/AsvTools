@@ -84,6 +84,10 @@ data object NfcToolsRoute
 @Serializable
 data object NfcReaderRoute
 
+/** Escritor de etiquetas NFC. */
+@Serializable
+data object NfcWriterRoute
+
 /** Historial de etiquetas NFC guardadas. */
 @Serializable
 data object NfcHistoryRoute

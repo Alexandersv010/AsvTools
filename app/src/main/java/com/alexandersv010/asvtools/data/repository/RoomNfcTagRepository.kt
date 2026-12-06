@@ -20,6 +20,8 @@ class RoomNfcTagRepository @Inject constructor(
 
     override suspend fun saveTag(tag: NfcTagEntity): Long = nfcTagDao.insert(tag)
 
+    override suspend fun markNotWritable(tagId: Long) = nfcTagDao.markNotWritable(tagId)
+
     override suspend fun deleteTag(tagId: Long) = nfcTagDao.deleteTag(tagId)
 
     override suspend fun deleteAll() = nfcTagDao.deleteAll()

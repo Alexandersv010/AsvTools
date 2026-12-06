@@ -21,6 +21,7 @@ import com.alexandersv010.asvtools.core.navigation.NfcDetailRoute
 import com.alexandersv010.asvtools.core.navigation.NfcHistoryRoute
 import com.alexandersv010.asvtools.core.navigation.NfcReaderRoute
 import com.alexandersv010.asvtools.core.navigation.NfcToolsRoute
+import com.alexandersv010.asvtools.core.navigation.NfcWriterRoute
 import com.alexandersv010.asvtools.core.navigation.PortScanRoute
 import com.alexandersv010.asvtools.core.navigation.ScanComparisonRoute
 import com.alexandersv010.asvtools.core.navigation.ScanDetailRoute
@@ -69,6 +70,8 @@ import com.alexandersv010.asvtools.feature.nfc.history.NfcHistoryScreen
 import com.alexandersv010.asvtools.feature.nfc.history.NfcHistoryViewModel
 import com.alexandersv010.asvtools.feature.nfc.reader.NfcReaderScreen
 import com.alexandersv010.asvtools.feature.nfc.reader.NfcReaderViewModel
+import com.alexandersv010.asvtools.feature.nfc.writer.NfcWriterScreen
+import com.alexandersv010.asvtools.feature.nfc.writer.NfcWriterViewModel
 import com.alexandersv010.asvtools.feature.speedtest.SpeedTestHistoryScreen
 import com.alexandersv010.asvtools.feature.speedtest.SpeedTestHistoryViewModel
 import com.alexandersv010.asvtools.feature.speedtest.SpeedTestScreen
@@ -354,6 +357,26 @@ fun AsvToolsApp(
                 onTagDiscovered = viewModel::onTagDiscovered,
                 onSaveTag = viewModel::saveTag,
                 onNoticeShown = viewModel::onNoticeShown,
+            )
+        }
+
+        composable<NfcWriterRoute> {
+            val viewModel: NfcWriterViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+            NfcWriterScreen(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onOpenHistory = { navController.navigate(NfcHistoryRoute) },
+                onDraftChanged = viewModel::updateDraft,
+                onLockAfterWriteChanged = viewModel::setLockAfterWrite,
+                onStartWrite = viewModel::startWrite,
+                onCancelWrite = viewModel::cancelWrite,
+                onRetryWrite = viewModel::retryWrite,
+                onWriteAnother = viewModel::writeAnother,
+                onBackToForm = viewModel::backToForm,
+                onConfirmLock = viewModel::confirmLock,
+                onDismissLock = viewModel::dismissLockConfirmation,
             )
         }
 

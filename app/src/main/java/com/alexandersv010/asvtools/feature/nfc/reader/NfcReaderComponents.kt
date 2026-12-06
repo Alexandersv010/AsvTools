@@ -86,12 +86,20 @@ private fun NfcPulseIcon(size: Dp = 112.dp) {
     }
 }
 
-/** Tarjeta de espera: «acerca una etiqueta», leyendo o invitando a otra lectura. */
+/**
+ * Tarjeta de espera: «acerca una etiqueta», leyendo o invitando a otra lectura.
+ *
+ * El escritor la reutiliza cambiando [title] y [body] y añadiendo su botón de
+ * cancelar en [action].
+ */
 @Composable
 internal fun NfcWaitingCard(
     isReading: Boolean,
     modifier: Modifier = Modifier,
     compact: Boolean = false,
+    title: String = stringResource(id = R.string.nfc_reader_waiting_title),
+    body: String = stringResource(id = R.string.nfc_reader_waiting_body),
+    action: (@Composable () -> Unit)? = null,
 ) {
     Card(modifier = modifier.fillMaxWidth()) {
         Column(
@@ -114,9 +122,7 @@ internal fun NfcWaitingCard(
             Spacer(modifier = Modifier.height(12.dp))
 
             Text(
-                text = stringResource(
-                    id = if (isReading) R.string.nfc_reader_reading else R.string.nfc_reader_waiting_title,
-                ),
+                text = if (isReading) stringResource(id = R.string.nfc_reader_reading) else title,
                 style = MaterialTheme.typography.titleMedium,
                 textAlign = TextAlign.Center,
             )
@@ -124,13 +130,11 @@ internal fun NfcWaitingCard(
             if (!isReading) {
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
-                    text = stringResource(
-                        id = if (compact) {
-                            R.string.nfc_reader_waiting_again
-                        } else {
-                            R.string.nfc_reader_waiting_body
-                        },
-                    ),
+                    text = if (compact) {
+                        stringResource(id = R.string.nfc_reader_waiting_again)
+                    } else {
+                        body
+                    },
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center,
@@ -143,6 +147,11 @@ internal fun NfcWaitingCard(
                         .fillMaxWidth()
                         .padding(top = 16.dp),
                 )
+            }
+
+            if (action != null) {
+                Spacer(modifier = Modifier.height(16.dp))
+                action()
             }
         }
     }
@@ -298,6 +307,16 @@ internal fun NfcRecordCard(
                         NfcInfoRow(
                             label = stringResource(id = R.string.nfc_wifi_format),
                             value = stringResource(id = R.string.nfc_wifi_format_asvtools),
+                        )
+                        NfcInfoRow(
+                            label = stringResource(id = R.string.nfc_wifi_hidden),
+                            value = stringResource(
+                                id = if (record.hidden) {
+                                    R.string.nfc_wifi_hidden_yes
+                                } else {
+                                    R.string.nfc_wifi_hidden_no
+                                },
+                            ),
                         )
                     }
                 }

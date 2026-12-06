@@ -13,10 +13,10 @@ import com.alexandersv010.asvtools.data.local.entity.StabilitySessionEntity
 /**
  * Base de datos local de AsvTools.
  *
- * Versión 6: escaneos de red, sus dispositivos, resultados del test de
+ * Versión 7: escaneos de red, sus dispositivos, resultados del test de
  * velocidad, sesiones de estabilidad, resultados de bufferbloat y etiquetas
- * NFC. Las migraciones 1 → 2, 2 → 3, 3 → 4, 4 → 5 y 5 → 6 están en
- * [DatabaseMigrations] y se registran en el builder de Hilt.
+ * NFC leídas o escritas. Las migraciones 1 → 2, 2 → 3, 3 → 4, 4 → 5, 5 → 6 y
+ * 6 → 7 están en [DatabaseMigrations] y se registran en el builder de Hilt.
  */
 @Database(
     entities = [
@@ -28,7 +28,7 @@ import com.alexandersv010.asvtools.data.local.entity.StabilitySessionEntity
         BufferbloatResultEntity::class,
         NfcTagEntity::class,
     ],
-    version = 6,
+    version = 7,
     exportSchema = true,
 )
 abstract class AsvToolsDatabase : RoomDatabase() {

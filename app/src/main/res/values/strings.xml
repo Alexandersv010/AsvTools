@@ -712,6 +712,116 @@
     <string name="nfc_detail_share">Compartir</string>
     <string name="nfc_detail_copy">Copiar</string>
 
+    <!-- NFC: escritor -->
+    <string name="nfc_writer_title">Escritor NFC</string>
+    <string name="nfc_writer_history_action">Historial de etiquetas</string>
+    <string name="nfc_writer_no_hardware_title">Este móvil no tiene NFC</string>
+    <string name="nfc_writer_no_hardware_body">Sin hardware NFC no se pueden escribir etiquetas en este dispositivo.</string>
+    <string name="nfc_writer_disabled_title">El NFC está desactivado</string>
+    <string name="nfc_writer_disabled_body">Activa el NFC para poder escribir. Mientras esté apagado no se escucha ninguna etiqueta.</string>
+
+    <string name="nfc_write_type_url">URL</string>
+    <string name="nfc_write_type_wifi">WiFi</string>
+    <string name="nfc_write_type_vcard">vCard</string>
+    <string name="nfc_write_type_text">Texto</string>
+    <string name="nfc_write_type_app">Abrir AsvTools</string>
+    <string name="nfc_write_type_url_description">Una web o un enlace. Si falta el esquema, se añade https://.</string>
+    <string name="nfc_write_type_wifi_description">Credenciales WiFi en formato WSC, listas para pegar la etiqueta junto al router.</string>
+    <string name="nfc_write_type_vcard_description">Una tarjeta de contacto con nombre, teléfono, correo, empresa y web.</string>
+    <string name="nfc_write_type_text_description">Texto plano, tal cual se escribe.</string>
+    <string name="nfc_write_type_app_description">Un enlace que ofrece abrir AsvTools en el móvil que lea la etiqueta.</string>
+
+    <string name="nfc_write_security_wpa">WPA</string>
+    <string name="nfc_write_security_wpa2">WPA2</string>
+    <string name="nfc_write_security_wpa3">WPA3</string>
+    <string name="nfc_write_security_open">Abierta</string>
+
+    <string name="nfc_write_url_label">URL</string>
+    <string name="nfc_write_url_placeholder">example.com</string>
+    <string name="nfc_write_url_hint">Ejemplo: example.com o https://example.com</string>
+    <string name="nfc_write_url_required">Escribe una URL.</string>
+    <string name="nfc_write_url_invalid">La URL no parece válida.</string>
+
+    <string name="nfc_write_wifi_ssid">Nombre de la red (SSID)</string>
+    <string name="nfc_write_wifi_security">Seguridad</string>
+    <string name="nfc_write_wifi_password">Contraseña</string>
+    <string name="nfc_write_wifi_password_hint">Mínimo 8 caracteres en WPA, WPA2 y WPA3.</string>
+    <string name="nfc_write_wifi_open_note">Una red abierta no lleva contraseña.</string>
+    <string name="nfc_write_wifi_hidden">Red oculta</string>
+    <string name="nfc_write_wifi_hidden_note">Se añade un aviso extra: el estándar WiFi no guarda este dato.</string>
+    <string name="nfc_write_wifi_show_password">Mostrar contraseña</string>
+    <string name="nfc_write_wifi_hide_password">Ocultar contraseña</string>
+    <string name="nfc_write_wifi_ssid_required">Escribe el nombre de la red (SSID).</string>
+    <string name="nfc_write_wifi_password_required">Escribe la contraseña de la red.</string>
+    <string name="nfc_write_wifi_password_short">La contraseña debe tener al menos 8 caracteres.</string>
+
+    <string name="nfc_write_vcard_name">Nombre</string>
+    <string name="nfc_write_vcard_phone">Teléfono</string>
+    <string name="nfc_write_vcard_email">Correo</string>
+    <string name="nfc_write_vcard_company">Empresa</string>
+    <string name="nfc_write_vcard_website">Web</string>
+    <string name="nfc_write_vcard_name_required">Escribe al menos el nombre.</string>
+    <string name="nfc_write_vcard_email_invalid">El correo no parece válido.</string>
+
+    <string name="nfc_write_text_label">Texto</string>
+    <string name="nfc_write_text_required">Escribe el texto que quieres grabar.</string>
+    <string name="nfc_write_invalid_content">El contenido no se pudo preparar. Revisa los campos.</string>
+    <string name="nfc_write_app_body">Se escribirá un único registro URI con asvtools://open. Al leerlo, el móvil ofrecerá abrir AsvTools.</string>
+
+    <string name="nfc_write_advanced">Opciones avanzadas</string>
+    <string name="nfc_write_lock">Bloquear como solo lectura</string>
+    <string name="nfc_write_lock_note">Irreversible: la etiqueta no se podrá volver a escribir.</string>
+
+    <string name="nfc_write_preview_title">Previsualización del NDEF</string>
+    <string name="nfc_write_preview_empty">Completa el formulario para ver el NDEF que se grabará.</string>
+    <string name="nfc_write_preview_type">Tipo</string>
+    <string name="nfc_write_preview_size">Tamaño</string>
+    <string name="nfc_write_preview_records">Registros</string>
+    <string name="nfc_write_preview_summary">Resumen</string>
+    <string name="nfc_write_size_value">%1$d bytes</string>
+
+    <string name="nfc_write_action">Escribir etiqueta</string>
+    <string name="nfc_write_confirm_title">Confirmar escritura</string>
+    <string name="nfc_write_confirm_action">Sí, escribir</string>
+    <string name="nfc_write_confirm_overwrite">Se sobrescribirá todo el contenido anterior de la etiqueta.</string>
+    <string name="nfc_write_confirm_lock_warning">Después de escribir, se pedirá una segunda confirmación para bloquear la etiqueta como solo lectura.</string>
+    <string name="nfc_write_waiting_title">Acerca la etiqueta para escribir</string>
+    <string name="nfc_write_waiting_body">Mantén la etiqueta cerca de la parte trasera del móvil hasta que termine. Todavía no se ha escrito nada.</string>
+    <string name="nfc_write_cancel_waiting">Cancelar escritura</string>
+    <string name="nfc_write_writing">Escribiendo en la etiqueta…</string>
+    <string name="nfc_write_writing_body">No retires la etiqueta hasta que termine.</string>
+
+    <string name="nfc_write_success_title">Etiqueta escrita</string>
+    <string name="nfc_write_success_body">Se han escrito %1$d bytes.</string>
+    <string name="nfc_write_success_locked">Solo lectura (bloqueada)</string>
+    <string name="nfc_write_success_writable">Escribible</string>
+    <string name="nfc_write_history_error">La etiqueta se escribió, pero no se pudo guardar en el historial.</string>
+    <string name="nfc_write_again">Escribir otra etiqueta</string>
+    <string name="nfc_write_back_to_form">Volver al formulario</string>
+    <string name="nfc_write_retry">Reintentar</string>
+
+    <string name="nfc_write_error_title">No se pudo escribir</string>
+    <string name="nfc_write_error_too_large">El mensaje ocupa %1$d bytes y la etiqueta solo admite %2$d. No se ha escrito nada: usa una etiqueta más grande o acorta el contenido.</string>
+    <string name="nfc_write_error_read_only">La etiqueta está bloqueada o es de solo lectura. No se puede escribir en ella.</string>
+    <string name="nfc_write_error_not_supported">Esta etiqueta no admite NDEF y tampoco se puede formatear.</string>
+    <string name="nfc_write_error_format">No se pudo formatear la etiqueta. Puede estar protegida o haberse movido.</string>
+    <string name="nfc_write_error_tag_lost">La etiqueta se movió antes de terminar. Acércala de nuevo y reintenta.</string>
+    <string name="nfc_write_error_timeout">La etiqueta no respondió a tiempo. Acércala de nuevo y reintenta.</string>
+    <string name="nfc_write_error_failed">No se pudo escribir en la etiqueta. Comprueba que siga cerca y reintenta.</string>
+
+    <string name="nfc_write_lock_confirm_title">¿Bloquear la etiqueta para siempre?</string>
+    <string name="nfc_write_lock_confirm_message">La etiqueta quedará como solo lectura de forma permanente. No se puede deshacer: no se podrá volver a escribir en ella, ni siquiera con AsvTools.</string>
+    <string name="nfc_write_lock_confirm_action">Sí, bloquear</string>
+    <string name="nfc_write_lock_confirm_cancel">No, dejarla escribible</string>
+    <string name="nfc_write_lock_error">No se pudo bloquear la etiqueta. Sigue siendo escribible.</string>
+
+    <string name="nfc_origin_read">Leída</string>
+    <string name="nfc_origin_write">Escrita</string>
+    <string name="nfc_field_origin">Origen</string>
+    <string name="nfc_wifi_hidden">Red oculta</string>
+    <string name="nfc_wifi_hidden_yes">Sí</string>
+    <string name="nfc_wifi_hidden_no">No</string>
+
     <!-- Comprobador de DNS -->
     <string name="dns_resolver_system">DNS del sistema %1$d</string>
     <string name="dns_resolver_router">DNS del router</string>

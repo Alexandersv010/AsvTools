@@ -241,6 +241,16 @@ private fun NfcDetailContent(
                         value = formatNfcTimestamp(tag.timestamp),
                     )
                     NfcInfoRow(
+                        label = stringResource(id = R.string.nfc_field_origin),
+                        value = stringResource(
+                            id = if (tag.origin == NfcTagEntity.ORIGIN_WRITE) {
+                                R.string.nfc_origin_write
+                            } else {
+                                R.string.nfc_origin_read
+                            },
+                        ),
+                    )
+                    NfcInfoRow(
                         label = stringResource(id = R.string.nfc_field_uid),
                         value = tag.uid.ifBlank { empty },
                     )

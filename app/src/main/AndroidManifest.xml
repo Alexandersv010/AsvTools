@@ -67,13 +67,25 @@
                 android:value="network latency and stability monitoring" />
         </service>
 
+        <!-- singleTop: el PendingIntent del escritor reutiliza esta actividad
+             y entrega la etiqueta en onNewIntent, sin abrir otra instancia. -->
         <activity
             android:name=".MainActivity"
             android:exported="true"
+            android:launchMode="singleTop"
             android:theme="@style/Theme.AsvTools.Splash">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- Etiquetas escritas con «Abrir AsvTools» (URI asvtools://open). -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data
+                    android:host="open"
+                    android:scheme="asvtools" />
             </intent-filter>
         </activity>
     </application>

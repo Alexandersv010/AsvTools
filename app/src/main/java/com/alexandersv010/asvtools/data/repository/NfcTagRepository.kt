@@ -18,6 +18,9 @@ interface NfcTagRepository {
     /** Guarda una etiqueta y devuelve su id. */
     suspend fun saveTag(tag: NfcTagEntity): Long
 
+    /** Marca una etiqueta escrita como ya no escribible (tras bloquearla). */
+    suspend fun markNotWritable(tagId: Long)
+
     /** Borra una etiqueta concreta. */
     suspend fun deleteTag(tagId: Long)
 
