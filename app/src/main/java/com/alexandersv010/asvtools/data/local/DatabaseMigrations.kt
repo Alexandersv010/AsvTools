@@ -137,4 +137,32 @@ object DatabaseMigrations {
             )
         }
     }
+
+    /**
+     * Versión 5 → 6: añade el historial de etiquetas NFC. No se borra ni se
+     * transforma ningún dato anterior.
+     *
+     * El SQL coincide con [NfcTagEntity]; Room valida el esquema al abrir la
+     * base de datos. `isWritable` es nullable porque una etiqueta sin NDEF no
+     * permite saber si es escribible.
+     */
+    val MIGRATION_5_6: Migration = object : Migration(5, 6) {
+        override fun migrate(database: SupportSQLiteDatabase) {
+            database.execSQL(
+                """
+                CREATE TABLE IF NOT EXISTS `nfc_tags` (
+                    `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                    `timestamp` INTEGER NOT NULL,
+                    `type` TEXT NOT NULL,
+                    `summary` TEXT NOT NULL,
+                    `content` TEXT NOT NULL,
+                    `technologies` TEXT NOT NULL,
+                    `capacityBytes` INTEGER NOT NULL,
+                    `isWritable` INTEGER,
+                    `uid` TEXT NOT NULL
+                )
+                """.trimIndent(),
+            )
+        }
+    }
 }

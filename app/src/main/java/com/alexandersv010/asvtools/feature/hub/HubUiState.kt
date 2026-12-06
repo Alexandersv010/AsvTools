@@ -22,6 +22,13 @@ sealed interface HubToolStatus {
         val timestamp: Long,
     ) : HubToolStatus
 
+    /** Última etiqueta NFC guardada en el historial. */
+    data class LastNfcTag(
+        val type: String,
+        val summary: String,
+        val timestamp: Long,
+    ) : HubToolStatus
+
     /** Red actual; [hasWifi] es false en datos móviles o Ethernet. */
     data class Wifi(
         val hasWifi: Boolean,

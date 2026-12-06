@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.alexandersv010.asvtools.core.tools.ToolId
 import com.alexandersv010.asvtools.core.tools.ToolRegistry
+import com.alexandersv010.asvtools.data.repository.NfcTagRepository
 import com.alexandersv010.asvtools.data.repository.ScanRepository
 import com.alexandersv010.asvtools.data.repository.SpeedTestResultRepository
 import com.alexandersv010.asvtools.feature.wifi.ConnectedNetworkInfo
@@ -25,13 +26,15 @@ import kotlinx.coroutines.withContext
  * ViewModel del hub.
  *
  * Expone las herramientas de [ToolRegistry] con el dato real de su última
- * actividad: el escaneo más reciente de Room, el último test de velocidad y la
- * red actual. Room va con Flow, así que el hub se actualiza solo al guardar.
+ * actividad: el escaneo más reciente de Room, el último test de velocidad, la
+ * última etiqueta NFC y la red actual. Room va con Flow, así que el hub se
+ * actualiza solo al guardar.
  */
 @HiltViewModel
 class HubViewModel @Inject constructor(
     scanRepository: ScanRepository,
     speedTestResultRepository: SpeedTestResultRepository,
+    nfcTagRepository: NfcTagRepository,
     private val wifiInfoProvider: WifiInfoProvider,
 ) : ViewModel() {
 
@@ -51,8 +54,9 @@ class HubViewModel @Inject constructor(
     val uiState: StateFlow<HubUiState> = combine(
         scanRepository.observeLatestScan(),
         speedTestResultRepository.observeResults(),
+        nfcTagRepository.observeLatestTag(),
         wifiSnapshot,
-    ) { scan, speedResults, wifi ->
+    ) { scan, speedResults, latestNfcTag, wifi ->
         val latestSpeed = speedResults.firstOrNull()
 
         val statuses = mapOf(
@@ -79,6 +83,15 @@ class HubViewModel @Inject constructor(
                         hasWifi = info.transport == NetworkTransport.WIFI,
                         ssid = info.ssid,
                         quality = signalQuality(info.rssiDbm),
+                    )
+                } ?: HubToolStatus.Empty
+                ),
+            ToolId.NFC to (
+                latestNfcTag?.let { tag ->
+                    HubToolStatus.LastNfcTag(
+                        type = tag.type,
+                        summary = tag.summary,
+                        timestamp = tag.timestamp,
                     )
                 } ?: HubToolStatus.Empty
                 ),

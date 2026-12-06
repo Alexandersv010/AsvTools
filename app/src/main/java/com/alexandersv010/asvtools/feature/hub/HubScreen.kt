@@ -32,6 +32,7 @@ import com.alexandersv010.asvtools.BuildConfig
 import com.alexandersv010.asvtools.R
 import com.alexandersv010.asvtools.core.tools.Tool
 import com.alexandersv010.asvtools.core.ui.relativeTimeText
+import com.alexandersv010.asvtools.feature.nfc.reader.nfcTagLabel
 import com.alexandersv010.asvtools.feature.speedtest.formatMbps
 import com.alexandersv010.asvtools.feature.wifi.labelRes
 
@@ -142,6 +143,12 @@ private fun hubStatusText(status: HubToolStatus): String = when (status) {
                 ?: stringResource(id = R.string.wifi_unavailable),
         )
     }
+
+    is HubToolStatus.LastNfcTag -> stringResource(
+        id = R.string.hub_status_last_nfc,
+        nfcTagLabel(type = status.type, summary = status.summary),
+        relativeTimeText(status.timestamp),
+    )
 }
 
 /** Pie discreto: pista cuando no hay datos y versión de la app. */

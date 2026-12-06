@@ -23,4 +23,5 @@ enum class ToolId {
     NETWORK_TOOLS,
     SPEED_TEST,
     WIFI_INFO,
+    NFC,
 }

@@ -76,6 +76,22 @@ data object SpeedTestRoute
 @Serializable
 data object SpeedTestHistoryRoute
 
+/** Sección NFC: lector, escritor y emulador. */
+@Serializable
+data object NfcToolsRoute
+
+/** Lector de etiquetas NFC. */
+@Serializable
+data object NfcReaderRoute
+
+/** Historial de etiquetas NFC guardadas. */
+@Serializable
+data object NfcHistoryRoute
+
+/** Detalle de una etiqueta NFC guardada. */
+@Serializable
+data class NfcDetailRoute(val tagId: Long)
+
 /** WiFi: redes cercanas e información de la red actual. */
 @Serializable
 data object WifiRoute

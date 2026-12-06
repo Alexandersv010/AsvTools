@@ -591,6 +591,127 @@
     <string name="bufferbloat_detail_delete_message">Se borrará este resultado de bufferbloat. No se puede deshacer.</string>
     <string name="bufferbloat_detail_delete_error">No se pudo borrar el resultado.</string>
 
+    <!-- NFC: hub y sección -->
+    <string name="tool_nfc_title">NFC</string>
+    <string name="tool_nfc_description">Lee etiquetas NFC, guarda su contenido y revisa el historial.</string>
+    <string name="hub_status_last_nfc">Última etiqueta: %1$s · %2$s</string>
+    <string name="nfc_tools_title">NFC</string>
+    <string name="nfc_tools_intro">Acerca una etiqueta al móvil para leer su contenido. Puedes guardarlo en el historial y compartirlo.</string>
+    <string name="nfc_tools_coming_soon">Próximamente</string>
+    <string name="tool_nfc_reader_title">Lector</string>
+    <string name="tool_nfc_reader_description">Lee el NDEF completo de cualquier etiqueta: URL, texto, WiFi, vCard y más.</string>
+    <string name="tool_nfc_writer_title">Escritor</string>
+    <string name="tool_nfc_writer_description">Graba URL, texto, WiFi o vCard en etiquetas NFC.</string>
+    <string name="tool_nfc_emulator_title">Emulador</string>
+    <string name="tool_nfc_emulator_description">Convierte el móvil en una etiqueta NFC para otro dispositivo.</string>
+
+    <!-- NFC: lector -->
+    <string name="nfc_reader_title">Lector NFC</string>
+    <string name="nfc_reader_history_action">Historial de etiquetas</string>
+    <string name="nfc_reader_no_hardware_title">Este móvil no tiene NFC</string>
+    <string name="nfc_reader_no_hardware_body">El hardware NFC no está disponible, así que no se pueden leer etiquetas en este dispositivo. El resto de herramientas siguen funcionando.</string>
+    <string name="nfc_reader_disabled_title">El NFC está desactivado</string>
+    <string name="nfc_reader_disabled_body">Activa el NFC para poder acercar etiquetas. Puedes hacerlo desde los ajustes del sistema.</string>
+    <string name="nfc_reader_open_settings">Abrir ajustes de NFC</string>
+    <string name="nfc_reader_waiting_title">Acerca una etiqueta</string>
+    <string name="nfc_reader_waiting_body">Mantén la etiqueta cerca de la parte trasera del móvil. No hace falta abrir ninguna app.</string>
+    <string name="nfc_reader_waiting_again">Acerca otra etiqueta para leerla.</string>
+    <string name="nfc_reader_reading">Leyendo la etiqueta…</string>
+    <string name="nfc_reader_error_title">No se pudo leer la etiqueta</string>
+    <string name="nfc_reader_error_body">Acércala de nuevo y manténla quieta un momento. Si sigue fallando, prueba con otra etiqueta.</string>
+    <string name="nfc_reader_tag_detected">Etiqueta detectada</string>
+    <string name="nfc_save_action">Guardar en historial</string>
+    <string name="nfc_saved_action">Guardada</string>
+    <string name="nfc_share_tag_action">Compartir</string>
+    <string name="nfc_copy_action">Copiar</string>
+    <string name="nfc_copy_done">Contenido copiado al portapapeles.</string>
+    <string name="nfc_saved_message">Etiqueta guardada en el historial.</string>
+    <string name="nfc_save_error">No se pudo guardar la etiqueta en el historial.</string>
+    <string name="nfc_share_header">Etiqueta NFC leída con AsvTools</string>
+    <string name="nfc_share_subject">Etiqueta NFC</string>
+    <string name="nfc_share_chooser">Compartir etiqueta</string>
+
+    <!-- NFC: tipos de etiqueta -->
+    <string name="nfc_kind_uri">URL</string>
+    <string name="nfc_kind_text">Texto</string>
+    <string name="nfc_kind_smart_poster">Smart Poster</string>
+    <string name="nfc_kind_wifi">WiFi</string>
+    <string name="nfc_kind_vcard">vCard</string>
+    <string name="nfc_kind_mime">MIME</string>
+    <string name="nfc_kind_empty">Etiqueta vacía</string>
+    <string name="nfc_kind_unknown">Desconocida</string>
+    <string name="nfc_kind_not_ndef">Sin NDEF</string>
+
+    <!-- NFC: campos de la etiqueta -->
+    <string name="nfc_field_uid">UID</string>
+    <string name="nfc_field_technologies">Tecnologías</string>
+    <string name="nfc_field_capacity">Capacidad</string>
+    <string name="nfc_field_writable">Escritura</string>
+    <string name="nfc_field_records">Registros</string>
+    <string name="nfc_capacity_value">%1$d bytes</string>
+    <string name="nfc_writable_yes">Escribible</string>
+    <string name="nfc_writable_no">Solo lectura</string>
+    <string name="nfc_writable_unknown">—</string>
+    <string name="nfc_value_empty">—</string>
+
+    <!-- NFC: registros NDEF -->
+    <string name="nfc_record_number">Registro %1$d</string>
+    <string name="nfc_record_uri">URL</string>
+    <string name="nfc_record_text">Texto</string>
+    <string name="nfc_record_smart_poster">Smart Poster</string>
+    <string name="nfc_record_wifi">WiFi</string>
+    <string name="nfc_record_vcard">vCard</string>
+    <string name="nfc_record_mime">MIME</string>
+    <string name="nfc_record_empty">Registro vacío</string>
+    <string name="nfc_record_unknown">Registro desconocido</string>
+    <string name="nfc_record_language_label">Idioma</string>
+    <string name="nfc_record_language_unknown">No indicado</string>
+    <string name="nfc_record_encoding_label">Codificación</string>
+    <string name="nfc_record_title_label">Título</string>
+    <string name="nfc_record_icons_label">Iconos</string>
+    <string name="nfc_record_icons_value">%1$d</string>
+    <string name="nfc_record_empty_body">Este registro no tiene contenido.</string>
+    <string name="nfc_wifi_ssid">SSID</string>
+    <string name="nfc_wifi_key">Clave</string>
+    <string name="nfc_wifi_auth">Autenticación</string>
+    <string name="nfc_wifi_encryption">Cifrado</string>
+    <string name="nfc_wifi_format">Formato</string>
+    <string name="nfc_wifi_format_asvtools">AsvTools</string>
+    <string name="nfc_vcard_name">Nombre</string>
+    <string name="nfc_vcard_phones">Teléfonos</string>
+    <string name="nfc_vcard_emails">Correos</string>
+    <string name="nfc_vcard_org">Organización</string>
+    <string name="nfc_mime_type">Tipo MIME</string>
+    <string name="nfc_mime_size">Tamaño</string>
+    <string name="nfc_mime_binary">Contenido binario: no se puede mostrar como texto.</string>
+    <string name="nfc_unknown_tnf">TNF</string>
+    <string name="nfc_unknown_type">Tipo</string>
+    <string name="nfc_unknown_size">Tamaño</string>
+
+    <!-- NFC: historial -->
+    <string name="nfc_history_title">Historial NFC</string>
+    <string name="nfc_history_export">Exportar historial a CSV</string>
+    <string name="nfc_history_delete_all">Borrar todo el historial</string>
+    <string name="nfc_history_delete_all_title">¿Borrar todo el historial NFC?</string>
+    <string name="nfc_history_delete_all_message">Se borrarán todas las etiquetas guardadas. No se puede deshacer.</string>
+    <string name="nfc_history_empty">Todavía no hay etiquetas guardadas.</string>
+    <string name="nfc_history_empty_hint">Lee una etiqueta y pulsa «Guardar en historial».</string>
+    <string name="nfc_history_error">No se pudo leer el historial de etiquetas.</string>
+    <string name="nfc_delete">Borrar</string>
+    <string name="nfc_cancel">Cancelar</string>
+
+    <!-- NFC: detalle -->
+    <string name="nfc_detail_title">Detalle de la etiqueta</string>
+    <string name="nfc_detail_date">Fecha</string>
+    <string name="nfc_detail_content">Contenido completo</string>
+    <string name="nfc_detail_missing">La etiqueta ya no existe o no se pudo leer.</string>
+    <string name="nfc_detail_delete">Borrar etiqueta</string>
+    <string name="nfc_detail_delete_title">¿Borrar esta etiqueta?</string>
+    <string name="nfc_detail_delete_message">Se borrará esta etiqueta del historial. No se puede deshacer.</string>
+    <string name="nfc_detail_delete_error">No se pudo borrar la etiqueta.</string>
+    <string name="nfc_detail_share">Compartir</string>
+    <string name="nfc_detail_copy">Copiar</string>
+
     <!-- Comprobador de DNS -->
     <string name="dns_resolver_system">DNS del sistema %1$d</string>
     <string name="dns_resolver_router">DNS del router</string>

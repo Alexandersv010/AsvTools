@@ -17,6 +17,10 @@ import com.alexandersv010.asvtools.core.navigation.DnsTestRoute
 import com.alexandersv010.asvtools.core.navigation.HubRoute
 import com.alexandersv010.asvtools.core.navigation.NetworkScanRoute
 import com.alexandersv010.asvtools.core.navigation.NetworkToolsRoute
+import com.alexandersv010.asvtools.core.navigation.NfcDetailRoute
+import com.alexandersv010.asvtools.core.navigation.NfcHistoryRoute
+import com.alexandersv010.asvtools.core.navigation.NfcReaderRoute
+import com.alexandersv010.asvtools.core.navigation.NfcToolsRoute
 import com.alexandersv010.asvtools.core.navigation.PortScanRoute
 import com.alexandersv010.asvtools.core.navigation.ScanComparisonRoute
 import com.alexandersv010.asvtools.core.navigation.ScanDetailRoute
@@ -58,6 +62,13 @@ import com.alexandersv010.asvtools.feature.networktools.stability.StabilityHisto
 import com.alexandersv010.asvtools.feature.networktools.stability.StabilityHistoryViewModel
 import com.alexandersv010.asvtools.feature.networktools.stability.StabilityScreen
 import com.alexandersv010.asvtools.feature.networktools.stability.StabilityViewModel
+import com.alexandersv010.asvtools.feature.nfc.NfcToolsScreen
+import com.alexandersv010.asvtools.feature.nfc.history.NfcDetailScreen
+import com.alexandersv010.asvtools.feature.nfc.history.NfcDetailViewModel
+import com.alexandersv010.asvtools.feature.nfc.history.NfcHistoryScreen
+import com.alexandersv010.asvtools.feature.nfc.history.NfcHistoryViewModel
+import com.alexandersv010.asvtools.feature.nfc.reader.NfcReaderScreen
+import com.alexandersv010.asvtools.feature.nfc.reader.NfcReaderViewModel
 import com.alexandersv010.asvtools.feature.speedtest.SpeedTestHistoryScreen
 import com.alexandersv010.asvtools.feature.speedtest.SpeedTestHistoryViewModel
 import com.alexandersv010.asvtools.feature.speedtest.SpeedTestScreen
@@ -322,6 +333,58 @@ fun AsvToolsApp(
                 onBack = { navController.popBackStack() },
                 onExportCsv = viewModel::exportCsv,
                 onExportHandled = viewModel::onExportHandled,
+            )
+        }
+
+        composable<NfcToolsRoute> {
+            NfcToolsScreen(
+                onBack = { navController.popBackStack() },
+                onOpenTool = { route -> navController.navigate(route) },
+            )
+        }
+
+        composable<NfcReaderRoute> {
+            val viewModel: NfcReaderViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+            NfcReaderScreen(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onOpenHistory = { navController.navigate(NfcHistoryRoute) },
+                onTagDiscovered = viewModel::onTagDiscovered,
+                onSaveTag = viewModel::saveTag,
+                onNoticeShown = viewModel::onNoticeShown,
+            )
+        }
+
+        composable<NfcHistoryRoute> {
+            val viewModel: NfcHistoryViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+            val exportState by viewModel.exportState.collectAsStateWithLifecycle()
+
+            NfcHistoryScreen(
+                uiState = uiState,
+                exportState = exportState,
+                onBack = { navController.popBackStack() },
+                onOpenTag = { tagId ->
+                    navController.navigate(NfcDetailRoute(tagId = tagId))
+                },
+                onExportCsv = viewModel::exportCsv,
+                onExportHandled = viewModel::onExportHandled,
+                onDeleteAll = viewModel::deleteAll,
+            )
+        }
+
+        composable<NfcDetailRoute> {
+            val viewModel: NfcDetailViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+            NfcDetailScreen(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onDeleted = { navController.popBackStack() },
+                onDeleteTag = viewModel::deleteTag,
+                onDeleteErrorDismissed = viewModel::onDeleteErrorDismissed,
             )
         }
 

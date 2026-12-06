@@ -1,10 +1,12 @@
 package com.alexandersv010.asvtools.core.tools
 
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Nfc
 import androidx.compose.material.icons.outlined.SettingsEthernet
 import androidx.compose.material.icons.outlined.Speed
 import androidx.compose.material.icons.outlined.Wifi
 import com.alexandersv010.asvtools.R
+import com.alexandersv010.asvtools.core.navigation.NfcToolsRoute
 import com.alexandersv010.asvtools.core.navigation.NetworkToolsRoute
 import com.alexandersv010.asvtools.core.navigation.SpeedTestRoute
 import com.alexandersv010.asvtools.core.navigation.WifiRoute
@@ -39,6 +41,13 @@ object ToolRegistry {
             descriptionRes = R.string.tool_wifi_description,
             icon = Icons.Outlined.Wifi,
             route = WifiRoute,
+        ),
+        Tool(
+            id = ToolId.NFC,
+            titleRes = R.string.tool_nfc_title,
+            descriptionRes = R.string.tool_nfc_description,
+            icon = Icons.Outlined.Nfc,
+            route = NfcToolsRoute,
         ),
     )
 }
