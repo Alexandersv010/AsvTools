@@ -32,6 +32,9 @@ object AsvToolsPermissions {
         }
     }
 
+    /** Permiso de cámara para el lector de códigos. */
+    val camera: List<String> = listOf(Manifest.permission.CAMERA)
+
     /** Todos los permisos de ejecución que la app puede solicitar. */
     val all: List<String> = (networkState + wifi).distinct()
 }

@@ -2,8 +2,10 @@ package com.alexandersv010.asvtools.data.di
 
 import com.alexandersv010.asvtools.data.repository.BufferbloatRepository
 import com.alexandersv010.asvtools.data.repository.NfcTagRepository
+import com.alexandersv010.asvtools.data.repository.QrScanRepository
 import com.alexandersv010.asvtools.data.repository.RoomBufferbloatRepository
 import com.alexandersv010.asvtools.data.repository.RoomNfcTagRepository
+import com.alexandersv010.asvtools.data.repository.RoomQrScanRepository
 import com.alexandersv010.asvtools.data.repository.RoomScanRepository
 import com.alexandersv010.asvtools.data.repository.RoomSpeedTestResultRepository
 import com.alexandersv010.asvtools.data.repository.RoomStabilityRepository
@@ -70,4 +72,10 @@ abstract class RepositoryModule {
     abstract fun bindNfcTagRepository(
         implementation: RoomNfcTagRepository,
     ): NfcTagRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindQrScanRepository(
+        implementation: RoomQrScanRepository,
+    ): QrScanRepository
 }

@@ -918,4 +918,90 @@
     <string name="dns_share_subject">Resultado del comprobador de DNS</string>
     <string name="dns_share_header">Comprobador de DNS de AsvTools</string>
     <string name="dns_share_line">%1$d. %2$s (%3$s): media %4$s · mín %5$s · P95 %6$s · fallos %7$d de %8$d</string>
+
+    <!-- Códigos: sección, lector e historial -->
+    <string name="tool_codes_title">Códigos</string>
+    <string name="tool_codes_description">Lee códigos QR y de barras con la cámara o desde una foto.</string>
+    <string name="codes_tools_title">Códigos</string>
+    <string name="codes_tools_intro">Lee un código con la cámara o desde una imagen. Cada lectura se guarda en el historial.</string>
+    <string name="codes_tools_coming_soon">Próximamente</string>
+    <string name="tool_codes_scanner_title">Lector de códigos</string>
+    <string name="tool_codes_scanner_description">Apunta la cámara a un QR o código de barras y actúa según su contenido.</string>
+    <string name="tool_codes_generator_title">Generador de códigos</string>
+    <string name="tool_codes_generator_description">Crea tus propios QR y códigos de barras.</string>
+
+    <string name="codes_scanner_title">Lector de códigos</string>
+    <string name="codes_scanner_intro">Apunta al código dentro del recuadro. También puedes leer una foto de la galería.</string>
+    <string name="codes_permission_title">Permiso de cámara</string>
+    <string name="codes_permission_body">La cámara solo se usa para leer códigos. No se guardan imágenes ni se envía nada a internet.</string>
+    <string name="codes_permission_rationale">Concede el permiso de cámara para enfocar un código QR o de barras.</string>
+    <string name="codes_permission_grant">Permitir cámara</string>
+    <string name="codes_permission_settings">Abrir ajustes</string>
+    <string name="codes_permission_settings_hint">Si no aparece el aviso del sistema, el permiso está bloqueado: actívalo en los ajustes de la app.</string>
+    <string name="codes_no_camera_title">Este dispositivo no tiene cámara</string>
+    <string name="codes_no_camera_body">Puedes seguir leyendo códigos desde una imagen de la galería.</string>
+    <string name="codes_camera_error_title">No se pudo abrir la cámara</string>
+    <string name="codes_camera_error_body">Otra app puede estar usándola. Ciérrala o usa una imagen de la galería.</string>
+    <string name="codes_torch_on">Encender linterna</string>
+    <string name="codes_torch_off">Apagar linterna</string>
+    <string name="codes_guide_hint">Coloca el código completo dentro del recuadro</string>
+    <string name="codes_guide_a11y">Vista previa de la cámara con recuadro de guía</string>
+    <string name="codes_pick_image">Leer desde una imagen</string>
+    <string name="codes_decoding_image">Buscando el código en la imagen…</string>
+    <string name="codes_image_no_code">No se encontró ningún código en esa imagen.</string>
+
+    <string name="codes_result_title">Código detectado</string>
+    <string name="codes_result_format">Formato</string>
+    <string name="codes_result_value">Valor</string>
+    <string name="codes_scan_again">Escanear otro</string>
+    <string name="codes_open_history">Historial</string>
+    <string name="codes_save_error">No se pudo guardar la lectura en el historial.</string>
+
+    <string name="codes_history_title">Historial de códigos</string>
+    <string name="codes_history_export">Exportar a CSV</string>
+    <string name="codes_history_delete_all">Borrar historial</string>
+    <string name="codes_history_delete_all_title">¿Borrar todo el historial?</string>
+    <string name="codes_history_delete_all_message">Se eliminarán todas las lecturas guardadas. Esta acción no se puede deshacer.</string>
+    <string name="codes_history_empty">Todavía no hay códigos leídos</string>
+    <string name="codes_history_empty_hint">Las lecturas aparecen aquí automáticamente.</string>
+    <string name="codes_history_empty_filtered">No hay lecturas de este tipo.</string>
+    <string name="codes_history_error">No se pudo leer el historial.</string>
+    <string name="codes_filter_all">Todos</string>
+    <string name="codes_delete">Borrar</string>
+    <string name="codes_cancel">Cancelar</string>
+
+    <string name="codes_type_url">Enlace</string>
+    <string name="codes_type_wifi">WiFi</string>
+    <string name="codes_type_contact">Contacto</string>
+    <string name="codes_type_email">Email</string>
+    <string name="codes_type_phone">Teléfono</string>
+    <string name="codes_type_sms">SMS</string>
+    <string name="codes_type_location">Ubicación</string>
+    <string name="codes_type_text">Texto</string>
+
+    <string name="codes_wifi_ssid">Red (SSID)</string>
+    <string name="codes_wifi_password">Contraseña</string>
+    <string name="codes_wifi_security">Seguridad</string>
+    <string name="codes_wifi_hidden">Red oculta</string>
+    <string name="codes_contact_name">Nombre</string>
+    <string name="codes_contact_phone">Teléfono</string>
+    <string name="codes_contact_email">Email</string>
+    <string name="codes_location_coordinates">Coordenadas</string>
+    <string name="codes_location_query">Lugar</string>
+    <string name="codes_yes">Sí</string>
+
+    <string name="codes_action_open_url">Abrir enlace</string>
+    <string name="codes_action_open_wifi">Ajustes de WiFi</string>
+    <string name="codes_action_copy_ssid">Copiar SSID</string>
+    <string name="codes_action_copy_password">Copiar contraseña</string>
+    <string name="codes_action_add_contact">Añadir contacto</string>
+    <string name="codes_action_send_email">Enviar email</string>
+    <string name="codes_action_call">Llamar</string>
+    <string name="codes_action_send_sms">Enviar SMS</string>
+    <string name="codes_action_open_map">Ver en el mapa</string>
+    <string name="codes_action_copy">Copiar</string>
+    <string name="codes_action_share">Compartir</string>
+    <string name="codes_copy_done">Copiado al portapapeles</string>
+    <string name="codes_share_chooser">Compartir código</string>
+    <string name="codes_no_app">No hay ninguna app que pueda abrir este contenido.</string>
 </resources>

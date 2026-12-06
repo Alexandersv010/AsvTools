@@ -100,6 +100,18 @@ data object NfcHistoryRoute
 @Serializable
 data class NfcDetailRoute(val tagId: Long)
 
+/** Códigos: lector de QR y de barras, y (más adelante) generador. */
+@Serializable
+data object CodesRoute
+
+/** Lector de códigos con la cámara o desde una imagen. */
+@Serializable
+data object CodesScannerRoute
+
+/** Historial de códigos leídos. */
+@Serializable
+data object CodesHistoryRoute
+
 /** WiFi: redes cercanas e información de la red actual. */
 @Serializable
 data object WifiRoute

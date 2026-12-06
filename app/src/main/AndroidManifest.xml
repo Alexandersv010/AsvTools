@@ -21,6 +21,17 @@
         android:usesPermissionFlags="neverForLocation"
         tools:targetApi="tiramisu" />
 
+    <!-- Cámara para leer códigos QR y de barras; el hardware es opcional. -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <!-- Vibración corta al detectar un código. -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.camera.autofocus"
+        android:required="false" />
+
     <!-- NFC: leer etiquetas. El hardware es opcional: la pantalla lo explica. -->
     <uses-permission android:name="android.permission.NFC" />
     <uses-feature

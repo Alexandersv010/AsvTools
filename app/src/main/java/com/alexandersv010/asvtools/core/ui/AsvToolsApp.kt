@@ -12,6 +12,9 @@ import com.alexandersv010.asvtools.BuildConfig
 import com.alexandersv010.asvtools.core.navigation.BufferbloatDetailRoute
 import com.alexandersv010.asvtools.core.navigation.BufferbloatHistoryRoute
 import com.alexandersv010.asvtools.core.navigation.BufferbloatRoute
+import com.alexandersv010.asvtools.core.navigation.CodesHistoryRoute
+import com.alexandersv010.asvtools.core.navigation.CodesRoute
+import com.alexandersv010.asvtools.core.navigation.CodesScannerRoute
 import com.alexandersv010.asvtools.core.navigation.DiscoveryRoute
 import com.alexandersv010.asvtools.core.navigation.DnsTestRoute
 import com.alexandersv010.asvtools.core.navigation.HubRoute
@@ -35,6 +38,11 @@ import com.alexandersv010.asvtools.core.navigation.StabilityHistoryRoute
 import com.alexandersv010.asvtools.core.navigation.StabilityRoute
 import com.alexandersv010.asvtools.core.navigation.WifiRoute
 import com.alexandersv010.asvtools.core.permissions.rememberPermissionsRequest
+import com.alexandersv010.asvtools.feature.codes.CodesToolsScreen
+import com.alexandersv010.asvtools.feature.codes.history.CodesHistoryScreen
+import com.alexandersv010.asvtools.feature.codes.history.CodesHistoryViewModel
+import com.alexandersv010.asvtools.feature.codes.scanner.CodesScannerScreen
+import com.alexandersv010.asvtools.feature.codes.scanner.CodesScannerViewModel
 import com.alexandersv010.asvtools.feature.hub.HubScreen
 import com.alexandersv010.asvtools.feature.hub.HubViewModel
 import com.alexandersv010.asvtools.feature.networkscan.NetworkScanScreen
@@ -425,6 +433,44 @@ fun AsvToolsApp(
                 onDeleted = { navController.popBackStack() },
                 onDeleteTag = viewModel::deleteTag,
                 onDeleteErrorDismissed = viewModel::onDeleteErrorDismissed,
+            )
+        }
+
+        composable<CodesRoute> {
+            CodesToolsScreen(
+                onBack = { navController.popBackStack() },
+                onOpenTool = { route -> navController.navigate(route) },
+            )
+        }
+
+        composable<CodesScannerRoute> {
+            val viewModel: CodesScannerViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+            CodesScannerScreen(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onOpenHistory = { navController.navigate(CodesHistoryRoute) },
+                onTorchChanged = viewModel::setTorch,
+                onBarcodeDetected = viewModel::onBarcode,
+                onClearScan = viewModel::clearScan,
+                onSaveNoticeShown = viewModel::onSaveNoticeShown,
+            )
+        }
+
+        composable<CodesHistoryRoute> {
+            val viewModel: CodesHistoryViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+            val exportState by viewModel.exportState.collectAsStateWithLifecycle()
+
+            CodesHistoryScreen(
+                uiState = uiState,
+                exportState = exportState,
+                onBack = { navController.popBackStack() },
+                onFilterSelected = viewModel::onFilterSelected,
+                onExportCsv = viewModel::exportCsv,
+                onExportHandled = viewModel::onExportHandled,
+                onDeleteAll = viewModel::deleteAll,
             )
         }
 

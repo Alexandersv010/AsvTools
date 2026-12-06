@@ -368,7 +368,10 @@ object NdefParser {
 
     // --- vCard ---------------------------------------------------------------
 
-    private fun parseVCard(raw: String): NfcRecord.VCard {
+    /**
+     * Interpreta una vCard (también usada por el lector de códigos QR).
+     */
+    internal fun parseVCard(raw: String): NfcRecord.VCard {
         // Las líneas largas de vCard se pliegan con un espacio al principio.
         val unfolded = raw.replace(Regex("\r?\n[ \t]"), "")
 

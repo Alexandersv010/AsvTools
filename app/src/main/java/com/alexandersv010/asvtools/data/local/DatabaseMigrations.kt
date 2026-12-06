@@ -180,4 +180,27 @@ object DatabaseMigrations {
             )
         }
     }
+
+    /**
+     * Versión 7 → 8: añade el historial de códigos `qr_scans`.
+     *
+     * El SQL coincide con [com.alexandersv010.asvtools.data.local.entity.QrScanEntity];
+     * Room valida el esquema al abrir la base. No se toca ninguna tabla
+     * existente: los escaneos, tests y etiquetas se conservan.
+     */
+    val MIGRATION_7_8: Migration = object : Migration(7, 8) {
+        override fun migrate(database: SupportSQLiteDatabase) {
+            database.execSQL(
+                """
+                CREATE TABLE IF NOT EXISTS `qr_scans` (
+                    `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                    `timestamp` INTEGER NOT NULL,
+                    `format` TEXT NOT NULL,
+                    `value` TEXT NOT NULL,
+                    `detectedType` TEXT NOT NULL
+                )
+                """.trimIndent(),
+            )
+        }
+    }
 }
