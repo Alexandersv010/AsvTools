@@ -76,6 +76,15 @@ internal object QrIntents {
         return context.launch(Intent.createChooser(send, chooserTitle))
     }
 
+    fun shareImage(context: Context, uri: android.net.Uri, chooserTitle: String): Boolean {
+        val send = Intent(Intent.ACTION_SEND).apply {
+            type = "image/png"
+            putExtra(Intent.EXTRA_STREAM, uri)
+            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        }
+        return context.launch(Intent.createChooser(send, chooserTitle))
+    }
+
     private fun Context.launch(intent: Intent): Boolean = try {
         startActivity(intent)
         true

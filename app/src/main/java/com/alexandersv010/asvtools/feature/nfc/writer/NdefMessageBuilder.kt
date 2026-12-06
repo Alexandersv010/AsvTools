@@ -2,7 +2,7 @@ package com.alexandersv010.asvtools.feature.nfc.writer
 
 import android.nfc.NdefMessage
 import android.nfc.NdefRecord
-import android.util.Patterns
+import com.alexandersv010.asvtools.core.content.ContentFormats
 import com.alexandersv010.asvtools.feature.nfc.reader.NdefParser
 import java.io.ByteArrayOutputStream
 import java.nio.charset.Charset
@@ -25,18 +25,13 @@ object NdefMessageBuilder {
     private const val WSC_MIME = "application/vnd.wfa.wsc"
     private const val VCARD_MIME = "text/x-vcard"
     private const val TEXT_LANGUAGE = "es"
-    private const val WPA_MIN_PASSWORD = 8
+    private const val WPA_MIN_PASSWORD = ContentFormats.WPA_MIN_PASSWORD
 
     private val URI_RTD = "U".toByteArray(Charsets.US_ASCII)
     private val TEXT_RTD = "T".toByteArray(Charsets.US_ASCII)
 
     /** Si falta esquema, añade https://; si lo trae, respeta lo escrito. */
-    fun normalizeUrl(input: String): String {
-        val trimmed = input.trim()
-        if (trimmed.isEmpty()) return trimmed
-        val hasScheme = Regex("^[a-zA-Z][a-zA-Z0-9+.\\-]*:").containsMatchIn(trimmed)
-        return if (hasScheme) trimmed else "https://$trimmed"
-    }
+    fun normalizeUrl(input: String): String = ContentFormats.normalizeUrl(input)
 
     /** Valida el borrador antes de construir nada; null si es correcto. */
     fun validate(draft: NfcWriteDraft): NfcWriteValidation? = when (draft.type) {
@@ -44,7 +39,7 @@ object NdefMessageBuilder {
             val url = normalizeUrl(draft.url)
             when {
                 url.isEmpty() -> NfcWriteValidation.URL_EMPTY
-                !Patterns.WEB_URL.matcher(url).matches() -> NfcWriteValidation.URL_INVALID
+                !ContentFormats.isValidUrl(url) -> NfcWriteValidation.URL_INVALID
                 else -> null
             }
         }
@@ -64,7 +59,7 @@ object NdefMessageBuilder {
             val email = draft.contactEmail.trim()
             when {
                 draft.contactName.isBlank() -> NfcWriteValidation.VCARD_NAME_EMPTY
-                email.isNotEmpty() && !Patterns.EMAIL_ADDRESS.matcher(email).matches() ->
+                email.isNotEmpty() && !ContentFormats.isValidEmail(email) ->
                     NfcWriteValidation.VCARD_EMAIL_INVALID
                 else -> null
             }
@@ -119,26 +114,13 @@ object NdefMessageBuilder {
     // --- vCard ---------------------------------------------------------------
 
     private fun vCardRecord(draft: NfcWriteDraft): NdefRecord {
-        val name = draft.contactName.trim()
-        val vCard = buildString {
-            appendLine("BEGIN:VCARD")
-            appendLine("VERSION:3.0")
-            appendLine("FN:${escapeVCard(name)}")
-            appendLine("N:${escapeVCard(name)};;;;")
-            draft.contactPhone.trim().takeIf { it.isNotEmpty() }?.let { phone ->
-                appendLine("TEL;TYPE=CELL:${escapeVCard(phone)}")
-            }
-            draft.contactEmail.trim().takeIf { it.isNotEmpty() }?.let { email ->
-                appendLine("EMAIL:${escapeVCard(email)}")
-            }
-            draft.contactCompany.trim().takeIf { it.isNotEmpty() }?.let { company ->
-                appendLine("ORG:${escapeVCard(company)}")
-            }
-            draft.contactWebsite.trim().takeIf { it.isNotEmpty() }?.let { website ->
-                appendLine("URL:${escapeVCard(normalizeUrl(website))}")
-            }
-            append("END:VCARD")
-        }
+        val vCard = ContentFormats.buildVCard(
+            name = draft.contactName,
+            phone = draft.contactPhone,
+            email = draft.contactEmail,
+            company = draft.contactCompany,
+            website = draft.contactWebsite,
+        )
 
         return NdefRecord(
             NdefRecord.TNF_MIME_MEDIA,
@@ -147,13 +129,6 @@ object NdefMessageBuilder {
             vCard.toByteArray(Charsets.UTF_8),
         )
     }
-
-    private fun escapeVCard(value: String): String = value
-        .replace("\\", "\\\\")
-        .replace(";", "\\;")
-        .replace(",", "\\,")
-        .replace("\r\n", "\\n")
-        .replace("\n", "\\n")
 
     // --- WiFi ----------------------------------------------------------------
 

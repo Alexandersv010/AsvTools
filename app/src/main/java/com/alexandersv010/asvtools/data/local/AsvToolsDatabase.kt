@@ -5,6 +5,7 @@ import androidx.room.RoomDatabase
 import com.alexandersv010.asvtools.data.local.entity.BufferbloatResultEntity
 import com.alexandersv010.asvtools.data.local.entity.DeviceEntity
 import com.alexandersv010.asvtools.data.local.entity.NfcTagEntity
+import com.alexandersv010.asvtools.data.local.entity.QrGeneratedEntity
 import com.alexandersv010.asvtools.data.local.entity.QrScanEntity
 import com.alexandersv010.asvtools.data.local.entity.ScanEntity
 import com.alexandersv010.asvtools.data.local.entity.SpeedTestResultEntity
@@ -14,9 +15,9 @@ import com.alexandersv010.asvtools.data.local.entity.StabilitySessionEntity
 /**
  * Base de datos local de AsvTools.
  *
- * Versión 8: escaneos de red, sus dispositivos, resultados del test de
- * velocidad, sesiones de estabilidad, resultados de bufferbloat, etiquetas NFC
- * y códigos leídos. Las migraciones 1 → 2 … 7 → 8 están en
+ * Versión 9: escaneos de red, sus dispositivos, resultados del test de
+ * velocidad, sesiones de estabilidad, resultados de bufferbloat, etiquetas NFC,
+ * códigos leídos y códigos generados. Las migraciones 1 → 2 … 8 → 9 están en
  * [DatabaseMigrations] y se registran en el builder de Hilt.
  */
 @Database(
@@ -29,8 +30,9 @@ import com.alexandersv010.asvtools.data.local.entity.StabilitySessionEntity
         BufferbloatResultEntity::class,
         NfcTagEntity::class,
         QrScanEntity::class,
+        QrGeneratedEntity::class,
     ],
-    version = 8,
+    version = 9,
     exportSchema = true,
 )
 abstract class AsvToolsDatabase : RoomDatabase() {
@@ -46,6 +48,8 @@ abstract class AsvToolsDatabase : RoomDatabase() {
     abstract fun nfcTagDao(): NfcTagDao
 
     abstract fun qrScanDao(): QrScanDao
+
+    abstract fun qrGeneratedDao(): QrGeneratedDao
 
     companion object {
         const val DATABASE_NAME = "asvtools.db"

@@ -203,4 +203,28 @@ object DatabaseMigrations {
             )
         }
     }
+
+    /**
+     * Versión 8 → 9: añade el historial de QR generados `qr_generated`.
+     *
+     * El SQL coincide con [com.alexandersv010.asvtools.data.local.entity.QrGeneratedEntity];
+     * Room valida el esquema al abrir la base. No se toca ninguna tabla
+     * existente: lecturas, etiquetas y pruebas se conservan.
+     */
+    val MIGRATION_8_9: Migration = object : Migration(8, 9) {
+        override fun migrate(database: SupportSQLiteDatabase) {
+            database.execSQL(
+                """
+                CREATE TABLE IF NOT EXISTS `qr_generated` (
+                    `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                    `timestamp` INTEGER NOT NULL,
+                    `type` TEXT NOT NULL,
+                    `label` TEXT NOT NULL,
+                    `value` TEXT NOT NULL,
+                    `errorCorrection` TEXT NOT NULL
+                )
+                """.trimIndent(),
+            )
+        }
+    }
 }

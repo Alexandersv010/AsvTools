@@ -12,6 +12,7 @@ import com.alexandersv010.asvtools.BuildConfig
 import com.alexandersv010.asvtools.core.navigation.BufferbloatDetailRoute
 import com.alexandersv010.asvtools.core.navigation.BufferbloatHistoryRoute
 import com.alexandersv010.asvtools.core.navigation.BufferbloatRoute
+import com.alexandersv010.asvtools.core.navigation.CodesGeneratorRoute
 import com.alexandersv010.asvtools.core.navigation.CodesHistoryRoute
 import com.alexandersv010.asvtools.core.navigation.CodesRoute
 import com.alexandersv010.asvtools.core.navigation.CodesScannerRoute
@@ -39,6 +40,8 @@ import com.alexandersv010.asvtools.core.navigation.StabilityRoute
 import com.alexandersv010.asvtools.core.navigation.WifiRoute
 import com.alexandersv010.asvtools.core.permissions.rememberPermissionsRequest
 import com.alexandersv010.asvtools.feature.codes.CodesToolsScreen
+import com.alexandersv010.asvtools.feature.codes.generator.QrGeneratorScreen
+import com.alexandersv010.asvtools.feature.codes.generator.QrGeneratorViewModel
 import com.alexandersv010.asvtools.feature.codes.history.CodesHistoryScreen
 import com.alexandersv010.asvtools.feature.codes.history.CodesHistoryViewModel
 import com.alexandersv010.asvtools.feature.codes.scanner.CodesScannerScreen
@@ -459,18 +462,45 @@ fun AsvToolsApp(
             )
         }
 
+        composable<CodesGeneratorRoute> {
+            val viewModel: QrGeneratorViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+            QrGeneratorScreen(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onOpenHistory = { navController.navigate(CodesHistoryRoute) },
+                onDraftChanged = viewModel::updateDraft,
+                onErrorCorrectionChanged = viewModel::setErrorCorrection,
+                onImageSizeChanged = viewModel::setImageSize,
+                onSave = viewModel::savePng,
+                onShare = viewModel::share,
+                onShareHandled = viewModel::onShareHandled,
+                onNoticeShown = viewModel::onNoticeShown,
+                onPermissionDenied = viewModel::onPermissionDenied,
+            )
+        }
+
         composable<CodesHistoryRoute> {
             val viewModel: CodesHistoryViewModel = hiltViewModel()
             val uiState by viewModel.uiState.collectAsStateWithLifecycle()
             val exportState by viewModel.exportState.collectAsStateWithLifecycle()
+            val shareState by viewModel.shareState.collectAsStateWithLifecycle()
 
             CodesHistoryScreen(
                 uiState = uiState,
                 exportState = exportState,
+                shareState = shareState,
                 onBack = { navController.popBackStack() },
                 onFilterSelected = viewModel::onFilterSelected,
+                onOpenGenerated = { id ->
+                    navController.navigate(CodesGeneratorRoute(generatedId = id))
+                },
+                onShareGenerated = viewModel::shareGenerated,
+                onDeleteGenerated = viewModel::deleteGenerated,
                 onExportCsv = viewModel::exportCsv,
                 onExportHandled = viewModel::onExportHandled,
+                onShareHandled = viewModel::onShareHandled,
                 onDeleteAll = viewModel::deleteAll,
             )
         }

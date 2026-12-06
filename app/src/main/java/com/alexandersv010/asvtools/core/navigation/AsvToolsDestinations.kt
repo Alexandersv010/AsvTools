@@ -108,6 +108,10 @@ data object CodesRoute
 @Serializable
 data object CodesScannerRoute
 
+/** Generador de QR; -1 significa un borrador nuevo. */
+@Serializable
+data class CodesGeneratorRoute(val generatedId: Long = -1L)
+
 /** Historial de códigos leídos. */
 @Serializable
 data object CodesHistoryRoute

@@ -6,6 +6,7 @@ import androidx.compose.material.icons.outlined.QrCode2
 import androidx.compose.material.icons.outlined.QrCodeScanner
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.alexandersv010.asvtools.R
+import com.alexandersv010.asvtools.core.navigation.CodesGeneratorRoute
 import com.alexandersv010.asvtools.core.navigation.CodesScannerRoute
 
 /** Identidad estable de cada herramienta de la sección Códigos. */
@@ -33,7 +34,7 @@ data class CodesTool(
 /**
  * Catálogo de la sección «Códigos».
  *
- * El lector está disponible; el generador llegará en una pieza posterior.
+ * El lector y el generador están disponibles.
  */
 object CodesToolsCatalog {
 
@@ -50,6 +51,7 @@ object CodesToolsCatalog {
             titleRes = R.string.tool_codes_generator_title,
             descriptionRes = R.string.tool_codes_generator_description,
             icon = Icons.Outlined.QrCode2,
+            route = CodesGeneratorRoute(),
         ),
     )
 }

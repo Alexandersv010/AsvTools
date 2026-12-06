@@ -1007,4 +1007,96 @@
     <string name="codes_copy_done">Copiado al portapapeles</string>
     <string name="codes_share_chooser">Compartir código</string>
     <string name="codes_no_app">No hay ninguna app que pueda abrir este contenido.</string>
+
+    <!-- Generador de QR -->
+    <string name="codes_generator_title">Generador de QR</string>
+    <string name="codes_generator_type_text">Texto</string>
+    <string name="codes_generator_type_url">URL</string>
+    <string name="codes_generator_type_wifi">WiFi</string>
+    <string name="codes_generator_type_vcard">Contacto</string>
+    <string name="codes_generator_type_email">Email</string>
+    <string name="codes_generator_type_sms">SMS</string>
+    <string name="codes_generator_type_phone">Teléfono</string>
+    <string name="codes_generator_type_location">Ubicación</string>
+
+    <string name="codes_generator_text_label">Texto</string>
+    <string name="codes_generator_text_placeholder">Escribe lo que quieras codificar</string>
+    <string name="codes_generator_url_label">URL</string>
+    <string name="codes_generator_url_placeholder">ejemplo.com</string>
+    <string name="codes_generator_wifi_ssid">Nombre de la red (SSID)</string>
+    <string name="codes_generator_wifi_security">Seguridad</string>
+    <string name="codes_generator_wifi_password">Contraseña</string>
+    <string name="codes_generator_wifi_hidden">Red oculta</string>
+    <string name="codes_generator_wifi_wpa">WPA/WPA2</string>
+    <string name="codes_generator_wifi_wep">WEP</string>
+    <string name="codes_generator_wifi_open">Abierta</string>
+    <string name="codes_generator_show_password">Mostrar contraseña</string>
+    <string name="codes_generator_hide_password">Ocultar contraseña</string>
+    <string name="codes_generator_contact_name">Nombre</string>
+    <string name="codes_generator_contact_phone">Teléfono</string>
+    <string name="codes_generator_contact_email">Email</string>
+    <string name="codes_generator_contact_company">Empresa</string>
+    <string name="codes_generator_contact_website">Sitio web</string>
+    <string name="codes_generator_email_to">Destinatario</string>
+    <string name="codes_generator_email_subject">Asunto</string>
+    <string name="codes_generator_email_body">Cuerpo</string>
+    <string name="codes_generator_sms_number">Número</string>
+    <string name="codes_generator_sms_message">Mensaje</string>
+    <string name="codes_generator_phone_label">Teléfono</string>
+    <string name="codes_generator_latitude">Latitud</string>
+    <string name="codes_generator_longitude">Longitud</string>
+    <string name="codes_generator_location_hint">Latitud entre -90 y 90; longitud entre -180 y 180.</string>
+
+    <string name="codes_generator_settings_title">Ajustes del código</string>
+    <string name="codes_generator_ecc_label">Corrección de errores</string>
+    <string name="codes_generator_ecc_hint">L recupera un 7 %, M un 15 %, Q un 25 % y H un 30 %. Más corrección deja menos espacio para datos.</string>
+    <string name="codes_generator_size_label">Tamaño del PNG</string>
+    <string name="codes_generator_preview_title">Vista previa</string>
+    <string name="codes_generator_preview_a11y">Vista previa del código QR generado</string>
+    <string name="codes_generator_preview_empty">Completa los datos para ver el QR.</string>
+    <string name="codes_generator_preview_meta">%1$s · corrección %2$s · %3$d px</string>
+
+    <string name="codes_generator_save">Guardar PNG</string>
+    <string name="codes_generator_saving">Guardando…</string>
+    <string name="codes_generator_hint">El PNG se guarda en Pictures/AsvTools. Cada vez que guardas o compartes, el código queda en el historial.</string>
+    <string name="codes_generator_saved">Guardado en Pictures/AsvTools.</string>
+    <string name="codes_generator_save_error">No se pudo guardar el PNG.</string>
+    <string name="codes_generator_share_ready">Comparte el archivo desde el selector.</string>
+    <string name="codes_generator_share_error">No se pudo preparar el archivo para compartir.</string>
+    <string name="codes_generator_share_chooser">Compartir QR</string>
+    <string name="codes_generator_permission_denied">Sin permiso de almacenamiento no se puede guardar en Pictures/AsvTools.</string>
+    <string name="codes_generator_storage_title">Permiso de almacenamiento</string>
+    <string name="codes_generator_storage_message">Hasta Android 9 hace falta el permiso de almacenamiento para guardar el PNG en Pictures/AsvTools.</string>
+
+    <string name="codes_generator_error_text_empty">Escribe algún texto.</string>
+    <string name="codes_generator_error_url_empty">Escribe una URL.</string>
+    <string name="codes_generator_error_url_invalid">La URL no es válida.</string>
+    <string name="codes_generator_error_wifi_ssid">El SSID no puede estar vacío.</string>
+    <string name="codes_generator_error_wifi_password">Escribe la contraseña o elige red abierta.</string>
+    <string name="codes_generator_error_wifi_password_short">La contraseña es demasiado corta para esa seguridad.</string>
+    <string name="codes_generator_error_contact_name">El nombre no puede estar vacío.</string>
+    <string name="codes_generator_error_contact_email">El email no es válido.</string>
+    <string name="codes_generator_error_contact_phone">El teléfono no es válido.</string>
+    <string name="codes_generator_error_email_empty">Escribe el destinatario.</string>
+    <string name="codes_generator_error_email_invalid">El email no es válido.</string>
+    <string name="codes_generator_error_sms_number">Escribe el número.</string>
+    <string name="codes_generator_error_sms_invalid">El número no es válido.</string>
+    <string name="codes_generator_error_phone_empty">Escribe el teléfono.</string>
+    <string name="codes_generator_error_phone_invalid">El teléfono no es válido.</string>
+    <string name="codes_generator_error_lat_empty">Escribe la latitud.</string>
+    <string name="codes_generator_error_lat_invalid">La latitud debe estar entre -90 y 90.</string>
+    <string name="codes_generator_error_lng_empty">Escribe la longitud.</string>
+    <string name="codes_generator_error_lng_invalid">La longitud debe estar entre -180 y 180.</string>
+    <string name="codes_generator_error_too_large">El contenido no cabe en un QR con esa corrección. Acorta el texto o baja la corrección.</string>
+
+    <!-- Historial: pestañas de generados -->
+    <string name="codes_history_tab_scanned">Escaneados</string>
+    <string name="codes_history_tab_generated">Generados</string>
+    <string name="codes_history_generated_empty">Todavía no hay QR generados</string>
+    <string name="codes_history_generated_empty_hint">Los códigos que guardes o compartas aparecen aquí.</string>
+    <string name="codes_history_generated_ecc">Corrección %1$s</string>
+    <string name="codes_history_generated_open">Abrir</string>
+    <string name="codes_history_generated_delete">Borrar código generado</string>
+    <string name="codes_history_delete_generated_title">¿Borrar este código?</string>
+    <string name="codes_history_delete_generated_message">Se eliminará del historial. El PNG guardado en Pictures no se borra.</string>
 </resources>

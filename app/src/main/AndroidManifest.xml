@@ -25,6 +25,10 @@
     <uses-permission android:name="android.permission.CAMERA" />
     <!-- Vibración corta al detectar un código. -->
     <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- Guardar PNGs en Pictures hasta Android 9; en Android 10+ no hace falta. -->
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="28" />
     <uses-feature
         android:name="android.hardware.camera"
         android:required="false" />
