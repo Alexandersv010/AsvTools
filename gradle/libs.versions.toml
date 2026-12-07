@@ -16,7 +16,7 @@ room = "2.6.1"
 datastore = "1.1.1"
 accompanist = "0.37.0"
 coreSplashscreen = "1.0.1"
-kotlinxSerialization = "1.7.3"
+kotlinxSerialization = "1.13.0"
 camerax = "1.4.1"
 zxing = "3.5.3"
 
