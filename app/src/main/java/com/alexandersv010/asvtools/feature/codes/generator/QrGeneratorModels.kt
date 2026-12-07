@@ -71,6 +71,7 @@ data class QrDraft(
     val wifiSecurity: QrWifiSecurity = QrWifiSecurity.WPA,
     val wifiHidden: Boolean = false,
     val contactName: String = "",
+    val contactTitle: String = "",
     val contactPhone: String = "",
     val contactEmail: String = "",
     val contactCompany: String = "",

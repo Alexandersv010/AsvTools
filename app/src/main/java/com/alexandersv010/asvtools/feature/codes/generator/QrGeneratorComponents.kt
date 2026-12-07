@@ -214,6 +214,11 @@ private fun QrContactForm(
         error = validation.takeIf { it == QrValidation.VCARD_NAME_EMPTY },
     )
     QrTextField(
+        value = draft.contactTitle,
+        onValueChange = { value -> onDraftChanged(draft.copy(contactTitle = value)) },
+        label = stringResource(id = R.string.codes_generator_contact_title),
+    )
+    QrTextField(
         value = draft.contactPhone,
         onValueChange = { value -> onDraftChanged(draft.copy(contactPhone = value)) },
         label = stringResource(id = R.string.codes_generator_contact_phone),

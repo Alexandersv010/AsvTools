@@ -28,10 +28,8 @@ import androidx.compose.ui.unit.dp
 import com.alexandersv010.asvtools.R
 
 /**
- * Índice de «Códigos».
- *
- * Muestra el lector y anuncia el generador como «Próximamente», con el mismo
- * patrón que el índice de la sección NFC.
+ * Índice de «Códigos»: lector y generador, con el mismo patrón que la sección
+ * NFC.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

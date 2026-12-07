@@ -1,16 +1,19 @@
 # AsvTools
 
-[Repositorio en GitHub](https://github.com/Alexandersv010/AsvTools) · [Descargar la APK](https://github.com/Alexandersv010/AsvTools/releases/latest) · versión **1.2.0** (versionCode 7)
+[Repositorio en GitHub](https://github.com/Alexandersv010/AsvTools) · [Descargar la APK](https://github.com/Alexandersv010/AsvTools/releases/latest) · versión **1.3.0** (versionCode 8)
 
-App Android de utilidades de red y NFC, creada por y para **Alexandersv010**.
+App Android de utilidades de red, NFC, códigos y texto, creada por y para
+**Alexandersv010**.
 
 ## Qué es AsvTools
 
 AsvTools reúne en un solo sitio las herramientas de red que se usan a diario:
 descubrir qué hay en la red local, analizar puertos, encontrar servicios
-mDNS/SSDP, medir la estabilidad y el bufferbloat de la conexión, comprobar el DNS, leer las redes WiFi cercanas y la actual y leer, escribir y
-emular etiquetas NFC. Todo se ejecuta en el dispositivo,
-sin cuentas, sin servidores propios y sin enviar datos fuera. La interfaz y esta
+mDNS/SSDP, medir la estabilidad y el bufferbloat de la conexión, comprobar el
+DNS y leer las redes WiFi cercanas y la actual. Añade la lectura, escritura y
+emulación de etiquetas NFC, el escaneo y la generación de códigos QR y de
+barras, y ocho utilidades de texto. Todo se ejecuta en el dispositivo, sin
+cuentas, sin servidores propios y sin enviar datos fuera. La interfaz y esta
 documentación están en español; los identificadores del código, en inglés.
 
 ## Descargar la APK
@@ -23,18 +26,22 @@ Android Studio ni el SDK para descargarla:
    **Compilar APK**.
 2. Elige la ejecución más reciente en verde.
 3. Baja hasta **Artifacts** y descarga:
-   - `asvtools-release-signed` → `AsvTools-1.2.0.apk`, la **APK de release
+   - `asvtools-release-signed` → `AsvTools-1.3.0.apk`, la **APK de release
      firmada** que se instala en el móvil.
    - `asvtools-release-unsigned` → el release sin firmar; solo se genera si la
      ejecución no tenía los secretos de firma.
    - `asvtools-debug-apk` → `app-debug.apk`, firmada con la clave de debug.
 4. Si la ejecución salió de un tag `v*`, el Release correspondiente también
-   lleva adjunta `AsvTools-1.2.0.apk`, con las notas del `CHANGELOG.md`.
+   lleva adjunta `AsvTools-1.3.0.apk`, con las notas del `CHANGELOG.md`.
 
 Enlace directo al workflow:
 <https://github.com/Alexandersv010/AsvTools/actions/workflows/build-apk.yml>
 
-Los Releases **v1.0.0** y **v1.1.0** se conservan intactos; **v1.2.0** es el último.
+El APK release sin firmar de la 1.3.0 ocupa **3.481.901 B** (unos 3,5 MB);
+el firmado que se publica en el Release puede variar unos bytes por la firma.
+
+Los Releases **v1.0.0**, **v1.1.0** y **v1.2.0** se conservan intactos;
+**v1.3.0** es el último.
 
 ## Herramientas de Red
 
@@ -118,6 +125,9 @@ analizador de red, el test de velocidad y el lector WiFi.
 | `FOREGROUND_SERVICE` | Mantener el monitor de estabilidad en primer plano |
 | `FOREGROUND_SERVICE_SPECIAL_USE` | Declarar el uso especial del servicio del monitor |
 | `NFC` | Leer y escribir etiquetas y emular una Type 4 con HCE (`uses-feature` opcional) |
+| `CAMERA` | Leer códigos QR y de barras con la cámara (`uses-feature` opcional) |
+| `VIBRATE` | Vibración corta al detectar un código |
+| `WRITE_EXTERNAL_STORAGE` | Guardar PNG en `Pictures/AsvTools` solo hasta Android 9 (`maxSdkVersion="28"`) |
 
 Los permisos se piden desde un helper reutilizable (`core/permissions`), siempre
 tras un diálogo que explica para qué se usan. El analizador de red se puede
@@ -126,6 +136,10 @@ MAC/hostname pueden faltar. El lector WiFi los necesita: sin permiso o con la
 ubicación apagada, las redes salen sin nombre y la pantalla avisa con un botón
 para revisar los permisos o abrir la ubicación. No se guarda ni se envía nada
 fuera del dispositivo.
+
+La cámara es opcional: sin ella, el lector lo explica y permite abrir el
+historial. El permiso de almacenamiento solo se declara hasta Android 9; en
+Android 10 o posterior el PNG se guarda con MediaStore sin permiso.
 
 ## Seguridad de red: sin tráfico en claro
 
@@ -141,7 +155,8 @@ abierto, justo lo que se quiere evitar.
 ## Capturas descritas (sin imágenes)
 
 - **Hub**: una cuadrícula de tarjetas (Analizador de red, Test de velocidad,
-  WiFi y Herramientas de Red). Cada tarjeta muestra su estado real: «Último
+  WiFi, Herramientas de Red, NFC, Códigos y Texto y datos). Cada tarjeta
+  muestra su estado real: «Último
   escaneo: hace 2 h · 7 dispositivos», «Último test: 320,4 ↓ / 120,1 ↑ Mbps ·
   hace 5 min» o «Red actual: Casa · señal buena». Abajo, en pequeño, la pista
   cuando no hay datos y la versión de la app.
@@ -161,6 +176,13 @@ abierto, justo lo que se quiere evitar.
   la etiqueta y una tarjeta por registro; el escritor, el formulario, la
   previsualización del NDEF y la hoja de confirmación; el emulador, el contenido
   elegido y el estado «esperando un lector…» con los SELECT recibidos.
+- **Códigos**: índice con lector y generador. El lector muestra la cámara con
+  recuadro guía y linterna, o la ficha del código detectado; el generador, los
+  ocho formularios, la corrección de errores, el tamaño del PNG y la vista
+  previa; el historial, las pestañas Escaneados y Generados.
+- **Texto y datos**: índice con ocho tarjetas. Cada pantalla muestra su entrada,
+  las opciones y el resultado seleccionable con botón de copiar; el JWT y el JSON
+  usan tarjetas separadas para cabecera, payload y salida.
 - **Herramientas de Red**: un índice con las cinco herramientas, cada una con
   su icono, una línea de descripción y su último resultado. Dentro, el escáner
   de puertos muestra el host y la tabla de puertos; mDNS/SSDP, la lista de
@@ -180,6 +202,7 @@ abierto, justo lo que se quiere evitar.
 
 | Versión | versionCode | Fecha | Contenido |
 | --- | --- | --- | --- |
+| 1.3.0 | 8 | 2026-12-07 | Códigos: lector ZXing de 13 formatos, generador QR e historial; Texto y datos con 8 herramientas; Room 9 |
 | 1.2.0 | 7 | 2026-12-06 | Herramientas NFC: lector, escritor y emulador; historial con origen; Room 7 |
 | 1.1.0 | 6 | 2026-12-05 | Herramientas de Red, fuera el tráfico en claro, workflow con APK firmada |
 | 1.0.0 | 5 | 2026 | Analizador de red, test de velocidad y lector WiFi |
@@ -272,8 +295,9 @@ rellenan `wifiStandard`; los routers mesh pueden usar BSSID distinto por banda.
 ## Exportar el historial a CSV
 
 - En el **historial de red**, en el **historial de velocidad**, en el historial
-  del **monitor de estabilidad**, en el del **bufferbloat** y en el **historial
-  NFC** hay un botón «Exportar CSV» (icono de descarga).
+  del **monitor de estabilidad**, en el del **bufferbloat**, en el **historial
+  NFC** y en la pestaña **Escaneados** de Códigos hay un botón «Exportar CSV»
+  (icono de descarga).
 - Escribe un archivo en la caché de la app (`exports/`) y abre el selector del
   sistema para compartirlo con `FileProvider` (autoridad
   `com.alexandersv010.asvtools.fileprovider`, carpeta `exports/` y permiso
@@ -288,6 +312,8 @@ rellenan `wifiStandard`; los routers mesh pueden usar BSSID distinto por banda.
 - Columnas del historial NFC: `etiqueta_id`, `fecha`, `origen`, `tipo`,
   `resumen`, `uid`, `tecnologias`, `capacidad_bytes`, `escribible`,
   `contenido`.
+- Columnas del historial de códigos escaneados: `codigo_id`, `fecha`,
+  `formato`, `tipo`, `valor`.
 - Si la escritura falla, la pantalla muestra «No se pudo exportar el CSV.
   Inténtalo de nuevo.» y no hay crash.
 
@@ -360,6 +386,73 @@ sin NFC las pantallas lo explican y el resto de la app sigue funcionando.
   el móvil a pocos centímetros del lector.
 - Escribir y emular no se pueden usar a la vez: el emulador no acepta
   escrituras y el escritor usa el foreground dispatch, no el servicio HCE.
+
+## Códigos
+
+La sección **Códigos** del hub reúne el lector de QR y códigos de barras, el
+generador de QR y un historial con pestañas. Todo se procesa en el dispositivo:
+no hay servicios de Google, cuentas ni envío de imágenes o contenidos.
+
+### Lector
+
+- Vista previa con CameraX y decodificación con **ZXing 3.5.3**. ML Kit ya no
+  forma parte de la app.
+- Reconoce **13 formatos en total**: QR, Data Matrix, Aztec, PDF417, Code 39,
+  Code 93, Code 128, Codabar, ITF, EAN-13, EAN-8, UPC-A y UPC-E. Se puede
+  alternar entre «Todos» y «Solo QR».
+- El permiso de cámara se explica antes de pedirlo y se puede abrir Ajustes si
+  se deniega. Si el móvil no tiene cámara, la pantalla lo dice.
+- **Linterna** mientras se escanea, recuadro guía y lectura desde una **imagen
+  de la galería** (`PickVisualMedia`, sin permisos de almacenamiento).
+- Al detectar un código la vista se congela, hay una vibración corta y aparece
+  la ficha del contenido con las acciones del tipo detectado.
+- Guardado explícito en el historial, compartir, copiar y **exportar a CSV** los
+  códigos escaneados.
+
+### Generador
+
+- Ocho tipos: **texto, URL, WiFi, vCard, email, SMS, teléfono y ubicación**.
+- WiFi con WPA/WPA2, WEP y red abierta, contraseña y aviso de red oculta.
+- Contacto con nombre, **puesto**, teléfono, email, empresa y **sitio web**. La
+  vCard se construye con el mismo módulo que el escritor NFC, así que incluye
+  `TITLE`, `URL` y el resto de campos habituales.
+- Corrección de errores **L, M, Q y H** (M por defecto), PNG de **512, 1024 o
+  2048 px**, margen de 4 módulos y vista previa en vivo con aviso si el
+  contenido no cabe.
+- **Guardar** en `Pictures/AsvTools` con MediaStore; hasta Android 9 se pide
+  `WRITE_EXTERNAL_STORAGE`. Los nombres son del estilo
+  `qr-wifi-casa-20261207_183000.png`.
+- **Compartir** el PNG con FileProvider y **copiar** el contenido al
+  portapapeles.
+
+### Historial
+
+- Pestañas **Escaneados** y **Generados**.
+- Los escaneados se abren, comparten, borran y exportan a CSV. Los generados se
+  reabren en el formulario (incluido el puesto y la web del contacto),
+  comparten y borran.
+- Borrar una entrada del historial **no** elimina el PNG ya guardado en
+  `Pictures/AsvTools`.
+
+## Texto y datos
+
+Ocho utilidades locales, sin permisos y sin conexión. Cada pantalla tiene su
+propio botón de copiar y funciona en tema claro y oscuro.
+
+| Herramienta | Qué hace |
+| --- | --- |
+| Base64 y URL | Codifica y decodifica Base64 estándar o URL-safe, con o sin relleno, y componentes o query de URL, con intercambio de entrada y salida |
+| Hashes y HMAC | MD5, SHA-1, SHA-256 y SHA-512 sobre UTF-8 en hexadecimal minúscula o Base64, más HMAC-SHA256 con clave opcional |
+| JWT | Decodifica cabecera y payload en JSON indentado, muestra `exp`, `iat` y `nbf` como fechas y avisa si el token está caducado |
+| JSON | Formatea con sangría de 2 o 4 espacios, minifica y valida indicando línea, columna y posición |
+| Contraseñas | Longitud 8–64, juegos de caracteres, exclusión de `0O1lI`, frases de palabras, entropía en bits y fortaleza con `SecureRandom` |
+| UUID | Genera uno o varios UUID v4 y los copia juntos |
+| Lorem ipsum | Genera párrafos, frases o palabras, con cantidad configurable e inicio clásico opcional |
+| Contador de texto | Cuenta caracteres con y sin espacios, palabras y líneas, y estima el tiempo de lectura a 200 palabras por minuto |
+
+> **JWT:** la utilidad **no verifica la firma**. Solo decodifica el contenido;
+> un token puede leerse aunque su firma no sea válida. No se usa para
+> autenticar ni para comprobar la identidad de un emisor.
 
 ## Cómo compilar
 
@@ -482,6 +575,7 @@ app/src/main/java/com/alexandersv010/asvtools/
 ├── AsvToolsApplication.kt        Application con Hilt
 ├── MainActivity.kt               Actividad única; splash y tema global
 ├── core/                         Código compartido
+│   ├── content/                  URL y vCard compartidos entre NFC y QR
 │   ├── export/                   CSV, FileProvider y compartir
 │   ├── navigation/               Rutas tipadas @Serializable
 │   ├── permissions/              Permisos + helper con Accompanist
@@ -524,11 +618,18 @@ app/src/main/java/com/alexandersv010/asvtools/
 │   │   ├── stability/            Monitor de estabilidad + CSV
 │   │   ├── bufferbloat/          Bufferbloat + CSV
 │   │   └── dnstest/              Comprobador DNS
-│   └── nfc/                      Herramientas NFC
-│       ├── NfcToolsScreen        Índice de las tres herramientas
-│       ├── reader/               Lector, parser y formato
-│       ├── writer/               Escritor NDEF y confirmación
-│       └── emulator/             Emulador Type 4 con HCE
+│   ├── nfc/                      Herramientas NFC
+│   │   ├── NfcToolsScreen        Índice de las tres herramientas
+│   │   ├── reader/               Lector, parser y formato
+│   │   ├── writer/               Escritor NDEF y confirmación
+│   │   └── emulator/             Emulador Type 4 con HCE
+│   ├── codes/                    Códigos QR y de barras
+│   │   ├── scanner/              CameraX + ZXing, galería y linterna
+│   │   ├── generator/            Formulario, QR, PNG e historial
+│   │   └── history/              Escaneados/Generados + CSV
+│   └── texttools/                Texto y datos
+│       ├── codec/ hash/ jwt/ json/
+│       └── password/ uuid/ lorem/ counter/
 ├── settings/                     Ajustes: tema, servidores y versión
 └── data/                         Persistencia local
     ├── di/                       Módulos de Hilt
@@ -548,13 +649,14 @@ tabla OUI en `res/raw/oui_prefixes.json`, icono adaptativo y
 - **Inyección de dependencias**: Hilt; los repositorios y el escaneo son
   inyectables y los módulos de `data/di` deciden la implementación.
 - **Persistencia**: Room para escaneos, dispositivos, tests de velocidad,
-  estabilidad, bufferbloat y etiquetas NFC; DataStore Preferences para el tema,
-  los servidores del test y el último contenido emulado.
+  estabilidad, bufferbloat, etiquetas NFC, códigos escaneados y QR generados;
+  DataStore Preferences para el tema, los servidores del test y el último
+  contenido emulado.
 - **Concurrencia**: corrutinas con `Semaphore` para limitar pings y
   resoluciones; el trabajo pesado fuera del hilo principal y cancelable.
 - **Navegación**: rutas tipadas `@Serializable` con Navigation Compose.
 
-## Esquema de Room (versión 7)
+## Esquema de Room (versión 9)
 
 - `scans`: `id`, `timestamp`, `networkName`, `gatewayIp`, `localIp`,
   `subnetPrefix`, `deviceCount`, `durationMs`.
@@ -568,11 +670,15 @@ tabla OUI en `res/raw/oui_prefixes.json`, icono adaptativo y
 - `bufferbloat_results`: latencia base, latencia bajo carga, nota A–F y fecha.
 - `nfc_tags`: `id`, `timestamp`, `type`, `summary`, `content`, `technologies`,
   `capacityBytes`, `isWritable`, `uid` y `origin` (`READ`/`WRITE`).
+- `qr_scans`: `id`, `timestamp`, `format`, `value` y `detectedType`.
+- `qr_generated`: `id`, `timestamp`, `type`, `label`, `value` y
+  `errorCorrection`.
 
-La base va por la **versión 7**. Las migraciones 2 → 3, 3 → 4 y 4 → 5 añaden las
-tablas de las Herramientas de Red; la 5 → 6 crea `nfc_tags` y la 6 → 7 añade
-`origin` con valor por defecto `READ`. Todas están declaradas a mano y no se usa
-`fallbackToDestructiveMigration`: los datos se conservan.
+La base va por la **versión 9**. Las migraciones 2 → 3, 3 → 4 y 4 → 5 añaden las
+tablas de las Herramientas de Red; la 5 → 6 crea `nfc_tags`, la 6 → 7 añade
+`origin`, la 7 → 8 crea `qr_scans` y la 8 → 9 crea `qr_generated`. Todas están
+declaradas a mano y registradas en `DatabaseModule`; no se usa
+`fallbackToDestructiveMigration`, así que los datos se conservan.
 
 ## Aviso legal
 

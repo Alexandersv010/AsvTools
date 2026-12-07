@@ -22,6 +22,7 @@ object QrContentBuilder {
         QrDraftType.WIFI -> wifiPayload(draft)
         QrDraftType.VCARD -> ContentFormats.buildVCard(
             name = draft.contactName,
+            title = draft.contactTitle,
             phone = draft.contactPhone,
             email = draft.contactEmail,
             company = draft.contactCompany,

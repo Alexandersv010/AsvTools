@@ -1,5 +1,82 @@
 # Registro de cambios de AsvTools
 
+## 1.3.0 — 2026-12-07
+
+**Códigos y texto.** Esta versión añade el lector de QR y códigos de barras, el
+generador de QR y la sección **Texto y datos**. `versionCode` pasa a **8** y
+`versionName` a **1.3.0**; la base de datos Room sube a **9**.
+
+### Sección Códigos
+
+- Nuevo índice **Códigos** en el hub con el lector y el generador.
+- **Lector de QR y códigos de barras** con CameraX y ZXing 3.5.3, sin ML Kit ni
+  servicios de Google. Reconoce **13 formatos en total**: QR, Data Matrix,
+  Aztec, PDF417, Code 39, Code 93, Code 128, Codabar, ITF, EAN-13, EAN-8, UPC-A
+  y UPC-E (modo todos o solo QR).
+- Vista previa con recuadro guía, linterna, permiso de cámara explicado antes
+  de pedirlo y lectura desde una imagen de la galería. Al detectar, la cámara
+  se congela, vibra brevemente y muestra la ficha del contenido.
+- Guardado explícito en el historial, compartir, copiar y **exportar a CSV** los
+  códigos escaneados.
+
+### Generador de QR
+
+- Ocho tipos: **texto, URL, WiFi, vCard, email, SMS, teléfono y ubicación**.
+- WiFi con WPA/WPA2, WEP y red abierta, contraseña y aviso de red oculta.
+- vCard con nombre, **puesto (`TITLE`)**, teléfono, email, empresa y sitio web
+  (`URL`), reutilizando el mismo formato que el escritor NFC.
+- Corrección de errores **L, M, Q y H** (M por defecto), PNG de **512, 1024 o
+  2048 px** con margen de 4 módulos y vista previa en vivo con aviso de
+  capacidad.
+- Guardado en `Pictures/AsvTools` con MediaStore (en Android 9 y anteriores con
+  `WRITE_EXTERNAL_STORAGE`), compartir con FileProvider, copiar el contenido y
+  nombres como `qr-wifi-casa-20261207_183000.png`.
+- Cada guardado o envío se registra en `qr_generated` y puede reabrirse,
+  compartirse o borrarse desde el historial.
+
+### Historial de códigos
+
+- Pestañas **Escaneados** y **Generados**.
+- Los escaneados se pueden ver, compartir, borrar y exportar a CSV; los
+  generados se pueden reabrir en el formulario, compartir y borrar.
+- La reapertura de un contacto recupera también su puesto y su sitio web.
+
+### Texto y datos
+
+- Ocho utilidades locales, sin permisos ni servicios externos:
+  - **Base64 y URL**: estándar y URL-safe con o sin relleno; componentes y query;
+    intercambio de entrada y salida.
+  - **Hashes y HMAC**: MD5, SHA-1, SHA-256 y SHA-512 sobre UTF-8 en hex minúscula
+    o Base64, más HMAC-SHA256 con clave opcional.
+  - **JWT**: cabecera y payload en JSON indentado, `exp`/`iat`/`nbf` legibles y
+    aviso de caducidad; **no verifica la firma**.
+  - **JSON**: formateo con sangría 2/4, minificado y validación con línea,
+    columna y posición del error.
+  - **Contraseñas**: longitud 8–64, juegos de caracteres, exclusión de `0O1lI`,
+    frases de palabras, entropía en bits y fortaleza con `SecureRandom`.
+  - **UUID**: v4, uno o varios, con copia conjunta.
+  - **Lorem ipsum**: párrafos, frases o palabras, cantidad e inicio clásico.
+  - **Contador de texto**: caracteres con y sin espacios, palabras, líneas y
+    tiempo de lectura.
+- Todas las pantallas permiten copiar el resultado.
+
+### Base de datos
+
+- **Room 9**: la migración **7 → 8** crea `qr_scans` y la **8 → 9** crea
+  `qr_generated`. Se mantienen las migraciones 5 → 6 (`nfc_tags`) y 6 → 7
+  (`origin`), todas declaradas a mano y registradas en `DatabaseModule`.
+- Sin `fallbackToDestructiveMigration`: escaneos, tests, estabilidad,
+  bufferbloat, etiquetas y códigos anteriores se conservan.
+
+### Build, CI y documentación
+
+- `versionName` 1.3.0 y `versionCode` 8; agentes de usuario `AsvTools/1.3.0`.
+- Release con R8; el lector sustituye ML Kit por ZXing y reduce el APK de forma
+  notable respecto a la 1.2.0.
+- README con las secciones **Códigos** y **Texto y datos**, los permisos de
+  cámara y almacenamiento, la tabla de versiones, el árbol de paquetes y el
+  esquema de Room 9.
+
 ## 1.2.0 — 2026-12-06
 
 Esta versión añade las **Herramientas NFC** con lector, escritor y emulador de

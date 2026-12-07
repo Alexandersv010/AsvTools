@@ -53,6 +53,7 @@ object QrDraftParser {
         return QrDraft(
             type = QrDraftType.VCARD,
             contactName = card.formattedName ?: card.organization.orEmpty(),
+            contactTitle = card.title.orEmpty(),
             contactPhone = card.phones.firstOrNull().orEmpty(),
             contactEmail = card.emails.firstOrNull().orEmpty(),
             contactCompany = card.organization.orEmpty(),

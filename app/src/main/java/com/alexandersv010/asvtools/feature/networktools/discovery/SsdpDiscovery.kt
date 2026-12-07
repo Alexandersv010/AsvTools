@@ -136,7 +136,7 @@ class SsdpDiscovery @Inject constructor() {
             connection.instanceFollowRedirects = true
             connection.requestMethod = "GET"
             connection.setRequestProperty("Connection", "close")
-            connection.setRequestProperty("User-Agent", "AsvTools/1.1")
+            connection.setRequestProperty("User-Agent", "AsvTools/1.3.0")
 
             if (connection.responseCode !in 200..299) return null
             val xml = connection.inputStream.use { input ->

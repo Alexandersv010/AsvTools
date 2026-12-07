@@ -1035,6 +1035,7 @@
     <string name="codes_generator_show_password">Mostrar contraseña</string>
     <string name="codes_generator_hide_password">Ocultar contraseña</string>
     <string name="codes_generator_contact_name">Nombre</string>
+    <string name="codes_generator_contact_title">Puesto</string>
     <string name="codes_generator_contact_phone">Teléfono</string>
     <string name="codes_generator_contact_email">Email</string>
     <string name="codes_generator_contact_company">Empresa</string>
