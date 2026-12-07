@@ -11,6 +11,7 @@ import androidx.navigation.compose.rememberNavController
 import com.alexandersv010.asvtools.BuildConfig
 import com.alexandersv010.asvtools.core.navigation.BtDeviceDetailRoute
 import com.alexandersv010.asvtools.core.navigation.BtFinderRoute
+import com.alexandersv010.asvtools.core.navigation.BtGattRoute
 import com.alexandersv010.asvtools.core.navigation.BtHistoryRoute
 import com.alexandersv010.asvtools.core.navigation.BtScannerRoute
 import com.alexandersv010.asvtools.core.navigation.BtToolsRoute
@@ -60,6 +61,8 @@ import com.alexandersv010.asvtools.feature.bluetooth.detail.BtDeviceDetailScreen
 import com.alexandersv010.asvtools.feature.bluetooth.detail.BtDeviceDetailViewModel
 import com.alexandersv010.asvtools.feature.bluetooth.finder.BtFinderScreen
 import com.alexandersv010.asvtools.feature.bluetooth.finder.BtFinderViewModel
+import com.alexandersv010.asvtools.feature.bluetooth.gatt.GattInspectorScreen
+import com.alexandersv010.asvtools.feature.bluetooth.gatt.GattInspectorViewModel
 import com.alexandersv010.asvtools.feature.bluetooth.history.BtHistoryScreen
 import com.alexandersv010.asvtools.feature.bluetooth.history.BtHistoryViewModel
 import com.alexandersv010.asvtools.feature.bluetooth.scanner.BleScannerScreen
@@ -549,6 +552,31 @@ fun AsvToolsApp(
                 onMovedToBackground = viewModel::onMovedToBackground,
                 onLeftScreen = viewModel::onLeftScreen,
                 onRefreshBluetooth = viewModel::refreshBluetoothState,
+            )
+        }
+
+        composable<BtGattRoute> {
+            val viewModel: GattInspectorViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+            GattInspectorScreen(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onStartScan = viewModel::startScan,
+                onStopScan = viewModel::stopScan,
+                onSelectDevice = viewModel::selectDevice,
+                onConnect = viewModel::connect,
+                onDisconnect = viewModel::disconnect,
+                onRetry = viewModel::retryConnection,
+                onRead = viewModel::readCharacteristic,
+                onWrite = viewModel::writeCharacteristic,
+                onToggleNotifications = viewModel::toggleNotifications,
+                onClearReadLog = viewModel::clearReadLog,
+                onClearNotificationLog = viewModel::clearNotificationLog,
+                onMovedToBackground = viewModel::onMovedToBackground,
+                onLeftScreen = viewModel::onLeftScreen,
+                onRefreshBluetooth = viewModel::refreshBluetoothState,
+                onNoticeShown = viewModel::onNoticeShown,
             )
         }
 

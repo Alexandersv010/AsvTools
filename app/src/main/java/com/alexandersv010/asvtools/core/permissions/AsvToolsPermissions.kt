@@ -54,6 +54,18 @@ object AsvToolsPermissions {
         }
     }
 
+    /**
+     * Permiso de conexión GATT en Android 12+. En versiones anteriores la
+     * conexión no necesita un permiso de ejecución; el escaneo sigue usando
+     * [bluetooth]. Se mantiene separado para poder conectar desde el
+     * histórico aunque el escaneo no esté disponible.
+     */
+    val bluetoothConnect: List<String> = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        listOf(Manifest.permission.BLUETOOTH_CONNECT)
+    } else {
+        emptyList()
+    }
+
     /** Todos los permisos de ejecución que la app puede solicitar. */
     val all: List<String> = (networkState + wifi).distinct()
 }

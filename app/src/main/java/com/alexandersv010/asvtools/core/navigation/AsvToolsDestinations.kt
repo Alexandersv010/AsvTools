@@ -180,6 +180,10 @@ data object BtTrackerSettingsRoute
 @Serializable
 data object BtFinderRoute
 
+/** Inspector GATT: conexión, servicios, lecturas y escrituras. */
+@Serializable
+data object BtGattRoute
+
 /** WiFi: redes cercanas e información de la red actual. */
 @Serializable
 data object WifiRoute

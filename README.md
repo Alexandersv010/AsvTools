@@ -112,9 +112,9 @@ analizador de red, el test de velocidad y el lector WiFi.
 ## Bluetooth
 
 La sección **Bluetooth** del hub reúne el escáner BLE, el **detector de
-rastreadores** y el **buscador de dispositivos por señal**. Funcionan solo con
-la app abierta y la pantalla encendida: no hay servicio en segundo plano ni
-escaneo oculto.
+rastreadores**, el **buscador de dispositivos por señal** y el **inspector
+GATT**. Funcionan solo con la app abierta y la pantalla encendida: no hay
+servicio en segundo plano ni escaneo oculto.
 
 ### Escáner BLE
 
@@ -157,6 +157,41 @@ anterior la ubicación es obligatoria.
   Si el dispositivo usa MAC privada rotativa, puede dejar de coincidir con la
   dirección fijada.
 
+### Inspector GATT
+
+- Elige un dispositivo del escaneo o del histórico y pulsa **Conectar**. La
+  conexión usa `connectGatt` con `TRANSPORT_LE`, pide un MTU de 247 y descubre
+  los servicios al recibir el MTU (con un respaldo de 2 s si el callback no
+  llega). Hay un solo `BluetoothGatt` abierto.
+- **Estados**: conectando, descubriendo, conectado y error. El timeout de
+  conexión es de 15 s y el de descubrimiento otros 15 s. La conexión se cierra
+  al salir, al pasar a segundo plano, al desconectar y ante cualquier fallo de
+  conexión u operación.
+- **Error 133**: se cierra el GATT, se espera 700 ms y se reintenta una sola
+  vez. Si el segundo intento vuelve a devolver 133, se muestra un mensaje
+  específico y no se insiste más.
+- **Árbol GATT**: UUID completo y nombre estándar cuando se conoce; tabla
+  propia de servicios 0x1800–0x1812, salud, información del dispositivo,
+  batería y servicios habituales; propiedades de lectura, escritura,
+  notificación e indicación; y descriptores con su UUID. Los UUID desconocidos
+  se muestran tal cual, sin inventar nombres.
+- **Lecturas**: botón por característica legible. El registro guarda hora, hex,
+  ASCII imprimible e interpretación de `0x2A00` (nombre), `0x2A19` (batería),
+  `0x2A24` (modelo), `0x2A25` (serie), `0x2A26` (firmware), `0x2A27` (hardware)
+  y `0x2A29` (fabricante).
+- **Notificaciones**: se activan escribiendo el CCCD `0x2902` con `0x0100`
+  para notificar o `0x0200` para indicar. El registro en vivo muestra hora, hex
+  y ASCII, destaca los valores que cambian, se limita a 500 entradas y se puede
+  limpiar o copiar.
+- **Escritura**: solo en características que la admiten; campo hex y campo de
+  texto (si hay hex, manda el hex), confirmación previa con aviso de riesgo y
+  escritura con respuesta por defecto, con opción sin respuesta cuando la
+  característica la soporta.
+- **Sin persistencia**: las lecturas, notificaciones y escrituras viven solo en
+  memoria. No hay tablas nuevas ni cambios en Room; la base sigue en la versión
+  11. La conexión consume batería de ambos lados y no se puede probar el
+  comportamiento real de un dispositivo sin hardware BLE.
+
 ### Detector de rastreadores
 
 - **Vigilancia por sesiones**: 30 s de escaneo y 30 s de descanso, con un máximo
@@ -192,9 +227,9 @@ sesiones de vigilancia se resumen en `bt_watch_sessions`.
 
 **Privacidad**: todo ocurre en el dispositivo. El detector no hace peticiones
 de red, no usa cuentas ni servidores y no sube direcciones, nombres, RSSI ni
-sesiones. La única persistencia son las dos tablas locales del detector; el
-buscador no guarda la última búsqueda. La vigilancia se para al salir de la
-pantalla, al pasar a segundo plano y a los 60 min.
+sesiones. La única persistencia son las dos tablas locales del detector; ni el
+buscador ni el inspector GATT guardan datos de sesión. La vigilancia se para al
+salir de la pantalla, al pasar a segundo plano y a los 60 min.
 
 **Límites reales**: muchos AirTag, Tile y otras etiquetas cambian de dirección
 MAC, por lo que cada anuncio puede parecer un dispositivo nuevo; hay redes y
@@ -281,11 +316,12 @@ abierto, justo lo que se quiere evitar.
 - **Texto y datos**: índice con ocho tarjetas. Cada pantalla muestra su entrada,
   las opciones y el resultado seleccionable con botón de copiar; el JWT y el JSON
   usan tarjetas separadas para cabecera, payload y salida.
-- **Bluetooth**: índice con escáner, detector y buscador por señal. El detector
-  muestra los ciclos de escaneo/descanso, el tiempo, los dispositivos con su
-  estado, puntuación, sesiones, minutos, RSSI y pistas, y un diálogo de aviso
-  cuando algo pasa a probable; los ajustes listan los ignorados con un botón
-  para quitarlos.
+- **Bluetooth**: índice con escáner, detector, buscador por señal e inspector
+  GATT. El detector muestra los ciclos de escaneo/descanso, el tiempo, los
+  dispositivos con su estado, puntuación, sesiones, minutos, RSSI y pistas, y
+  un diálogo de aviso cuando algo pasa a probable; los ajustes listan los
+  ignorados con un botón para quitarlos. El inspector muestra la conexión, el
+  MTU, el árbol de servicios y los registros de lectura y notificaciones.
 - **Herramientas de Red**: un índice con las cinco herramientas, cada una con
   su icono, una línea de descripción y su último resultado. Dentro, el escáner
   de puertos muestra el host y la tabla de puertos; mDNS/SSDP, la lista de
@@ -305,7 +341,7 @@ abierto, justo lo que se quiere evitar.
 
 | Versión | versionCode | Fecha | Contenido |
 | --- | --- | --- | --- |
-| 1.4.0 | 9 | 2026-12-07 | Bluetooth: escáner BLE, detector de rastreadores con vigilancia 30/30, puntuación local, pistas, avisos e ignorados, y buscador por señal con radar, tendencia y pitidos; Room 11 |
+| 1.4.0 | 9 | 2026-12-07 | Bluetooth: escáner BLE, detector de rastreadores con vigilancia 30/30, puntuación local, pistas, avisos e ignorados, buscador por señal con radar, tendencia y pitidos, e inspector GATT con conexión, lecturas, notificaciones y escritura; Room 11 |
 | 1.3.0 | 8 | 2026-12-07 | Códigos: lector ZXing de 13 formatos, generador QR e historial; Texto y datos con 8 herramientas; Room 9 |
 | 1.2.0 | 7 | 2026-12-06 | Herramientas NFC: lector, escritor y emulador; historial con origen; Room 7 |
 | 1.1.0 | 6 | 2026-12-05 | Herramientas de Red, fuera el tráfico en claro, workflow con APK firmada |
@@ -722,10 +758,11 @@ app/src/main/java/com/alexandersv010/asvtools/
 │   │   ├── stability/            Monitor de estabilidad + CSV
 │   │   ├── bufferbloat/          Bufferbloat + CSV
 │   │   └── dnstest/              Comprobador DNS
-│   ├── bluetooth/                Escáner BLE, detector y buscador
+│   ├── bluetooth/                Escáner BLE, detector, buscador y GATT
 │   │   ├── scanner/              Escaneo, filtros e historial
 │   │   ├── tracker/              Vigilancia, puntuación, pistas e ignorados
-│   │   └── finder/               Radar, tendencia, pitidos y sesión
+│   │   ├── finder/               Radar, tendencia, pitidos y sesión
+│   │   └── gatt/                 Conexión, árbol, lecturas y escritura
 │   ├── nfc/                      Herramientas NFC
 │   │   ├── NfcToolsScreen        Índice de las tres herramientas
 │   │   ├── reader/               Lector, parser y formato
