@@ -227,4 +227,48 @@ object DatabaseMigrations {
             )
         }
     }
+
+    /**
+     * Versión 9 → 10: añade los dispositivos BLE conocidos y sus avistamientos.
+     *
+     * El SQL coincide con [BtDeviceEntity] y [BtSightingEntity]. El índice
+     * compuesto por dirección y fecha acelera el historial y la media de RSSI.
+     * No se toca ninguna tabla existente.
+     */
+    val MIGRATION_9_10: Migration = object : Migration(9, 10) {
+        override fun migrate(database: SupportSQLiteDatabase) {
+            database.execSQL(
+                """
+                CREATE TABLE IF NOT EXISTS `bt_devices` (
+                    `address` TEXT NOT NULL,
+                    `name` TEXT NOT NULL,
+                    `type` TEXT NOT NULL,
+                    `firstSeen` INTEGER NOT NULL,
+                    `lastSeen` INTEGER NOT NULL,
+                    `maxRssi` INTEGER NOT NULL,
+                    `avgRssi` REAL NOT NULL,
+                    `manufacturer` TEXT,
+                    `isFavorite` INTEGER NOT NULL DEFAULT 0,
+                    PRIMARY KEY(`address`)
+                )
+                """.trimIndent(),
+            )
+            database.execSQL(
+                """
+                CREATE TABLE IF NOT EXISTS `bt_sightings` (
+                    `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                    `address` TEXT NOT NULL,
+                    `timestamp` INTEGER NOT NULL,
+                    `rssi` INTEGER NOT NULL,
+                    FOREIGN KEY(`address`) REFERENCES `bt_devices`(`address`)
+                        ON UPDATE NO ACTION ON DELETE CASCADE
+                )
+                """.trimIndent(),
+            )
+            database.execSQL(
+                "CREATE INDEX IF NOT EXISTS `index_bt_sightings_address_timestamp` " +
+                    "ON `bt_sightings` (`address`, `timestamp`)",
+            )
+        }
+    }
 }

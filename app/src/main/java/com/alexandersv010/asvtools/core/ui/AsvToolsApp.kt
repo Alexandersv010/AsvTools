@@ -9,6 +9,10 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.alexandersv010.asvtools.BuildConfig
+import com.alexandersv010.asvtools.core.navigation.BtDeviceDetailRoute
+import com.alexandersv010.asvtools.core.navigation.BtHistoryRoute
+import com.alexandersv010.asvtools.core.navigation.BtScannerRoute
+import com.alexandersv010.asvtools.core.navigation.BtToolsRoute
 import com.alexandersv010.asvtools.core.navigation.BufferbloatDetailRoute
 import com.alexandersv010.asvtools.core.navigation.BufferbloatHistoryRoute
 import com.alexandersv010.asvtools.core.navigation.BufferbloatRoute
@@ -48,6 +52,13 @@ import com.alexandersv010.asvtools.core.navigation.TextToolsRoute
 import com.alexandersv010.asvtools.core.navigation.TextUuidRoute
 import com.alexandersv010.asvtools.core.navigation.WifiRoute
 import com.alexandersv010.asvtools.core.permissions.rememberPermissionsRequest
+import com.alexandersv010.asvtools.feature.bluetooth.BtToolsScreen
+import com.alexandersv010.asvtools.feature.bluetooth.detail.BtDeviceDetailScreen
+import com.alexandersv010.asvtools.feature.bluetooth.detail.BtDeviceDetailViewModel
+import com.alexandersv010.asvtools.feature.bluetooth.history.BtHistoryScreen
+import com.alexandersv010.asvtools.feature.bluetooth.history.BtHistoryViewModel
+import com.alexandersv010.asvtools.feature.bluetooth.scanner.BleScannerScreen
+import com.alexandersv010.asvtools.feature.bluetooth.scanner.BleScannerViewModel
 import com.alexandersv010.asvtools.feature.codes.CodesToolsScreen
 import com.alexandersv010.asvtools.feature.codes.generator.QrGeneratorScreen
 import com.alexandersv010.asvtools.feature.codes.generator.QrGeneratorViewModel
@@ -454,6 +465,56 @@ fun AsvToolsApp(
                 onDeleted = { navController.popBackStack() },
                 onDeleteTag = viewModel::deleteTag,
                 onDeleteErrorDismissed = viewModel::onDeleteErrorDismissed,
+            )
+        }
+
+        composable<BtToolsRoute> {
+            BtToolsScreen(
+                onBack = { navController.popBackStack() },
+                onOpenTool = { route -> navController.navigate(route) },
+            )
+        }
+
+        composable<BtScannerRoute> {
+            val viewModel: BleScannerViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+            BleScannerScreen(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onOpenHistory = { navController.navigate(BtHistoryRoute) },
+                onStartScan = viewModel::startScan,
+                onStopScan = viewModel::stopScan,
+                onOpenDevice = { address ->
+                    navController.navigate(BtDeviceDetailRoute(address = address))
+                },
+                onNoticeShown = viewModel::onNoticeShown,
+                onRefreshBluetooth = viewModel::refreshBluetoothState,
+            )
+        }
+
+        composable<BtHistoryRoute> {
+            val viewModel: BtHistoryViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+            BtHistoryScreen(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onOpenDevice = { address ->
+                    navController.navigate(BtDeviceDetailRoute(address = address))
+                },
+                onToggleFavorite = viewModel::toggleFavorite,
+                onClearHistory = viewModel::clearHistory,
+            )
+        }
+
+        composable<BtDeviceDetailRoute> {
+            val viewModel: BtDeviceDetailViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+            BtDeviceDetailScreen(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
             )
         }
 

@@ -152,6 +152,22 @@ data object TextLoremRoute
 @Serializable
 data object TextCounterRoute
 
+/** Bluetooth: escáner BLE y futuras herramientas de radio. */
+@Serializable
+data object BtToolsRoute
+
+/** Escáner BLE: dispositivos cercanos, filtros y umbral de señal. */
+@Serializable
+data object BtScannerRoute
+
+/** Historial de dispositivos BLE conocidos. */
+@Serializable
+data object BtHistoryRoute
+
+/** Detalle de un dispositivo BLE por dirección MAC. */
+@Serializable
+data class BtDeviceDetailRoute(val address: String)
+
 /** WiFi: redes cercanas e información de la red actual. */
 @Serializable
 data object WifiRoute

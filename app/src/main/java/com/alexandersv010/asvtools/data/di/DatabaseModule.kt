@@ -3,6 +3,7 @@ package com.alexandersv010.asvtools.data.di
 import android.content.Context
 import androidx.room.Room
 import com.alexandersv010.asvtools.data.local.AsvToolsDatabase
+import com.alexandersv010.asvtools.data.local.BtDao
 import com.alexandersv010.asvtools.data.local.BufferbloatDao
 import com.alexandersv010.asvtools.data.local.DatabaseMigrations
 import com.alexandersv010.asvtools.data.local.NfcTagDao
@@ -21,7 +22,7 @@ import javax.inject.Singleton
 /**
  * Módulo de Hilt que crea la base de datos Room y expone sus DAO.
  *
- * Las migraciones 1 → 2 … 8 → 9 son explícitas: no hay borrado destructivo
+ * Las migraciones 1 → 2 … 9 → 10 son explícitas: no hay borrado destructivo
  * de datos.
  */
 @Module
@@ -45,6 +46,7 @@ object DatabaseModule {
                 DatabaseMigrations.MIGRATION_6_7,
                 DatabaseMigrations.MIGRATION_7_8,
                 DatabaseMigrations.MIGRATION_8_9,
+                DatabaseMigrations.MIGRATION_9_10,
             )
             .build()
 
@@ -70,4 +72,7 @@ object DatabaseModule {
     @Provides
     fun provideQrGeneratedDao(database: AsvToolsDatabase): QrGeneratedDao =
         database.qrGeneratedDao()
+
+    @Provides
+    fun provideBtDao(database: AsvToolsDatabase): BtDao = database.btDao()
 }

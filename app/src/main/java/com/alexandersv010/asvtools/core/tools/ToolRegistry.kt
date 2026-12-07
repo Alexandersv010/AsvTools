@@ -1,6 +1,7 @@
 package com.alexandersv010.asvtools.core.tools
 
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Bluetooth
 import androidx.compose.material.icons.outlined.Nfc
 import androidx.compose.material.icons.outlined.QrCodeScanner
 import androidx.compose.material.icons.outlined.SettingsEthernet
@@ -8,6 +9,7 @@ import androidx.compose.material.icons.outlined.Speed
 import androidx.compose.material.icons.outlined.TextFields
 import androidx.compose.material.icons.outlined.Wifi
 import com.alexandersv010.asvtools.R
+import com.alexandersv010.asvtools.core.navigation.BtToolsRoute
 import com.alexandersv010.asvtools.core.navigation.CodesRoute
 import com.alexandersv010.asvtools.core.navigation.NfcToolsRoute
 import com.alexandersv010.asvtools.core.navigation.NetworkToolsRoute
@@ -66,6 +68,13 @@ object ToolRegistry {
             descriptionRes = R.string.tool_text_tools_description,
             icon = Icons.Outlined.TextFields,
             route = TextToolsRoute,
+        ),
+        Tool(
+            id = ToolId.BLUETOOTH,
+            titleRes = R.string.tool_bluetooth_title,
+            descriptionRes = R.string.tool_bluetooth_description,
+            icon = Icons.Outlined.Bluetooth,
+            route = BtToolsRoute,
         ),
     )
 }

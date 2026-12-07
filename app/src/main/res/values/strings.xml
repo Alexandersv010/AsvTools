@@ -1213,4 +1213,109 @@
     <string name="text_tools_reading_empty">—</string>
     <string name="text_tools_reading_under_min">Menos de 1 min</string>
     <string name="text_tools_reading_time">%1$d min %2$d s</string>
+
+    <!-- 1.4.0 Bluetooth -->
+    <string name="tool_bluetooth_title">Bluetooth</string>
+    <string name="tool_bluetooth_description">Escanea dispositivos BLE cercanos, revisa su señal y guarda los conocidos.</string>
+
+    <string name="bluetooth_tools_title">Bluetooth</string>
+    <string name="bluetooth_tools_intro">El escáner BLE ya está disponible. El resto de herramientas de radio llegará en las siguientes piezas.</string>
+    <string name="bluetooth_tools_coming_soon">Próximamente</string>
+    <string name="bluetooth_tool_scanner_title">Escáner BLE</string>
+    <string name="bluetooth_tool_scanner_description">Busca dispositivos y beacons cercanos, con RSSI, fabricante, servicios y detalle del anuncio.</string>
+    <string name="bluetooth_tool_tracker_title">Detector de rastreadores</string>
+    <string name="bluetooth_tool_tracker_description">Identifica rastreadores Bluetooth que viajan contigo y avisa de su presencia.</string>
+    <string name="bluetooth_tool_signal_title">Medidor de señal</string>
+    <string name="bluetooth_tool_signal_description">Sigue el RSSI en el tiempo para encontrar la posición aproximada de un dispositivo.</string>
+    <string name="bluetooth_tool_gatt_title">Inspector GATT</string>
+    <string name="bluetooth_tool_gatt_description">Conecta, enumera servicios y características, y lee o escribe valores GATT.</string>
+    <string name="bluetooth_tool_beacon_title">Emulador de beacon</string>
+    <string name="bluetooth_tool_beacon_description">Anuncia un beacon desde el móvil para probar receptores y aplicaciones.</string>
+
+    <string name="bt_scanner_title">Escáner BLE</string>
+    <string name="bt_open_history">Abrir dispositivos conocidos</string>
+    <string name="bt_scanner_intro">Acerca el móvil a los dispositivos que quieras descubrir. El escaneo es de primer plano: se detiene al salir de la pantalla y nunca funciona en segundo plano.</string>
+    <string name="bt_no_hardware_title">Este dispositivo no admite BLE</string>
+    <string name="bt_no_hardware_body">No se ha encontrado hardware Bluetooth Low Energy. El escáner no puede funcionar aquí.</string>
+
+    <string name="bt_permission_title">Permiso para dispositivos cercanos</string>
+    <string name="bt_permission_message">Android 12 o posterior pide permiso para buscar y conectar dispositivos Bluetooth cercanos. No se usa neverForLocation: al tratarse de un escáner de beacons y anuncios BLE, esa marca podría ocultar resultados. Por eso Android también puede exigir la ubicación precisa y activa en Android 12+; en Android 11 o anterior es obligatoria. AsvTools solo usa la ubicación para escanear y no la guarda ni la envía.</string>
+    <string name="bt_permission_allow">Permitir</string>
+    <string name="bt_open_settings">Abrir ajustes</string>
+
+    <string name="bt_off_title">Bluetooth apagado</string>
+    <string name="bt_off_body">Activa el Bluetooth para buscar dispositivos y beacons cercanos.</string>
+    <string name="bt_off_action">Activar Bluetooth</string>
+    <string name="bt_location_title">Activa la ubicación</string>
+    <string name="bt_location_body">El sistema puede no entregar anuncios BLE (sobre todo de beacons) si la ubicación está desactivada. Solo se usa para el escaneo.</string>
+    <string name="bt_location_action">Abrir ajustes de ubicación</string>
+
+    <string name="bt_scan_status_scanning">Escaneando…</string>
+    <string name="bt_scan_status_idle">Listo para escanear</string>
+    <string name="bt_scan_max_duration">Duración máxima: 60 s</string>
+    <string name="bt_scan_start">Iniciar</string>
+    <string name="bt_scan_stop">Detener</string>
+    <string name="bt_scan_auto_stop">Escaneo detenido automáticamente a los 60 s.</string>
+    <string name="bt_scan_save_error">No se pudo guardar el historial de esta sesión.</string>
+    <string name="bt_error_no_scanner">El adaptador no ofrece un escáner BLE disponible.</string>
+    <string name="bt_error_permission">Faltan permisos para escanear. Revísalos en los ajustes de la app.</string>
+    <string name="bt_error_scan_failed">El sistema no pudo iniciar el escaneo. Comprueba que el Bluetooth sigue activo.</string>
+
+    <string name="bt_filter_label">Filtrar por nombre o dirección</string>
+    <string name="bt_filter_clear">Borrar filtro</string>
+    <string name="bt_min_rssi">Señal mínima: %1$d dBm</string>
+    <string name="bt_scan_count">%1$d dispositivos visibles</string>
+    <string name="bt_searching_title">Buscando dispositivos…</string>
+    <string name="bt_searching_body">Los resultados aparecen a medida que llegan los anuncios. Mantén la pantalla abierta.</string>
+    <string name="bt_no_results_title">Sin resultados con estos filtros</string>
+    <string name="bt_no_results_body">Prueba a subir el umbral de señal o a borrar el texto del filtro.</string>
+    <string name="bt_rssi_value">%1$d dBm</string>
+    <string name="bt_services_count">%1$d servicios</string>
+    <string name="bt_connectable">Conectable</string>
+    <string name="bt_not_connectable">No conectable</string>
+    <string name="bt_trend_up">Señal subiendo</string>
+    <string name="bt_trend_down">Señal bajando</string>
+    <string name="bt_trend_stable">Señal estable</string>
+    <string name="bt_signal_bars">Señal: %1$d de 4 barras</string>
+
+    <string name="bt_type_beacon">Beacon</string>
+    <string name="bt_type_audio">Audio</string>
+    <string name="bt_type_wearable">Wearable</string>
+    <string name="bt_type_computer">Ordenador</string>
+    <string name="bt_type_phone">Teléfono</string>
+    <string name="bt_type_network">Red</string>
+    <string name="bt_type_unknown">BLE</string>
+
+    <string name="bt_detail_title">Detalle BLE</string>
+    <string name="bt_detail_not_found">Este dispositivo ya no está en la sesión y no hay un registro guardado.</string>
+    <string name="bt_detail_current_rssi">RSSI actual</string>
+    <string name="bt_detail_average_rssi">RSSI medio</string>
+    <string name="bt_detail_max_rssi">RSSI máximo</string>
+    <string name="bt_detail_times">Fechas</string>
+    <string name="bt_detail_first_seen">Primera vez</string>
+    <string name="bt_detail_last_seen">Última vez</string>
+    <string name="bt_detail_services">Servicios anunciados</string>
+    <string name="bt_detail_no_services">El anuncio no incluye servicios.</string>
+    <string name="bt_detail_manufacturer">Fabricante</string>
+    <string name="bt_manufacturer_unknown">Sin datos de fabricante</string>
+    <string name="bt_detail_manufacturer_data">Datos del fabricante (hexadecimal)</string>
+    <string name="bt_detail_raw_advertisement">Anuncio en bruto</string>
+    <string name="bt_detail_no_advertisement">Sin anuncio guardado para este dispositivo. Los datos en bruto solo están disponibles durante la sesión de escaneo.</string>
+    <string name="bt_detail_no_connect">Vista de solo lectura: todavía no se abre ninguna conexión GATT. Esa función llegará en otra pieza.</string>
+    <string name="bt_value_unknown">—</string>
+
+    <string name="bt_history_title">Dispositivos conocidos</string>
+    <string name="bt_history_intro">Los dispositivos se guardan al detener el escaneo. Los avistamientos de más de 30 días se eliminan automáticamente.</string>
+    <string name="bt_history_load_error">No se pudo leer el historial de dispositivos.</string>
+    <string name="bt_history_empty_title">Todavía no hay dispositivos</string>
+    <string name="bt_history_empty_body">Inicia un escaneo y detenlo para guardar los dispositivos cercanos.</string>
+    <string name="bt_history_clear">Borrar histórico</string>
+    <string name="bt_history_clear_title">¿Borrar el histórico?</string>
+    <string name="bt_history_clear_message">Se borrarán los avistamientos y los dispositivos no favoritos. Los favoritos se conservan.</string>
+    <string name="bt_history_clear_confirm">Borrar</string>
+    <string name="bt_history_favorite">Favorito</string>
+    <string name="bt_history_favorite_add">Marcar como favorito</string>
+    <string name="bt_history_favorite_remove">Quitar de favoritos</string>
+    <string name="bt_history_last_seen">Visto %1$s</string>
+    <string name="bt_history_rssi">Media %1$d · Máx %2$d dBm</string>
 </resources>

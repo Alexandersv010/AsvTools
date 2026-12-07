@@ -1,8 +1,8 @@
 # AsvTools
 
-[Repositorio en GitHub](https://github.com/Alexandersv010/AsvTools) · [Descargar la APK](https://github.com/Alexandersv010/AsvTools/releases/latest) · versión **1.3.0** (versionCode 8)
+[Repositorio en GitHub](https://github.com/Alexandersv010/AsvTools) · [Descargar la APK](https://github.com/Alexandersv010/AsvTools/releases/latest) · versión **1.4.0** (versionCode 9)
 
-App Android de utilidades de red, NFC, códigos y texto, creada por y para
+App Android de utilidades de red, NFC, códigos, texto y Bluetooth, creada por y para
 **Alexandersv010**.
 
 ## Qué es AsvTools
@@ -118,9 +118,11 @@ analizador de red, el test de velocidad y el lector WiFi.
 | `CHANGE_WIFI_STATE` | Lanzar escaneos de redes WiFi cercanas |
 | `CHANGE_WIFI_MULTICAST_STATE` | Recibir mDNS/SSDP en la red local |
 | `INTERNET` | Test de velocidad, comprobador DNS, escáner de puertos y consultas a servidores HTTPS |
-| `ACCESS_FINE_LOCATION` | Escanear WiFi en Android 12 y anteriores y leer el SSID |
+| `ACCESS_FINE_LOCATION` | Escanear WiFi en Android 12 y anteriores, leer el SSID y conservar beacons BLE sin `neverForLocation` |
 | `ACCESS_COARSE_LOCATION` | Apoyo a la ubicación aproximada |
 | `NEARBY_WIFI_DEVICES` | Escanear WiFi en Android 13+ sin ubicación (`neverForLocation`) |
+| `BLUETOOTH` / `BLUETOOTH_ADMIN` | Escanear BLE en Android 6–11 (`maxSdkVersion="30"`) |
+| `BLUETOOTH_SCAN` / `BLUETOOTH_CONNECT` | Buscar y leer dispositivos BLE en Android 12+, sin `neverForLocation` para no filtrar beacons |
 | `POST_NOTIFICATIONS` | Mostrar la notificación del monitor de estabilidad en Android 13+ |
 | `FOREGROUND_SERVICE` | Mantener el monitor de estabilidad en primer plano |
 | `FOREGROUND_SERVICE_SPECIAL_USE` | Declarar el uso especial del servicio del monitor |
@@ -202,6 +204,7 @@ abierto, justo lo que se quiere evitar.
 
 | Versión | versionCode | Fecha | Contenido |
 | --- | --- | --- | --- |
+| 1.4.0 | 9 | 2026-12-07 | Bluetooth: escáner BLE con permisos por versión, filtros, detalle del anuncio e historial con favoritos; Room 10 |
 | 1.3.0 | 8 | 2026-12-07 | Códigos: lector ZXing de 13 formatos, generador QR e historial; Texto y datos con 8 herramientas; Room 9 |
 | 1.2.0 | 7 | 2026-12-06 | Herramientas NFC: lector, escritor y emulador; historial con origen; Room 7 |
 | 1.1.0 | 6 | 2026-12-05 | Herramientas de Red, fuera el tráfico en claro, workflow con APK firmada |

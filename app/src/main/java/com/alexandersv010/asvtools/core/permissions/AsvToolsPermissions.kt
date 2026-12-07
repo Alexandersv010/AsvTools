@@ -35,6 +35,25 @@ object AsvToolsPermissions {
     /** Permiso de cámara para el lector de códigos. */
     val camera: List<String> = listOf(Manifest.permission.CAMERA)
 
+    /**
+     * Permisos de ejecución del escáner BLE.
+     *
+     * Android 12+ usa los permisos cercanos; en Android 6–11 el escaneo BLE
+     * exige ubicación precisa, aunque BLUETOOTH y BLUETOOTH_ADMIN se declaran
+     * en el manifiesto como permisos normales.
+     */
+    val bluetooth: List<String> = buildList {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            add(Manifest.permission.BLUETOOTH_SCAN)
+            add(Manifest.permission.BLUETOOTH_CONNECT)
+            // Sin neverForLocation Android puede seguir exigiendo ubicación
+            // precisa para anuncios de beacons; se pide junto a los cercanos.
+            add(Manifest.permission.ACCESS_FINE_LOCATION)
+        } else {
+            add(Manifest.permission.ACCESS_FINE_LOCATION)
+        }
+    }
+
     /** Todos los permisos de ejecución que la app puede solicitar. */
     val all: List<String> = (networkState + wifi).distinct()
 }

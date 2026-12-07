@@ -26,4 +26,5 @@ enum class ToolId {
     NFC,
     CODES,
     TEXT_TOOLS,
+    BLUETOOTH,
 }
