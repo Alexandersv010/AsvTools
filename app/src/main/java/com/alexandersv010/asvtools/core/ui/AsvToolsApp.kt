@@ -10,6 +10,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.alexandersv010.asvtools.BuildConfig
 import com.alexandersv010.asvtools.core.navigation.BtDeviceDetailRoute
+import com.alexandersv010.asvtools.core.navigation.BtFinderRoute
 import com.alexandersv010.asvtools.core.navigation.BtHistoryRoute
 import com.alexandersv010.asvtools.core.navigation.BtScannerRoute
 import com.alexandersv010.asvtools.core.navigation.BtToolsRoute
@@ -57,6 +58,8 @@ import com.alexandersv010.asvtools.core.permissions.rememberPermissionsRequest
 import com.alexandersv010.asvtools.feature.bluetooth.BtToolsScreen
 import com.alexandersv010.asvtools.feature.bluetooth.detail.BtDeviceDetailScreen
 import com.alexandersv010.asvtools.feature.bluetooth.detail.BtDeviceDetailViewModel
+import com.alexandersv010.asvtools.feature.bluetooth.finder.BtFinderScreen
+import com.alexandersv010.asvtools.feature.bluetooth.finder.BtFinderViewModel
 import com.alexandersv010.asvtools.feature.bluetooth.history.BtHistoryScreen
 import com.alexandersv010.asvtools.feature.bluetooth.history.BtHistoryViewModel
 import com.alexandersv010.asvtools.feature.bluetooth.scanner.BleScannerScreen
@@ -525,6 +528,27 @@ fun AsvToolsApp(
                 ignored = ignored,
                 onBack = { navController.popBackStack() },
                 onRemove = viewModel::remove,
+            )
+        }
+
+        composable<BtFinderRoute> {
+            val viewModel: BtFinderViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+            BtFinderScreen(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onStartDiscovery = viewModel::startDiscovery,
+                onStopDiscovery = viewModel::stopDiscovery,
+                onSelectDevice = viewModel::selectDevice,
+                onStartSearch = viewModel::startSearch,
+                onStopSearch = viewModel::stopSearch,
+                onChooseAnother = viewModel::chooseAnother,
+                onSoundChanged = viewModel::setSoundEnabled,
+                onVibrationChanged = viewModel::setVibrationEnabled,
+                onMovedToBackground = viewModel::onMovedToBackground,
+                onLeftScreen = viewModel::onLeftScreen,
+                onRefreshBluetooth = viewModel::refreshBluetoothState,
             )
         }
 

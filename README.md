@@ -111,9 +111,10 @@ analizador de red, el test de velocidad y el lector WiFi.
 
 ## Bluetooth
 
-La sección **Bluetooth** del hub reúne el escáner BLE y el **detector de
-rastreadores**. Ambos funcionan solo con la app abierta y la pantalla
-encendida: no hay servicio en segundo plano ni escaneo oculto.
+La sección **Bluetooth** del hub reúne el escáner BLE, el **detector de
+rastreadores** y el **buscador de dispositivos por señal**. Funcionan solo con
+la app abierta y la pantalla encendida: no hay servicio en segundo plano ni
+escaneo oculto.
 
 ### Escáner BLE
 
@@ -126,6 +127,35 @@ avistamientos de más de 30 días se eliminan al guardar.
 - En Android 12+ pide `BLUETOOTH_SCAN` y `BLUETOOTH_CONNECT`; como no usa
 `neverForLocation`, también puede exigir ubicación precisa. En Android 11 o
 anterior la ubicación es obligatoria.
+
+### Buscar dispositivo por señal
+
+- Un escaneo de descubrimiento de 15 s lista los dispositivos detectados
+  ordenados por RSSI. Se puede filtrar por nombre o dirección, elegir uno de la
+  lista o fijar manualmente uno guardado en el historial del escáner.
+- La búsqueda filtra por la dirección MAC elegida y muestra un círculo y una
+  barra que crecen con la señal, el valor en dBm, las barras y el máximo/mínimo
+  de la sesión, además del tiempo buscando.
+- **Tendencia**: compara la media de los últimos 5 s con la de los 5 s
+  anteriores. Entra en «te acercas» o «te alejas» con una diferencia de 3 dB y
+  solo vuelve a «estable» si la diferencia baja a 1 dB; entre ambos valores
+  conserva el estado para que no parpadee.
+- **Suavizado**: mediana móvil de las últimas 3 muestras y media exponencial
+  `0,7 × anterior + 0,3 × mediana`. La barra, el dBm, el máximo/mínimo y el
+  pitido usan el valor suavizado.
+- **Pitido**: tono corto y agudo de 90 ms con `ToneGenerator`; la cadencia va de
+  una vez cada 2 s con señal muy débil a 5 veces por segundo con señal fuerte
+  (intervalo limitado a 200–2000 ms). Hay interruptores de sonido y vibración
+  (35 ms); en modo silencio no suena. Los recursos se liberan al parar o salir.
+- **Sesión**: botón de parar, contador y pantalla encendida mientras se busca.
+  La búsqueda se detiene al pasar a segundo plano o salir de la pantalla, con
+  aviso. Si el dispositivo deja de anunciarse más de 10 s, se avisa de que puede
+  estar fuera de alcance o dormido sin terminar la sesión.
+- **Sin persistencia nueva**: no se guarda la última búsqueda y Room sigue en la
+  versión 11. La señal depende de la orientación del móvil, del cuerpo, de la
+  funda y de los obstáculos; es una pista de cercanía, no una distancia exacta.
+  Si el dispositivo usa MAC privada rotativa, puede dejar de coincidir con la
+  dirección fijada.
 
 ### Detector de rastreadores
 
@@ -162,9 +192,9 @@ sesiones de vigilancia se resumen en `bt_watch_sessions`.
 
 **Privacidad**: todo ocurre en el dispositivo. El detector no hace peticiones
 de red, no usa cuentas ni servidores y no sube direcciones, nombres, RSSI ni
-sesiones. La única persistencia son las dos tablas locales del detector. La
-vigilancia se para al salir de la pantalla, al pasar a segundo plano y a los
-60 min.
+sesiones. La única persistencia son las dos tablas locales del detector; el
+buscador no guarda la última búsqueda. La vigilancia se para al salir de la
+pantalla, al pasar a segundo plano y a los 60 min.
 
 **Límites reales**: muchos AirTag, Tile y otras etiquetas cambian de dirección
 MAC, por lo que cada anuncio puede parecer un dispositivo nuevo; hay redes y
@@ -194,7 +224,7 @@ corresponde.
 | `FOREGROUND_SERVICE_SPECIAL_USE` | Declarar el uso especial del servicio del monitor |
 | `NFC` | Leer y escribir etiquetas y emular una Type 4 con HCE (`uses-feature` opcional) |
 | `CAMERA` | Leer códigos QR y de barras con la cámara (`uses-feature` opcional) |
-| `VIBRATE` | Vibración corta al detectar un código |
+| `VIBRATE` | Vibración corta al detectar un código y al buscar un dispositivo por señal |
 | `WRITE_EXTERNAL_STORAGE` | Guardar PNG en `Pictures/AsvTools` solo hasta Android 9 (`maxSdkVersion="28"`) |
 
 Los permisos se piden desde un helper reutilizable (`core/permissions`), siempre
@@ -251,10 +281,11 @@ abierto, justo lo que se quiere evitar.
 - **Texto y datos**: índice con ocho tarjetas. Cada pantalla muestra su entrada,
   las opciones y el resultado seleccionable con botón de copiar; el JWT y el JSON
   usan tarjetas separadas para cabecera, payload y salida.
-- **Bluetooth**: índice con escáner y detector. El detector muestra los ciclos
-  de escaneo/descanso, el tiempo, los dispositivos con su estado, puntuación,
-  sesiones, minutos, RSSI y pistas, y un diálogo de aviso cuando algo pasa a
-  probable; los ajustes listan los ignorados con botón para quitarlos.
+- **Bluetooth**: índice con escáner, detector y buscador por señal. El detector
+  muestra los ciclos de escaneo/descanso, el tiempo, los dispositivos con su
+  estado, puntuación, sesiones, minutos, RSSI y pistas, y un diálogo de aviso
+  cuando algo pasa a probable; los ajustes listan los ignorados con un botón
+  para quitarlos.
 - **Herramientas de Red**: un índice con las cinco herramientas, cada una con
   su icono, una línea de descripción y su último resultado. Dentro, el escáner
   de puertos muestra el host y la tabla de puertos; mDNS/SSDP, la lista de
@@ -274,7 +305,7 @@ abierto, justo lo que se quiere evitar.
 
 | Versión | versionCode | Fecha | Contenido |
 | --- | --- | --- | --- |
-| 1.4.0 | 9 | 2026-12-07 | Bluetooth: escáner BLE y detector de rastreadores con vigilancia 30/30, puntuación local, pistas, avisos e ignorados; Room 11 |
+| 1.4.0 | 9 | 2026-12-07 | Bluetooth: escáner BLE, detector de rastreadores con vigilancia 30/30, puntuación local, pistas, avisos e ignorados, y buscador por señal con radar, tendencia y pitidos; Room 11 |
 | 1.3.0 | 8 | 2026-12-07 | Códigos: lector ZXing de 13 formatos, generador QR e historial; Texto y datos con 8 herramientas; Room 9 |
 | 1.2.0 | 7 | 2026-12-06 | Herramientas NFC: lector, escritor y emulador; historial con origen; Room 7 |
 | 1.1.0 | 6 | 2026-12-05 | Herramientas de Red, fuera el tráfico en claro, workflow con APK firmada |
@@ -691,9 +722,10 @@ app/src/main/java/com/alexandersv010/asvtools/
 │   │   ├── stability/            Monitor de estabilidad + CSV
 │   │   ├── bufferbloat/          Bufferbloat + CSV
 │   │   └── dnstest/              Comprobador DNS
-│   ├── bluetooth/                Escáner BLE y detector
+│   ├── bluetooth/                Escáner BLE, detector y buscador
 │   │   ├── scanner/              Escaneo, filtros e historial
-│   │   └── tracker/              Vigilancia, puntuación, pistas e ignorados
+│   │   ├── tracker/              Vigilancia, puntuación, pistas e ignorados
+│   │   └── finder/               Radar, tendencia, pitidos y sesión
 │   ├── nfc/                      Herramientas NFC
 │   │   ├── NfcToolsScreen        Índice de las tres herramientas
 │   │   ├── reader/               Lector, parser y formato

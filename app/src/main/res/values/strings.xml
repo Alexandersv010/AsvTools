@@ -1216,17 +1216,17 @@
 
     <!-- 1.4.0 Bluetooth -->
     <string name="tool_bluetooth_title">Bluetooth</string>
-    <string name="tool_bluetooth_description">Escanea dispositivos BLE cercanos, revisa su señal y guarda los conocidos.</string>
+    <string name="tool_bluetooth_description">Escanea dispositivos BLE, detecta rastreadores y encuentra un dispositivo por su señal.</string>
 
     <string name="bluetooth_tools_title">Bluetooth</string>
-    <string name="bluetooth_tools_intro">El escáner BLE y el detector de rastreadores ya están disponibles. El resto de herramientas de radio llegará en las siguientes piezas.</string>
+    <string name="bluetooth_tools_intro">El escáner BLE, el detector de rastreadores y la búsqueda por señal ya están disponibles. El resto de herramientas de radio llegará en las siguientes piezas.</string>
     <string name="bluetooth_tools_coming_soon">Próximamente</string>
     <string name="bluetooth_tool_scanner_title">Escáner BLE</string>
     <string name="bluetooth_tool_scanner_description">Busca dispositivos y beacons cercanos, con RSSI, fabricante, servicios y detalle del anuncio.</string>
     <string name="bluetooth_tool_tracker_title">Detector de rastreadores</string>
     <string name="bluetooth_tool_tracker_description">Vigila dispositivos BLE que te acompañan y avisa de los desconocidos recurrentes; no detecta todos.</string>
-    <string name="bluetooth_tool_signal_title">Medidor de señal</string>
-    <string name="bluetooth_tool_signal_description">Sigue el RSSI en el tiempo para encontrar la posición aproximada de un dispositivo.</string>
+    <string name="bluetooth_tool_signal_title">Buscar dispositivo</string>
+    <string name="bluetooth_tool_signal_description">Encuentra unos cascos, un reloj o una etiqueta siguiendo la señal BLE con radar, tendencia y pitidos.</string>
     <string name="bluetooth_tool_gatt_title">Inspector GATT</string>
     <string name="bluetooth_tool_gatt_description">Conecta, enumera servicios y características, y lee o escribe valores GATT.</string>
     <string name="bluetooth_tool_beacon_title">Emulador de beacon</string>
@@ -1389,4 +1389,52 @@
     <string name="bt_tracker_notification_permission_message">El detector puede avisarte con una notificación local cuando algo pase a probable. Usa el sonido normal del sistema. Sin permiso, el aviso seguirá apareciendo en pantalla.</string>
     <string name="bt_tracker_notification_permission_allow">Permitir notificaciones</string>
     <string name="bt_tracker_notification_permission_skip">Seguir sin notificaciones</string>
+
+    <!-- Buscar dispositivo por señal -->
+    <string name="bt_finder_title">Buscar dispositivo</string>
+    <string name="bt_finder_intro">Elige un dispositivo de la lista detectada o del historial. Después podrás seguirlo con la barra, la tendencia y el pitido; la señal es una pista de cercanía, no una distancia exacta.</string>
+    <string name="bt_finder_bluetooth_off_body">Activa el Bluetooth para buscar dispositivos BLE cercanos.</string>
+    <string name="bt_finder_filter_label">Filtrar por nombre o dirección</string>
+    <string name="bt_finder_detected_header">Detectados ahora (%1$d)</string>
+    <string name="bt_finder_scanning_title">Buscando dispositivos…</string>
+    <string name="bt_finder_scanning_body">Los resultados aparecen ordenados por señal. Mantén la pantalla abierta.</string>
+    <string name="bt_finder_no_devices_title">Sin dispositivos detectados</string>
+    <string name="bt_finder_no_devices_body">Acerca el dispositivo y vuelve a escanear. También puedes elegir uno guardado en el historial.</string>
+    <string name="bt_finder_history_action">Elegir del historial</string>
+    <string name="bt_finder_history_hide">Ocultar historial</string>
+    <string name="bt_finder_history_header">Dispositivos del historial</string>
+    <string name="bt_finder_history_empty">No hay dispositivos guardados en el historial.</string>
+    <string name="bt_finder_source_history">Historial</string>
+    <string name="bt_finder_selected">Seleccionado</string>
+    <string name="bt_finder_none_selected">Ningún dispositivo seleccionado</string>
+    <string name="bt_finder_select_hint">Selecciona un dispositivo de la lista o del historial.</string>
+    <string name="bt_finder_start">Empezar a buscar</string>
+    <string name="bt_finder_scan_ready">Listo para escanear</string>
+    <string name="bt_finder_scan_hint">El descubrimiento dura 15 s. Puedes detenerlo o volver a escanear.</string>
+    <string name="bt_finder_scan_action">Escanear dispositivos</string>
+    <string name="bt_finder_stop_scan">Detener escaneo</string>
+    <string name="bt_finder_orientation_note">La señal depende de la orientación del móvil, del cuerpo, de la funda y de los obstáculos. Úsala como pista de cercanía, no como una distancia exacta.</string>
+    <string name="bt_finder_trend_note">Media de los últimos 5 s frente a los 5 s anteriores, con histéresis de 3 dB.</string>
+    <string name="bt_finder_trend_closer">Te acercas</string>
+    <string name="bt_finder_trend_farther">Te alejas</string>
+    <string name="bt_finder_trend_stable">Estable</string>
+    <string name="bt_finder_trend_calculating">Calculando tendencia…</string>
+    <string name="bt_finder_elapsed">Buscando: %1$s</string>
+    <string name="bt_finder_max_min">Máx %1$d · Mín %2$d dBm</string>
+    <string name="bt_finder_max_min_empty">Máx — · Mín —</string>
+    <string name="bt_finder_no_signal">Sin señal todavía. Acércate y espera unos segundos.</string>
+    <string name="bt_finder_stale">Sin anuncios desde hace %1$d s. Puede estar fuera de alcance o dormido; la búsqueda sigue.</string>
+    <string name="bt_finder_feedback_title">Sonido y vibración</string>
+    <string name="bt_finder_sound">Pitido</string>
+    <string name="bt_finder_vibration">Vibración</string>
+    <string name="bt_finder_feedback_note">El pitido se acelera al acercarte, hasta 5 veces por segundo. En modo silencio no suena; la vibración respeta el ajuste.</string>
+    <string name="bt_finder_stop">Parar búsqueda</string>
+    <string name="bt_finder_stopped_title">Búsqueda detenida</string>
+    <string name="bt_finder_stop_user">Has detenido la búsqueda.</string>
+    <string name="bt_finder_stop_background">La búsqueda se detuvo al pasar a segundo plano.</string>
+    <string name="bt_finder_stop_left">La búsqueda se detuvo al salir de la pantalla.</string>
+    <string name="bt_finder_stop_scan_failed">La búsqueda se detuvo porque el escaneo falló.</string>
+    <string name="bt_finder_stop_bluetooth">La búsqueda se detuvo porque el Bluetooth se apagó.</string>
+    <string name="bt_finder_again">Buscar de nuevo</string>
+    <string name="bt_finder_choose_another">Elegir otro dispositivo</string>
 </resources>

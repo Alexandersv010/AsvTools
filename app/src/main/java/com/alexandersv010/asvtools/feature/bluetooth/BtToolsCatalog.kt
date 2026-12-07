@@ -9,6 +9,7 @@ import androidx.compose.material.icons.outlined.SettingsBluetooth
 import androidx.compose.material.icons.outlined.SignalCellularAlt
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.alexandersv010.asvtools.R
+import com.alexandersv010.asvtools.core.navigation.BtFinderRoute
 import com.alexandersv010.asvtools.core.navigation.BtScannerRoute
 import com.alexandersv010.asvtools.core.navigation.BtTrackerRoute
 
@@ -37,7 +38,7 @@ data class BtTool(
     val isAvailable: Boolean get() = route != null
 }
 
-/** Catálogo de «Bluetooth»: escáner y detector activos, el resto llegará después. */
+/** Catálogo de «Bluetooth»: escáner, detector y buscador activos. */
 object BtToolsCatalog {
 
     val tools: List<BtTool> = listOf(
@@ -60,6 +61,7 @@ object BtToolsCatalog {
             titleRes = R.string.bluetooth_tool_signal_title,
             descriptionRes = R.string.bluetooth_tool_signal_description,
             icon = Icons.Outlined.SignalCellularAlt,
+            route = BtFinderRoute,
         ),
         BtTool(
             id = BtToolId.GATT_INSPECTOR,

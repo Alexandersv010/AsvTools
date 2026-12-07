@@ -176,6 +176,10 @@ data object BtTrackerRoute
 @Serializable
 data object BtTrackerSettingsRoute
 
+/** Buscador de un dispositivo BLE por señal (radar de cercanía). */
+@Serializable
+data object BtFinderRoute
+
 /** WiFi: redes cercanas e información de la red actual. */
 @Serializable
 data object WifiRoute
