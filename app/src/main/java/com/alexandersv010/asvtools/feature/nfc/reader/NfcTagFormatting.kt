@@ -151,9 +151,11 @@ internal object NfcTagFormatter {
 
         is NfcRecord.VCard -> buildString {
             appendLine("Nombre: ${record.formattedName ?: "—"}")
+            record.title?.let { appendLine("Puesto: $it") }
             appendLine("Teléfonos: ${record.phones.joinToString(", ").ifBlank { "—" }}")
             appendLine("Correos: ${record.emails.joinToString(", ").ifBlank { "—" }}")
-            append("Organización: ${record.organization ?: "—"}")
+            appendLine("Organización: ${record.organization ?: "—"}")
+            append("Web: ${record.website ?: "—"}")
         }
 
         is NfcRecord.Mime -> buildString {

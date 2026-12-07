@@ -1,0 +1,104 @@
+package com.alexandersv010.asvtools.feature.texttools
+
+import androidx.annotation.StringRes
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Article
+import androidx.compose.material.icons.outlined.DataObject
+import androidx.compose.material.icons.outlined.Fingerprint
+import androidx.compose.material.icons.outlined.Key
+import androidx.compose.material.icons.outlined.Numbers
+import androidx.compose.material.icons.outlined.Password
+import androidx.compose.material.icons.outlined.SwapVert
+import androidx.compose.material.icons.outlined.Tag
+import androidx.compose.ui.graphics.vector.ImageVector
+import com.alexandersv010.asvtools.R
+import com.alexandersv010.asvtools.core.navigation.TextCodecRoute
+import com.alexandersv010.asvtools.core.navigation.TextCounterRoute
+import com.alexandersv010.asvtools.core.navigation.TextHashRoute
+import com.alexandersv010.asvtools.core.navigation.TextJsonRoute
+import com.alexandersv010.asvtools.core.navigation.TextJwtRoute
+import com.alexandersv010.asvtools.core.navigation.TextLoremRoute
+import com.alexandersv010.asvtools.core.navigation.TextPasswordRoute
+import com.alexandersv010.asvtools.core.navigation.TextUuidRoute
+
+enum class TextToolId {
+    CODEC,
+    HASH,
+    JWT,
+    JSON,
+    PASSWORD,
+    UUID,
+    LOREM,
+    COUNTER,
+}
+
+data class TextTool(
+    val id: TextToolId,
+    @StringRes val titleRes: Int,
+    @StringRes val descriptionRes: Int,
+    val icon: ImageVector,
+    val route: Any,
+)
+
+/** Catálogo de «Texto y datos»: ocho utilidades locales, sin permisos. */
+object TextToolsCatalog {
+
+    val tools: List<TextTool> = listOf(
+        TextTool(
+            id = TextToolId.CODEC,
+            titleRes = R.string.text_tools_codec_title,
+            descriptionRes = R.string.text_tools_codec_description,
+            icon = Icons.Outlined.SwapVert,
+            route = TextCodecRoute,
+        ),
+        TextTool(
+            id = TextToolId.HASH,
+            titleRes = R.string.text_tools_hash_title,
+            descriptionRes = R.string.text_tools_hash_description,
+            icon = Icons.Outlined.Tag,
+            route = TextHashRoute,
+        ),
+        TextTool(
+            id = TextToolId.JWT,
+            titleRes = R.string.text_tools_jwt_title,
+            descriptionRes = R.string.text_tools_jwt_description,
+            icon = Icons.Outlined.Key,
+            route = TextJwtRoute,
+        ),
+        TextTool(
+            id = TextToolId.JSON,
+            titleRes = R.string.text_tools_json_title,
+            descriptionRes = R.string.text_tools_json_description,
+            icon = Icons.Outlined.DataObject,
+            route = TextJsonRoute,
+        ),
+        TextTool(
+            id = TextToolId.PASSWORD,
+            titleRes = R.string.text_tools_password_title,
+            descriptionRes = R.string.text_tools_password_description,
+            icon = Icons.Outlined.Password,
+            route = TextPasswordRoute,
+        ),
+        TextTool(
+            id = TextToolId.UUID,
+            titleRes = R.string.text_tools_uuid_title,
+            descriptionRes = R.string.text_tools_uuid_description,
+            icon = Icons.Outlined.Fingerprint,
+            route = TextUuidRoute,
+        ),
+        TextTool(
+            id = TextToolId.LOREM,
+            titleRes = R.string.text_tools_lorem_title,
+            descriptionRes = R.string.text_tools_lorem_description,
+            icon = Icons.Outlined.Article,
+            route = TextLoremRoute,
+        ),
+        TextTool(
+            id = TextToolId.COUNTER,
+            titleRes = R.string.text_tools_counter_title,
+            descriptionRes = R.string.text_tools_counter_description,
+            icon = Icons.Outlined.Numbers,
+            route = TextCounterRoute,
+        ),
+    )
+}

@@ -1,7 +1,7 @@
 package com.alexandersv010.asvtools.feature.codes.generator
 
 import android.net.Uri
-import com.alexandersv010.asvtools.feature.nfc.reader.NdefParser
+import com.alexandersv010.asvtools.core.content.VCard
 
 /**
  * Reconstruye el formulario desde el contenido guardado de un QR.
@@ -49,13 +49,14 @@ object QrDraftParser {
     }
 
     private fun parseVCard(value: String): QrDraft {
-        val card = NdefParser.parseVCard(value)
+        val card = VCard.parse(value)
         return QrDraft(
             type = QrDraftType.VCARD,
             contactName = card.formattedName ?: card.organization.orEmpty(),
             contactPhone = card.phones.firstOrNull().orEmpty(),
             contactEmail = card.emails.firstOrNull().orEmpty(),
             contactCompany = card.organization.orEmpty(),
+            contactWebsite = card.website.orEmpty(),
         )
     }
 

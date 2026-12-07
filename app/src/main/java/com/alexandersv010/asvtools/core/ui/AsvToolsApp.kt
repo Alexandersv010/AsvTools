@@ -37,11 +37,29 @@ import com.alexandersv010.asvtools.core.navigation.SpeedTestRoute
 import com.alexandersv010.asvtools.core.navigation.StabilityDetailRoute
 import com.alexandersv010.asvtools.core.navigation.StabilityHistoryRoute
 import com.alexandersv010.asvtools.core.navigation.StabilityRoute
+import com.alexandersv010.asvtools.core.navigation.TextCodecRoute
+import com.alexandersv010.asvtools.core.navigation.TextCounterRoute
+import com.alexandersv010.asvtools.core.navigation.TextHashRoute
+import com.alexandersv010.asvtools.core.navigation.TextJsonRoute
+import com.alexandersv010.asvtools.core.navigation.TextJwtRoute
+import com.alexandersv010.asvtools.core.navigation.TextLoremRoute
+import com.alexandersv010.asvtools.core.navigation.TextPasswordRoute
+import com.alexandersv010.asvtools.core.navigation.TextToolsRoute
+import com.alexandersv010.asvtools.core.navigation.TextUuidRoute
 import com.alexandersv010.asvtools.core.navigation.WifiRoute
 import com.alexandersv010.asvtools.core.permissions.rememberPermissionsRequest
 import com.alexandersv010.asvtools.feature.codes.CodesToolsScreen
 import com.alexandersv010.asvtools.feature.codes.generator.QrGeneratorScreen
 import com.alexandersv010.asvtools.feature.codes.generator.QrGeneratorViewModel
+import com.alexandersv010.asvtools.feature.texttools.TextToolsScreen
+import com.alexandersv010.asvtools.feature.texttools.codec.TextCodecScreen
+import com.alexandersv010.asvtools.feature.texttools.counter.TextCounterScreen
+import com.alexandersv010.asvtools.feature.texttools.hash.HashScreen
+import com.alexandersv010.asvtools.feature.texttools.json.JsonScreen
+import com.alexandersv010.asvtools.feature.texttools.jwt.JwtScreen
+import com.alexandersv010.asvtools.feature.texttools.lorem.LoremScreen
+import com.alexandersv010.asvtools.feature.texttools.password.PasswordScreen
+import com.alexandersv010.asvtools.feature.texttools.uuid.UuidScreen
 import com.alexandersv010.asvtools.feature.codes.history.CodesHistoryScreen
 import com.alexandersv010.asvtools.feature.codes.history.CodesHistoryViewModel
 import com.alexandersv010.asvtools.feature.codes.scanner.CodesScannerScreen
@@ -503,6 +521,45 @@ fun AsvToolsApp(
                 onShareHandled = viewModel::onShareHandled,
                 onDeleteAll = viewModel::deleteAll,
             )
+        }
+
+        composable<TextToolsRoute> {
+            TextToolsScreen(
+                onBack = { navController.popBackStack() },
+                onOpenTool = { route -> navController.navigate(route) },
+            )
+        }
+
+        composable<TextCodecRoute> {
+            TextCodecScreen(onBack = { navController.popBackStack() })
+        }
+
+        composable<TextHashRoute> {
+            HashScreen(onBack = { navController.popBackStack() })
+        }
+
+        composable<TextJwtRoute> {
+            JwtScreen(onBack = { navController.popBackStack() })
+        }
+
+        composable<TextJsonRoute> {
+            JsonScreen(onBack = { navController.popBackStack() })
+        }
+
+        composable<TextPasswordRoute> {
+            PasswordScreen(onBack = { navController.popBackStack() })
+        }
+
+        composable<TextUuidRoute> {
+            UuidScreen(onBack = { navController.popBackStack() })
+        }
+
+        composable<TextLoremRoute> {
+            LoremScreen(onBack = { navController.popBackStack() })
+        }
+
+        composable<TextCounterRoute> {
+            TextCounterScreen(onBack = { navController.popBackStack() })
         }
 
         composable<WifiRoute> {

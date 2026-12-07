@@ -25,4 +25,5 @@ enum class ToolId {
     WIFI_INFO,
     NFC,
     CODES,
+    TEXT_TOOLS,
 }

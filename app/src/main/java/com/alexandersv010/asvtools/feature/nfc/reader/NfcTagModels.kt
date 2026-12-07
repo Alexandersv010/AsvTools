@@ -65,6 +65,8 @@ sealed interface NfcRecord {
         val phones: List<String>,
         val emails: List<String>,
         val organization: String?,
+        val title: String? = null,
+        val website: String? = null,
     ) : NfcRecord
 
     /** Registro MIME genérico; [text] es null si el contenido es binario. */

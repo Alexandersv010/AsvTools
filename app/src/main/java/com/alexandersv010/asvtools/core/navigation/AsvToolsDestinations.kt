@@ -116,6 +116,42 @@ data class CodesGeneratorRoute(val generatedId: Long = -1L)
 @Serializable
 data object CodesHistoryRoute
 
+/** Texto y datos: índice de utilidades de texto. */
+@Serializable
+data object TextToolsRoute
+
+/** Base64 y codificación/decodificación URL. */
+@Serializable
+data object TextCodecRoute
+
+/** Hashes y HMAC-SHA256. */
+@Serializable
+data object TextHashRoute
+
+/** Decodificador de JWT sin verificar la firma. */
+@Serializable
+data object TextJwtRoute
+
+/** Formateador, minificador y validador de JSON. */
+@Serializable
+data object TextJsonRoute
+
+/** Generador de contraseñas y frases. */
+@Serializable
+data object TextPasswordRoute
+
+/** Generador de UUID v4. */
+@Serializable
+data object TextUuidRoute
+
+/** Generador de Lorem ipsum. */
+@Serializable
+data object TextLoremRoute
+
+/** Contador de caracteres, palabras y líneas. */
+@Serializable
+data object TextCounterRoute
+
 /** WiFi: redes cercanas e información de la red actual. */
 @Serializable
 data object WifiRoute

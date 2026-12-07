@@ -680,6 +680,8 @@
     <string name="nfc_vcard_name">Nombre</string>
     <string name="nfc_vcard_phones">Teléfonos</string>
     <string name="nfc_vcard_emails">Correos</string>
+    <string name="nfc_vcard_title">Puesto</string>
+    <string name="nfc_vcard_website">Web</string>
     <string name="nfc_vcard_org">Organización</string>
     <string name="nfc_mime_type">Tipo MIME</string>
     <string name="nfc_mime_size">Tamaño</string>
@@ -1099,4 +1101,115 @@
     <string name="codes_history_generated_delete">Borrar código generado</string>
     <string name="codes_history_delete_generated_title">¿Borrar este código?</string>
     <string name="codes_history_delete_generated_message">Se eliminará del historial. El PNG guardado en Pictures no se borra.</string>
+
+    <!-- Texto y datos -->
+    <string name="tool_text_tools_title">Texto y datos</string>
+    <string name="tool_text_tools_description">Base64, hashes, JWT, JSON, contraseñas, UUID, Lorem ipsum y contador de texto.</string>
+    <string name="text_tools_title">Texto y datos</string>
+    <string name="text_tools_intro">Ocho utilidades de texto que funcionan sin conexión y sin permisos. Todo se procesa en el dispositivo.</string>
+    <string name="text_tools_copy">Copiar</string>
+    <string name="text_tools_copied">Copiado al portapapeles</string>
+    <string name="text_tools_output_empty">El resultado aparecerá aquí.</string>
+    <string name="text_tools_generate_another">Generar otra</string>
+    <string name="text_tools_clear">Limpiar</string>
+    <string name="text_tools_swap">Intercambiar</string>
+    <string name="text_tools_encode">Codificar</string>
+    <string name="text_tools_decode">Decodificar</string>
+    <string name="text_tools_hex">Hexadecimal</string>
+    <string name="text_tools_base64">Base64</string>
+
+    <string name="text_tools_codec_title">Base64 y URL</string>
+    <string name="text_tools_codec_description">Codifica y decodifica Base64 estándar o URL-safe, y componentes o query de URL.</string>
+    <string name="text_tools_codec_intro">Elige el formato y la dirección. Al decodificar Base64 se aceptan ambas variantes y el relleno opcional.</string>
+    <string name="text_tools_codec_alphabet">Alfabeto Base64</string>
+    <string name="text_tools_codec_standard">Estándar</string>
+    <string name="text_tools_codec_url_safe">URL-safe</string>
+    <string name="text_tools_codec_padding">Añadir relleno (=)</string>
+    <string name="text_tools_codec_scope">Ámbito de URL</string>
+    <string name="text_tools_codec_component">Componente</string>
+    <string name="text_tools_codec_query">Query</string>
+    <string name="text_tools_codec_input">Texto de entrada</string>
+    <string name="text_tools_codec_output">Resultado</string>
+
+    <string name="text_tools_hash_title">Hashes y HMAC</string>
+    <string name="text_tools_hash_description">MD5, SHA-1, SHA-256 y SHA-512 en hexadecimal o Base64, más HMAC-SHA256.</string>
+    <string name="text_tools_hash_intro">Los hashes se calculan sobre UTF-8. HMAC-SHA256 solo aparece cuando escribes una clave.</string>
+    <string name="text_tools_hash_input">Texto para el hash</string>
+    <string name="text_tools_hash_algorithm">Algoritmo</string>
+    <string name="text_tools_hash_format">Salida</string>
+    <string name="text_tools_hmac_key">Clave (opcional)</string>
+    <string name="text_tools_hmac_hint">Sin clave no se calcula HMAC. La clave no se guarda ni se envía a ningún sitio.</string>
+
+    <string name="text_tools_jwt_title">JWT</string>
+    <string name="text_tools_jwt_description">Decodifica cabecera y payload, muestra las fechas y si el token está caducado.</string>
+    <string name="text_tools_jwt_intro">Pega un JWT para leer su cabecera y su payload en JSON indentado y comprobar exp, iat y nbf.</string>
+    <string name="text_tools_jwt_signature_warning">No se verifica la firma: esta pantalla solo decodifica el contenido. Un token puede leerse aunque su firma no sea válida.</string>
+    <string name="text_tools_jwt_input">Token JWT</string>
+    <string name="text_tools_jwt_header">Cabecera</string>
+    <string name="text_tools_jwt_payload">Payload</string>
+    <string name="text_tools_jwt_dates">Fechas</string>
+    <string name="text_tools_jwt_no_dates">El token no incluye exp, iat ni nbf.</string>
+    <string name="text_tools_jwt_raw">Valor: %1$d s</string>
+    <string name="text_tools_jwt_expired">Token caducado</string>
+    <string name="text_tools_jwt_not_expired">Token no caducado</string>
+
+    <string name="text_tools_json_title">JSON</string>
+    <string name="text_tools_json_description">Formatea con sangría de 2 o 4 espacios, minifica y valida indicando la posición del error.</string>
+    <string name="text_tools_json_intro">Formatear y minificar no cambian los datos. Si el JSON no es válido, el mensaje indica la línea y la columna.</string>
+    <string name="text_tools_json_input">JSON de entrada</string>
+    <string name="text_tools_json_indent">Sangría</string>
+    <string name="text_tools_json_format">Formatear</string>
+    <string name="text_tools_json_minify">Minificar</string>
+    <string name="text_tools_json_validate">Validar</string>
+    <string name="text_tools_json_output">JSON de salida</string>
+
+    <string name="text_tools_password_title">Contraseñas</string>
+    <string name="text_tools_password_description">Contraseñas seguras o frases con palabras, entropía y fortaleza.</string>
+    <string name="text_tools_password_intro">Se generan con SecureRandom en el dispositivo. La entropía estima los bits de seguridad según la longitud y el conjunto de caracteres.</string>
+    <string name="text_tools_password_mode_password">Contraseña</string>
+    <string name="text_tools_password_mode_phrase">Frase</string>
+    <string name="text_tools_password_length">Longitud</string>
+    <string name="text_tools_password_sets">Juegos de caracteres</string>
+    <string name="text_tools_password_uppercase">Mayúsculas</string>
+    <string name="text_tools_password_lowercase">Minúsculas</string>
+    <string name="text_tools_password_digits">Dígitos</string>
+    <string name="text_tools_password_symbols">Símbolos</string>
+    <string name="text_tools_password_exclude_ambiguous">Excluir caracteres ambiguos (0O1lI)</string>
+    <string name="text_tools_password_words">Palabras</string>
+    <string name="text_tools_password_result">Contraseña generada</string>
+    <string name="text_tools_password_no_sets">Elige al menos un juego de caracteres para generar la contraseña.</string>
+    <string name="text_tools_strength_weak">Débil</string>
+    <string name="text_tools_strength_fair">Aceptable</string>
+    <string name="text_tools_strength_strong">Fuerte</string>
+    <string name="text_tools_strength_very_strong">Muy fuerte</string>
+    <string name="text_tools_strength_value">Fortaleza: %1$s · %2$d bits</string>
+
+    <string name="text_tools_uuid_title">UUID</string>
+    <string name="text_tools_uuid_description">Genera uno o varios UUID v4 aleatorios y cópialos juntos.</string>
+    <string name="text_tools_uuid_intro">Cada UUID es v4 aleatorio, generado con UUID.randomUUID().</string>
+    <string name="text_tools_uuid_output">UUID generados</string>
+
+    <string name="text_tools_lorem_title">Lorem ipsum</string>
+    <string name="text_tools_lorem_description">Texto de relleno por párrafos, frases o palabras, con inicio clásico opcional.</string>
+    <string name="text_tools_lorem_intro">Elige la unidad y la cantidad. El texto se genera localmente y puedes copiarlo o generar otro.</string>
+    <string name="text_tools_lorem_paragraphs">Párrafos</string>
+    <string name="text_tools_lorem_sentences">Frases</string>
+    <string name="text_tools_lorem_words">Palabras</string>
+    <string name="text_tools_lorem_count">Cantidad</string>
+    <string name="text_tools_lorem_start_classic">Empezar con «Lorem ipsum…»</string>
+    <string name="text_tools_lorem_output">Texto generado</string>
+
+    <string name="text_tools_counter_title">Contador de texto</string>
+    <string name="text_tools_counter_description">Caracteres con y sin espacios, palabras, líneas y tiempo de lectura.</string>
+    <string name="text_tools_counter_intro">Las cifras se actualizan al escribir. El tiempo de lectura se estima a 200 palabras por minuto.</string>
+    <string name="text_tools_counter_input">Texto</string>
+    <string name="text_tools_counter_with_spaces">Con espacios</string>
+    <string name="text_tools_counter_without_spaces">Sin espacios</string>
+    <string name="text_tools_counter_words">Palabras</string>
+    <string name="text_tools_counter_lines">Líneas</string>
+    <string name="text_tools_counter_reading">Tiempo de lectura</string>
+    <string name="text_tools_counter_summary">Resumen</string>
+    <string name="text_tools_reading_empty">—</string>
+    <string name="text_tools_reading_under_min">Menos de 1 min</string>
+    <string name="text_tools_reading_time">%1$d min %2$d s</string>
 </resources>

@@ -4,6 +4,7 @@ import android.nfc.NdefMessage
 import android.nfc.NdefRecord
 import android.nfc.Tag
 import android.nfc.tech.Ndef
+import com.alexandersv010.asvtools.core.content.VCard
 import java.util.Locale
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
@@ -372,48 +373,16 @@ object NdefParser {
      * Interpreta una vCard (también usada por el lector de códigos QR).
      */
     internal fun parseVCard(raw: String): NfcRecord.VCard {
-        // Las líneas largas de vCard se pliegan con un espacio al principio.
-        val unfolded = raw.replace(Regex("\r?\n[ \t]"), "")
-
-        var formattedName: String? = null
-        var organization: String? = null
-        val phones = mutableListOf<String>()
-        val emails = mutableListOf<String>()
-
-        unfolded.lineSequence().forEach { line ->
-            val separator = line.indexOf(':')
-            if (separator <= 0) return@forEach
-
-            // Claves como "item1.TEL;type=CELL" se reducen a "TEL".
-            val key = line.substring(0, separator)
-                .substringAfterLast('.')
-                .substringBefore(';')
-                .trim()
-                .uppercase(Locale.US)
-            val value = unescapeVCard(line.substring(separator + 1).trim())
-
-            when (key) {
-                "FN" -> formattedName = value.ifBlank { null }
-                "ORG" -> organization = value.ifBlank { null }
-                "TEL" -> if (value.isNotBlank()) phones += value
-                "EMAIL" -> if (value.isNotBlank()) emails += value
-            }
-        }
-
+        val card = VCard.parse(raw)
         return NfcRecord.VCard(
-            formattedName = formattedName,
-            phones = phones,
-            emails = emails,
-            organization = organization,
+            formattedName = card.formattedName,
+            phones = card.phones,
+            emails = card.emails,
+            organization = card.organization,
+            title = card.title,
+            website = card.website,
         )
     }
-
-    private fun unescapeVCard(value: String): String = value
-        .replace("\\n", " ")
-        .replace("\\N", " ")
-        .replace("\\,", ",")
-        .replace("\\;", ";")
-        .replace("\\\\", "\\")
 
     // --- Utilidades ----------------------------------------------------------
 

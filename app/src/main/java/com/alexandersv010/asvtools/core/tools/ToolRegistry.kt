@@ -5,12 +5,14 @@ import androidx.compose.material.icons.outlined.Nfc
 import androidx.compose.material.icons.outlined.QrCodeScanner
 import androidx.compose.material.icons.outlined.SettingsEthernet
 import androidx.compose.material.icons.outlined.Speed
+import androidx.compose.material.icons.outlined.TextFields
 import androidx.compose.material.icons.outlined.Wifi
 import com.alexandersv010.asvtools.R
 import com.alexandersv010.asvtools.core.navigation.CodesRoute
 import com.alexandersv010.asvtools.core.navigation.NfcToolsRoute
 import com.alexandersv010.asvtools.core.navigation.NetworkToolsRoute
 import com.alexandersv010.asvtools.core.navigation.SpeedTestRoute
+import com.alexandersv010.asvtools.core.navigation.TextToolsRoute
 import com.alexandersv010.asvtools.core.navigation.WifiRoute
 
 /**
@@ -57,6 +59,13 @@ object ToolRegistry {
             descriptionRes = R.string.tool_codes_description,
             icon = Icons.Outlined.QrCodeScanner,
             route = CodesRoute,
+        ),
+        Tool(
+            id = ToolId.TEXT_TOOLS,
+            titleRes = R.string.tool_text_tools_title,
+            descriptionRes = R.string.tool_text_tools_description,
+            icon = Icons.Outlined.TextFields,
+            route = TextToolsRoute,
         ),
     )
 }

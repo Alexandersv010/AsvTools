@@ -338,6 +338,14 @@ internal fun NfcRecordCard(
                         label = stringResource(id = R.string.nfc_vcard_org),
                         value = record.organization ?: empty,
                     )
+                    NfcInfoRow(
+                        label = stringResource(id = R.string.nfc_vcard_title),
+                        value = record.title ?: empty,
+                    )
+                    NfcInfoRow(
+                        label = stringResource(id = R.string.nfc_vcard_website),
+                        value = record.website ?: empty,
+                    )
                 }
 
                 is NfcRecord.Mime -> {

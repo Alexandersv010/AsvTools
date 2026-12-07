@@ -49,33 +49,15 @@ object ContentFormats {
         email: String = "",
         company: String = "",
         website: String = "",
-    ): String {
-        val trimmedName = name.trim()
-        return buildString {
-            appendLine("BEGIN:VCARD")
-            appendLine("VERSION:3.0")
-            appendLine("FN:${escapeVCard(trimmedName)}")
-            appendLine("N:${escapeVCard(trimmedName)};;;;")
-            phone.trim().takeIf { it.isNotEmpty() }?.let { value ->
-                appendLine("TEL;TYPE=CELL:${escapeVCard(value)}")
-            }
-            email.trim().takeIf { it.isNotEmpty() }?.let { value ->
-                appendLine("EMAIL:${escapeVCard(value)}")
-            }
-            company.trim().takeIf { it.isNotEmpty() }?.let { value ->
-                appendLine("ORG:${escapeVCard(value)}")
-            }
-            website.trim().takeIf { it.isNotEmpty() }?.let { value ->
-                appendLine("URL:${escapeVCard(normalizeUrl(value))}")
-            }
-            append("END:VCARD")
-        }
-    }
+        title: String = "",
+    ): String = VCard.build(
+        name = name,
+        phone = phone,
+        email = email,
+        company = company,
+        website = normalizeUrl(website),
+        title = title,
+    )
 
-    fun escapeVCard(value: String): String = value
-        .replace("\\", "\\\\")
-        .replace(";", "\\;")
-        .replace(",", "\\,")
-        .replace("\r\n", "\\n")
-        .replace("\n", "\\n")
+    fun escapeVCard(value: String): String = VCard.escape(value)
 }
