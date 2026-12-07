@@ -66,6 +66,16 @@ object AsvToolsPermissions {
         emptyList()
     }
 
+    /**
+     * Permiso para anunciar BLE en Android 12+. En Android 6–11 el anuncio usa
+     * BLUETOOTH_ADMIN, que es un permiso normal y ya está en el manifiesto.
+     */
+    val bluetoothAdvertise: List<String> = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        listOf(Manifest.permission.BLUETOOTH_ADVERTISE)
+    } else {
+        emptyList()
+    }
+
     /** Todos los permisos de ejecución que la app puede solicitar. */
     val all: List<String> = (networkState + wifi).distinct()
 }

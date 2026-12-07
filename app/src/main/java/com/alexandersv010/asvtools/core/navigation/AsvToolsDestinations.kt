@@ -184,6 +184,10 @@ data object BtFinderRoute
 @Serializable
 data object BtGattRoute
 
+/** Emulador de beacon BLE: iBeacon y Eddystone. */
+@Serializable
+data object BtBeaconRoute
+
 /** WiFi: redes cercanas e información de la red actual. */
 @Serializable
 data object WifiRoute

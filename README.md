@@ -112,9 +112,9 @@ analizador de red, el test de velocidad y el lector WiFi.
 ## Bluetooth
 
 La sección **Bluetooth** del hub reúne el escáner BLE, el **detector de
-rastreadores**, el **buscador de dispositivos por señal** y el **inspector
-GATT**. Funcionan solo con la app abierta y la pantalla encendida: no hay
-servicio en segundo plano ni escaneo oculto.
+rastreadores**, el **buscador de dispositivos por señal**, el **inspector
+GATT** y el **emulador de beacons**. Funcionan solo con la app abierta y la
+pantalla encendida: no hay servicio en segundo plano ni escaneo oculto.
 
 ### Escáner BLE
 
@@ -192,6 +192,36 @@ anterior la ubicación es obligatoria.
   11. La conexión consume batería de ambos lados y no se puede probar el
   comportamiento real de un dispositivo sin hardware BLE.
 
+### Emulador de beacon
+
+- Anuncia un beacon falso con `BluetoothLeAdvertiser` en modo
+  `ADVERTISE_MODE_LOW_LATENCY`, potencia de TX alta y no conectable. Solo
+  funciona con la app abierta y la pantalla encendida; se para en `onPause`, al
+  salir y al destruir el ViewModel.
+- **iBeacon**: manufacturer data de Apple (`0x004C`) con tipo `0x02`, longitud
+  `0x15`, UUID de 16 bytes, `major`/`minor` de 0 a 65535 y TX power de
+  calibración (por defecto −59 dBm). El UUID se valida con el formato
+  `xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx`.
+- **Eddystone-UID**: servicio `0xFEAA`, trama `0x00`, namespace de 10 bytes e
+  instance de 6 bytes en hex, más TX power. Los botones de aleatorio generan
+  ambos valores con `SecureRandom`.
+- **Eddystone-URL**: servicio `0xFEAA`, trama `0x10`, potencias y URL. El
+  acortado básico reconoce `http://`, `https://`, sus variantes con `www.` y los
+  sufijos `.com/`, `.org/`, `.edu/`, `.net/`, `.info/`, `.biz/`, `.gov/` (con y
+  sin barra). La URL debe ser ASCII y caber en el paquete.
+- **Tamaños**: iBeacon 30 bytes, Eddystone-UID 25 bytes y Eddystone-URL 10 bytes
+  más la URL codificada. Todos se comprueban contra el máximo BLE de 31 bytes.
+- **Errores**: se comprueba `isMultipleAdvertisementSupported` y se traducen los
+  `ADVERTISE_FAILED_*` (datos demasiado grandes, demasiados anunciantes, ya
+  iniciado, error interno y función no soportada) a mensajes legibles.
+- **Permisos**: `BLUETOOTH_ADVERTISE` en Android 12+; por debajo se usan los
+  permisos normales `BLUETOOTH` y `BLUETOOTH_ADMIN` ya declarados. La pantalla
+  explica el permiso y ofrece abrir los ajustes si se deniega.
+- **Controles y persistencia**: empezar/parar, indicador con tipo, valores
+  activos, bytes y tiempo emitiendo, botón de copiar y pantalla encendida. El
+  formulario se guarda en DataStore Preferences para reaparecer; no hay tablas
+  nuevas ni cambios en Room (sigue en la versión 11).
+
 ### Detector de rastreadores
 
 - **Vigilancia por sesiones**: 30 s de escaneo y 30 s de descanso, con un máximo
@@ -228,8 +258,10 @@ sesiones de vigilancia se resumen en `bt_watch_sessions`.
 **Privacidad**: todo ocurre en el dispositivo. El detector no hace peticiones
 de red, no usa cuentas ni servidores y no sube direcciones, nombres, RSSI ni
 sesiones. La única persistencia son las dos tablas locales del detector; ni el
-buscador ni el inspector GATT guardan datos de sesión. La vigilancia se para al
-salir de la pantalla, al pasar a segundo plano y a los 60 min.
+buscador, ni el inspector GATT ni el emulador de beacon guardan datos de sesión.
+El formulario del emulador sí se recuerda en DataStore, sin datos de emisión.
+La vigilancia se para al salir de la pantalla, al pasar a segundo plano y a los
+60 min.
 
 **Límites reales**: muchos AirTag, Tile y otras etiquetas cambian de dirección
 MAC, por lo que cada anuncio puede parecer un dispositivo nuevo; hay redes y
@@ -316,12 +348,14 @@ abierto, justo lo que se quiere evitar.
 - **Texto y datos**: índice con ocho tarjetas. Cada pantalla muestra su entrada,
   las opciones y el resultado seleccionable con botón de copiar; el JWT y el JSON
   usan tarjetas separadas para cabecera, payload y salida.
-- **Bluetooth**: índice con escáner, detector, buscador por señal e inspector
-  GATT. El detector muestra los ciclos de escaneo/descanso, el tiempo, los
-  dispositivos con su estado, puntuación, sesiones, minutos, RSSI y pistas, y
-  un diálogo de aviso cuando algo pasa a probable; los ajustes listan los
-  ignorados con un botón para quitarlos. El inspector muestra la conexión, el
-  MTU, el árbol de servicios y los registros de lectura y notificaciones.
+- **Bluetooth**: índice con escáner, detector, buscador por señal, inspector
+  GATT y emulador de beacons. El detector muestra los ciclos de
+  escaneo/descanso, el tiempo, los dispositivos con su estado, puntuación,
+  sesiones, minutos, RSSI y pistas, y un diálogo de aviso cuando algo pasa a
+  probable; los ajustes listan los ignorados con un botón para quitarlos. El
+  inspector muestra la conexión, el MTU, el árbol de servicios y los registros
+  de lectura y notificaciones. El emulador muestra el formulario por tipo, los
+  bytes del anuncio y el estado de emisión con el tiempo y los valores activos.
 - **Herramientas de Red**: un índice con las cinco herramientas, cada una con
   su icono, una línea de descripción y su último resultado. Dentro, el escáner
   de puertos muestra el host y la tabla de puertos; mDNS/SSDP, la lista de
@@ -341,7 +375,7 @@ abierto, justo lo que se quiere evitar.
 
 | Versión | versionCode | Fecha | Contenido |
 | --- | --- | --- | --- |
-| 1.4.0 | 9 | 2026-12-07 | Bluetooth: escáner BLE, detector de rastreadores con vigilancia 30/30, puntuación local, pistas, avisos e ignorados, buscador por señal con radar, tendencia y pitidos, e inspector GATT con conexión, lecturas, notificaciones y escritura; Room 11 |
+| 1.4.0 | 9 | 2026-12-07 | Bluetooth: escáner BLE, detector de rastreadores con vigilancia 30/30, puntuación local, pistas, avisos e ignorados, buscador por señal con radar, tendencia y pitidos, inspector GATT con conexión, lecturas, notificaciones y escritura, y emulador de beacons iBeacon/Eddystone; Room 11 |
 | 1.3.0 | 8 | 2026-12-07 | Códigos: lector ZXing de 13 formatos, generador QR e historial; Texto y datos con 8 herramientas; Room 9 |
 | 1.2.0 | 7 | 2026-12-06 | Herramientas NFC: lector, escritor y emulador; historial con origen; Room 7 |
 | 1.1.0 | 6 | 2026-12-05 | Herramientas de Red, fuera el tráfico en claro, workflow con APK firmada |
@@ -758,11 +792,12 @@ app/src/main/java/com/alexandersv010/asvtools/
 │   │   ├── stability/            Monitor de estabilidad + CSV
 │   │   ├── bufferbloat/          Bufferbloat + CSV
 │   │   └── dnstest/              Comprobador DNS
-│   ├── bluetooth/                Escáner BLE, detector, buscador y GATT
+│   ├── bluetooth/                Escáner, detector, buscador, GATT y beacon
 │   │   ├── scanner/              Escaneo, filtros e historial
 │   │   ├── tracker/              Vigilancia, puntuación, pistas e ignorados
 │   │   ├── finder/               Radar, tendencia, pitidos y sesión
-│   │   └── gatt/                 Conexión, árbol, lecturas y escritura
+│   │   ├── gatt/                 Conexión, árbol, lecturas y escritura
+│   │   └── beacon/               Emulador iBeacon y Eddystone
 │   ├── nfc/                      Herramientas NFC
 │   │   ├── NfcToolsScreen        Índice de las tres herramientas
 │   │   ├── reader/               Lector, parser y formato
@@ -796,7 +831,8 @@ tabla OUI en `res/raw/oui_prefixes.json`, icono adaptativo y
 - **Persistencia**: Room para escaneos, dispositivos, tests de velocidad,
   estabilidad, bufferbloat, etiquetas NFC, códigos escaneados, QR generados y
   las tablas del detector de rastreadores; DataStore Preferences para el tema,
-  los servidores del test y el último contenido emulado.
+  los servidores del test, el último contenido NFC y el formulario del emulador
+  de beacon.
 - **Concurrencia**: corrutinas con `Semaphore` para limitar pings y
   resoluciones; el trabajo pesado fuera del hilo principal y cancelable.
 - **Navegación**: rutas tipadas `@Serializable` con Navigation Compose.

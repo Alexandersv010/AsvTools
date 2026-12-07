@@ -1216,10 +1216,10 @@
 
     <!-- 1.4.0 Bluetooth -->
     <string name="tool_bluetooth_title">Bluetooth</string>
-    <string name="tool_bluetooth_description">Escanea dispositivos BLE, detecta rastreadores y encuentra un dispositivo por su señal.</string>
+    <string name="tool_bluetooth_description">Escanea dispositivos BLE, detecta rastreadores, encuentra un dispositivo por su señal, inspecciona GATT y emula beacons.</string>
 
     <string name="bluetooth_tools_title">Bluetooth</string>
-    <string name="bluetooth_tools_intro">El escáner BLE, el detector de rastreadores, la búsqueda por señal y el inspector GATT ya están disponibles. El resto de herramientas de radio llegará en las siguientes piezas.</string>
+    <string name="bluetooth_tools_intro">El escáner BLE, el detector de rastreadores, la búsqueda por señal, el inspector GATT y el emulador de beacons ya están disponibles.</string>
     <string name="bluetooth_tools_coming_soon">Próximamente</string>
     <string name="bluetooth_tool_scanner_title">Escáner BLE</string>
     <string name="bluetooth_tool_scanner_description">Busca dispositivos y beacons cercanos, con RSSI, fabricante, servicios y detalle del anuncio.</string>
@@ -1535,4 +1535,83 @@
     <string name="bt_gatt_interpretation_hardware">Hardware: %1$s</string>
     <string name="bt_gatt_interpretation_manufacturer">Fabricante: %1$s</string>
     <string name="bt_gatt_note">La disponibilidad de servicios, permisos y valores depende del dispositivo y de su firmware. La lectura no cambia el dispositivo; la escritura y las notificaciones pueden consumir batería o dejarlo en mal estado. No se guarda nada en Room.</string>
+
+    <!-- Emulador de beacon BLE -->
+    <string name="beacon_title">Emular beacon</string>
+    <string name="beacon_intro_title">Anuncia un beacon falso</string>
+    <string name="beacon_intro_body">El móvil usará su Bluetooth para anunciarse como un beacon falso. Solo funciona con la app abierta y la pantalla encendida: al pasar a segundo plano o salir se deja de anunciar. Úsalo solo para probar tus propias apps y receptores.</string>
+    <string name="beacon_no_hardware_title">Este móvil no tiene Bluetooth LE</string>
+    <string name="beacon_no_hardware_body">El hardware BLE no está disponible, así que no se puede anunciar un beacon. El resto de herramientas siguen funcionando.</string>
+    <string name="beacon_bluetooth_off_title">El Bluetooth está desactivado</string>
+    <string name="beacon_bluetooth_off_body">Activa el Bluetooth para poder anunciar el beacon. Al salir de la pantalla o pasar a segundo plano se detendrá solo.</string>
+    <string name="beacon_bluetooth_off_action">Activar Bluetooth</string>
+    <string name="beacon_not_supported_title">Este móvil no puede anunciar</string>
+    <string name="beacon_not_supported_body">El adaptador no admite publicidad BLE múltiple (isMultipleAdvertisementSupported = false) o no expone BluetoothLeAdvertiser. No se puede emular un beacon en este dispositivo.</string>
+    <string name="beacon_permission_title">Permiso para anunciar por Bluetooth</string>
+    <string name="beacon_permission_message">Android 12+ exige BLUETOOTH_ADVERTISE para que el móvil pueda anunciarse como beacon; BLUETOOTH_CONNECT ya se usa para consultar o activar el adaptador. AsvTools solo los usa mientras esta pantalla está delante; no se envía nada a Internet.</string>
+    <string name="beacon_permission_allow">Permitir anuncio</string>
+    <string name="beacon_permission_denied_body">Sin permiso de anuncio no se puede emitir. Puedes concederlo aquí o abrir los ajustes de la app si lo denegaste antes.</string>
+    <string name="beacon_open_settings">Abrir ajustes</string>
+
+    <string name="beacon_type_label">Tipo de beacon</string>
+    <string name="beacon_type_ibeacon">iBeacon</string>
+    <string name="beacon_type_eddystone_uid">Eddystone-UID</string>
+    <string name="beacon_type_eddystone_url">Eddystone-URL</string>
+    <string name="beacon_uuid_label">UUID de 16 bytes</string>
+    <string name="beacon_uuid_hint">xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx</string>
+    <string name="beacon_major_label">Major</string>
+    <string name="beacon_major_hint">0–65535</string>
+    <string name="beacon_minor_label">Minor</string>
+    <string name="beacon_minor_hint">0–65535</string>
+    <string name="beacon_tx_power_label">TX power de calibración (dBm)</string>
+    <string name="beacon_tx_power_hint">-100 a 20; por defecto -59</string>
+    <string name="beacon_namespace_label">Namespace (10 bytes)</string>
+    <string name="beacon_namespace_hint">20 caracteres hex, por ejemplo 00112233445566778899</string>
+    <string name="beacon_generate_namespace">Generar namespace aleatorio</string>
+    <string name="beacon_instance_label">Instance (6 bytes)</string>
+    <string name="beacon_instance_hint">12 caracteres hex, por ejemplo AABBCCDDEEFF</string>
+    <string name="beacon_generate_instance">Generar instance aleatoria</string>
+    <string name="beacon_url_label">URL</string>
+    <string name="beacon_url_hint">Solo http:// o https://; se acortan los dominios habituales</string>
+    <string name="beacon_bytes_value">Anuncio de %1$d bytes de un máximo de %2$d.</string>
+    <string name="beacon_bytes_invalid">Completa los campos para calcular el anuncio.</string>
+    <string name="beacon_bytes_hint">Los flags BLE y la cabecera del fabricante o servicio ya están incluidos en el cálculo.</string>
+    <string name="beacon_start">Empezar a anunciar</string>
+    <string name="beacon_foreground_note">La emisión se detiene al pasar a segundo plano. Mantén la pantalla encendida mientras pruebas.</string>
+    <string name="beacon_starting_title">Iniciando anuncio…</string>
+    <string name="beacon_starting_body">El sistema está comprobando el anunciante BLE. Si falla, verás el motivo debajo.</string>
+    <string name="beacon_active_title">Emitiendo beacon</string>
+    <string name="beacon_active_bytes">Anuncio: %1$d bytes</string>
+    <string name="beacon_elapsed">Tiempo emitiendo: %1$s</string>
+    <string name="beacon_copy">Copiar valores</string>
+    <string name="beacon_copied">Valores copiados al portapapeles.</string>
+    <string name="beacon_stop">Parar anuncio</string>
+    <string name="beacon_dismiss_error">Cerrar</string>
+    <string name="beacon_help_title">Límites del emulador</string>
+    <string name="beacon_help_foreground">Solo emite con la app abierta y la pantalla encendida; se para en onPause y al salir.</string>
+    <string name="beacon_help_no_hardware">No se puede probar el anuncio real desde el emulador de Android: hace falta un móvil con BLE.</string>
+    <string name="beacon_help_bytes">iBeacon ocupa 30 bytes, Eddystone-UID 25 y Eddystone-URL 10 más la URL codificada; el máximo BLE es 31.</string>
+    <string name="beacon_help_limits">Algunos móviles no admiten advertising múltiple y los receptores pueden filtrar por MAC, formato o potencia.</string>
+    <string name="beacon_help_storage">El formulario se guarda en DataStore para reaparecer; no se guarda nada en Room.</string>
+
+    <string name="beacon_error_no_bluetooth">Este móvil no tiene Bluetooth LE o el adaptador no está disponible.</string>
+    <string name="beacon_error_bluetooth_off">El Bluetooth está desactivado. Actívalo y vuelve a intentarlo.</string>
+    <string name="beacon_error_not_supported">El adaptador no admite publicidad BLE múltiple. Prueba en otro móvil.</string>
+    <string name="beacon_error_permission">Falta el permiso BLUETOOTH_ADVERTISE. Concédelo desde los ajustes de la app.</string>
+    <string name="beacon_error_data_too_large">El anuncio supera los 31 bytes permitidos. Acorta la URL o revisa los campos.</string>
+    <string name="beacon_error_too_many">Ya hay demasiados anunciantes BLE activos en el sistema. Cierra otras apps que estén anunciando y reintenta.</string>
+    <string name="beacon_error_already_started">Ya había un anuncio BLE activo. Para y vuelve a empezar.</string>
+    <string name="beacon_error_internal">El anunciante BLE falló por un error interno del sistema. Reintenta o reinicia el Bluetooth.</string>
+    <string name="beacon_error_feature">El sistema no admite esta función de publicidad BLE.</string>
+    <string name="beacon_error_start">No se pudo iniciar el anuncio BLE. Comprueba el Bluetooth y los permisos.</string>
+    <string name="beacon_error_unknown">El anunciante BLE devolvió un error desconocido. Reintenta.</string>
+    <string name="beacon_validation_required">Este campo es obligatorio.</string>
+    <string name="beacon_validation_uuid">Usa el formato xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx.</string>
+    <string name="beacon_validation_number">Escribe un número entero.</string>
+    <string name="beacon_validation_range">El valor está fuera del rango permitido.</string>
+    <string name="beacon_validation_hex">Solo se admiten caracteres hexadecimales.</string>
+    <string name="beacon_validation_length">La longitud en bytes no es la correcta.</string>
+    <string name="beacon_validation_url">Escribe una URL que empiece por http:// o https://, sin espacios.</string>
+    <string name="beacon_validation_url_too_long">La URL es demasiado larga para el anuncio de 31 bytes.</string>
+    <string name="beacon_validation_url_ascii">La URL debe usar caracteres ASCII; codifica el resto con porcentajes.</string>
 </resources>

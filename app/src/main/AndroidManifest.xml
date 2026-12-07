@@ -38,6 +38,9 @@
          resultados para localizar al usuario. -->
     <uses-permission android:name="android.permission.BLUETOOTH_SCAN" />
     <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <!-- Android 12+: anunciar un beacon BLE. En versiones anteriores basta
+         con BLUETOOTH_ADMIN, ya declarado arriba con maxSdkVersion 30. -->
+    <uses-permission android:name="android.permission.BLUETOOTH_ADVERTISE" />
     <!-- El escáner BLE es opcional: la pantalla explica si no hay hardware. -->
     <uses-feature
         android:name="android.hardware.bluetooth_le"

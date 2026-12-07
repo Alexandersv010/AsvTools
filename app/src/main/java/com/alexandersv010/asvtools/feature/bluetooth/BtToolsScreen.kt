@@ -27,7 +27,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.alexandersv010.asvtools.R
 
-/** Índice de «Bluetooth»: el escáner BLE ya está disponible. */
+/** Índice de «Bluetooth» con las herramientas disponibles y las pendientes. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun BtToolsScreen(

@@ -9,6 +9,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.alexandersv010.asvtools.BuildConfig
+import com.alexandersv010.asvtools.core.navigation.BtBeaconRoute
 import com.alexandersv010.asvtools.core.navigation.BtDeviceDetailRoute
 import com.alexandersv010.asvtools.core.navigation.BtFinderRoute
 import com.alexandersv010.asvtools.core.navigation.BtGattRoute
@@ -57,6 +58,8 @@ import com.alexandersv010.asvtools.core.navigation.TextUuidRoute
 import com.alexandersv010.asvtools.core.navigation.WifiRoute
 import com.alexandersv010.asvtools.core.permissions.rememberPermissionsRequest
 import com.alexandersv010.asvtools.feature.bluetooth.BtToolsScreen
+import com.alexandersv010.asvtools.feature.bluetooth.beacon.BeaconEmulatorScreen
+import com.alexandersv010.asvtools.feature.bluetooth.beacon.BeaconEmulatorViewModel
 import com.alexandersv010.asvtools.feature.bluetooth.detail.BtDeviceDetailScreen
 import com.alexandersv010.asvtools.feature.bluetooth.detail.BtDeviceDetailViewModel
 import com.alexandersv010.asvtools.feature.bluetooth.finder.BtFinderScreen
@@ -577,6 +580,24 @@ fun AsvToolsApp(
                 onLeftScreen = viewModel::onLeftScreen,
                 onRefreshBluetooth = viewModel::refreshBluetoothState,
                 onNoticeShown = viewModel::onNoticeShown,
+            )
+        }
+
+        composable<BtBeaconRoute> {
+            val viewModel: BeaconEmulatorViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+            BeaconEmulatorScreen(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onDraftChanged = viewModel::updateDraft,
+                onGenerateNamespace = viewModel::generateNamespace,
+                onGenerateInstance = viewModel::generateInstance,
+                onStart = viewModel::start,
+                onStop = viewModel::stop,
+                onPause = viewModel::onPause,
+                onRefreshBluetooth = viewModel::refreshEnvironment,
+                onErrorDismissed = viewModel::dismissError,
             )
         }
 
