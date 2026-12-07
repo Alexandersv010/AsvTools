@@ -25,6 +25,8 @@ import com.alexandersv010.asvtools.core.navigation.CodesGeneratorRoute
 import com.alexandersv010.asvtools.core.navigation.CodesHistoryRoute
 import com.alexandersv010.asvtools.core.navigation.CodesRoute
 import com.alexandersv010.asvtools.core.navigation.CodesScannerRoute
+import com.alexandersv010.asvtools.core.navigation.CompassRoute
+import com.alexandersv010.asvtools.core.navigation.CompassToolsRoute
 import com.alexandersv010.asvtools.core.navigation.DiscoveryRoute
 import com.alexandersv010.asvtools.core.navigation.DnsTestRoute
 import com.alexandersv010.asvtools.core.navigation.HubRoute
@@ -90,6 +92,9 @@ import com.alexandersv010.asvtools.feature.codes.history.CodesHistoryScreen
 import com.alexandersv010.asvtools.feature.codes.history.CodesHistoryViewModel
 import com.alexandersv010.asvtools.feature.codes.scanner.CodesScannerScreen
 import com.alexandersv010.asvtools.feature.codes.scanner.CodesScannerViewModel
+import com.alexandersv010.asvtools.feature.compass.CompassScreen
+import com.alexandersv010.asvtools.feature.compass.CompassToolsScreen
+import com.alexandersv010.asvtools.feature.compass.CompassViewModel
 import com.alexandersv010.asvtools.feature.hub.HubScreen
 import com.alexandersv010.asvtools.feature.hub.HubViewModel
 import com.alexandersv010.asvtools.feature.networkscan.NetworkScanScreen
@@ -480,6 +485,27 @@ fun AsvToolsApp(
                 onDeleted = { navController.popBackStack() },
                 onDeleteTag = viewModel::deleteTag,
                 onDeleteErrorDismissed = viewModel::onDeleteErrorDismissed,
+            )
+        }
+
+        composable<CompassToolsRoute> {
+            CompassToolsScreen(
+                onBack = { navController.popBackStack() },
+                onOpenTool = { route -> navController.navigate(route) },
+            )
+        }
+
+        composable<CompassRoute> {
+            val viewModel: CompassViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+            CompassScreen(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onScreenVisible = viewModel::onScreenVisible,
+                onScreenHidden = viewModel::onScreenHidden,
+                onTrueNorthChanged = viewModel::onTrueNorthChanged,
+                onKeepScreenOnChanged = viewModel::onKeepScreenOnChanged,
             )
         }
 

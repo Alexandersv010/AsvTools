@@ -152,6 +152,14 @@ data object TextLoremRoute
 @Serializable
 data object TextCounterRoute
 
+/** Brújula y ruta: índice de orientación y recorridos. */
+@Serializable
+data object CompassToolsRoute
+
+/** Brújula: rumbo, precisión y declinación magnética. */
+@Serializable
+data object CompassRoute
+
 /** Bluetooth: escáner BLE y futuras herramientas de radio. */
 @Serializable
 data object BtToolsRoute
