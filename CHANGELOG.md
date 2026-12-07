@@ -1,5 +1,129 @@
 # Registro de cambios de AsvTools
 
+## 1.4.0 — 2026-12-07
+
+**Bluetooth.** Esta versión añade la sección **Bluetooth** completa: escáner
+BLE, detector de rastreadores, buscador de dispositivos por señal, inspector
+GATT y emulador de beacons. `versionCode` queda en **9** y `versionName` en
+**1.4.0**; la base de datos Room sube a **11**.
+
+### Sección Bluetooth
+
+- Nuevo índice **Bluetooth** en el hub con cinco herramientas: **Escáner BLE**,
+  **Detector de rastreadores**, **Buscar dispositivo**, **Inspector GATT** y
+  **Emulador de beacon**.
+- Todo el escaneo, la conexión y el anuncio funcionan solo con la app abierta y
+  la pantalla encendida; no hay servicio en segundo plano ni escaneo oculto.
+- Se añaden `BLUETOOTH_SCAN`, `BLUETOOTH_CONNECT` y `BLUETOOTH_ADVERTISE` para
+  Android 12+, manteniendo `BLUETOOTH` y `BLUETOOTH_ADMIN` con
+  `maxSdkVersion=30` y la ubicación precisa en Android 6–11. No se declara
+  `neverForLocation`, porque el escáner muestra beacons y anuncios BLE.
+
+### Escáner BLE
+
+- Escaneo de hasta 60 s con nombre, dirección, RSSI, tendencia, fabricante,
+  servicios y si el dispositivo es conectable.
+- Filtros por nombre, dirección y señal mínima; historial de dispositivos y
+  avistamientos en Room, favoritos, borrado de no favoritos y limpieza de
+  avistamientos de más de 30 días.
+- Detalle del anuncio con datos de fabricante, servicios y anuncio en bruto
+  cuando está disponible durante la sesión.
+- Límite real: el RSSI depende de la orientación, el cuerpo, la funda y los
+  obstáculos; la dirección MAC puede ser privada y rotar. No se puede probar el
+  escaneo real sin hardware BLE.
+
+### Detector de rastreadores
+
+- Vigilancia por sesiones de **30 s de escaneo y 30 s de descanso**, con máximo
+  de 60 min o parada manual, pantalla encendida y parada al pasar a segundo
+  plano.
+- Puntuación local de 0 a 9 basada en sesiones vistas, tiempo presente, RSSI
+  estable y correlación entre la señal y el movimiento del móvil. Estados
+  *observando*, *sospechoso* y *probable rastreador* sin inventar porcentajes.
+- Pistas orientativas para iBeacon, Eddystone, Find My, Tile, Chipolo, SmartTag
+  y fabricantes habituales de etiquetas.
+- Aviso en pantalla y notificación local si hay permiso; botones **Es mío** y
+  **Dejar de vigilar**. Los ignorados y las sesiones de vigilancia se guardan en
+  `bt_ignored` y `bt_watch_sessions`.
+- Límites: la puntuación es una heurística, no una prueba; muchas etiquetas
+  cambian de MAC; el ahorro de energía y la ubicación apagada pueden ocultar
+  anuncios; no funciona en segundo plano.
+
+### Buscar dispositivo por señal
+
+- Descubrimiento de 15 s con filtro por nombre o dirección, selección de un
+  dispositivo detectado o de uno guardado en el historial.
+- Búsqueda por dirección MAC con radar, barra, dBm, máximo/mínimo, tiempo y
+  tendencia. La tendencia compara los últimos 5 s con los 5 s anteriores, con
+  histéresis de 3 dB para entrar y 1 dB para volver a estable.
+- Señal suavizada con mediana móvil de 3 muestras y EMA `0,7 × anterior +
+  0,3 × mediana`; pitido cuya cadencia aumenta al acercarse, sonido y vibración
+  opcionales.
+- Se detiene al salir o pasar a segundo plano; si el dispositivo deja de
+  anunciarse más de 10 s, avisa sin terminar la sesión. No guarda la última
+  búsqueda. Límite: es una pista de cercanía, no una distancia exacta.
+
+### Inspector GATT
+
+- Selección de un dispositivo detectado o del histórico y conexión
+  `connectGatt` con `TRANSPORT_LE`, MTU solicitado de 247 y descubrimiento de
+  servicios al recibir el MTU, con respaldo de 2 s.
+- Estados de conexión, descubrimiento, conectado y error; timeout de conexión y
+  de descubrimiento de **15 s**; un solo `BluetoothGatt` abierto y cierre al
+  salir, al pasar a segundo plano o ante cualquier fallo.
+- **Error 133**: cierre, espera de 700 ms y **un único reintento automático**;
+  si vuelve a fallar, se muestra un mensaje específico.
+- Árbol con UUID completo, nombres estándar de servicios y características,
+  propiedades y descriptores. Lecturas con hex, ASCII e interpretación de
+  `0x2A00`, `0x2A19`, `0x2A24`, `0x2A25`, `0x2A26`, `0x2A27` y `0x2A29`.
+- Notificaciones por CCCD `0x2902` (`0x0100` notificar, `0x0200` indicar),
+  registro en vivo de hasta 500 entradas con hora, hex, ASCII, limpiar y
+  copiar; escritura solo en características compatibles, con confirmación de
+  riesgo y opción de respuesta o sin respuesta.
+- Límites: depende del firmware y del stack Bluetooth del dispositivo; no se
+  prueba el comportamiento real sin hardware; las escrituras pueden dejar el
+  periférico en mal estado. Sin persistencia de sesiones en Room.
+
+### Emulador de beacon
+
+- **iBeacon** con manufacturer data de Apple `0x004C`, tipo `0x02`, longitud
+  `0x15`, UUID de 16 bytes, major/minor de 0 a 65535 y TX power de calibración
+  (por defecto −59 dBm).
+- **Eddystone-UID** con servicio `0xFEAA`, trama `0x00`, namespace de 10 bytes,
+  instance de 6 bytes y TX power; generación aleatoria de namespace e instance.
+- **Eddystone-URL** con servicio `0xFEAA`, trama `0x10` y acortado básico de
+  `http://`/`https://`, `www.` y sufijos habituales; URL ASCII y limitada al
+  paquete.
+- Anuncio con `BluetoothLeAdvertiser` en modo low latency, TX power alto y no
+  conectable. Tamaños calculados con flags: iBeacon 30 bytes, Eddystone-UID 25
+  bytes y Eddystone-URL 10 bytes más la URL codificada, con máximo BLE de 31
+  bytes.
+- Comprobación de `isMultipleAdvertisementSupported` y traducción de los
+  `ADVERTISE_FAILED_*`; permisos con explicación y acceso a ajustes si se
+  deniegan. Solo emite con la app abierta: parada en `onPause`, al salir y al
+  destruir el ViewModel; pantalla encendida, contador y copia de valores.
+- El formulario se guarda en DataStore para reaparecer, no en Room. Límites: no
+  se puede probar el anuncio real sin un móvil con BLE; algunos adaptadores no
+  admiten publicidad múltiple y los receptores pueden filtrar por MAC, formato
+  o potencia.
+
+### Base de datos
+
+- **Room 11**: la migración **9 → 10** crea `bt_devices` y `bt_sightings` con
+  índice por dirección y fecha; la **10 → 11** crea `bt_ignored` y
+  `bt_watch_sessions` con índice por dirección.
+- Sin migración destructiva: se conservan escaneos, tests, estabilidad,
+  bufferbloat, etiquetas NFC, códigos y tablas anteriores.
+
+### Build, CI y documentación
+
+- `versionName` 1.4.0 y `versionCode` 9; agentes de usuario `AsvTools/1.4.0`.
+- Release con R8 y `lintVitalRelease`; workflow `build-apk.yml` exige los cuatro
+  secretos `SIGNING_*` en tags `v*`, verifica la firma con `apksigner` y adjunta
+  `AsvTools-1.4.0.apk` al Release.
+- README con la sección Bluetooth de las cinco herramientas, permisos, árbol de
+  ficheros, tabla de versiones y esquema de Room 11.
+
 ## 1.3.0 — 2026-12-07
 
 **Códigos y texto.** Esta versión añade el lector de QR y códigos de barras, el
