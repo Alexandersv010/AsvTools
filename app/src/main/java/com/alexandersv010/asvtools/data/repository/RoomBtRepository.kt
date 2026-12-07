@@ -4,7 +4,9 @@ import androidx.room.withTransaction
 import com.alexandersv010.asvtools.data.local.AsvToolsDatabase
 import com.alexandersv010.asvtools.data.local.BtDao
 import com.alexandersv010.asvtools.data.local.entity.BtDeviceEntity
+import com.alexandersv010.asvtools.data.local.entity.BtIgnoredEntity
 import com.alexandersv010.asvtools.data.local.entity.BtSightingEntity
+import com.alexandersv010.asvtools.data.local.entity.BtWatchSessionEntity
 import com.alexandersv010.asvtools.feature.bluetooth.BleCompanies
 import com.alexandersv010.asvtools.feature.bluetooth.BleDeviceKind
 import com.alexandersv010.asvtools.feature.bluetooth.BleDeviceSnapshot
@@ -82,6 +84,30 @@ class RoomBtRepository @Inject constructor(
             btDao.deleteAllSightings()
             btDao.deleteNonFavoriteDevices()
         }
+    }
+
+    override fun observeIgnored(): Flow<List<BtIgnoredEntity>> = btDao.observeIgnored()
+
+    override suspend fun getIgnoredAddresses(): Set<String> =
+        btDao.getIgnoredAddresses().toSet()
+
+    override suspend fun addIgnored(address: String, label: String) {
+        btDao.upsertIgnored(
+            BtIgnoredEntity(
+                address = address,
+                label = label,
+                createdAt = System.currentTimeMillis(),
+            ),
+        )
+    }
+
+    override suspend fun removeIgnored(address: String) {
+        btDao.deleteIgnored(address)
+    }
+
+    override suspend fun saveWatchSessions(sessions: List<BtWatchSessionEntity>) {
+        if (sessions.isEmpty()) return
+        btDao.insertWatchSessions(sessions)
     }
 
     private suspend fun cleanupOldSightings() {

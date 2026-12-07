@@ -5,7 +5,9 @@ import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import com.alexandersv010.asvtools.data.local.entity.BtDeviceEntity
+import com.alexandersv010.asvtools.data.local.entity.BtIgnoredEntity
 import com.alexandersv010.asvtools.data.local.entity.BtSightingEntity
+import com.alexandersv010.asvtools.data.local.entity.BtWatchSessionEntity
 import kotlinx.coroutines.flow.Flow
 
 /** Acceso al historial de dispositivos BLE y sus avistamientos. */
@@ -54,4 +56,21 @@ interface BtDao {
 
     @Query("SELECT COUNT(*) FROM bt_sightings WHERE address = :address")
     suspend fun countSightings(address: String): Int
+
+    // Detector de rastreadores.
+
+    @Query("SELECT * FROM bt_ignored ORDER BY createdAt DESC")
+    fun observeIgnored(): Flow<List<BtIgnoredEntity>>
+
+    @Query("SELECT address FROM bt_ignored")
+    suspend fun getIgnoredAddresses(): List<String>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertIgnored(device: BtIgnoredEntity)
+
+    @Query("DELETE FROM bt_ignored WHERE address = :address")
+    suspend fun deleteIgnored(address: String)
+
+    @Insert
+    suspend fun insertWatchSessions(sessions: List<BtWatchSessionEntity>)
 }

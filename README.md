@@ -109,6 +109,72 @@ analizador de red, el test de velocidad y el lector WiFi.
   texto**; no guarda las consultas en la base de datos.
 - No cambia la configuración DNS del dispositivo ni requiere root.
 
+## Bluetooth
+
+La sección **Bluetooth** del hub reúne el escáner BLE y el **detector de
+rastreadores**. Ambos funcionan solo con la app abierta y la pantalla
+encendida: no hay servicio en segundo plano ni escaneo oculto.
+
+### Escáner BLE
+
+- Escanea durante 60 s como máximo y muestra nombre, dirección, RSSI, tendencia,
+fabricante, servicios y si el dispositivo es conectable.
+- Filtra por nombre o dirección y por señal mínima; al detener el escaneo guarda
+los dispositivos y sus avistamientos en Room.
+- El historial permite marcar favoritos y borrar los no favoritos. Los
+avistamientos de más de 30 días se eliminan al guardar.
+- En Android 12+ pide `BLUETOOTH_SCAN` y `BLUETOOTH_CONNECT`; como no usa
+`neverForLocation`, también puede exigir ubicación precisa. En Android 11 o
+anterior la ubicación es obligatoria.
+
+### Detector de rastreadores
+
+- **Vigilancia por sesiones**: 30 s de escaneo y 30 s de descanso, con un máximo
+de 60 min o parada manual. La pantalla se mantiene encendida. Al pasar a segundo
+plano se detiene y se avisa de que solo funciona con la app abierta y
+desbloqueada.
+- **Puntuación local (0–9)** por dispositivo, con los datos observados:
+  - sesiones vistas: 2–3 → 1 punto, 4–5 → 2, 6 o más → 3;
+  - tiempo presente: 5–14 min → 1, 15–29 → 2, 30 o más → 3;
+  - RSSI estable: +1 si la media reciente no ha caído más de 20 dB respecto al
+    máximo y la media no es peor de −90 dBm;
+  - movimiento: +2 si la correlación absoluta entre la media de RSSI de cada
+    ventana y la energía del acelerómetro es ≥ 0,55 con al menos 3 ventanas con
+    movimiento; +1 si la correlación es ≥ 0,35 con 2 ventanas o hay al menos 3
+    cambios de tendencia mientras el móvil se mueve.
+- **Estados**: *observando*; *sospechoso* si la puntuación es ≥ 3 o hay 3
+sesiones y 10 min; *probable rastreador* si hay al menos 3 sesiones, 15 min,
+RSSI estable, evidencia de movimiento y puntuación ≥ 5. No se inventan
+porcentajes: la ficha muestra sesiones, minutos, RSSI medio, señal estable o no
+y la correlación/ventanas/giros.
+- **Pistas de tipo**, solo orientativas: iBeacon (`02 15` de Apple), Eddystone
+(`FEAA`), Find My de Apple (`12 19` en `manufacturerData`), Tile (`FEED`/`FEEC`
+o fabricante `0x00C7`), Chipolo (`FE33`), SmartTag de Samsung (`FD5A`/`FD59`),
+sin nombre, no conectable y fabricantes típicos de etiquetas.
+- **Aviso**: al pasar a probable se muestra un diálogo con consejos y los
+botones **Es mío** (lo añade a ignorados) y **Dejar de vigilar**. Si hay permiso
+de notificaciones, también se envía una notificación local con el sonido normal
+del sistema; no se usa un tono personalizado. Sin permiso, el aviso en pantalla
+sigue funcionando.
+- **Ignorados**: los dispositivos marcados como «Es mío» se guardan en
+`bt_ignored` y se pueden quitar desde los ajustes de la herramienta. Las
+sesiones de vigilancia se resumen en `bt_watch_sessions`.
+
+**Privacidad**: todo ocurre en el dispositivo. El detector no hace peticiones
+de red, no usa cuentas ni servidores y no sube direcciones, nombres, RSSI ni
+sesiones. La única persistencia son las dos tablas locales del detector. La
+vigilancia se para al salir de la pantalla, al pasar a segundo plano y a los
+60 min.
+
+**Límites reales**: muchos AirTag, Tile y otras etiquetas cambian de dirección
+MAC, por lo que cada anuncio puede parecer un dispositivo nuevo; hay redes y
+modos de bajo consumo que no se pueden ver; el móvil puede no recibir anuncios
+si la ubicación está apagada; y la puntuación es una heurística, no una prueba
+de que alguien te siga. Sin acelerómetro no se puede comprobar el movimiento y
+la puntuación máxima baja. Esta herramienta no sustituye a revisar a mano
+bolsillos, bolso, coche y funda, ni a contactar con las autoridades si
+corresponde.
+
 ## Permisos y por qué
 
 | Permiso | Para qué |
@@ -123,7 +189,7 @@ analizador de red, el test de velocidad y el lector WiFi.
 | `NEARBY_WIFI_DEVICES` | Escanear WiFi en Android 13+ sin ubicación (`neverForLocation`) |
 | `BLUETOOTH` / `BLUETOOTH_ADMIN` | Escanear BLE en Android 6–11 (`maxSdkVersion="30"`) |
 | `BLUETOOTH_SCAN` / `BLUETOOTH_CONNECT` | Buscar y leer dispositivos BLE en Android 12+, sin `neverForLocation` para no filtrar beacons |
-| `POST_NOTIFICATIONS` | Mostrar la notificación del monitor de estabilidad en Android 13+ |
+| `POST_NOTIFICATIONS` | Notificación del monitor de estabilidad y aviso local del detector de rastreadores en Android 13+ |
 | `FOREGROUND_SERVICE` | Mantener el monitor de estabilidad en primer plano |
 | `FOREGROUND_SERVICE_SPECIAL_USE` | Declarar el uso especial del servicio del monitor |
 | `NFC` | Leer y escribir etiquetas y emular una Type 4 con HCE (`uses-feature` opcional) |
@@ -185,6 +251,10 @@ abierto, justo lo que se quiere evitar.
 - **Texto y datos**: índice con ocho tarjetas. Cada pantalla muestra su entrada,
   las opciones y el resultado seleccionable con botón de copiar; el JWT y el JSON
   usan tarjetas separadas para cabecera, payload y salida.
+- **Bluetooth**: índice con escáner y detector. El detector muestra los ciclos
+  de escaneo/descanso, el tiempo, los dispositivos con su estado, puntuación,
+  sesiones, minutos, RSSI y pistas, y un diálogo de aviso cuando algo pasa a
+  probable; los ajustes listan los ignorados con botón para quitarlos.
 - **Herramientas de Red**: un índice con las cinco herramientas, cada una con
   su icono, una línea de descripción y su último resultado. Dentro, el escáner
   de puertos muestra el host y la tabla de puertos; mDNS/SSDP, la lista de
@@ -204,7 +274,7 @@ abierto, justo lo que se quiere evitar.
 
 | Versión | versionCode | Fecha | Contenido |
 | --- | --- | --- | --- |
-| 1.4.0 | 9 | 2026-12-07 | Bluetooth: escáner BLE con permisos por versión, filtros, detalle del anuncio e historial con favoritos; Room 10 |
+| 1.4.0 | 9 | 2026-12-07 | Bluetooth: escáner BLE y detector de rastreadores con vigilancia 30/30, puntuación local, pistas, avisos e ignorados; Room 11 |
 | 1.3.0 | 8 | 2026-12-07 | Códigos: lector ZXing de 13 formatos, generador QR e historial; Texto y datos con 8 herramientas; Room 9 |
 | 1.2.0 | 7 | 2026-12-06 | Herramientas NFC: lector, escritor y emulador; historial con origen; Room 7 |
 | 1.1.0 | 6 | 2026-12-05 | Herramientas de Red, fuera el tráfico en claro, workflow con APK firmada |
@@ -621,6 +691,9 @@ app/src/main/java/com/alexandersv010/asvtools/
 │   │   ├── stability/            Monitor de estabilidad + CSV
 │   │   ├── bufferbloat/          Bufferbloat + CSV
 │   │   └── dnstest/              Comprobador DNS
+│   ├── bluetooth/                Escáner BLE y detector
+│   │   ├── scanner/              Escaneo, filtros e historial
+│   │   └── tracker/              Vigilancia, puntuación, pistas e ignorados
 │   ├── nfc/                      Herramientas NFC
 │   │   ├── NfcToolsScreen        Índice de las tres herramientas
 │   │   ├── reader/               Lector, parser y formato
@@ -652,14 +725,14 @@ tabla OUI en `res/raw/oui_prefixes.json`, icono adaptativo y
 - **Inyección de dependencias**: Hilt; los repositorios y el escaneo son
   inyectables y los módulos de `data/di` deciden la implementación.
 - **Persistencia**: Room para escaneos, dispositivos, tests de velocidad,
-  estabilidad, bufferbloat, etiquetas NFC, códigos escaneados y QR generados;
-  DataStore Preferences para el tema, los servidores del test y el último
-  contenido emulado.
+  estabilidad, bufferbloat, etiquetas NFC, códigos escaneados, QR generados y
+  las tablas del detector de rastreadores; DataStore Preferences para el tema,
+  los servidores del test y el último contenido emulado.
 - **Concurrencia**: corrutinas con `Semaphore` para limitar pings y
   resoluciones; el trabajo pesado fuera del hilo principal y cancelable.
 - **Navegación**: rutas tipadas `@Serializable` con Navigation Compose.
 
-## Esquema de Room (versión 9)
+## Esquema de Room (versión 11)
 
 - `scans`: `id`, `timestamp`, `networkName`, `gatewayIp`, `localIp`,
   `subnetPrefix`, `deviceCount`, `durationMs`.
@@ -676,12 +749,22 @@ tabla OUI en `res/raw/oui_prefixes.json`, icono adaptativo y
 - `qr_scans`: `id`, `timestamp`, `format`, `value` y `detectedType`.
 - `qr_generated`: `id`, `timestamp`, `type`, `label`, `value` y
   `errorCorrection`.
+- `bt_devices`: `address` (PK), `name`, `type`, `firstSeen`, `lastSeen`,
+  `maxRssi`, `avgRssi`, `manufacturer` e `isFavorite`.
+- `bt_sightings`: `id`, `address` (FK a `bt_devices` con cascada), `timestamp`
+  y `rssi`.
+- `bt_ignored`: `address` (PK), `label` y `createdAt`.
+- `bt_watch_sessions`: `id`, `address`, `label`, `startedAt`, `endedAt`,
+  `scanSessions`, `presentMs`, `meanRssi`, `maxRssi`, `lastSeen`,
+  `sampleCount`, `movementHits` y `movementWindows`, con índice por `address`.
 
-La base va por la **versión 9**. Las migraciones 2 → 3, 3 → 4 y 4 → 5 añaden las
+La base va por la **versión 11**. Las migraciones 2 → 3, 3 → 4 y 4 → 5 añaden las
 tablas de las Herramientas de Red; la 5 → 6 crea `nfc_tags`, la 6 → 7 añade
-`origin`, la 7 → 8 crea `qr_scans` y la 8 → 9 crea `qr_generated`. Todas están
-declaradas a mano y registradas en `DatabaseModule`; no se usa
-`fallbackToDestructiveMigration`, así que los datos se conservan.
+`origin`, la 7 → 8 crea `qr_scans`, la 8 → 9 crea `qr_generated`, la 9 → 10
+crea `bt_devices` y `bt_sightings`, y la 10 → 11 crea `bt_ignored` y
+`bt_watch_sessions`. Todas están declaradas a mano y registradas en
+`DatabaseModule`; no se usa `fallbackToDestructiveMigration`, así que los datos
+se conservan.
 
 ## Aviso legal
 

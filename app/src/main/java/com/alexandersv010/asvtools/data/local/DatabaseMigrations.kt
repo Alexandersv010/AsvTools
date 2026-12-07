@@ -271,4 +271,48 @@ object DatabaseMigrations {
             )
         }
     }
+
+    /**
+     * Versión 10 → 11: añade los ignorados y las sesiones del detector de
+     * rastreadores. No se modifica ni se borra ninguna tabla de la versión 10.
+     *
+     * El SQL coincide con [BtIgnoredEntity] y [BtWatchSessionEntity].
+     */
+    val MIGRATION_10_11: Migration = object : Migration(10, 11) {
+        override fun migrate(database: SupportSQLiteDatabase) {
+            database.execSQL(
+                """
+                CREATE TABLE IF NOT EXISTS `bt_ignored` (
+                    `address` TEXT NOT NULL,
+                    `label` TEXT NOT NULL,
+                    `createdAt` INTEGER NOT NULL,
+                    PRIMARY KEY(`address`)
+                )
+                """.trimIndent(),
+            )
+            database.execSQL(
+                """
+                CREATE TABLE IF NOT EXISTS `bt_watch_sessions` (
+                    `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                    `address` TEXT NOT NULL,
+                    `label` TEXT NOT NULL,
+                    `startedAt` INTEGER NOT NULL,
+                    `endedAt` INTEGER NOT NULL,
+                    `scanSessions` INTEGER NOT NULL,
+                    `presentMs` INTEGER NOT NULL,
+                    `meanRssi` REAL NOT NULL,
+                    `maxRssi` INTEGER NOT NULL,
+                    `lastSeen` INTEGER NOT NULL,
+                    `sampleCount` INTEGER NOT NULL,
+                    `movementHits` INTEGER NOT NULL,
+                    `movementWindows` INTEGER NOT NULL
+                )
+                """.trimIndent(),
+            )
+            database.execSQL(
+                "CREATE INDEX IF NOT EXISTS `index_bt_watch_sessions_address` " +
+                    "ON `bt_watch_sessions` (`address`)",
+            )
+        }
+    }
 }

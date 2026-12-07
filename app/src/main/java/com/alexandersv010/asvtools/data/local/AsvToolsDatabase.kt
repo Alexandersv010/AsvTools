@@ -3,7 +3,9 @@ package com.alexandersv010.asvtools.data.local
 import androidx.room.Database
 import androidx.room.RoomDatabase
 import com.alexandersv010.asvtools.data.local.entity.BtDeviceEntity
+import com.alexandersv010.asvtools.data.local.entity.BtIgnoredEntity
 import com.alexandersv010.asvtools.data.local.entity.BtSightingEntity
+import com.alexandersv010.asvtools.data.local.entity.BtWatchSessionEntity
 import com.alexandersv010.asvtools.data.local.entity.BufferbloatResultEntity
 import com.alexandersv010.asvtools.data.local.entity.DeviceEntity
 import com.alexandersv010.asvtools.data.local.entity.NfcTagEntity
@@ -17,11 +19,12 @@ import com.alexandersv010.asvtools.data.local.entity.StabilitySessionEntity
 /**
  * Base de datos local de AsvTools.
  *
- * Versión 10: escaneos de red, sus dispositivos, resultados del test de
+ * Versión 11: escaneos de red, sus dispositivos, resultados del test de
  * velocidad, sesiones de estabilidad, resultados de bufferbloat, etiquetas NFC,
- * códigos leídos, códigos generados y dispositivos BLE con sus avistamientos.
- * Las migraciones 1 → 2 … 9 → 10 están en [DatabaseMigrations] y se registran
- * en el builder de Hilt.
+ * códigos leídos, códigos generados, dispositivos BLE con sus avistamientos y
+ * las tablas del detector de rastreadores (`bt_ignored` y
+ * `bt_watch_sessions`). Las migraciones 1 → 2 … 10 → 11 están en
+ * [DatabaseMigrations] y se registran en el builder de Hilt.
  */
 @Database(
     entities = [
@@ -36,8 +39,10 @@ import com.alexandersv010.asvtools.data.local.entity.StabilitySessionEntity
         QrGeneratedEntity::class,
         BtDeviceEntity::class,
         BtSightingEntity::class,
+        BtIgnoredEntity::class,
+        BtWatchSessionEntity::class,
     ],
-    version = 10,
+    version = 11,
     exportSchema = true,
 )
 abstract class AsvToolsDatabase : RoomDatabase() {

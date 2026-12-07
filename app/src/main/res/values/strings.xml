@@ -1219,12 +1219,12 @@
     <string name="tool_bluetooth_description">Escanea dispositivos BLE cercanos, revisa su señal y guarda los conocidos.</string>
 
     <string name="bluetooth_tools_title">Bluetooth</string>
-    <string name="bluetooth_tools_intro">El escáner BLE ya está disponible. El resto de herramientas de radio llegará en las siguientes piezas.</string>
+    <string name="bluetooth_tools_intro">El escáner BLE y el detector de rastreadores ya están disponibles. El resto de herramientas de radio llegará en las siguientes piezas.</string>
     <string name="bluetooth_tools_coming_soon">Próximamente</string>
     <string name="bluetooth_tool_scanner_title">Escáner BLE</string>
     <string name="bluetooth_tool_scanner_description">Busca dispositivos y beacons cercanos, con RSSI, fabricante, servicios y detalle del anuncio.</string>
     <string name="bluetooth_tool_tracker_title">Detector de rastreadores</string>
-    <string name="bluetooth_tool_tracker_description">Identifica rastreadores Bluetooth que viajan contigo y avisa de su presencia.</string>
+    <string name="bluetooth_tool_tracker_description">Vigila dispositivos BLE que te acompañan y avisa de los desconocidos recurrentes; no detecta todos.</string>
     <string name="bluetooth_tool_signal_title">Medidor de señal</string>
     <string name="bluetooth_tool_signal_description">Sigue el RSSI en el tiempo para encontrar la posición aproximada de un dispositivo.</string>
     <string name="bluetooth_tool_gatt_title">Inspector GATT</string>
@@ -1318,4 +1318,75 @@
     <string name="bt_history_favorite_remove">Quitar de favoritos</string>
     <string name="bt_history_last_seen">Visto %1$s</string>
     <string name="bt_history_rssi">Media %1$d · Máx %2$d dBm</string>
+
+    <!-- Detector de rastreadores -->
+    <string name="bt_tracker_title">Detector de rastreadores</string>
+    <string name="bt_tracker_intro">Vigila los dispositivos BLE que te acompañan y avisa si uno desconocido aparece una y otra vez. No detecta todo: muchos AirTag y etiquetas cambian de dirección MAC y hay redes que no se pueden ver.</string>
+    <string name="bt_tracker_limitations_title">Lo que sí y lo que no</string>
+    <string name="bt_tracker_limitations_body">Solo ve anuncios BLE visibles y repetidos. No puede identificar todos los rastreadores, no prueba que alguien te siga y no sustituye a una revisión manual. Todo se queda en el dispositivo. Revisa también los dispositivos Bluetooth vinculados y el estado de tu cuenta de Find My.</string>
+    <string name="bt_tracker_bluetooth_off_body">Activa el Bluetooth para vigilar los dispositivos BLE que te acompañan.</string>
+    <string name="bt_tracker_ignored_settings">Ajustes del detector</string>
+    <string name="bt_tracker_ignored_title">Dispositivos ignorados</string>
+    <string name="bt_tracker_ignored_hint">Estos dispositivos no vuelven a avisar en el detector. Quítalos de la lista si quieres vigilarlos de nuevo.</string>
+    <string name="bt_tracker_ignored_empty">No hay dispositivos ignorados. Cuando marques uno como «Es mío», aparecerá aquí.</string>
+    <string name="bt_tracker_ignored_remove">Dejar de ignorar</string>
+
+    <string name="bt_tracker_phase_idle">Listo para vigilar</string>
+    <string name="bt_tracker_phase_scanning">Escaneando (30 s)</string>
+    <string name="bt_tracker_phase_resting">Descanso (30 s)</string>
+    <string name="bt_tracker_phase_stopped">Vigilancia detenida</string>
+    <string name="bt_tracker_start">Iniciar vigilancia</string>
+    <string name="bt_tracker_stop">Detener</string>
+    <string name="bt_tracker_elapsed">Tiempo: %1$s</string>
+    <string name="bt_tracker_phase_remaining">Cambio de fase en %1$d s</string>
+    <string name="bt_tracker_window_note">Ciclos de 30 s de escaneo y 30 s de descanso; máximo 60 min.</string>
+    <string name="bt_tracker_screen_on_note">Pantalla encendida mientras vigila. En segundo plano se detiene.</string>
+    <string name="bt_tracker_no_motion_sensor">Sin acelerómetro: no se puede comprobar el movimiento del móvil y la puntuación máxima será menor.</string>
+    <string name="bt_tracker_stop_user">Vigilancia detenida.</string>
+    <string name="bt_tracker_stop_background">Vigilancia detenida al pasar a segundo plano. Solo funciona con la app abierta y desbloqueada.</string>
+    <string name="bt_tracker_stop_max">Vigilancia detenida al alcanzar el máximo de 60 minutos.</string>
+    <string name="bt_tracker_stop_left">Vigilancia detenida al salir de la pantalla.</string>
+    <string name="bt_tracker_stop_bluetooth">La vigilancia se detuvo porque el Bluetooth se apagó.</string>
+    <string name="bt_tracker_stop_scan_failed">La vigilancia se detuvo porque el sistema no pudo escanear.</string>
+
+    <string name="bt_tracker_devices_header">Dispositivos vigilados (%1$d)</string>
+    <string name="bt_tracker_empty_title">Todavía no hay dispositivos</string>
+    <string name="bt_tracker_empty_body">Mantén la pantalla abierta y muévete con el móvil. Los anuncios BLE aparecerán aquí y se puntuarán con el tiempo.</string>
+    <string name="bt_tracker_verdict_observing">Observando</string>
+    <string name="bt_tracker_verdict_suspicious">Sospechoso</string>
+    <string name="bt_tracker_verdict_probable">Probable rastreador</string>
+    <string name="bt_tracker_evidence">%1$d sesiones · %2$d min · RSSI medio %3$d dBm</string>
+    <string name="bt_tracker_score">Puntuación: %1$d de 9</string>
+    <string name="bt_tracker_rssi_stable">Señal estable: no se ha desplomado.</string>
+    <string name="bt_tracker_rssi_unstable">Señal inestable o débil.</string>
+    <string name="bt_tracker_movement_values">Movimiento: correlación %1$.2f · %2$d ventanas · %3$d giros</string>
+    <string name="bt_tracker_movement_pattern">Movimiento: patrón de subida y bajada (%1$d giros).</string>
+    <string name="bt_tracker_movement_none">Movimiento: sin evidencia suficiente.</string>
+    <string name="bt_tracker_hints">Pistas (solo orientativas): %1$s</string>
+    <string name="bt_tracker_manufacturer">Fabricante: %1$s</string>
+    <string name="bt_tracker_hint_ibeacon">iBeacon</string>
+    <string name="bt_tracker_hint_eddystone">Eddystone</string>
+    <string name="bt_tracker_hint_apple_find_my">Find My (Apple)</string>
+    <string name="bt_tracker_hint_tile">Tile</string>
+    <string name="bt_tracker_hint_chipolo">Chipolo</string>
+    <string name="bt_tracker_hint_smarttag">SmartTag (Samsung)</string>
+    <string name="bt_tracker_hint_unnamed">Sin nombre</string>
+    <string name="bt_tracker_hint_non_connectable">No conectable</string>
+    <string name="bt_tracker_hint_vendor">Fabricante típico de etiquetas</string>
+
+    <string name="bt_tracker_alert_title">Posible rastreador</string>
+    <string name="bt_tracker_alert_body">%1$s lleva varias sesiones acompañándote y su señal se mueve contigo.</string>
+    <string name="bt_tracker_alert_advice">Revisa bolsillos, bolso, mochila, coche y funda. Si encuentras un dispositivo que no es tuyo, apágalo o aléjalo y, si sospechas que alguien lo puso, contacta con quien pueda haberlo hecho o con las autoridades.</string>
+    <string name="bt_tracker_alert_mine">Es mío</string>
+    <string name="bt_tracker_alert_stop">Dejar de vigilar</string>
+
+    <string name="bt_tracker_privacy_note">Todo local: sin red, sin cuentas y sin subir datos. La vigilancia no sigue funcionando en segundo plano.</string>
+    <string name="bt_tracker_notification_title">Posible rastreador acompañándote</string>
+    <string name="bt_tracker_notification_text">%1$s lleva un rato contigo. Abre AsvTools para revisarlo.</string>
+    <string name="bt_tracker_notification_channel">Avisos de rastreadores</string>
+    <string name="bt_tracker_notification_channel_description">Avisos locales cuando un dispositivo pasa a probable rastreador.</string>
+    <string name="bt_tracker_notification_permission_title">Notificaciones para avisar</string>
+    <string name="bt_tracker_notification_permission_message">El detector puede avisarte con una notificación local cuando algo pase a probable. Usa el sonido normal del sistema. Sin permiso, el aviso seguirá apareciendo en pantalla.</string>
+    <string name="bt_tracker_notification_permission_allow">Permitir notificaciones</string>
+    <string name="bt_tracker_notification_permission_skip">Seguir sin notificaciones</string>
 </resources>

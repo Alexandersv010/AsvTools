@@ -168,6 +168,14 @@ data object BtHistoryRoute
 @Serializable
 data class BtDeviceDetailRoute(val address: String)
 
+/** Detector de rastreadores BLE: vigilancia por sesiones y avisos. */
+@Serializable
+data object BtTrackerRoute
+
+/** Ajustes del detector: dispositivos ignorados. */
+@Serializable
+data object BtTrackerSettingsRoute
+
 /** WiFi: redes cercanas e información de la red actual. */
 @Serializable
 data object WifiRoute

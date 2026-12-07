@@ -13,6 +13,8 @@ import com.alexandersv010.asvtools.core.navigation.BtDeviceDetailRoute
 import com.alexandersv010.asvtools.core.navigation.BtHistoryRoute
 import com.alexandersv010.asvtools.core.navigation.BtScannerRoute
 import com.alexandersv010.asvtools.core.navigation.BtToolsRoute
+import com.alexandersv010.asvtools.core.navigation.BtTrackerRoute
+import com.alexandersv010.asvtools.core.navigation.BtTrackerSettingsRoute
 import com.alexandersv010.asvtools.core.navigation.BufferbloatDetailRoute
 import com.alexandersv010.asvtools.core.navigation.BufferbloatHistoryRoute
 import com.alexandersv010.asvtools.core.navigation.BufferbloatRoute
@@ -59,6 +61,10 @@ import com.alexandersv010.asvtools.feature.bluetooth.history.BtHistoryScreen
 import com.alexandersv010.asvtools.feature.bluetooth.history.BtHistoryViewModel
 import com.alexandersv010.asvtools.feature.bluetooth.scanner.BleScannerScreen
 import com.alexandersv010.asvtools.feature.bluetooth.scanner.BleScannerViewModel
+import com.alexandersv010.asvtools.feature.bluetooth.tracker.BtTrackerScreen
+import com.alexandersv010.asvtools.feature.bluetooth.tracker.BtTrackerSettingsScreen
+import com.alexandersv010.asvtools.feature.bluetooth.tracker.BtTrackerSettingsViewModel
+import com.alexandersv010.asvtools.feature.bluetooth.tracker.BtTrackerViewModel
 import com.alexandersv010.asvtools.feature.codes.CodesToolsScreen
 import com.alexandersv010.asvtools.feature.codes.generator.QrGeneratorScreen
 import com.alexandersv010.asvtools.feature.codes.generator.QrGeneratorViewModel
@@ -490,6 +496,35 @@ fun AsvToolsApp(
                 },
                 onNoticeShown = viewModel::onNoticeShown,
                 onRefreshBluetooth = viewModel::refreshBluetoothState,
+            )
+        }
+
+        composable<BtTrackerRoute> {
+            val viewModel: BtTrackerViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+            BtTrackerScreen(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onOpenSettings = { navController.navigate(BtTrackerSettingsRoute) },
+                onStartWatch = viewModel::startWatch,
+                onStopWatch = viewModel::stopWatch,
+                onMarkAsMine = viewModel::markAsMine,
+                onDismissAlert = viewModel::dismissAlert,
+                onMovedToBackground = viewModel::onMovedToBackground,
+                onLeftScreen = viewModel::onLeftScreen,
+                onRefreshBluetooth = viewModel::refreshBluetoothState,
+            )
+        }
+
+        composable<BtTrackerSettingsRoute> {
+            val viewModel: BtTrackerSettingsViewModel = hiltViewModel()
+            val ignored by viewModel.ignored.collectAsStateWithLifecycle()
+
+            BtTrackerSettingsScreen(
+                ignored = ignored,
+                onBack = { navController.popBackStack() },
+                onRemove = viewModel::remove,
             )
         }
 
