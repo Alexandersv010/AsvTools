@@ -13,6 +13,7 @@ import com.alexandersv010.asvtools.data.local.RouteDao
 import com.alexandersv010.asvtools.data.local.ScanDao
 import com.alexandersv010.asvtools.data.local.SpeedTestDao
 import com.alexandersv010.asvtools.data.local.StabilityDao
+import com.alexandersv010.asvtools.data.local.TotpAccountDao
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -23,7 +24,7 @@ import javax.inject.Singleton
 /**
  * Módulo de Hilt que crea la base de datos Room y expone sus DAO.
  *
- * Las migraciones 1 → 2 … 12 → 13 son explícitas: no hay borrado destructivo
+ * Las migraciones 1 → 2 … 13 → 14 son explícitas: no hay borrado destructivo
  * de datos.
  */
 @Module
@@ -51,6 +52,7 @@ object DatabaseModule {
                 DatabaseMigrations.MIGRATION_10_11,
                 DatabaseMigrations.MIGRATION_11_12,
                 DatabaseMigrations.MIGRATION_12_13,
+                DatabaseMigrations.MIGRATION_13_14,
             )
             .build()
 
@@ -82,4 +84,8 @@ object DatabaseModule {
 
     @Provides
     fun provideRouteDao(database: AsvToolsDatabase): RouteDao = database.routeDao()
+
+    @Provides
+    fun provideTotpAccountDao(database: AsvToolsDatabase): TotpAccountDao =
+        database.totpAccountDao()
 }

@@ -187,6 +187,17 @@ data class ImageMetadataRoute(val sharedImageUri: String = "")
 @Serializable
 data class ImageCompressRoute(val sharedImageUri: String = "")
 
+/**
+ * Comparar archivos por hash. [sharedFileUri] llega rellena cuando el archivo
+ * se comparte desde otra app; vacía significa que se elegirá con el selector.
+ */
+@Serializable
+data class ImageHashRoute(val sharedFileUri: String = "")
+
+/** Códigos 2FA (TOTP) con las cuentas cifradas en el Keystore. */
+@Serializable
+data object TotpRoute
+
 /** Bluetooth: escáner BLE y futuras herramientas de radio. */
 @Serializable
 data object BtToolsRoute

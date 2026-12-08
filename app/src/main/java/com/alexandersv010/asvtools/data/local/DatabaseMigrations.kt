@@ -418,4 +418,36 @@ object DatabaseMigrations {
             )
         }
     }
+
+    /**
+     * Versión 13 → 14: añade las cuentas TOTP con su secreto cifrado.
+     *
+     * El secreto nunca se guarda en claro: `secretoCifrado` son los bytes de
+     * AES-GCM en Base64 y `iv` el vector de inicialización; la clave vive en el
+     * Android Keystore. No se toca ninguna tabla anterior, así que rutas,
+     * historiales y ajustes se conservan.
+     *
+     * El SQL coincide con [com.alexandersv010.asvtools.data.local.entity.TotpAccountEntity];
+     * Room valida el esquema al abrir la base de datos.
+     */
+    val MIGRATION_13_14: Migration = object : Migration(13, 14) {
+        override fun migrate(database: SupportSQLiteDatabase) {
+            database.execSQL(
+                """
+                CREATE TABLE IF NOT EXISTS `totp_accounts` (
+                    `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                    `emisor` TEXT NOT NULL,
+                    `cuenta` TEXT NOT NULL,
+                    `secretoCifrado` TEXT NOT NULL,
+                    `iv` TEXT NOT NULL,
+                    `digitos` INTEGER NOT NULL,
+                    `periodo` INTEGER NOT NULL,
+                    `algoritmo` TEXT NOT NULL,
+                    `orden` INTEGER NOT NULL,
+                    `creado` INTEGER NOT NULL
+                )
+                """.trimIndent(),
+            )
+        }
+    }
 }

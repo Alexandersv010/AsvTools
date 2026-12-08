@@ -2,17 +2,23 @@ package com.alexandersv010.asvtools.feature.images
 
 import androidx.annotation.StringRes
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Fingerprint
 import androidx.compose.material.icons.outlined.LocationOff
 import androidx.compose.material.icons.outlined.PhotoSizeSelectLarge
+import androidx.compose.material.icons.outlined.Security
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.alexandersv010.asvtools.R
 import com.alexandersv010.asvtools.core.navigation.ImageCompressRoute
+import com.alexandersv010.asvtools.core.navigation.ImageHashRoute
 import com.alexandersv010.asvtools.core.navigation.ImageMetadataRoute
+import com.alexandersv010.asvtools.core.navigation.TotpRoute
 
 /** Identidad estable de cada herramienta de la sección. */
 enum class PrivacyToolId {
     METADATA_CLEANER,
     COMPRESSOR,
+    HASH_COMPARISON,
+    TOTP,
 }
 
 /** Una herramienta de «Imágenes y privacidad». */
@@ -33,8 +39,9 @@ data class PrivacyToolsGroup(
 /**
  * Catálogo de «Imágenes y privacidad».
  *
- * Las dos herramientas de esta pieza están activas: limpiar metadatos y
- * redimensionar/comprimir. Todo el trabajo ocurre en el dispositivo.
+ * Las cuatro herramientas están activas: limpiar metadatos, redimensionar y
+ * comprimir, comparar archivos por hash y códigos 2FA. Todo el trabajo ocurre
+ * en el dispositivo.
  */
 object PrivacyToolsCatalog {
 
@@ -60,6 +67,30 @@ object PrivacyToolsCatalog {
                     descriptionRes = R.string.images_tool_compress_description,
                     icon = Icons.Outlined.PhotoSizeSelectLarge,
                     route = ImageCompressRoute(),
+                ),
+            ),
+        ),
+        PrivacyToolsGroup(
+            titleRes = R.string.images_tools_group_integrity,
+            tools = listOf(
+                PrivacyTool(
+                    id = PrivacyToolId.HASH_COMPARISON,
+                    titleRes = R.string.images_tool_hash_title,
+                    descriptionRes = R.string.images_tool_hash_description,
+                    icon = Icons.Outlined.Fingerprint,
+                    route = ImageHashRoute(),
+                ),
+            ),
+        ),
+        PrivacyToolsGroup(
+            titleRes = R.string.images_tools_group_security,
+            tools = listOf(
+                PrivacyTool(
+                    id = PrivacyToolId.TOTP,
+                    titleRes = R.string.images_tool_totp_title,
+                    descriptionRes = R.string.images_tool_totp_description,
+                    icon = Icons.Outlined.Security,
+                    route = TotpRoute,
                 ),
             ),
         ),

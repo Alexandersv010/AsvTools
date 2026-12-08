@@ -10,7 +10,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.alexandersv010.asvtools.BuildConfig
-import com.alexandersv010.asvtools.core.content.SharedImageInbox
+import com.alexandersv010.asvtools.core.content.SharedFileInbox
 import com.alexandersv010.asvtools.core.navigation.BtBeaconRoute
 import com.alexandersv010.asvtools.core.navigation.BtDeviceDetailRoute
 import com.alexandersv010.asvtools.core.navigation.BtFinderRoute
@@ -33,8 +33,10 @@ import com.alexandersv010.asvtools.core.navigation.DiscoveryRoute
 import com.alexandersv010.asvtools.core.navigation.DnsTestRoute
 import com.alexandersv010.asvtools.core.navigation.HubRoute
 import com.alexandersv010.asvtools.core.navigation.ImageCompressRoute
+import com.alexandersv010.asvtools.core.navigation.ImageHashRoute
 import com.alexandersv010.asvtools.core.navigation.ImageMetadataRoute
 import com.alexandersv010.asvtools.core.navigation.ImagesToolsRoute
+import com.alexandersv010.asvtools.core.navigation.TotpRoute
 import com.alexandersv010.asvtools.core.navigation.NetworkScanRoute
 import com.alexandersv010.asvtools.core.navigation.NetworkToolsRoute
 import com.alexandersv010.asvtools.core.navigation.NfcDetailRoute
@@ -110,6 +112,8 @@ import com.alexandersv010.asvtools.feature.compass.route.RouteHistoryScreen
 import com.alexandersv010.asvtools.feature.compass.route.RouteHistoryViewModel
 import com.alexandersv010.asvtools.feature.compass.route.RouteTrackerScreen
 import com.alexandersv010.asvtools.feature.compass.route.RouteViewModel
+import com.alexandersv010.asvtools.feature.filehash.HashComparisonScreen
+import com.alexandersv010.asvtools.feature.filehash.HashComparisonViewModel
 import com.alexandersv010.asvtools.feature.hub.HubScreen
 import com.alexandersv010.asvtools.feature.hub.HubViewModel
 import com.alexandersv010.asvtools.feature.images.PrivacyToolsScreen
@@ -117,6 +121,8 @@ import com.alexandersv010.asvtools.feature.images.exif.MetadataScreen
 import com.alexandersv010.asvtools.feature.images.exif.MetadataViewModel
 import com.alexandersv010.asvtools.feature.images.resize.CompressScreen
 import com.alexandersv010.asvtools.feature.images.resize.CompressViewModel
+import com.alexandersv010.asvtools.feature.totp.TotpScreen
+import com.alexandersv010.asvtools.feature.totp.TotpViewModel
 import com.alexandersv010.asvtools.feature.networkscan.NetworkScanScreen
 import com.alexandersv010.asvtools.feature.networkscan.NetworkScanViewModel
 import com.alexandersv010.asvtools.feature.networkscan.ScanComparisonScreen
@@ -174,12 +180,18 @@ import com.alexandersv010.asvtools.settings.SettingsViewModel
 fun AsvToolsApp(
     navController: NavHostController = rememberNavController(),
 ) {
-    // Una foto compartida desde otra app abre «Limpiar metadatos» una vez.
-    val sharedImage by SharedImageInbox.uri.collectAsStateWithLifecycle()
-    LaunchedEffect(sharedImage) {
-        val uri = sharedImage ?: return@LaunchedEffect
-        SharedImageInbox.consume()
-        navController.navigate(ImageMetadataRoute(sharedImageUri = uri.toString()))
+    // Un archivo compartido desde otra app abre su herramienta una sola vez:
+    // las fotos van a «Limpiar metadatos» y el resto a «Comparar por hash».
+    val sharedFile by SharedFileInbox.file.collectAsStateWithLifecycle()
+    LaunchedEffect(sharedFile) {
+        val file = sharedFile ?: return@LaunchedEffect
+        SharedFileInbox.consume()
+        val uri = file.uri.toString()
+        if (file.mimeType?.startsWith("image/") == true) {
+            navController.navigate(ImageMetadataRoute(sharedImageUri = uri))
+        } else {
+            navController.navigate(ImageHashRoute(sharedFileUri = uri))
+        }
     }
 
     NavHost(
@@ -886,6 +898,40 @@ fun AsvToolsApp(
                 onShareHandled = viewModel::onShareHandled,
                 onNoticeShown = viewModel::onNoticeShown,
                 onPermissionDenied = viewModel::onPermissionDenied,
+            )
+        }
+
+        composable<ImageHashRoute> {
+            val viewModel: HashComparisonViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+            HashComparisonScreen(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onPick = viewModel::load,
+                onClear = viewModel::clear,
+                onCancel = viewModel::cancel,
+                onRetry = viewModel::retry,
+                onHashAnyway = viewModel::hashAnyway,
+                onNoticeShown = viewModel::onNoticeShown,
+            )
+        }
+
+        composable<TotpRoute> {
+            val viewModel: TotpViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+            TotpScreen(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onLinkChanged = viewModel::setLink,
+                onAdd = { viewModel.addLink() },
+                onScanningChanged = viewModel::setScanning,
+                onScanned = viewModel::onScanned,
+                onQueryChanged = viewModel::setQuery,
+                onDelete = viewModel::delete,
+                onMove = viewModel::move,
+                onNoticeShown = viewModel::onNoticeShown,
             )
         }
 
