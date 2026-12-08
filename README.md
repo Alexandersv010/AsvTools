@@ -7,7 +7,7 @@
 ![Kotlin](https://img.shields.io/badge/Kotlin-2.1.0-7F52FF?style=flat-square&logo=kotlin&logoColor=white)
 ![Compose](https://img.shields.io/badge/Compose-Material%203-4285F4?style=flat-square&logo=jetpackcompose&logoColor=white)
 ![Room](https://img.shields.io/badge/Room-v14-6DB33F?style=flat-square)
-![APK](https://img.shields.io/badge/APK-4%2C10%20MB-lightgrey?style=flat-square)
+![APK](https://img.shields.io/badge/APK-4%2C31%20MB-lightgrey?style=flat-square)
 
 [⬇️ Descargar la APK](https://github.com/Alexandersv010/AsvTools/releases/latest) · [📝 Registro de cambios](CHANGELOG.md) · [🏷️ Releases](https://github.com/Alexandersv010/AsvTools/releases) · [⚙️ Actions](https://github.com/Alexandersv010/AsvTools/actions/workflows/build-apk.yml)
 
@@ -78,8 +78,8 @@ App Android nativa en **Kotlin + Jetpack Compose**, creada por y para **Alexande
 | Dato | Valor |
 | --- | --- |
 | APK firmada | `AsvTools-1.6.0.apk` |
-| Tamaño | lo publica el workflow en el Release |
-| SHA-256 | lo publica el workflow en el Release |
+| Tamaño | 4.313.499 B (4,31 MB) |
+| SHA-256 | `1ce4988650d352802195dcac484417504bfb31acd737aced54eedf9ca9ac3e62` |
 | versionName / versionCode | 1.6.0 / 11 |
 | minSdk / targetSdk | 26 (Android 8.0) / 35 (Android 15) |
 | Firma | APK Signature Scheme v2, RSA 4096 |
