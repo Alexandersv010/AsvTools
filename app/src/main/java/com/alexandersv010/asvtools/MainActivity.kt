@@ -9,6 +9,7 @@ import androidx.compose.runtime.getValue
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.alexandersv010.asvtools.core.content.SharedImageInbox
 import com.alexandersv010.asvtools.core.theme.AsvToolsTheme
 import com.alexandersv010.asvtools.core.ui.AsvToolsApp
 import com.alexandersv010.asvtools.feature.nfc.writer.NfcWriteDispatcher
@@ -32,6 +33,12 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
 
+        // Si la app se abrió compartiendo una foto, se abre «Limpiar metadatos».
+        // Solo en la creación inicial: tras rotar o recrear no se repite.
+        if (savedInstanceState == null) {
+            SharedImageInbox.publish(intent)
+        }
+
         setContent {
             // El ViewModel vive en la Activity: el tema se decide antes que la navegación.
             val settingsViewModel: SettingsViewModel = hiltViewModel()
@@ -54,5 +61,6 @@ class MainActivity : ComponentActivity() {
         super.onNewIntent(intent)
         setIntent(intent)
         NfcWriteDispatcher.publish(intent)
+        SharedImageInbox.publish(intent)
     }
 }

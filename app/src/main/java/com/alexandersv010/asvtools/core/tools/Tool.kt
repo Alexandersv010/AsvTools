@@ -28,4 +28,5 @@ enum class ToolId {
     TEXT_TOOLS,
     BLUETOOTH,
     COMPASS,
+    IMAGES_PRIVACY,
 }

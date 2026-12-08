@@ -148,6 +148,9 @@ dependencies {
     // Mapa OpenStreetMap con osmdroid (Apache 2.0, sin clave de API)
     implementation(libs.osmdroid.android)
 
+    // EXIF de las copias de imagen (metadatos y orientación)
+    implementation(libs.androidx.exifinterface)
+
     // Pruebas JVM puras (GPX/CSV, estadísticas y filtro)
     testImplementation(libs.junit)
 

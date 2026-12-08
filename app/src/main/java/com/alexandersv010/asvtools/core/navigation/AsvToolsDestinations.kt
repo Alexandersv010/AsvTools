@@ -172,6 +172,21 @@ data object RouteHistoryRoute
 @Serializable
 data class RouteDetailRoute(val routeId: Long)
 
+/** Imágenes y privacidad: índice de metadatos y tamaño. */
+@Serializable
+data object ImagesToolsRoute
+
+/**
+ * Limpiar metadatos. [sharedImageUri] llega rellena cuando la foto se comparte
+ * desde otra app; vacía significa que se elegirá con el selector.
+ */
+@Serializable
+data class ImageMetadataRoute(val sharedImageUri: String = "")
+
+/** Redimensionar y comprimir; acepta también una foto compartida. */
+@Serializable
+data class ImageCompressRoute(val sharedImageUri: String = "")
+
 /** Bluetooth: escáner BLE y futuras herramientas de radio. */
 @Serializable
 data object BtToolsRoute

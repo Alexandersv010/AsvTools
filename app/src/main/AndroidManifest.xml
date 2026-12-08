@@ -86,7 +86,8 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.AsvTools">
 
-        <!-- FileProvider: solo comparte los CSV de exports/ con permiso temporal de lectura. -->
+        <!-- FileProvider: comparte los archivos de exports/ (CSV e imágenes)
+             con permiso temporal de lectura. -->
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"
@@ -142,6 +143,14 @@
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- Recibir una foto compartida desde otra app: abre «Limpiar
+                 metadatos» con esa imagen. No se pide permiso de almacenamiento:
+                 el permiso lo concede temporalmente quien comparte. -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="image/*" />
             </intent-filter>
             <!-- Etiquetas escritas con «Abrir AsvTools» (URI asvtools://open). -->
             <intent-filter>

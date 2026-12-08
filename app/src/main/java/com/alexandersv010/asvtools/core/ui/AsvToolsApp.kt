@@ -1,6 +1,7 @@
 package com.alexandersv010.asvtools.core.ui
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -9,6 +10,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.alexandersv010.asvtools.BuildConfig
+import com.alexandersv010.asvtools.core.content.SharedImageInbox
 import com.alexandersv010.asvtools.core.navigation.BtBeaconRoute
 import com.alexandersv010.asvtools.core.navigation.BtDeviceDetailRoute
 import com.alexandersv010.asvtools.core.navigation.BtFinderRoute
@@ -30,6 +32,9 @@ import com.alexandersv010.asvtools.core.navigation.CompassToolsRoute
 import com.alexandersv010.asvtools.core.navigation.DiscoveryRoute
 import com.alexandersv010.asvtools.core.navigation.DnsTestRoute
 import com.alexandersv010.asvtools.core.navigation.HubRoute
+import com.alexandersv010.asvtools.core.navigation.ImageCompressRoute
+import com.alexandersv010.asvtools.core.navigation.ImageMetadataRoute
+import com.alexandersv010.asvtools.core.navigation.ImagesToolsRoute
 import com.alexandersv010.asvtools.core.navigation.NetworkScanRoute
 import com.alexandersv010.asvtools.core.navigation.NetworkToolsRoute
 import com.alexandersv010.asvtools.core.navigation.NfcDetailRoute
@@ -107,6 +112,11 @@ import com.alexandersv010.asvtools.feature.compass.route.RouteTrackerScreen
 import com.alexandersv010.asvtools.feature.compass.route.RouteViewModel
 import com.alexandersv010.asvtools.feature.hub.HubScreen
 import com.alexandersv010.asvtools.feature.hub.HubViewModel
+import com.alexandersv010.asvtools.feature.images.PrivacyToolsScreen
+import com.alexandersv010.asvtools.feature.images.exif.MetadataScreen
+import com.alexandersv010.asvtools.feature.images.exif.MetadataViewModel
+import com.alexandersv010.asvtools.feature.images.resize.CompressScreen
+import com.alexandersv010.asvtools.feature.images.resize.CompressViewModel
 import com.alexandersv010.asvtools.feature.networkscan.NetworkScanScreen
 import com.alexandersv010.asvtools.feature.networkscan.NetworkScanViewModel
 import com.alexandersv010.asvtools.feature.networkscan.ScanComparisonScreen
@@ -164,6 +174,14 @@ import com.alexandersv010.asvtools.settings.SettingsViewModel
 fun AsvToolsApp(
     navController: NavHostController = rememberNavController(),
 ) {
+    // Una foto compartida desde otra app abre «Limpiar metadatos» una vez.
+    val sharedImage by SharedImageInbox.uri.collectAsStateWithLifecycle()
+    LaunchedEffect(sharedImage) {
+        val uri = sharedImage ?: return@LaunchedEffect
+        SharedImageInbox.consume()
+        navController.navigate(ImageMetadataRoute(sharedImageUri = uri.toString()))
+    }
+
     NavHost(
         navController = navController,
         startDestination = HubRoute,
@@ -819,6 +837,56 @@ fun AsvToolsApp(
 
         composable<TextCounterRoute> {
             TextCounterScreen(onBack = { navController.popBackStack() })
+        }
+
+        composable<ImagesToolsRoute> {
+            PrivacyToolsScreen(
+                onBack = { navController.popBackStack() },
+                onOpenTool = { route -> navController.navigate(route) },
+            )
+        }
+
+        composable<ImageMetadataRoute> {
+            val viewModel: MetadataViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+            MetadataScreen(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onImagePicked = viewModel::load,
+                onToggleField = viewModel::toggleField,
+                onRemoveAllChanged = viewModel::setRemoveAll,
+                onSave = viewModel::save,
+                onShare = viewModel::share,
+                onShareHandled = viewModel::onShareHandled,
+                onNoticeShown = viewModel::onNoticeShown,
+                onPermissionDenied = viewModel::onPermissionDenied,
+            )
+        }
+
+        composable<ImageCompressRoute> {
+            val viewModel: CompressViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+            CompressScreen(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onImagePicked = viewModel::load,
+                onModeChanged = viewModel::setMode,
+                onPercentChanged = viewModel::setPercent,
+                onMaxWidthChanged = viewModel::setMaxWidth,
+                onWidthChanged = viewModel::setWidth,
+                onHeightChanged = viewModel::setHeight,
+                onKeepAspectChanged = viewModel::setKeepAspect,
+                onFormatChanged = viewModel::setFormat,
+                onQualityChanged = viewModel::setQuality,
+                onStripMetadataChanged = viewModel::setStripMetadata,
+                onSave = viewModel::save,
+                onShare = viewModel::share,
+                onShareHandled = viewModel::onShareHandled,
+                onNoticeShown = viewModel::onNoticeShown,
+                onPermissionDenied = viewModel::onPermissionDenied,
+            )
         }
 
         composable<WifiRoute> {
