@@ -100,6 +100,7 @@ import com.alexandersv010.asvtools.feature.compass.CompassToolsScreen
 import com.alexandersv010.asvtools.feature.compass.CompassViewModel
 import com.alexandersv010.asvtools.feature.compass.route.RouteDetailScreen
 import com.alexandersv010.asvtools.feature.compass.route.RouteDetailViewModel
+import com.alexandersv010.asvtools.feature.compass.route.processing.RouteExportFormat
 import com.alexandersv010.asvtools.feature.compass.route.RouteHistoryScreen
 import com.alexandersv010.asvtools.feature.compass.route.RouteHistoryViewModel
 import com.alexandersv010.asvtools.feature.compass.route.RouteTrackerScreen
@@ -521,9 +522,11 @@ fun AsvToolsApp(
         composable<RouteTrackerRoute> {
             val viewModel: RouteViewModel = hiltViewModel()
             val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+            val settings by viewModel.settings.collectAsStateWithLifecycle()
 
             RouteTrackerScreen(
                 uiState = uiState,
+                settings = settings,
                 onBack = { navController.popBackStack() },
                 onOpenHistory = { navController.navigate(RouteHistoryRoute) },
                 onStart = viewModel::start,
@@ -531,6 +534,10 @@ fun AsvToolsApp(
                 onResume = viewModel::resume,
                 onFinish = viewModel::finish,
                 onDismissError = viewModel::dismissError,
+                onFilterChanged = viewModel::setFilterEnabled,
+                onSnapChanged = viewModel::setSnapToRoadsEnabled,
+                onEndpointChanged = viewModel::setValhallaEndpoint,
+                onApiKeyChanged = viewModel::setValhallaApiKey,
             )
         }
 
@@ -557,6 +564,12 @@ fun AsvToolsApp(
                 onDeleted = { navController.popBackStack() },
                 onDeleteRoute = viewModel::deleteRoute,
                 onDeleteErrorDismissed = viewModel::dismissDeleteError,
+                onShareGpx = { viewModel.share(RouteExportFormat.GPX) },
+                onShareCsv = { viewModel.share(RouteExportFormat.CSV) },
+                onSaveGpx = { viewModel.saveToDownloads(RouteExportFormat.GPX) },
+                onSaveCsv = { viewModel.saveToDownloads(RouteExportFormat.CSV) },
+                onShareHandled = viewModel::onShareHandled,
+                onNoticeShown = viewModel::onNoticeShown,
             )
         }
 

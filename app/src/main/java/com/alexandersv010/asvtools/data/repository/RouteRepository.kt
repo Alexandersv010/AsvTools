@@ -16,13 +16,23 @@ interface RouteRepository {
 
     suspend fun insertPoint(point: RoutePointEntity): Long
 
-    suspend fun updateLiveSummary(
+    /** Totales y estadísticas de una ruta en curso. */
+    suspend fun updateSummary(
         routeId: Long,
         durationMs: Long,
+        movingDurationMs: Long,
         distanceMeters: Double,
         elevationGainMeters: Double,
+        elevationLossMeters: Double,
         maxSpeedMps: Double,
         averageSpeedMps: Double,
+        currentSpeedMps: Double,
+        bestPaceMps: Double,
+        minAltitudeMeters: Double?,
+        maxAltitudeMeters: Double?,
+        averageAccuracyMeters: Double,
+        signalLostMs: Long,
+        signalLostPercent: Double,
         pointCount: Int,
     )
 
@@ -30,10 +40,19 @@ interface RouteRepository {
         routeId: Long,
         endedAt: Long,
         durationMs: Long,
+        movingDurationMs: Long,
         distanceMeters: Double,
         elevationGainMeters: Double,
+        elevationLossMeters: Double,
         maxSpeedMps: Double,
         averageSpeedMps: Double,
+        currentSpeedMps: Double,
+        bestPaceMps: Double,
+        minAltitudeMeters: Double?,
+        maxAltitudeMeters: Double?,
+        averageAccuracyMeters: Double,
+        signalLostMs: Long,
+        signalLostPercent: Double,
         pointCount: Int,
     )
 

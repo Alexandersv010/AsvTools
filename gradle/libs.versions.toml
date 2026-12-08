@@ -20,6 +20,7 @@ kotlinxSerialization = "1.7.3"
 camerax = "1.4.1"
 zxing = "3.5.3"
 osmdroid = "6.1.20"
+junit = "4.13.2"
 
 [libraries]
 # Núcleo de Android y ciclo de vida
@@ -66,6 +67,9 @@ accompanist-permissions = { group = "com.google.accompanist", name = "accompanis
 
 # Mapa OpenStreetMap sin clave de API (teselas Mapnik)
 osmdroid-android = { group = "org.osmdroid", name = "osmdroid-android", version.ref = "osmdroid" }
+
+# Pruebas JVM de los generadores GPX/CSV y del filtro
+junit = { group = "junit", name = "junit", version.ref = "junit" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

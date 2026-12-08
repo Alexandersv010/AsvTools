@@ -15,6 +15,10 @@ import com.alexandersv010.asvtools.data.local.entity.RouteEntity
 import com.alexandersv010.asvtools.data.local.entity.RoutePointEntity
 import com.alexandersv010.asvtools.data.repository.RouteRepository
 import com.alexandersv010.asvtools.feature.compass.route.data.RoutePreferences
+import com.alexandersv010.asvtools.feature.compass.route.processing.KalmanRouteFilter
+import com.alexandersv010.asvtools.feature.compass.route.processing.RouteSample
+import com.alexandersv010.asvtools.feature.compass.route.processing.RouteStatisticsCalculator
+import com.alexandersv010.asvtools.feature.compass.route.processing.distanceBetweenMeters
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -36,10 +40,13 @@ import kotlinx.coroutines.sync.withLock
  * Motor de grabación de rutas.
  *
  * Usa `LocationManager` directamente (GPS + red, sin Google Play Services),
- * guarda cada fix en Room y publica el estado que comparten la pantalla y el
- * servicio en primer plano. La distancia no avanza mientras la ruta está en
- * pausa. El id de la ruta activa se guarda en DataStore para poder recuperar
- * una grabación interrumpida.
+ * filtra cada fix con un Kalman 1D y guarda el resultado ya suavizado en Room.
+ * La distancia y las velocidades se calculan siempre con el tiempo transcurrido
+ * entre puntos, no con el campo `speed` del GPS.
+ *
+ * La ruta en pausa no suma distancia. El id activo se guarda en DataStore para
+ * poder recuperar una grabación interrumpida; al recuperarla se vuelve a
+ * sembrar el filtro con el último punto guardado para no romper la continuidad.
  */
 @Singleton
 class RouteRecorder @Inject constructor(
@@ -56,6 +63,13 @@ class RouteRecorder @Inject constructor(
     private val _state = MutableStateFlow(RouteTrackingState())
     val state: StateFlow<RouteTrackingState> = _state.asStateFlow()
 
+    /** Filtro de señal; también se usa para validar precisiones y saltos. */
+    private val kalmanFilter = KalmanRouteFilter()
+
+    /** Puntos aceptados, en el mismo orden que `route_points`. */
+    private val acceptedSamples = mutableListOf<RouteSample>()
+
+    private var filterEnabled = true
     private var restored = false
     private var locationUpdatesRegistered = false
     private var tickerJob: Job? = null
@@ -65,7 +79,6 @@ class RouteRecorder @Inject constructor(
     private var lastFixAt = 0L
     private var lastPointTimestamp = 0L
     private var lastPointIndex = -1
-    private var lastLocation: Location? = null
 
     init {
         scope.launch { restoreActiveRoute() }
@@ -91,6 +104,9 @@ class RouteRecorder @Inject constructor(
             reportError(RouteRecordingError.LOCATION_DISABLED)
             return false
         }
+
+        filterEnabled = runCatching { preferences.filterEnabled.first() }.getOrDefault(true)
+        kalmanFilter.smoothingEnabled = filterEnabled
 
         val current = _state.value
         val resumedRoute = current.routeId?.takeIf { current.isActive }
@@ -122,7 +138,8 @@ class RouteRecorder @Inject constructor(
             lastFixAt = 0L
             lastPointTimestamp = 0L
             lastPointIndex = -1
-            lastLocation = null
+            acceptedSamples.clear()
+            kalmanFilter.reset()
             id
         }
 
@@ -228,22 +245,29 @@ class RouteRecorder @Inject constructor(
             val current = _state.value
             val routeId = current.routeId ?: return
             val endedAt = System.currentTimeMillis()
-            val durationMs = runningDurationMs
-            val averageSpeedMps = if (durationMs > 0L) {
-                current.distanceMeters * 1_000.0 / durationMs
-            } else {
-                0.0
-            }
+            val statistics = RouteStatisticsCalculator.calculate(
+                samples = acceptedSamples.toList(),
+                totalDurationMs = runningDurationMs,
+            )
             val saved = runCatching {
                 repository.finishRoute(
                     routeId = routeId,
                     endedAt = endedAt,
-                    durationMs = durationMs,
-                    distanceMeters = current.distanceMeters,
-                    elevationGainMeters = current.elevationGainMeters,
-                    maxSpeedMps = current.maxSpeedMps,
-                    averageSpeedMps = averageSpeedMps,
-                    pointCount = current.pointCount,
+                    durationMs = runningDurationMs,
+                    movingDurationMs = statistics.movingDurationMs,
+                    distanceMeters = statistics.distanceMeters,
+                    elevationGainMeters = statistics.elevationGainMeters,
+                    elevationLossMeters = statistics.elevationLossMeters,
+                    maxSpeedMps = statistics.maxSpeedMps,
+                    averageSpeedMps = statistics.averageSpeedMps,
+                    currentSpeedMps = statistics.currentSpeedMps,
+                    bestPaceMps = statistics.bestPaceMps,
+                    minAltitudeMeters = statistics.minAltitudeMeters,
+                    maxAltitudeMeters = statistics.maxAltitudeMeters,
+                    averageAccuracyMeters = statistics.averageAccuracyMeters,
+                    signalLostMs = statistics.signalLostMs,
+                    signalLostPercent = statistics.signalLostPercent,
+                    pointCount = current.points.size,
                 )
             }.isSuccess
             if (!saved) {
@@ -251,13 +275,25 @@ class RouteRecorder @Inject constructor(
                 return
             }
             preferences.setActiveRouteId(null)
-            baseDurationMs = durationMs
+            baseDurationMs = runningDurationMs
             segmentStartedAt = 0L
             _state.update { state ->
                 state.copy(
                     status = RouteTrackingStatus.FINISHED,
-                    durationMs = durationMs,
-                    averageSpeedMps = averageSpeedMps,
+                    durationMs = runningDurationMs,
+                    distanceMeters = statistics.distanceMeters,
+                    movingDurationMs = statistics.movingDurationMs,
+                    elevationGainMeters = statistics.elevationGainMeters,
+                    elevationLossMeters = statistics.elevationLossMeters,
+                    minAltitudeMeters = statistics.minAltitudeMeters,
+                    maxAltitudeMeters = statistics.maxAltitudeMeters,
+                    maxSpeedMps = statistics.maxSpeedMps,
+                    averageSpeedMps = statistics.averageSpeedMps,
+                    bestPaceMps = statistics.bestPaceMps,
+                    averageAccuracyMeters = statistics.averageAccuracyMeters,
+                    signalLostMs = statistics.signalLostMs,
+                    signalLostPercent = statistics.signalLostPercent,
+                    pointCount = state.points.size,
                     currentSpeedMps = null,
                     serviceActive = false,
                     isRecovered = false,
@@ -266,6 +302,17 @@ class RouteRecorder @Inject constructor(
                 )
             }
         }
+    }
+
+    /**
+     * Activa o desactiva el filtro en caliente.
+     *
+     * La puerta de calidad (precisión y saltos) se mantiene activa siempre; el
+     * ajuste solo controla el suavizado de Kalman y de la altitud.
+     */
+    fun setFilterEnabled(enabled: Boolean) {
+        filterEnabled = enabled
+        kalmanFilter.smoothingEnabled = enabled
     }
 
     /** El servicio pasa a estar activo o deja de estarlo. */
@@ -312,6 +359,9 @@ class RouteRecorder @Inject constructor(
             restored = true
             if (_state.value.status != RouteTrackingStatus.IDLE) return
 
+            filterEnabled = runCatching { preferences.filterEnabled.first() }.getOrDefault(true)
+            kalmanFilter.smoothingEnabled = filterEnabled
+
             val activeId = runCatching { preferences.activeRouteId.first() }.getOrNull()
             if (activeId == null) {
                 _state.update { state -> state.copy(isRestoring = false) }
@@ -333,22 +383,18 @@ class RouteRecorder @Inject constructor(
             lastPointIndex = lastPoint?.pointIndex ?: -1
             lastPointTimestamp = lastPoint?.timestamp ?: 0L
             lastFixAt = lastPointTimestamp
-            lastLocation = lastPoint?.let { point ->
-                Location("route-recovery").apply {
-                    latitude = point.latitude
-                    longitude = point.longitude
-                    time = point.timestamp
-                    if (point.altitude != null) {
-                        altitude = point.altitude
-                    }
-                    if (point.speedMps != null) {
-                        speed = point.speedMps.toFloat()
-                    }
-                    if (point.bearing != null) {
-                        bearing = point.bearing.toFloat()
-                    }
-                    accuracy = point.accuracy.toFloat()
-                }
+            acceptedSamples.clear()
+            acceptedSamples.addAll(points.toRouteSamples())
+            if (lastPoint != null) {
+                // Se reanuda el filtro en el último punto guardado.
+                kalmanFilter.seed(
+                    latitude = lastPoint.latitude,
+                    longitude = lastPoint.longitude,
+                    altitude = lastPoint.altitude,
+                    timestamp = lastPoint.timestamp,
+                )
+            } else {
+                kalmanFilter.reset()
             }
             _state.value = RouteTrackingState(
                 status = RouteTrackingStatus.PAUSED,
@@ -357,9 +403,17 @@ class RouteRecorder @Inject constructor(
                 points = points,
                 distanceMeters = saved.route.distanceMeters,
                 durationMs = saved.route.durationMs,
+                movingDurationMs = saved.route.movingDurationMs,
                 elevationGainMeters = saved.route.elevationGainMeters,
+                elevationLossMeters = saved.route.elevationLossMeters,
+                minAltitudeMeters = saved.route.minAltitudeMeters,
+                maxAltitudeMeters = saved.route.maxAltitudeMeters,
                 maxSpeedMps = saved.route.maxSpeedMps,
                 averageSpeedMps = saved.route.averageSpeedMps,
+                bestPaceMps = saved.route.bestPaceMps,
+                averageAccuracyMeters = saved.route.averageAccuracyMeters,
+                signalLostMs = saved.route.signalLostMs,
+                signalLostPercent = saved.route.signalLostPercent,
                 pointCount = points.size,
                 accuracyMeters = lastPoint?.accuracy,
                 currentPoint = lastPoint?.let { point ->
@@ -455,52 +509,64 @@ class RouteRecorder @Inject constructor(
         override fun onProviderDisabled(provider: String) = Unit
     }
 
+    /**
+     * Filtra el fix, lo guarda y recalcula las estadísticas.
+     *
+     * Se descarta antes de tocar Room y de mover la distancia: un fix
+     * impreciso o un salto imposible no deja rastro en la ruta.
+     */
     private suspend fun processLocation(location: Location) {
         val current = _state.value
         if (current.status != RouteTrackingStatus.RECORDING) return
         if (!hasLocationPermission()) return
         if (lastPointTimestamp > 0L && location.time <= lastPointTimestamp) return
 
-        val previous = lastLocation
-        val addedDistance = if (previous != null) {
-            val results = FloatArray(1)
-            Location.distanceBetween(
-                previous.latitude,
-                previous.longitude,
-                location.latitude,
-                location.longitude,
-                results,
-            )
-            results[0].toDouble().takeIf { it.isFinite() && it >= MIN_DISTANCE_STEP_METERS } ?: 0.0
-        } else {
-            0.0
-        }
-        val addedElevation = if (
-            previous != null &&
-            previous.hasAltitude() &&
-            location.hasAltitude()
-        ) {
-            (location.altitude - previous.altitude).coerceAtLeast(0.0)
+        val rawAccuracy = if (location.hasAccuracy()) location.accuracy.toDouble() else 0.0
+        val rawAltitude = if (location.hasAltitude()) location.altitude else null
+        val filtered = kalmanFilter.update(
+            latitude = location.latitude,
+            longitude = location.longitude,
+            altitude = rawAltitude,
+            accuracy = rawAccuracy,
+            timestamp = location.time,
+        ) ?: return
+
+        val routeId = current.routeId ?: return
+        val sample = RouteSample(
+            latitude = filtered.latitude,
+            longitude = filtered.longitude,
+            altitude = filtered.altitude,
+            accuracy = filtered.accuracy,
+            timestamp = filtered.timestamp,
+        )
+        val previousSample = acceptedSamples.lastOrNull()
+        val segmentSpeed = if (previousSample != null) {
+            val deltaMs = sample.timestamp - previousSample.timestamp
+            if (deltaMs > 0L) {
+                distanceBetweenMeters(
+                    previousSample.latitude,
+                    previousSample.longitude,
+                    sample.latitude,
+                    sample.longitude,
+                ) * 1_000.0 / deltaMs
+            } else {
+                0.0
+            }
         } else {
             0.0
         }
 
-        lastLocation = location
-        lastFixAt = location.time
-        lastPointTimestamp = location.time
         val pointIndex = lastPointIndex + 1
-        val accuracy = if (location.hasAccuracy()) location.accuracy.toDouble() else 0.0
-        val speed = if (location.hasSpeed()) location.speed.toDouble() else null
         val point = RoutePointEntity(
-            routeId = current.routeId ?: return,
+            routeId = routeId,
             pointIndex = pointIndex,
-            latitude = location.latitude,
-            longitude = location.longitude,
-            altitude = if (location.hasAltitude()) location.altitude else null,
-            accuracy = accuracy,
-            speedMps = speed,
+            latitude = sample.latitude,
+            longitude = sample.longitude,
+            altitude = sample.altitude,
+            accuracy = sample.accuracy,
+            speedMps = segmentSpeed.takeIf { it.isFinite() && it >= 0.0 },
             bearing = if (location.hasBearing()) location.bearing.toDouble() else null,
-            timestamp = location.time,
+            timestamp = sample.timestamp,
         )
         val inserted = runCatching { repository.insertPoint(point) }.isSuccess
         if (!inserted) {
@@ -509,12 +575,16 @@ class RouteRecorder @Inject constructor(
         }
 
         lastPointIndex = pointIndex
-        val newPoints = current.points + point
-        val distance = current.distanceMeters + addedDistance
-        val elevation = current.elevationGainMeters + addedElevation
+        lastFixAt = sample.timestamp
+        lastPointTimestamp = sample.timestamp
+        acceptedSamples += sample
+
         val duration = currentDurationMs()
-        val average = if (duration > 0L) distance * 1_000.0 / duration else 0.0
-        val maxSpeed = maxOf(current.maxSpeedMps, speed ?: 0.0)
+        val statistics = RouteStatisticsCalculator.calculate(
+            samples = acceptedSamples,
+            totalDurationMs = duration,
+        )
+        val newPoints = current.points + point
         _state.update { state ->
             if (state.status != RouteTrackingStatus.RECORDING) {
                 state
@@ -522,29 +592,46 @@ class RouteRecorder @Inject constructor(
                 state.copy(
                     points = newPoints,
                     pointCount = newPoints.size,
-                    distanceMeters = distance,
+                    distanceMeters = statistics.distanceMeters,
                     durationMs = duration,
-                    elevationGainMeters = elevation,
-                    averageSpeedMps = average,
-                    maxSpeedMps = maxSpeed,
-                    currentSpeedMps = speed,
-                    altitudeMeters = if (location.hasAltitude()) location.altitude else null,
-                    accuracyMeters = accuracy,
-                    currentPoint = RouteMapPoint(location.latitude, location.longitude),
+                    movingDurationMs = statistics.movingDurationMs,
+                    elevationGainMeters = statistics.elevationGainMeters,
+                    elevationLossMeters = statistics.elevationLossMeters,
+                    minAltitudeMeters = statistics.minAltitudeMeters,
+                    maxAltitudeMeters = statistics.maxAltitudeMeters,
+                    averageSpeedMps = statistics.averageSpeedMps,
+                    maxSpeedMps = statistics.maxSpeedMps,
+                    bestPaceMps = statistics.bestPaceMps,
+                    averageAccuracyMeters = statistics.averageAccuracyMeters,
+                    signalLostMs = statistics.signalLostMs,
+                    signalLostPercent = statistics.signalLostPercent,
+                    currentSpeedMps = statistics.currentSpeedMps,
+                    altitudeMeters = sample.altitude,
+                    accuracyMeters = sample.accuracy,
+                    currentPoint = RouteMapPoint(sample.latitude, sample.longitude),
                     isSignalLost = false,
-                    isAccuracyPoor = accuracy > ACCURACY_WARNING_METERS,
+                    isAccuracyPoor = sample.accuracy > ACCURACY_WARNING_METERS,
                     error = null,
                 )
             }
         }
         runCatching {
-            repository.updateLiveSummary(
-                routeId = point.routeId,
+            repository.updateSummary(
+                routeId = routeId,
                 durationMs = duration,
-                distanceMeters = distance,
-                elevationGainMeters = elevation,
-                maxSpeedMps = maxSpeed,
-                averageSpeedMps = average,
+                movingDurationMs = statistics.movingDurationMs,
+                distanceMeters = statistics.distanceMeters,
+                elevationGainMeters = statistics.elevationGainMeters,
+                elevationLossMeters = statistics.elevationLossMeters,
+                maxSpeedMps = statistics.maxSpeedMps,
+                averageSpeedMps = statistics.averageSpeedMps,
+                currentSpeedMps = statistics.currentSpeedMps,
+                bestPaceMps = statistics.bestPaceMps,
+                minAltitudeMeters = statistics.minAltitudeMeters,
+                maxAltitudeMeters = statistics.maxAltitudeMeters,
+                averageAccuracyMeters = statistics.averageAccuracyMeters,
+                signalLostMs = statistics.signalLostMs,
+                signalLostPercent = statistics.signalLostPercent,
                 pointCount = newPoints.size,
             )
         }
@@ -613,7 +700,6 @@ class RouteRecorder @Inject constructor(
     }
 
     private companion object {
-        const val MIN_DISTANCE_STEP_METERS = 0.5
         const val SIGNAL_LOST_MILLIS = 10_000L
         const val ACCURACY_WARNING_METERS = 30.0
     }

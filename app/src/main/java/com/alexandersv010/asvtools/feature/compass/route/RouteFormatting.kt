@@ -64,6 +64,18 @@ internal fun formatRouteAccuracy(accuracyMeters: Double?): String {
     return String.format(Locale.getDefault(), "±%.0f m", accuracyMeters)
 }
 
-/** Desnivel positivo acumulado, sin signo. */
+/** Desnivel acumulado, sin signo. */
 internal fun formatRouteElevation(elevationMeters: Double): String =
     String.format(Locale.getDefault(), "%.0f m", elevationMeters.coerceAtLeast(0.0))
+
+/** Porcentaje 0–1 con un decimal, para el tiempo sin señal. */
+internal fun formatRoutePercent(fraction: Double): String {
+    if (!fraction.isFinite() || fraction <= 0.0) return "0 %"
+    return String.format(Locale.getDefault(), "%.1f %%", fraction * 100.0)
+}
+
+/** Km/h de un valor opcional, sin decimales cuando es una media. */
+internal fun formatRouteSpeedShort(speedMps: Double?): String {
+    if (speedMps == null || !speedMps.isFinite() || speedMps < 0.0) return "—"
+    return String.format(Locale.getDefault(), "%.1f km/h", speedMps * 3.6)
+}

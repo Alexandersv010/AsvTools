@@ -23,7 +23,7 @@ import javax.inject.Singleton
 /**
  * Módulo de Hilt que crea la base de datos Room y expone sus DAO.
  *
- * Las migraciones 1 → 2 … 11 → 12 son explícitas: no hay borrado destructivo
+ * Las migraciones 1 → 2 … 12 → 13 son explícitas: no hay borrado destructivo
  * de datos.
  */
 @Module
@@ -50,6 +50,7 @@ object DatabaseModule {
                 DatabaseMigrations.MIGRATION_9_10,
                 DatabaseMigrations.MIGRATION_10_11,
                 DatabaseMigrations.MIGRATION_11_12,
+                DatabaseMigrations.MIGRATION_12_13,
             )
             .build()
 

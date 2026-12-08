@@ -21,12 +21,12 @@ import com.alexandersv010.asvtools.data.local.entity.StabilitySessionEntity
 /**
  * Base de datos local de AsvTools.
  *
- * Versión 12: escaneos de red, sus dispositivos, resultados del test de
+ * Versión 13: escaneos de red, sus dispositivos, resultados del test de
  * velocidad, sesiones de estabilidad, resultados de bufferbloat, etiquetas NFC,
  * códigos leídos, códigos generados, dispositivos BLE con sus avistamientos,
- * las tablas del detector de rastreadores y las rutas con sus puntos
- * (`routes` y `route_points`). Las migraciones 1 → 2 … 11 → 12 están en
- * [DatabaseMigrations] y se registran en el builder de Hilt.
+ * las tablas del detector de rastreadores y las rutas con sus puntos y sus
+ * estadísticas (`routes` y `route_points`). Las migraciones 1 → 2 … 12 → 13
+ * están en [DatabaseMigrations] y se registran en el builder de Hilt.
  */
 @Database(
     entities = [
@@ -46,7 +46,7 @@ import com.alexandersv010.asvtools.data.local.entity.StabilitySessionEntity
         RouteEntity::class,
         RoutePointEntity::class,
     ],
-    version = 12,
+    version = 13,
     exportSchema = true,
 )
 abstract class AsvToolsDatabase : RoomDatabase() {

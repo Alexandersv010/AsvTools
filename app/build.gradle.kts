@@ -148,6 +148,9 @@ dependencies {
     // Mapa OpenStreetMap con osmdroid (Apache 2.0, sin clave de API)
     implementation(libs.osmdroid.android)
 
+    // Pruebas JVM puras (GPX/CSV, estadísticas y filtro)
+    testImplementation(libs.junit)
+
     // Solo para depurar: previsualizaciones de Compose
     debugImplementation(libs.androidx.compose.ui.tooling)
 }

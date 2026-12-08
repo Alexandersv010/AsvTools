@@ -7,7 +7,8 @@ import androidx.sqlite.db.SupportSQLiteDatabase
  * Migraciones explícitas de la base de datos de AsvTools.
  *
  * Nunca se usa `fallbackToDestructiveMigration`: los escaneos del analizador de
- * red y los resultados de velocidad del usuario se conservan al actualizar.
+ * red, los resultados de velocidad y las rutas grabadas se conservan al
+ * actualizar.
  */
 object DatabaseMigrations {
 
@@ -371,6 +372,49 @@ object DatabaseMigrations {
             database.execSQL(
                 "CREATE INDEX IF NOT EXISTS `index_route_points_timestamp` " +
                     "ON `route_points` (`timestamp`)",
+            )
+        }
+    }
+
+    /**
+     * Versión 12 → 13: añade las estadísticas completas a `routes`.
+     *
+     * Solo se añaden columnas a la tabla de resumen: `route_points` se queda
+     * intacta, así que las rutas ya grabadas conservan todos sus puntos. Las
+     * columnas nuevas arrancan en 0 (o null para las altitudes, que pueden no
+     * existir) y se rellenan al volver a guardar una ruta.
+     *
+     * El SQL debe coincidir con [com.alexandersv010.asvtools.data.local.entity.RouteEntity]
+     * incluidos los `defaultValue`; Room compara las columnas al abrir la base.
+     */
+    val MIGRATION_12_13: Migration = object : Migration(12, 13) {
+        override fun migrate(database: SupportSQLiteDatabase) {
+            database.execSQL(
+                "ALTER TABLE `routes` ADD COLUMN `movingDurationMs` INTEGER NOT NULL DEFAULT 0",
+            )
+            database.execSQL(
+                "ALTER TABLE `routes` ADD COLUMN `bestPaceMps` REAL NOT NULL DEFAULT 0",
+            )
+            database.execSQL(
+                "ALTER TABLE `routes` ADD COLUMN `currentSpeedMps` REAL NOT NULL DEFAULT 0",
+            )
+            database.execSQL(
+                "ALTER TABLE `routes` ADD COLUMN `elevationLossMeters` REAL NOT NULL DEFAULT 0",
+            )
+            database.execSQL(
+                "ALTER TABLE `routes` ADD COLUMN `minAltitudeMeters` REAL",
+            )
+            database.execSQL(
+                "ALTER TABLE `routes` ADD COLUMN `maxAltitudeMeters` REAL",
+            )
+            database.execSQL(
+                "ALTER TABLE `routes` ADD COLUMN `averageAccuracyMeters` REAL NOT NULL DEFAULT 0",
+            )
+            database.execSQL(
+                "ALTER TABLE `routes` ADD COLUMN `signalLostMs` INTEGER NOT NULL DEFAULT 0",
+            )
+            database.execSQL(
+                "ALTER TABLE `routes` ADD COLUMN `signalLostPercent` REAL NOT NULL DEFAULT 0",
             )
         }
     }

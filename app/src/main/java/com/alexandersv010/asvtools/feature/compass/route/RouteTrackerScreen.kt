@@ -48,6 +48,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
@@ -67,6 +68,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
@@ -91,6 +93,7 @@ import java.util.Locale
 @Composable
 fun RouteTrackerScreen(
     uiState: RouteTrackingState,
+    settings: RouteSettingsUiState,
     onBack: () -> Unit,
     onOpenHistory: () -> Unit,
     onStart: (String) -> Unit,
@@ -98,6 +101,10 @@ fun RouteTrackerScreen(
     onResume: () -> Unit,
     onFinish: () -> Unit,
     onDismissError: () -> Unit,
+    onFilterChanged: (Boolean) -> Unit,
+    onSnapChanged: (Boolean) -> Unit,
+    onEndpointChanged: (String) -> Unit,
+    onApiKeyChanged: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
@@ -276,6 +283,16 @@ fun RouteTrackerScreen(
                     onPause = onPause,
                     onResume = onResume,
                     onFinish = { showFinishDialog = true },
+                )
+            }
+
+            item(key = "route-settings") {
+                RouteSettingsCard(
+                    settings = settings,
+                    onFilterChanged = onFilterChanged,
+                    onSnapChanged = onSnapChanged,
+                    onEndpointChanged = onEndpointChanged,
+                    onApiKeyChanged = onApiKeyChanged,
                 )
             }
 
@@ -540,6 +557,135 @@ private fun RouteControlCard(
                 Text(
                     text = stringResource(id = R.string.route_start_new_hint),
                     style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+    }
+}
+
+/**
+ * Ajustes de grabación: filtro de señal y snap a vías.
+ *
+ * El snap está apagado por defecto y su aviso deja claro que envía los puntos
+ * a un servidor público y necesita conexión. Aquí solo se guardan las
+ * preferencias: no se lanza ninguna petición ni trabajo en segundo plano.
+ */
+@Composable
+private fun RouteSettingsCard(
+    settings: RouteSettingsUiState,
+    onFilterChanged: (Boolean) -> Unit,
+    onSnapChanged: (Boolean) -> Unit,
+    onEndpointChanged: (String) -> Unit,
+    onApiKeyChanged: (String) -> Unit,
+) {
+    var endpointDraft by rememberSaveable { mutableStateOf(settings.valhallaEndpoint) }
+    var apiKeyDraft by rememberSaveable { mutableStateOf(settings.valhallaApiKey) }
+
+    // Solo se refrescan cuando el ajuste guardado cambia (carga o "Guardar").
+    LaunchedEffect(settings.valhallaEndpoint) {
+        endpointDraft = settings.valhallaEndpoint
+    }
+    LaunchedEffect(settings.valhallaApiKey) {
+        apiKeyDraft = settings.valhallaApiKey
+    }
+
+    Card(modifier = Modifier.fillMaxWidth()) {
+        Column(modifier = Modifier.padding(16.dp)) {
+            Text(
+                text = stringResource(id = R.string.route_settings_title),
+                style = MaterialTheme.typography.titleMedium,
+            )
+            Spacer(modifier = Modifier.height(8.dp))
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = stringResource(id = R.string.route_settings_filter_title),
+                        style = MaterialTheme.typography.titleSmall,
+                    )
+                    Text(
+                        text = stringResource(id = R.string.route_settings_filter_body),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                Switch(
+                    checked = settings.filterEnabled,
+                    onCheckedChange = onFilterChanged,
+                )
+            }
+
+            Spacer(modifier = Modifier.height(10.dp))
+            HorizontalDivider()
+            Spacer(modifier = Modifier.height(10.dp))
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = stringResource(id = R.string.route_settings_snap_title),
+                        style = MaterialTheme.typography.titleSmall,
+                    )
+                    Text(
+                        text = stringResource(id = R.string.route_settings_snap_body),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                Switch(
+                    checked = settings.snapToRoadsEnabled,
+                    onCheckedChange = onSnapChanged,
+                )
+            }
+
+            Spacer(modifier = Modifier.height(8.dp))
+            Text(
+                text = if (settings.snapToRoadsEnabled) {
+                    stringResource(id = R.string.route_settings_snap_enabled_warning)
+                } else {
+                    stringResource(id = R.string.route_settings_snap_disabled_note)
+                },
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+
+            if (settings.snapToRoadsEnabled) {
+                Spacer(modifier = Modifier.height(12.dp))
+                OutlinedTextField(
+                    value = endpointDraft,
+                    onValueChange = { value -> endpointDraft = value.take(300) },
+                    label = { Text(text = stringResource(id = R.string.route_settings_endpoint_label)) },
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                Spacer(modifier = Modifier.height(8.dp))
+                OutlinedTextField(
+                    value = apiKeyDraft,
+                    onValueChange = { value -> apiKeyDraft = value.take(200) },
+                    label = { Text(text = stringResource(id = R.string.route_settings_api_key_label)) },
+                    singleLine = true,
+                    visualTransformation = PasswordVisualTransformation(),
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                Spacer(modifier = Modifier.height(8.dp))
+                OutlinedButton(
+                    onClick = {
+                        onEndpointChanged(endpointDraft)
+                        onApiKeyChanged(apiKeyDraft)
+                    },
+                ) {
+                    Text(text = stringResource(id = R.string.route_settings_save))
+                }
+                Spacer(modifier = Modifier.height(4.dp))
+                Text(
+                    text = stringResource(id = R.string.route_settings_snap_privacy),
+                    style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
