@@ -160,6 +160,18 @@ data object CompassToolsRoute
 @Serializable
 data object CompassRoute
 
+/** Rastreador de ruta: mapa OpenStreetMap, grabación y panel en vivo. */
+@Serializable
+data object RouteTrackerRoute
+
+/** Historial de rutas grabadas. */
+@Serializable
+data object RouteHistoryRoute
+
+/** Detalle de una ruta guardada. */
+@Serializable
+data class RouteDetailRoute(val routeId: Long)
+
 /** Bluetooth: escáner BLE y futuras herramientas de radio. */
 @Serializable
 data object BtToolsRoute

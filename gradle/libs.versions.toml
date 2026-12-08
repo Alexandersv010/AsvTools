@@ -19,6 +19,7 @@ coreSplashscreen = "1.0.1"
 kotlinxSerialization = "1.7.3"
 camerax = "1.4.1"
 zxing = "3.5.3"
+osmdroid = "6.1.20"
 
 [libraries]
 # Núcleo de Android y ciclo de vida
@@ -62,6 +63,9 @@ androidx-camera-lifecycle = { group = "androidx.camera", name = "camera-lifecycl
 androidx-camera-view = { group = "androidx.camera", name = "camera-view", version.ref = "camerax" }
 zxing-core = { group = "com.google.zxing", name = "core", version.ref = "zxing" }
 accompanist-permissions = { group = "com.google.accompanist", name = "accompanist-permissions", version.ref = "accompanist" }
+
+# Mapa OpenStreetMap sin clave de API (teselas Mapnik)
+osmdroid-android = { group = "org.osmdroid", name = "osmdroid-android", version.ref = "osmdroid" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

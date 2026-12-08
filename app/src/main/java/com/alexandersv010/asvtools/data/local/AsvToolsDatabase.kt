@@ -11,6 +11,8 @@ import com.alexandersv010.asvtools.data.local.entity.DeviceEntity
 import com.alexandersv010.asvtools.data.local.entity.NfcTagEntity
 import com.alexandersv010.asvtools.data.local.entity.QrGeneratedEntity
 import com.alexandersv010.asvtools.data.local.entity.QrScanEntity
+import com.alexandersv010.asvtools.data.local.entity.RouteEntity
+import com.alexandersv010.asvtools.data.local.entity.RoutePointEntity
 import com.alexandersv010.asvtools.data.local.entity.ScanEntity
 import com.alexandersv010.asvtools.data.local.entity.SpeedTestResultEntity
 import com.alexandersv010.asvtools.data.local.entity.StabilitySampleEntity
@@ -19,11 +21,11 @@ import com.alexandersv010.asvtools.data.local.entity.StabilitySessionEntity
 /**
  * Base de datos local de AsvTools.
  *
- * Versión 11: escaneos de red, sus dispositivos, resultados del test de
+ * Versión 12: escaneos de red, sus dispositivos, resultados del test de
  * velocidad, sesiones de estabilidad, resultados de bufferbloat, etiquetas NFC,
- * códigos leídos, códigos generados, dispositivos BLE con sus avistamientos y
- * las tablas del detector de rastreadores (`bt_ignored` y
- * `bt_watch_sessions`). Las migraciones 1 → 2 … 10 → 11 están en
+ * códigos leídos, códigos generados, dispositivos BLE con sus avistamientos,
+ * las tablas del detector de rastreadores y las rutas con sus puntos
+ * (`routes` y `route_points`). Las migraciones 1 → 2 … 11 → 12 están en
  * [DatabaseMigrations] y se registran en el builder de Hilt.
  */
 @Database(
@@ -41,8 +43,10 @@ import com.alexandersv010.asvtools.data.local.entity.StabilitySessionEntity
         BtSightingEntity::class,
         BtIgnoredEntity::class,
         BtWatchSessionEntity::class,
+        RouteEntity::class,
+        RoutePointEntity::class,
     ],
-    version = 11,
+    version = 12,
     exportSchema = true,
 )
 abstract class AsvToolsDatabase : RoomDatabase() {
@@ -62,6 +66,8 @@ abstract class AsvToolsDatabase : RoomDatabase() {
     abstract fun qrGeneratedDao(): QrGeneratedDao
 
     abstract fun btDao(): BtDao
+
+    abstract fun routeDao(): RouteDao
 
     companion object {
         const val DATABASE_NAME = "asvtools.db"

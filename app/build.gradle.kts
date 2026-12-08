@@ -145,6 +145,9 @@ dependencies {
     implementation(libs.androidx.camera.view)
     implementation(libs.zxing.core)
 
+    // Mapa OpenStreetMap con osmdroid (Apache 2.0, sin clave de API)
+    implementation(libs.osmdroid.android)
+
     // Solo para depurar: previsualizaciones de Compose
     debugImplementation(libs.androidx.compose.ui.tooling)
 }

@@ -315,4 +315,63 @@ object DatabaseMigrations {
             )
         }
     }
+
+    /**
+     * Versión 11 → 12: añade el rastreador de ruta con sus puntos.
+     *
+     * `routes` guarda el resumen que pinta el historial; `route_points`
+     * conserva cada fix GPS. La clave foránea borra los puntos en cascada y
+     * los índices aceleran la lectura de una ruta y su orden temporal. No se
+     * toca ninguna tabla anterior.
+     *
+     * El SQL coincide con [com.alexandersv010.asvtools.data.local.entity.RouteEntity]
+     * y [com.alexandersv010.asvtools.data.local.entity.RoutePointEntity]; Room
+     * valida el esquema al abrir la base de datos.
+     */
+    val MIGRATION_11_12: Migration = object : Migration(11, 12) {
+        override fun migrate(database: SupportSQLiteDatabase) {
+            database.execSQL(
+                """
+                CREATE TABLE IF NOT EXISTS `routes` (
+                    `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                    `name` TEXT NOT NULL,
+                    `startedAt` INTEGER NOT NULL,
+                    `endedAt` INTEGER,
+                    `durationMs` INTEGER NOT NULL,
+                    `distanceMeters` REAL NOT NULL,
+                    `elevationGainMeters` REAL NOT NULL,
+                    `maxSpeedMps` REAL NOT NULL,
+                    `averageSpeedMps` REAL NOT NULL,
+                    `pointCount` INTEGER NOT NULL
+                )
+                """.trimIndent(),
+            )
+            database.execSQL(
+                """
+                CREATE TABLE IF NOT EXISTS `route_points` (
+                    `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                    `routeId` INTEGER NOT NULL,
+                    `pointIndex` INTEGER NOT NULL,
+                    `latitude` REAL NOT NULL,
+                    `longitude` REAL NOT NULL,
+                    `altitude` REAL,
+                    `accuracy` REAL NOT NULL,
+                    `speedMps` REAL,
+                    `bearing` REAL,
+                    `timestamp` INTEGER NOT NULL,
+                    FOREIGN KEY(`routeId`) REFERENCES `routes`(`id`)
+                        ON UPDATE NO ACTION ON DELETE CASCADE
+                )
+                """.trimIndent(),
+            )
+            database.execSQL(
+                "CREATE INDEX IF NOT EXISTS `index_route_points_routeId` " +
+                    "ON `route_points` (`routeId`)",
+            )
+            database.execSQL(
+                "CREATE INDEX IF NOT EXISTS `index_route_points_timestamp` " +
+                    "ON `route_points` (`timestamp`)",
+            )
+        }
+    }
 }

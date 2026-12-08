@@ -71,6 +71,8 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <!-- Rastreador de ruta: servicio en primer plano de tipo location -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
 
     <application
         android:name=".AsvToolsApplication"
@@ -121,6 +123,14 @@
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
                 android:value="network latency and stability monitoring" />
         </service>
+
+        <!-- Rastreador de ruta: sigue grabando con la pantalla apagada. La
+             notificación muestra distancia y tiempo, y permite terminar. -->
+        <service
+            android:name=".feature.compass.route.RouteTrackingService"
+            android:exported="false"
+            android:foregroundServiceType="location"
+            android:stopWithTask="false" />
 
         <!-- singleTop: el PendingIntent del escritor reutiliza esta actividad
              y entrega la etiqueta en onNewIntent, sin abrir otra instancia. -->

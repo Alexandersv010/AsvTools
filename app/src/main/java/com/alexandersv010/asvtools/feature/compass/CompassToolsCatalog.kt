@@ -7,6 +7,7 @@ import androidx.compose.material.icons.outlined.Route
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.alexandersv010.asvtools.R
 import com.alexandersv010.asvtools.core.navigation.CompassRoute
+import com.alexandersv010.asvtools.core.navigation.RouteTrackerRoute
 
 /** Identidad estable de cada herramienta de la sección Brújula y ruta. */
 enum class CompassToolId {
@@ -39,8 +40,7 @@ data class CompassToolsGroup(
 /**
  * Catálogo de «Brújula y ruta».
  *
- * La brújula está disponible; el rastreador de ruta se implementará en la
- * siguiente pieza y se muestra como «Próximamente».
+ * La brújula y el rastreador de ruta están disponibles en esta versión.
  */
 object CompassToolsCatalog {
 
@@ -65,6 +65,7 @@ object CompassToolsCatalog {
                     titleRes = R.string.compass_tool_route_title,
                     descriptionRes = R.string.compass_tool_route_description,
                     icon = Icons.Outlined.Route,
+                    route = RouteTrackerRoute,
                 ),
             ),
         ),

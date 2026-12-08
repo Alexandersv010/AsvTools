@@ -39,6 +39,9 @@ import com.alexandersv010.asvtools.core.navigation.NfcReaderRoute
 import com.alexandersv010.asvtools.core.navigation.NfcToolsRoute
 import com.alexandersv010.asvtools.core.navigation.NfcWriterRoute
 import com.alexandersv010.asvtools.core.navigation.PortScanRoute
+import com.alexandersv010.asvtools.core.navigation.RouteDetailRoute
+import com.alexandersv010.asvtools.core.navigation.RouteHistoryRoute
+import com.alexandersv010.asvtools.core.navigation.RouteTrackerRoute
 import com.alexandersv010.asvtools.core.navigation.ScanComparisonRoute
 import com.alexandersv010.asvtools.core.navigation.ScanDetailRoute
 import com.alexandersv010.asvtools.core.navigation.ScanHistoryRoute
@@ -95,6 +98,12 @@ import com.alexandersv010.asvtools.feature.codes.scanner.CodesScannerViewModel
 import com.alexandersv010.asvtools.feature.compass.CompassScreen
 import com.alexandersv010.asvtools.feature.compass.CompassToolsScreen
 import com.alexandersv010.asvtools.feature.compass.CompassViewModel
+import com.alexandersv010.asvtools.feature.compass.route.RouteDetailScreen
+import com.alexandersv010.asvtools.feature.compass.route.RouteDetailViewModel
+import com.alexandersv010.asvtools.feature.compass.route.RouteHistoryScreen
+import com.alexandersv010.asvtools.feature.compass.route.RouteHistoryViewModel
+import com.alexandersv010.asvtools.feature.compass.route.RouteTrackerScreen
+import com.alexandersv010.asvtools.feature.compass.route.RouteViewModel
 import com.alexandersv010.asvtools.feature.hub.HubScreen
 import com.alexandersv010.asvtools.feature.hub.HubViewModel
 import com.alexandersv010.asvtools.feature.networkscan.NetworkScanScreen
@@ -506,6 +515,48 @@ fun AsvToolsApp(
                 onScreenHidden = viewModel::onScreenHidden,
                 onTrueNorthChanged = viewModel::onTrueNorthChanged,
                 onKeepScreenOnChanged = viewModel::onKeepScreenOnChanged,
+            )
+        }
+
+        composable<RouteTrackerRoute> {
+            val viewModel: RouteViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+            RouteTrackerScreen(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onOpenHistory = { navController.navigate(RouteHistoryRoute) },
+                onStart = viewModel::start,
+                onPause = viewModel::pause,
+                onResume = viewModel::resume,
+                onFinish = viewModel::finish,
+                onDismissError = viewModel::dismissError,
+            )
+        }
+
+        composable<RouteHistoryRoute> {
+            val viewModel: RouteHistoryViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+            RouteHistoryScreen(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onOpenRoute = { routeId ->
+                    navController.navigate(RouteDetailRoute(routeId = routeId))
+                },
+            )
+        }
+
+        composable<RouteDetailRoute> {
+            val viewModel: RouteDetailViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+            RouteDetailScreen(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onDeleted = { navController.popBackStack() },
+                onDeleteRoute = viewModel::deleteRoute,
+                onDeleteErrorDismissed = viewModel::dismissDeleteError,
             )
         }
 

@@ -9,10 +9,12 @@ import com.alexandersv010.asvtools.data.repository.RoomBtRepository
 import com.alexandersv010.asvtools.data.repository.RoomBufferbloatRepository
 import com.alexandersv010.asvtools.data.repository.RoomNfcTagRepository
 import com.alexandersv010.asvtools.data.repository.RoomQrGeneratedRepository
+import com.alexandersv010.asvtools.data.repository.RoomRouteRepository
 import com.alexandersv010.asvtools.data.repository.RoomQrScanRepository
 import com.alexandersv010.asvtools.data.repository.RoomScanRepository
 import com.alexandersv010.asvtools.data.repository.RoomSpeedTestResultRepository
 import com.alexandersv010.asvtools.data.repository.RoomStabilityRepository
+import com.alexandersv010.asvtools.data.repository.RouteRepository
 import com.alexandersv010.asvtools.data.repository.ScanRepository
 import com.alexandersv010.asvtools.data.repository.SpeedTestResultRepository
 import com.alexandersv010.asvtools.data.repository.StabilityRepository
@@ -94,4 +96,10 @@ abstract class RepositoryModule {
     abstract fun bindBtRepository(
         implementation: RoomBtRepository,
     ): BtRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindRouteRepository(
+        implementation: RoomRouteRepository,
+    ): RouteRepository
 }
