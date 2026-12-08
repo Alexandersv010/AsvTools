@@ -29,4 +29,5 @@ enum class ToolId {
     BLUETOOTH,
     COMPASS,
     IMAGES_PRIVACY,
+    CALC_MEASURE,
 }

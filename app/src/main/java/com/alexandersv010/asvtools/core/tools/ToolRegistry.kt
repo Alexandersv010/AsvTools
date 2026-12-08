@@ -2,6 +2,7 @@ package com.alexandersv010.asvtools.core.tools
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Bluetooth
+import androidx.compose.material.icons.outlined.Calculate
 import androidx.compose.material.icons.outlined.Explore
 import androidx.compose.material.icons.outlined.Nfc
 import androidx.compose.material.icons.outlined.PrivacyTip
@@ -12,6 +13,7 @@ import androidx.compose.material.icons.outlined.TextFields
 import androidx.compose.material.icons.outlined.Wifi
 import com.alexandersv010.asvtools.R
 import com.alexandersv010.asvtools.core.navigation.BtToolsRoute
+import com.alexandersv010.asvtools.core.navigation.CalcMeasureRoute
 import com.alexandersv010.asvtools.core.navigation.CodesRoute
 import com.alexandersv010.asvtools.core.navigation.CompassToolsRoute
 import com.alexandersv010.asvtools.core.navigation.ImagesToolsRoute
@@ -93,6 +95,13 @@ object ToolRegistry {
             descriptionRes = R.string.tool_images_description,
             icon = Icons.Outlined.PrivacyTip,
             route = ImagesToolsRoute,
+        ),
+        Tool(
+            id = ToolId.CALC_MEASURE,
+            titleRes = R.string.tool_calc_title,
+            descriptionRes = R.string.tool_calc_description,
+            icon = Icons.Outlined.Calculate,
+            route = CalcMeasureRoute,
         ),
     )
 }

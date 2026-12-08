@@ -194,6 +194,14 @@ data class ImageCompressRoute(val sharedImageUri: String = "")
 @Serializable
 data class ImageHashRoute(val sharedFileUri: String = "")
 
+/** Cálculo y medición: índice de calculadoras y medidores. */
+@Serializable
+data object CalcMeasureRoute
+
+/** Calculadora multiuso con pestañas; todo se calcula en el móvil. */
+@Serializable
+data object CalculatorRoute
+
 /** Códigos 2FA (TOTP) con las cuentas cifradas en el Keystore. */
 @Serializable
 data object TotpRoute

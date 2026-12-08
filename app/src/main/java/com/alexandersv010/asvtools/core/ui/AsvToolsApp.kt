@@ -23,6 +23,8 @@ import com.alexandersv010.asvtools.core.navigation.BtTrackerSettingsRoute
 import com.alexandersv010.asvtools.core.navigation.BufferbloatDetailRoute
 import com.alexandersv010.asvtools.core.navigation.BufferbloatHistoryRoute
 import com.alexandersv010.asvtools.core.navigation.BufferbloatRoute
+import com.alexandersv010.asvtools.core.navigation.CalcMeasureRoute
+import com.alexandersv010.asvtools.core.navigation.CalculatorRoute
 import com.alexandersv010.asvtools.core.navigation.CodesGeneratorRoute
 import com.alexandersv010.asvtools.core.navigation.CodesHistoryRoute
 import com.alexandersv010.asvtools.core.navigation.CodesRoute
@@ -86,6 +88,9 @@ import com.alexandersv010.asvtools.feature.bluetooth.tracker.BtTrackerScreen
 import com.alexandersv010.asvtools.feature.bluetooth.tracker.BtTrackerSettingsScreen
 import com.alexandersv010.asvtools.feature.bluetooth.tracker.BtTrackerSettingsViewModel
 import com.alexandersv010.asvtools.feature.bluetooth.tracker.BtTrackerViewModel
+import com.alexandersv010.asvtools.feature.calc.CalculatorScreen
+import com.alexandersv010.asvtools.feature.calc.CalculatorViewModel
+import com.alexandersv010.asvtools.feature.calc.CalcToolsScreen
 import com.alexandersv010.asvtools.feature.codes.CodesToolsScreen
 import com.alexandersv010.asvtools.feature.codes.generator.QrGeneratorScreen
 import com.alexandersv010.asvtools.feature.codes.generator.QrGeneratorViewModel
@@ -932,6 +937,47 @@ fun AsvToolsApp(
                 onDelete = viewModel::delete,
                 onMove = viewModel::move,
                 onNoticeShown = viewModel::onNoticeShown,
+            )
+        }
+
+        composable<CalcMeasureRoute> {
+            CalcToolsScreen(
+                onBack = { navController.popBackStack() },
+                onOpenTool = { route -> navController.navigate(route) },
+            )
+        }
+
+        composable<CalculatorRoute> {
+            val viewModel: CalculatorViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+            CalculatorScreen(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onTabSelected = viewModel::onTabSelected,
+                onTipAmountChanged = viewModel::onTipAmountChanged,
+                onTipPercentChanged = viewModel::onTipPercentChanged,
+                onTipPeopleChanged = viewModel::onTipPeopleChanged,
+                onTipRoundUpChanged = viewModel::onTipRoundUpChanged,
+                onPercentModeChanged = viewModel::onPercentModeChanged,
+                onPercentAChanged = viewModel::onPercentAChanged,
+                onPercentBChanged = viewModel::onPercentBChanged,
+                onVatEnabledChanged = viewModel::onVatEnabledChanged,
+                onVatRateChanged = viewModel::onVatRateChanged,
+                onVatCustomChanged = viewModel::onVatCustomChanged,
+                onRuleInverseChanged = viewModel::onRuleInverseChanged,
+                onRuleAChanged = viewModel::onRuleAChanged,
+                onRuleBChanged = viewModel::onRuleBChanged,
+                onRuleCChanged = viewModel::onRuleCChanged,
+                onUnitCategoryChanged = viewModel::onUnitCategoryChanged,
+                onUnitFromChanged = viewModel::onUnitFromChanged,
+                onUnitToChanged = viewModel::onUnitToChanged,
+                onUnitFromTextChanged = viewModel::onUnitFromTextChanged,
+                onUnitToTextChanged = viewModel::onUnitToTextChanged,
+                onSizeKindChanged = viewModel::onSizeKindChanged,
+                onSizeAudienceChanged = viewModel::onSizeAudienceChanged,
+                onSizeUnitChanged = viewModel::onSizeUnitChanged,
+                onSizeValueChanged = viewModel::onSizeValueChanged,
             )
         }
 
