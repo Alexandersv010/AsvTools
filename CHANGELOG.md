@@ -1,5 +1,94 @@
 # Registro de cambios de AsvTools
 
+## 1.6.0 — 2026-12-08
+
+**Imágenes y privacidad.** Esta versión añade la sección **Imágenes y
+privacidad** completa: limpiar metadatos EXIF, redimensionar y comprimir,
+comparar archivos por hash y códigos 2FA TOTP con el secreto cifrado en el
+Android Keystore. `versionCode` pasa a **11** y `versionName` a **1.6.0**; la
+base de datos Room sube a **14**.
+
+### Sección Imágenes y privacidad
+
+- Nuevo índice **Imágenes y privacidad** en el hub con cuatro herramientas en
+  cuatro grupos: **Limpiar metadatos**, **Redimensionar y comprimir**,
+  **Comparar archivos por hash** y **Códigos 2FA (TOTP)**.
+- Todo se procesa en el dispositivo: las fotos y los archivos no se suben ni se
+  copian a ningún servidor, y no se añaden permisos de almacenamiento porque se
+  usan los selectores del sistema y el FileProvider existente.
+- Bandeja única de archivos compartidos: una foto recibida con `ACTION_SEND`
+  abre **Limpiar metadatos** y cualquier otro tipo abre **Comparar archivos por
+  hash**.
+
+### Limpiar metadatos
+
+- Lectura del EXIF con **androidx.exifinterface 1.3.7**: fecha, cámara, software,
+  orientación, ISO, exposición, distancia focal y ubicación GPS, con aviso cuando
+  la foto no lleva metadatos legibles.
+- Elección de qué quitar (ubicación, fecha, dispositivo, software o todo el EXIF)
+  y vista previa del tamaño antes y después.
+- La copia corrige la **orientación** de los píxeles para que se vea igual sin el
+  tag `Orientation`; el original nunca se modifica.
+- Recepción por **compartir desde otra app** o con el selector de fotos; la copia
+  se guarda en `Pictures/AsvTools` con MediaStore.
+
+### Redimensionar y comprimir
+
+- Tamaño por **porcentaje**, **ancho máximo** o **libre**, conservando la
+  proporción y sin ampliar nunca la foto.
+- Salida **JPEG con calidad 40-100**, **WebP con pérdida** o **WebP sin pérdida**,
+  con opción de quitar los metadatos al recomprimir (activada por defecto).
+- **Peso estimado** calculado comprimiendo en memoria antes de escribir nada, más
+  el resultado final tras guardar.
+- Guardar en `Pictures/AsvTools` o compartir la copia con el FileProvider; el
+  original se conserva.
+
+### Comparar archivos por hash
+
+- Dos huecos con el selector de documentos del sistema o recibiendo archivos
+  compartidos de cualquier tipo, sin pedir permisos.
+- **MD5, SHA-1 y SHA-256** en un solo recorrido por bloques de 64 KiB, sin cargar
+  el archivo en memoria, con progreso por archivo y botón de **cancelar**.
+- Si los tamaños ya difieren se avisa al instante sin hashear, con la opción de
+  calcularlos igualmente; el resultado dice «Son idénticos» o «Son distintos» y
+  muestra nombre, tamaño, fecha, los tres hashes y botón de copiar.
+
+### Códigos 2FA (TOTP)
+
+- Alta de cuentas pegando un enlace `otpauth://totp/…` o **escaneando su QR** con
+  el lector CameraX + ZXing que ya usaba la sección Códigos, sin duplicarlo.
+- Parseo de emisor, cuenta, secreto Base32, **6 u 8 dígitos**, periodo de **30 o
+  60 s** y algoritmo **SHA-1, SHA-256 o SHA-512**, con errores concretos para
+  enlaces que no son TOTP, secretos inválidos y valores no admitidos.
+- Generación con **RFC 6238** y `javax.crypto.Mac`, refresco cada 250 ms con
+  cuenta atrás del periodo y copia del código al portapapeles.
+- Búsqueda por emisor o cuenta, orden manual con flechas arriba/abajo y borrado
+  con confirmación.
+- El secreto se cifra con **AES-GCM** y una clave no exportable del **Android
+  Keystore**; en Room solo se guardan el texto cifrado y su IV. Si el Keystore
+  falla o se invalida se muestra un error claro y **nunca** se guarda en claro.
+- La exportación/importación de cuentas queda documentada como TODO comentado,
+  sin implementar y sin nube.
+
+### Base de datos
+
+- **Room 14**: la migración **13 → 14** crea `totp_accounts` (`id`, `emisor`,
+  `cuenta`, `secretoCifrado`, `iv`, `digitos`, `periodo`, `algoritmo`, `orden`,
+  `creado`), sin migración destructiva y conservando historiales, rutas y
+  ajustes anteriores.
+
+### Build, CI y documentación
+
+- `versionName` 1.6.0 y `versionCode` 11; el workflow publica
+  `AsvTools-1.6.0.apk` en el Release del tag.
+- Dependencia nueva: **androidx.exifinterface 1.3.7**. No se añaden librerías de
+  pago ni servicios en la nube.
+- Pruebas JVM nuevas: vectores de la **RFC 6238** para SHA-1, SHA-256 y SHA-512,
+  parseo de `otpauth://` con sus errores y comparación de hashes con archivos
+  temporales (59 pruebas en total).
+- README con la sección Imágenes y privacidad, el árbol de paquetes, la
+  dependencia nueva, la tabla de versiones y el esquema de Room 14.
+
 ## 1.5.0 — 2026-12-08
 
 **Brújula y ruta.** Esta versión añade la sección **Brújula y ruta** completa:

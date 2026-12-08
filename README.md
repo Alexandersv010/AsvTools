@@ -1,13 +1,13 @@
 # 🧰 AsvTools
 
-**Veintiocho herramientas de red, brújula, rutas, códigos, NFC, texto y Bluetooth en una sola app Android. Todo en el dispositivo: sin cuentas, sin servidores propios y sin telemetría.**
+**Treinta y dos herramientas de red, imágenes, privacidad, brújula, rutas, códigos, NFC, texto y Bluetooth en una sola app Android. Todo en el dispositivo: sin cuentas, sin servidores propios y sin telemetría.**
 
-![Versión](https://img.shields.io/badge/versi%C3%B3n-1.5.0-blue?style=flat-square)
+![Versión](https://img.shields.io/badge/versi%C3%B3n-1.6.0-blue?style=flat-square)
 ![Android](https://img.shields.io/badge/Android-8.0%2B-3DDC84?style=flat-square&logo=android&logoColor=white)
 ![Kotlin](https://img.shields.io/badge/Kotlin-2.1.0-7F52FF?style=flat-square&logo=kotlin&logoColor=white)
 ![Compose](https://img.shields.io/badge/Compose-Material%203-4285F4?style=flat-square&logo=jetpackcompose&logoColor=white)
-![Room](https://img.shields.io/badge/Room-v13-6DB33F?style=flat-square)
-![APK](https://img.shields.io/badge/APK-4%2C14%20MB-lightgrey?style=flat-square)
+![Room](https://img.shields.io/badge/Room-v14-6DB33F?style=flat-square)
+![APK](https://img.shields.io/badge/APK-4%2C10%20MB-lightgrey?style=flat-square)
 
 [⬇️ Descargar la APK](https://github.com/Alexandersv010/AsvTools/releases/latest) · [📝 Registro de cambios](CHANGELOG.md) · [🏷️ Releases](https://github.com/Alexandersv010/AsvTools/releases) · [⚙️ Actions](https://github.com/Alexandersv010/AsvTools/actions/workflows/build-apk.yml)
 
@@ -25,16 +25,17 @@
 | 6 | [Brújula y ruta](#-brújula-y-ruta) | Brújula, rastreador GPS, estadísticas, GPX/CSV |
 | 7 | [NFC](#-nfc) | Lector, escritor, emulador Type 4 |
 | 8 | [Códigos](#-códigos) | Lector QR/barras y generador |
-| 9 | [Texto y datos](#-texto-y-datos) | Ocho utilidades locales |
-| 10 | [Límites reales](#-límites-reales) | Qué se degrada y por qué |
-| 11 | [Exportar a CSV y GPX](#-exportar-a-csv-y-gpx) | Historiales y columnas |
-| 12 | [Permisos](#-permisos-y-por-qué) | Cada permiso y su motivo |
-| 13 | [Seguridad de red](#-seguridad-de-red-sin-tráfico-en-claro) | Solo HTTPS |
-| 14 | [Compilar](#-cómo-compilar) | Gradle, SDK, JDK |
-| 15 | [Firma y release](#-firma-y-release) | Local y GitHub Actions |
-| 16 | [Estructura](#-estructura-de-paquetes) | Paquetes y arquitectura |
-| 17 | [Base de datos](#-esquema-de-room-versión-13) | Room v13 |
-| 18 | [Versiones](#-versiones) | Historial de la app |
+| 9 | [Imágenes y privacidad](#-imágenes-y-privacidad) | Metadatos, compresión, hashes y 2FA |
+| 10 | [Texto y datos](#-texto-y-datos) | Ocho utilidades locales |
+| 11 | [Límites reales](#-límites-reales) | Qué se degrada y por qué |
+| 12 | [Exportar a CSV y GPX](#-exportar-a-csv-y-gpx) | Historiales y columnas |
+| 13 | [Permisos](#-permisos-y-por-qué) | Cada permiso y su motivo |
+| 14 | [Seguridad de red](#-seguridad-de-red-sin-tráfico-en-claro) | Solo HTTPS |
+| 15 | [Compilar](#-cómo-compilar) | Gradle, SDK, JDK |
+| 16 | [Firma y release](#-firma-y-release) | Local y GitHub Actions |
+| 17 | [Estructura](#-estructura-de-paquetes) | Paquetes y arquitectura |
+| 18 | [Base de datos](#-esquema-de-room-versión-14) | Room v14 |
+| 19 | [Versiones](#-versiones) | Historial de la app |
 
 ---
 
@@ -51,6 +52,7 @@ App Android nativa en **Kotlin + Jetpack Compose**, creada por y para **Alexande
 | 🔤 **Texto y datos** | Base64, hashes, JWT, JSON, contraseñas, UUID, lorem, contador | 1.3.0 |
 | 🔵 **Bluetooth** | Escáner BLE, detector de rastreadores, buscador, GATT, beacon | 1.4.0 |
 | 🧭 **Brújula y ruta** | Brújula de sensores y rastreador de rutas con GPS | 1.5.0 |
+| 🖼️ **Imágenes y privacidad** | Limpiar metadatos, redimensionar y comprimir, comparar por hash, códigos 2FA | 1.6.0 |
 
 **Filosofía del proyecto**
 
@@ -67,18 +69,18 @@ App Android nativa en **Kotlin + Jetpack Compose**, creada por y para **Alexande
 | Paso | Qué hacer |
 | --- | --- |
 | 1 | Abre el [último Release](https://github.com/Alexandersv010/AsvTools/releases/latest) |
-| 2 | Descarga `AsvTools-1.5.0.apk` |
+| 2 | Descarga `AsvTools-1.6.0.apk` |
 | 3 | Permite instalar apps de origen desconocido para tu navegador o gestor de archivos |
 | 4 | Instala y abre. No hace falta root ni cuenta |
 
-**Datos de la 1.5.0**
+**Datos de la 1.6.0**
 
 | Dato | Valor |
 | --- | --- |
-| APK firmada | `AsvTools-1.5.0.apk` |
-| Tamaño | 4.136.691 B (4,14 MB) |
-| SHA-256 | `3861f30602e15dfad2b0535053f1e4e9255fbf4e5c2f807b2057a17d07c782fe` |
-| versionName / versionCode | 1.5.0 / 10 |
+| APK firmada | `AsvTools-1.6.0.apk` |
+| Tamaño | lo publica el workflow en el Release |
+| SHA-256 | lo publica el workflow en el Release |
+| versionName / versionCode | 1.6.0 / 11 |
 | minSdk / targetSdk | 26 (Android 8.0) / 35 (Android 15) |
 | Firma | APK Signature Scheme v2, RSA 4096 |
 | Certificado | `CN=AsvTools, OU=Mobile, O=Alexandersv010, L=Madrid, C=ES` |
@@ -97,7 +99,7 @@ Si la ejecución sale de un tag `v*`, el Release lleva adjunta `AsvTools-{versi�
 **Comprobar la firma:**
 
 ```bash
-apksigner verify --print-certs AsvTools-1.5.0.apk
+apksigner verify --print-certs AsvTools-1.6.0.apk
 ```
 
 ---
@@ -389,6 +391,50 @@ Lector de QR y códigos de barras, generador de QR e historial con pestañas. To
 
 ---
 
+## 🖼️ Imágenes y privacidad
+
+Cuatro herramientas para las fotos y para no enseñar más de la cuenta. Todo se procesa en el dispositivo: ni las imágenes ni los archivos salen del móvil, y no se piden permisos de almacenamiento porque se usan los selectores del sistema.
+
+| Herramienta | Qué hace |
+| --- | --- |
+| **Limpiar metadatos** | Lee el EXIF, deja elegir qué quitar y guarda una copia sin GPS, fecha, cámara o software |
+| **Redimensionar y comprimir** | Cambia el tamaño, elige JPEG o WebP y calcula el peso estimado antes de guardar |
+| **Comparar archivos por hash** | MD5, SHA-1 y SHA-256 por bloques, con progreso y cancelar |
+| **Códigos 2FA (TOTP)** | Alta por enlace `otpauth://` o QR, códigos RFC 6238 y secreto cifrado con el Keystore |
+
+### Limpiar metadatos
+
+- Elige una foto con el selector o **compártela a AsvTools** desde la galería o cualquier app (`ACTION_SEND`).
+- Ficha con fecha, cámara, software, orientación, ISO, exposición, distancia focal y ubicación GPS; la ubicación se puede abrir en OpenStreetMap. Si no hay EXIF legible, lo dice.
+- Casillas para quitar ubicación, fecha, modelo y dispositivo, software o **todo el EXIF**, con aviso cuando la copia perderá la ubicación.
+- La copia se genera corrigiendo la **orientación** en los píxeles, así que se ve igual aunque el tag ya no exista; el original no se modifica.
+- Resultado con el tamaño antes y después; se guarda en `Pictures/AsvTools` con MediaStore y se puede compartir con el FileProvider.
+
+### Redimensionar y comprimir
+
+- Tamaño por **porcentaje**, **ancho máximo** (nunca amplía) o **libre** con la proporción bloqueada por defecto.
+- Salida **JPEG con calidad 40-100**, **WebP con pérdida** o **WebP sin pérdida**; la calidad no aplica en sin pérdida y la pantalla lo explica.
+- **Peso estimado** calculado comprimiendo en memoria, sin escribir nada, más el peso final de la copia guardada.
+- Quitar metadatos al recomprimir viene **activado**, con aviso si se desactiva porque se conservará la ubicación.
+
+### Comparar archivos por hash
+
+- Dos huecos independientes, cada uno con el selector de documentos o recibiendo un archivo compartido de cualquier tipo. Un archivo compartido abre esta pantalla salvo que sea una imagen, que va a **Limpiar metadatos**; las imágenes se pueden comparar aquí eligiéndolas con el selector.
+- **MD5, SHA-1 y SHA-256** en un solo recorrido por bloques de 64 KiB, sin cargar el archivo entero en memoria, con progreso por archivo y botón de **cancelar**.
+- Si los tamaños ya difieren, se avisa al instante sin hashear y se ofrece **calcular hashes igualmente**.
+- Tarjeta de resultado «Son idénticos» / «Son distintos» con nombre, tamaño, fecha, los tres hashes y botón de copiar cada uno. Todo local.
+
+### Códigos 2FA (TOTP)
+
+- Alta pegando un enlace `otpauth://totp/…` o **escaneando el QR** con el mismo lector CameraX + ZXing de la sección Códigos, con linterna y sin duplicar el lector.
+- Se leen emisor, cuenta, secreto Base32, **6 u 8 dígitos**, periodo de **30 o 60 s** y algoritmo **SHA-1, SHA-256 o SHA-512**; los enlaces HOTP, los secretos inválidos y los valores no admitidos se rechazan con un mensaje concreto.
+- Códigos **RFC 6238** con `javax.crypto.Mac`, refresco cada 250 ms con cuenta atrás y copia al portapapeles.
+- Búsqueda por emisor o cuenta, orden manual con flechas arriba/abajo y borrado con confirmación.
+- El secreto se cifra con **AES-GCM** y una clave no exportable del **Android Keystore**; en Room solo quedan el texto cifrado y el IV. Nunca se muestra el secreto ni se escribe en los registros.
+- Si el Keystore falla o se invalida, la cuenta no se guarda, se muestra el error y **no** se cae a guardar en claro. Exportar/importar queda como TODO comentado, sin nube.
+
+---
+
 ## 🔤 Texto y datos
 
 Ocho utilidades locales, sin permisos y sin conexión. Cada pantalla tiene su botón de copiar y funciona en tema claro y oscuro.
@@ -528,6 +574,7 @@ Sin capturas inventadas: descripción de cada pantalla.
 | **Herramientas de Red** | Índice de cinco herramientas. Puertos con tabla; mDNS/SSDP con servicios; estabilidad con gráfica; bufferbloat con tres fases y nota; DNS con tres resoluciones |
 | **NFC** | Índice de tres herramientas. Lector con ficha y registros; escritor con formulario, NDEF y confirmación; emulador con contenido y «esperando un lector…» |
 | **Códigos** | Lector con cámara, recuadro y linterna; generador con ocho formularios, corrección y vista previa; historial con pestañas |
+| **Imágenes y privacidad** | Índice de cuatro herramientas. Metadatos con ficha, casillas y tamaño antes/después; compresión con controles, peso estimado y vista previa; hashes con dos huecos, progreso y resultado; 2FA con tarjetas, código grande y cuenta atrás |
 | **Texto y datos** | Ocho tarjetas; cada pantalla con entrada, opciones y resultado con copiar. JWT y JSON con tarjetas separadas |
 | **Bluetooth** | Índice de cinco herramientas. Detector con ciclos, puntuaciones y pistas; inspector con MTU y árbol; emulador con bytes y estado de emisión |
 | **Brújula y ruta** | Brújula con rosa, rumbo, precisión, inclinación y declinación. Rastreador con mapa, métricas en vivo, ajustes de filtro/snap, historial y detalle con dos gráficas y exportación |
@@ -621,7 +668,7 @@ Si faltan los secretos en un tag, el workflow **falla a propósito**: no publica
 ├── AsvToolsApplication.kt        Application con Hilt
 ├── MainActivity.kt               Actividad única; splash y tema global
 ├── core/                         Código compartido
-│   ├── content/                  URL y vCard compartidos entre NFC y QR
+│   ├── content/                  URL y vCard compartidos, y bandeja de archivos recibidos
 │   ├── export/                   CSV, FileProvider y compartir
 │   ├── navigation/               Rutas tipadas @Serializable
 │   ├── permissions/              Permisos + helper
@@ -642,6 +689,9 @@ Si faltan los secretos en un tag, el workflow **falla a propósito**: no publica
 │   │       ├── route/processing/ Kalman, estadísticas, GPX/CSV y Valhalla
 │   ├── nfc/                      reader, writer, emulator
 │   ├── codes/                    scanner, generator, history
+│   ├── images/                   Limpiar metadatos y compresión; catálogo de la sección
+│   ├── filehash/                 Comparador por hash en streaming
+│   ├── totp/                     Base32, parser otpauth, RFC 6238 y cifrado Keystore
 │   └── texttools/                codec, hash, jwt, json, password, uuid, lorem, counter
 ├── settings/                     Ajustes: tema, servidores y versión
 └── data/                         Persistencia local
@@ -677,13 +727,14 @@ Recursos: textos en `values/strings.xml`, temas en `values/` y `values-night/`, 
 | **osmdroid** | **6.1.20** | Mapa OpenStreetMap del rastreador (Apache 2.0, sin clave de API) |
 | CameraX | 1.4.1 | Vista previa del lector de códigos |
 | ZXing core | 3.5.3 | Decodificación de QR y barras |
+| **androidx.exifinterface** | **1.3.7** | Lectura y limpieza de metadatos EXIF de las fotos |
 | Accompanist Permissions | 0.37.0 | Helper de permisos |
 | kotlinx.serialization | 1.7.3 | Rutas de navegación |
-| JUnit | 4.13.2 | Pruebas JVM de GPX/CSV, estadísticas y Kalman |
+| JUnit | 4.13.2 | Pruebas JVM de GPX/CSV, estadísticas, Kalman, TOTP y hashes |
 
 ---
 
-## 🗄️ Esquema de Room (versión 13)
+## 🗄️ Esquema de Room (versión 14)
 
 <details>
 <summary>Tablas y migraciones</summary>
@@ -705,8 +756,9 @@ Recursos: textos en `values/strings.xml`, temas en `values/` y `values-night/`, 
 | `bt_watch_sessions` | `id`, `address`, `label`, `startedAt`, `endedAt`, `scanSessions`, `presentMs`, `meanRssi`, `maxRssi`, `lastSeen`, `sampleCount`, `movementHits`, `movementWindows` |
 | `routes` | `id`, `name`, `startedAt`, `endedAt`, `durationMs`, `movingDurationMs`, `distanceMeters`, `elevationGainMeters`, `elevationLossMeters`, `maxSpeedMps`, `averageSpeedMps`, `currentSpeedMps`, `bestPaceMps`, `minAltitudeMeters`, `maxAltitudeMeters`, `averageAccuracyMeters`, `signalLostMs`, `signalLostPercent`, `pointCount` |
 | `route_points` | `id`, `routeId` (FK en cascada), `pointIndex`, `latitude`, `longitude`, `altitude`, `accuracy`, `speedMps`, `bearing`, `timestamp`, con índices por `routeId` y `timestamp` |
+| `totp_accounts` | `id`, `emisor`, `cuenta`, `secretoCifrado` (AES-GCM), `iv`, `digitos`, `periodo`, `algoritmo`, `orden`, `creado` |
 
-**Migraciones**: 2→3, 3→4 y 4→5 añaden las tablas de Herramientas de Red; 5→6 crea `nfc_tags`; 6→7 añade `origin`; 7→8 crea `qr_scans`; 8→9 crea `qr_generated`; 9→10 crea `bt_devices` y `bt_sightings`; 10→11 crea `bt_ignored` y `bt_watch_sessions`; 11→12 crea `routes` y `route_points`; 12→13 añade a `routes` los agregados de estadísticas sin tocar los puntos. Todas están escritas a mano y registradas en `DatabaseModule`. **No** se usa `fallbackToDestructiveMigration`: los datos se conservan.
+**Migraciones**: 2→3, 3→4 y 4→5 añaden las tablas de Herramientas de Red; 5→6 crea `nfc_tags`; 6→7 añade `origin`; 7→8 crea `qr_scans`; 8→9 crea `qr_generated`; 9→10 crea `bt_devices` y `bt_sightings`; 10→11 crea `bt_ignored` y `bt_watch_sessions`; 11→12 crea `routes` y `route_points`; 12→13 añade a `routes` los agregados de estadísticas sin tocar los puntos; 13→14 crea `totp_accounts` con el secreto cifrado y su IV, nunca en claro. Todas están escritas a mano y registradas en `DatabaseModule`. **No** se usa `fallbackToDestructiveMigration`: los datos se conservan.
 
 </details>
 
@@ -716,7 +768,8 @@ Recursos: textos en `values/strings.xml`, temas en `values/` y `values-night/`, 
 
 | Versión | Código | Fecha | Contenido |
 | --- | --- | --- | --- |
-| [**1.5.0**](https://github.com/Alexandersv010/AsvTools/releases/tag/v1.5.0) | 10 | 2026-12-08 | Brújula y ruta: brújula de sensores, rastreador GPS con osmdroid, filtro Kalman, estadísticas con gráficas, exportación GPX/CSV y snap a vías opcional; **Room 13** |
+| [**1.6.0**](https://github.com/Alexandersv010/AsvTools/releases/tag/v1.6.0) | 11 | 2026-12-08 | Imágenes y privacidad: limpiar metadatos EXIF, redimensionar y comprimir (JPEG/WebP), comparar archivos por hash y códigos 2FA TOTP con secreto cifrado en el Keystore; **Room 14** |
+| [1.5.0](https://github.com/Alexandersv010/AsvTools/releases/tag/v1.5.0) | 10 | 2026-12-08 | Brújula y ruta: brújula de sensores, rastreador GPS con osmdroid, filtro Kalman, estadísticas con gráficas, exportación GPX/CSV y snap a vías opcional; **Room 13** |
 | [1.4.0](https://github.com/Alexandersv010/AsvTools/releases/tag/v1.4.0) | 9 | 2026-12-07 | Bluetooth: escáner BLE, detector de rastreadores, buscador por señal, inspector GATT y emulador de beacons; **Room 11** |
 | [1.3.0](https://github.com/Alexandersv010/AsvTools/releases/tag/v1.3.0) | 8 | 2026-12-07 | Códigos (lector ZXing de 13 formatos + generador) y Texto y datos (8 herramientas); Room 9 |
 | [1.2.0](https://github.com/Alexandersv010/AsvTools/releases/tag/v1.2.0) | 7 | 2026-12-06 | NFC: lector, escritor y emulador Type 4; historial con origen; Room 7 |
