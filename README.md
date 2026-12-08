@@ -1,13 +1,13 @@
 # 🧰 AsvTools
 
-**Veintiséis herramientas de red, códigos, NFC, texto y Bluetooth en una sola app Android. Todo en el dispositivo: sin cuentas, sin servidores propios y sin enviar datos fuera.**
+**Veintiocho herramientas de red, brújula, rutas, códigos, NFC, texto y Bluetooth en una sola app Android. Todo en el dispositivo: sin cuentas, sin servidores propios y sin telemetría.**
 
-![Versión](https://img.shields.io/badge/versi%C3%B3n-1.4.0-blue?style=flat-square)
+![Versión](https://img.shields.io/badge/versi%C3%B3n-1.5.0-blue?style=flat-square)
 ![Android](https://img.shields.io/badge/Android-8.0%2B-3DDC84?style=flat-square&logo=android&logoColor=white)
 ![Kotlin](https://img.shields.io/badge/Kotlin-2.1.0-7F52FF?style=flat-square&logo=kotlin&logoColor=white)
 ![Compose](https://img.shields.io/badge/Compose-Material%203-4285F4?style=flat-square&logo=jetpackcompose&logoColor=white)
-![Room](https://img.shields.io/badge/Room-v11-6DB33F?style=flat-square)
-![APK](https://img.shields.io/badge/APK-3%2C82%20MB-lightgrey?style=flat-square)
+![Room](https://img.shields.io/badge/Room-v13-6DB33F?style=flat-square)
+![APK](https://img.shields.io/badge/APK-4%2C12%20MB-lightgrey?style=flat-square)
 
 [⬇️ Descargar la APK](https://github.com/Alexandersv010/AsvTools/releases/latest) · [📝 Registro de cambios](CHANGELOG.md) · [🏷️ Releases](https://github.com/Alexandersv010/AsvTools/releases) · [⚙️ Actions](https://github.com/Alexandersv010/AsvTools/actions/workflows/build-apk.yml)
 
@@ -22,18 +22,19 @@
 | 3 | [Red](#-red) | Analizador, velocidad, WiFi |
 | 4 | [Herramientas de Red](#-herramientas-de-red) | Puertos, mDNS/SSDP, estabilidad, bufferbloat, DNS |
 | 5 | [Bluetooth](#-bluetooth) | Escáner, detector, buscador, GATT, beacon |
-| 6 | [NFC](#-nfc) | Lector, escritor, emulador Type 4 |
-| 7 | [Códigos](#-códigos) | Lector QR/barras y generador |
-| 8 | [Texto y datos](#-texto-y-datos) | Ocho utilidades locales |
-| 9 | [Límites reales](#-límites-reales) | Qué se degrada y por qué |
-| 10 | [Exportar a CSV](#-exportar-el-historial-a-csv) | Historiales y columnas |
-| 11 | [Permisos](#-permisos-y-por-qué) | Cada permiso y su motivo |
-| 12 | [Seguridad de red](#-seguridad-de-red-sin-tráfico-en-claro) | Solo HTTPS |
-| 13 | [Compilar](#-cómo-compilar) | Gradle, SDK, JDK |
-| 14 | [Firma y release](#-firma-y-release) | Local y GitHub Actions |
-| 15 | [Estructura](#-estructura-de-paquetes) | Paquetes y arquitectura |
-| 16 | [Base de datos](#-esquema-de-room-versión-11) | Room v11 |
-| 17 | [Versiones](#-versiones) | Historial de la app |
+| 6 | [Brújula y ruta](#-brújula-y-ruta) | Brújula, rastreador GPS, estadísticas, GPX/CSV |
+| 7 | [NFC](#-nfc) | Lector, escritor, emulador Type 4 |
+| 8 | [Códigos](#-códigos) | Lector QR/barras y generador |
+| 9 | [Texto y datos](#-texto-y-datos) | Ocho utilidades locales |
+| 10 | [Límites reales](#-límites-reales) | Qué se degrada y por qué |
+| 11 | [Exportar a CSV y GPX](#-exportar-a-csv-y-gpx) | Historiales y columnas |
+| 12 | [Permisos](#-permisos-y-por-qué) | Cada permiso y su motivo |
+| 13 | [Seguridad de red](#-seguridad-de-red-sin-tráfico-en-claro) | Solo HTTPS |
+| 14 | [Compilar](#-cómo-compilar) | Gradle, SDK, JDK |
+| 15 | [Firma y release](#-firma-y-release) | Local y GitHub Actions |
+| 16 | [Estructura](#-estructura-de-paquetes) | Paquetes y arquitectura |
+| 17 | [Base de datos](#-esquema-de-room-versión-13) | Room v13 |
+| 18 | [Versiones](#-versiones) | Historial de la app |
 
 ---
 
@@ -49,6 +50,7 @@ App Android nativa en **Kotlin + Jetpack Compose**, creada por y para **Alexande
 | ▦ **Códigos** | Lector QR/barras, generador QR | 1.3.0 |
 | 🔤 **Texto y datos** | Base64, hashes, JWT, JSON, contraseñas, UUID, lorem, contador | 1.3.0 |
 | 🔵 **Bluetooth** | Escáner BLE, detector de rastreadores, buscador, GATT, beacon | 1.4.0 |
+| 🧭 **Brújula y ruta** | Brújula de sensores y rastreador de rutas con GPS | 1.5.0 |
 
 **Filosofía del proyecto**
 
@@ -65,18 +67,18 @@ App Android nativa en **Kotlin + Jetpack Compose**, creada por y para **Alexande
 | Paso | Qué hacer |
 | --- | --- |
 | 1 | Abre el [último Release](https://github.com/Alexandersv010/AsvTools/releases/latest) |
-| 2 | Descarga `AsvTools-1.4.0.apk` |
+| 2 | Descarga `AsvTools-1.5.0.apk` |
 | 3 | Permite instalar apps de origen desconocido para tu navegador o gestor de archivos |
 | 4 | Instala y abre. No hace falta root ni cuenta |
 
-**Datos de la 1.4.0**
+**Datos de la 1.5.0**
 
 | Dato | Valor |
 | --- | --- |
-| APK firmada | `AsvTools-1.4.0.apk` |
-| Tamaño | 3.823.321 B (3,82 MB) |
-| SHA-256 | `5a6f7ea91b829aa361cd1ee966b447efaf1851d5cf262005ded48fcd9828de40` |
-| versionName / versionCode | 1.4.0 / 9 |
+| APK firmada | `AsvTools-1.5.0.apk` |
+| Tamaño | lo publica el workflow en el Release |
+| SHA-256 | lo publica el workflow en el Release |
+| versionName / versionCode | 1.5.0 / 10 |
 | minSdk / targetSdk | 26 (Android 8.0) / 35 (Android 15) |
 | Firma | APK Signature Scheme v2, RSA 4096 |
 | Certificado | `CN=AsvTools, OU=Mobile, O=Alexandersv010, L=Madrid, C=ES` |
@@ -95,7 +97,7 @@ Si la ejecución sale de un tag `v*`, el Release lleva adjunta `AsvTools-{versi�
 **Comprobar la firma:**
 
 ```bash
-apksigner verify --print-certs AsvTools-1.4.0.apk
+apksigner verify --print-certs AsvTools-1.5.0.apk
 ```
 
 ---
@@ -267,6 +269,55 @@ Cinco herramientas. Todas funcionan **solo con la app abierta y la pantalla ence
 
 ---
 
+## 🧭 Brújula y ruta
+
+Dos herramientas que usan los sensores y el GPS del móvil. La brújula no pide permisos; el rastreador guarda las rutas solo en el dispositivo y las puede exportar a GPX 1.1 o CSV.
+
+| Herramienta | Qué hace | Persistencia |
+| --- | --- | --- |
+| **Brújula** | Rumbo con rotación suave, precisión, inclinación y declinación | DataStore (norte verdadero y pantalla encendida) |
+| **Rastreador de ruta** | Graba el recorrido con mapa, estadísticas, gráficas y exportación | `routes`, `route_points` |
+
+### Brújula
+
+- Rumbo con el sensor de rotación (`TYPE_ROTATION_VECTOR`) y respaldo de acelerómetro + magnetómetro con filtro de paso bajo de `0,15`; la aguja se anima sin saltos.
+- Muestra rumbo en grados, punto cardinal, **precisión** del sensor (alta, media, baja o no fiable), inclinación del móvil y aviso de calibración en ocho.
+- **Norte verdadero** opcional: usa la declinación magnética de `GeomagneticField` con la última ubicación conocida. Sin permiso de ubicación se queda en norte magnético y la pantalla lo explica.
+- **Pantalla encendida** opcional mientras la pantalla está visible (`FLAG_KEEP_SCREEN_ON`). Sin permisos propios ni conexión.
+
+### Rastreador de ruta
+
+- Grabación con `LocationManager` (GPS + red, sin Google Play Services) y servicio en primer plano de tipo `location`, así que sigue con la pantalla apagada. La notificación muestra distancia y tiempo y permite terminar.
+- Mapa con **osmdroid 6.1.20** y teselas Mapnik de OpenStreetMap, con atribución visible y caché privada limitada; no se descargan zonas completas.
+- Botones **Iniciar**, **Pausar**, **Reanudar** y **Terminar**; la pausa no suma distancia ni tiempo en movimiento.
+- **Recuperación**: el id de la ruta activa vive en DataStore y los puntos en Room, así que una grabación interrumpida se puede reanudar o cerrar desde la pantalla.
+- Historial con las rutas terminadas y detalle con mapa, métricas, gráficas y borrado en cascada de los puntos.
+
+### Filtro Kalman y estadísticas
+
+- **Filtro de Kalman 1D** de posición y velocidad (un eje por latitud y longitud, en un plano local en metros), sin librerías nuevas. Suaviza la polilínea y las estadísticas; lo que se guarda en `route_points` es el punto filtrado.
+- Descarta fixes con precisión peor de **30 m** y saltos que implicarían más de **45 m/s** (unos 162 km/h). La puerta de calidad sigue activa aunque el suavizado esté apagado.
+- El filtro se activa o desactiva en los **ajustes de la pantalla de ruta** (DataStore, **activado por defecto**).
+- Estadísticas: distancia, duración total y **en movimiento**, ritmo medio y **mejor ritmo** (el kilómetro más rápido), velocidad media, máxima y final, desnivel positivo y negativo, altitud mínima y máxima, precisión media y porcentaje de tiempo sin señal.
+- Las velocidades se calculan **con el tiempo entre puntos**, nunca con el campo `speed` del GPS; un hueco de más de 10 s cuenta como pérdida de señal.
+- Dos **gráficas con Canvas de Compose** en el detalle: perfil de altitud y velocidad a lo largo de la ruta.
+
+### Exportar GPX y CSV
+
+- **GPX 1.1** con `ele`, `time` y extensiones propias `asv:speed` y `asv:accuracy`; **CSV** con `timestamp`, `latitud`, `longitud`, `altitud`, `velocidad` y `precisión`.
+- Desde el detalle se puede **compartir** con el FileProvider de la app o **guardar en Descargas** con MediaStore (`Download/AsvTools`; hasta Android 9 con permiso de almacenamiento).
+- Nombres `AsvTools-ruta-YYYYMMDD-HHmm.gpx` y `.csv`, con la fecha y hora de inicio. Si la ruta no tiene puntos, los botones se desactivan y la pantalla lo avisa.
+
+### Snap a vías (opcional, apagado por defecto)
+
+- El ajuste **«Corregir el trazado en vías»** queda preparado con un cliente de Valhalla `trace_route` y endpoint y clave propios configurables en DataStore.
+- **Apagado por defecto**: con el ajuste desactivado no se hace ninguna petición de red ni trabajo en segundo plano. Al activarlo, la app avisa de que enviaría los puntos a un servidor público de Valhalla y de que necesita conexión.
+- La estructura queda lista para una pieza posterior; en el uso normal la grabación es **100 % local**.
+
+> 🔒 **Privacidad:** la brújula no pide permisos y las rutas se guardan solo en el móvil. El snap a vías es el único punto que podría enviar coordenadas fuera, está **apagado por defecto** y solo se usaría tras una acción explícita con su aviso y su endpoint configurable.
+
+---
+
 ## 📡 NFC
 
 Tres herramientas que comparten parser y constructor de NDEF. Hardware NFC opcional: sin él las pantallas lo explican y el resto de la app sigue funcionando.
@@ -389,14 +440,24 @@ El emulador es solo Type 4 sobre ISO-DEP: no clona tarjetas de hotel, portal, gi
 
 El PNG guardado no se borra al borrar la entrada del historial. ZXing necesita contraste y foco: códigos curvados, brillantes o muy pequeños pueden no leerse.
 
+### Brújula y ruta
+
+- La brújula depende del magnetómetro: cerca de imanes, altavoces, coches o estructuras metálicas el rumbo se desvía. Hay que calibrar en ocho si la precisión baja.
+- Sin permiso de ubicación no hay declinación magnética y solo se muestra el **norte magnético**.
+- El GPS pierde precisión entre edificios, en túneles, con mal tiempo o bajo árboles; el filtro descarta los fixes peores de 30 m y los saltos imposibles, pero no inventa señal.
+- El mapa necesita conexión para las teselas de OpenStreetMap; la caché es privada y limitada. La atribución a OpenStreetMap es obligatoria y está visible.
+- La grabación consume batería y los resultados dependen del móvil. Las estadísticas usan el tiempo entre puntos: con pocos fixes o huecos largos, la velocidad y el ritmo son aproximados.
+- El snap a vías está apagado y **no se ejecuta** desde ningún flujo normal: no hay peticiones ni trabajo en segundo plano. Solo se activaría tras una acción explícita y con conexión.
+
 ---
 
-## 📤 Exportar el historial a CSV
+## 📤 Exportar a CSV y GPX
 
-Hay botón de exportación en: historial de red, historial de velocidad, monitor de estabilidad, bufferbloat, historial NFC y pestaña **Escaneados** de Códigos.
+Hay botón de exportación en: historial de red, historial de velocidad, monitor de estabilidad, bufferbloat, historial NFC, pestaña **Escaneados** de Códigos y **detalle de ruta** (GPX y CSV).
 
 - Escribe el archivo en la caché de la app (`exports/`) y abre el selector del sistema con `FileProvider` (autoridad `com.alexandersv010.asvtools.fileprovider`, permiso temporal de lectura).
-- Solo se comparte el CSV: nunca el resto de la caché.
+- Solo se comparte el archivo exportado: nunca el resto de la caché.
+- En las rutas, además, **Guardar en Descargas** escribe en `Download/AsvTools` con MediaStore (sin permiso en Android 10+).
 
 | Historial | Columnas |
 | --- | --- |
@@ -404,6 +465,8 @@ Hay botón de exportación en: historial de red, historial de velocidad, monitor
 | Velocidad | `test_id`, `fecha`, `ping_ms`, `jitter_ms`, `descarga_mbps`, `descarga_pico_mbps`, `subida_mbps`, `subida_pico_mbps`, `servidor`, `error` |
 | NFC | `etiqueta_id`, `fecha`, `origen`, `tipo`, `resumen`, `uid`, `tecnologias`, `capacidad_bytes`, `escribible`, `contenido` |
 | Códigos escaneados | `codigo_id`, `fecha`, `formato`, `tipo`, `valor` |
+| Ruta (CSV) | `timestamp`, `latitud`, `longitud`, `altitud`, `velocidad`, `precisión` |
+| Ruta (GPX 1.1) | `trkpt` con `ele`, `time` y extensiones `asv:speed` y `asv:accuracy` |
 
 Si la escritura falla, la pantalla muestra «No se pudo exportar el CSV. Inténtalo de nuevo.» y no hay crash.
 
@@ -418,7 +481,7 @@ Si la escritura falla, la pantalla muestra «No se pudo exportar el CSV. Intént
 | `CHANGE_WIFI_STATE` | Lanzar escaneos de redes WiFi cercanas |
 | `CHANGE_WIFI_MULTICAST_STATE` | Recibir mDNS/SSDP en la red local |
 | `INTERNET` | Test de velocidad, DNS, escáner de puertos y consultas HTTPS |
-| `ACCESS_FINE_LOCATION` | Escanear WiFi en Android 12 y anteriores, leer el SSID y conservar beacons BLE sin `neverForLocation` |
+| `ACCESS_FINE_LOCATION` | Escanear WiFi en Android 12 y anteriores, leer el SSID, conservar beacons BLE sin `neverForLocation` y grabar rutas con el GPS |
 | `ACCESS_COARSE_LOCATION` | Apoyo a la ubicación aproximada |
 | `NEARBY_WIFI_DEVICES` | Escanear WiFi en Android 13+ sin ubicación (`neverForLocation`) |
 | `BLUETOOTH` / `BLUETOOTH_ADMIN` | Escanear BLE en Android 6-11 (`maxSdkVersion="30"`) |
@@ -427,10 +490,11 @@ Si la escritura falla, la pantalla muestra «No se pudo exportar el CSV. Intént
 | `POST_NOTIFICATIONS` | Notificación del monitor de estabilidad y aviso del detector en Android 13+ |
 | `FOREGROUND_SERVICE` | Mantener el monitor de estabilidad en primer plano |
 | `FOREGROUND_SERVICE_SPECIAL_USE` | Declarar el uso especial del servicio |
+| `FOREGROUND_SERVICE_LOCATION` | Mantener la grabación de la ruta con la pantalla apagada |
 | `NFC` | Leer, escribir y emular Type 4 (`uses-feature` opcional) |
 | `CAMERA` | Leer QR y barras (`uses-feature` opcional) |
 | `VIBRATE` | Vibración corta al detectar un código y al buscar por señal |
-| `WRITE_EXTERNAL_STORAGE` | Guardar PNG en `Pictures/AsvTools` solo hasta Android 9 (`maxSdkVersion="28"`) |
+| `WRITE_EXTERNAL_STORAGE` | Guardar PNG en `Pictures/AsvTools` y GPX/CSV en `Download/AsvTools` solo hasta Android 9 (`maxSdkVersion="28"`) |
 
 - Los permisos se piden con un helper reutilizable (`core/permissions`) y siempre tras un diálogo que explica el motivo.
 - El analizador de red funciona aunque se denieguen: el SSID aparece como «WiFi» y la MAC/hostname pueden faltar.
@@ -466,6 +530,7 @@ Sin capturas inventadas: descripción de cada pantalla.
 | **Códigos** | Lector con cámara, recuadro y linterna; generador con ocho formularios, corrección y vista previa; historial con pestañas |
 | **Texto y datos** | Ocho tarjetas; cada pantalla con entrada, opciones y resultado con copiar. JWT y JSON con tarjetas separadas |
 | **Bluetooth** | Índice de cinco herramientas. Detector con ciclos, puntuaciones y pistas; inspector con MTU y árbol; emulador con bytes y estado de emisión |
+| **Brújula y ruta** | Brújula con rosa, rumbo, precisión, inclinación y declinación. Rastreador con mapa, métricas en vivo, ajustes de filtro/snap, historial y detalle con dos gráficas y exportación |
 | **Ajustes** | Tema (sistema/claro/oscuro), servidores del test, estado de permisos y versión |
 
 ---
@@ -570,6 +635,11 @@ Si faltan los secretos en un tag, el workflow **falla a propósito**: no publica
 │   ├── wifi/                     Lector WiFi
 │   ├── networktools/             Puertos, discovery, stability, bufferbloat, dnstest
 │   ├── bluetooth/                scanner, tracker, finder, gatt, beacon
+│   ├── compass/                  Brújula y ruta
+│   │   ├── Compass*              Sensores, rosa, declinación y ajustes
+│   │   └── route/                Grabación, estadísticas y exportación
+│   │       ├── route/ui/         Mapa osmdroid y puntos
+│   │       ├── route/processing/ Kalman, estadísticas, GPX/CSV y Valhalla
 │   ├── nfc/                      reader, writer, emulator
 │   ├── codes/                    scanner, generator, history
 │   └── texttools/                codec, hash, jwt, json, password, uuid, lorem, counter
@@ -590,13 +660,30 @@ Recursos: textos en `values/strings.xml`, temas en `values/` y `values-night/`, 
 | --- | --- |
 | Patrón | MVVM con `StateFlow<UiState>` y `collectAsStateWithLifecycle()` |
 | Inyección | Hilt; repositorios y escaneo inyectables desde `data/di` |
-| Persistencia | Room para historiales; DataStore para tema, servidores, NFC y beacon |
+| Persistencia | Room para historiales y rutas; DataStore para tema, servidores, NFC, beacon y ajustes de ruta |
 | Concurrencia | Corrutinas con `Semaphore` para pings y resoluciones |
 | Navegación | Rutas tipadas `@Serializable` con Navigation Compose |
 
+**Dependencias principales**
+
+| Librería | Versión | Uso |
+| --- | --- | --- |
+| Kotlin | 2.1.0 | Lenguaje y corrutinas |
+| Compose BOM | 2025.01.00 | UI Material 3, Canvas de gráficas y rosa de la brújula |
+| Hilt | 2.53 | Inyección de dependencias |
+| Room | 2.6.1 | Historiales, rutas y puntos |
+| Navigation Compose | 2.8.5 | Rutas tipadas `@Serializable` |
+| DataStore Preferences | 1.1.1 | Tema, servidores y ajustes de ruta |
+| **osmdroid** | **6.1.20** | Mapa OpenStreetMap del rastreador (Apache 2.0, sin clave de API) |
+| CameraX | 1.4.1 | Vista previa del lector de códigos |
+| ZXing core | 3.5.3 | Decodificación de QR y barras |
+| Accompanist Permissions | 0.37.0 | Helper de permisos |
+| kotlinx.serialization | 1.7.3 | Rutas de navegación |
+| JUnit | 4.13.2 | Pruebas JVM de GPX/CSV, estadísticas y Kalman |
+
 ---
 
-## 🗄️ Esquema de Room (versión 11)
+## 🗄️ Esquema de Room (versión 13)
 
 <details>
 <summary>Tablas y migraciones</summary>
@@ -616,8 +703,10 @@ Recursos: textos en `values/strings.xml`, temas en `values/` y `values-night/`, 
 | `bt_sightings` | `id`, `address` (FK en cascada), `timestamp`, `rssi` |
 | `bt_ignored` | `address` (PK), `label`, `createdAt` |
 | `bt_watch_sessions` | `id`, `address`, `label`, `startedAt`, `endedAt`, `scanSessions`, `presentMs`, `meanRssi`, `maxRssi`, `lastSeen`, `sampleCount`, `movementHits`, `movementWindows` |
+| `routes` | `id`, `name`, `startedAt`, `endedAt`, `durationMs`, `movingDurationMs`, `distanceMeters`, `elevationGainMeters`, `elevationLossMeters`, `maxSpeedMps`, `averageSpeedMps`, `currentSpeedMps`, `bestPaceMps`, `minAltitudeMeters`, `maxAltitudeMeters`, `averageAccuracyMeters`, `signalLostMs`, `signalLostPercent`, `pointCount` |
+| `route_points` | `id`, `routeId` (FK en cascada), `pointIndex`, `latitude`, `longitude`, `altitude`, `accuracy`, `speedMps`, `bearing`, `timestamp`, con índices por `routeId` y `timestamp` |
 
-**Migraciones**: 2→3, 3→4 y 4→5 añaden las tablas de Herramientas de Red; 5→6 crea `nfc_tags`; 6→7 añade `origin`; 7→8 crea `qr_scans`; 8→9 crea `qr_generated`; 9→10 crea `bt_devices` y `bt_sightings`; 10→11 crea `bt_ignored` y `bt_watch_sessions`. Todas están escritas a mano y registradas en `DatabaseModule`. **No** se usa `fallbackToDestructiveMigration`: los datos se conservan.
+**Migraciones**: 2→3, 3→4 y 4→5 añaden las tablas de Herramientas de Red; 5→6 crea `nfc_tags`; 6→7 añade `origin`; 7→8 crea `qr_scans`; 8→9 crea `qr_generated`; 9→10 crea `bt_devices` y `bt_sightings`; 10→11 crea `bt_ignored` y `bt_watch_sessions`; 11→12 crea `routes` y `route_points`; 12→13 añade a `routes` los agregados de estadísticas sin tocar los puntos. Todas están escritas a mano y registradas en `DatabaseModule`. **No** se usa `fallbackToDestructiveMigration`: los datos se conservan.
 
 </details>
 
@@ -627,7 +716,8 @@ Recursos: textos en `values/strings.xml`, temas en `values/` y `values-night/`, 
 
 | Versión | Código | Fecha | Contenido |
 | --- | --- | --- | --- |
-| [**1.4.0**](https://github.com/Alexandersv010/AsvTools/releases/tag/v1.4.0) | 9 | 2026-12-07 | Bluetooth: escáner BLE, detector de rastreadores, buscador por señal, inspector GATT y emulador de beacons; **Room 11** |
+| [**1.5.0**](https://github.com/Alexandersv010/AsvTools/releases/tag/v1.5.0) | 10 | 2026-12-08 | Brújula y ruta: brújula de sensores, rastreador GPS con osmdroid, filtro Kalman, estadísticas con gráficas, exportación GPX/CSV y snap a vías opcional; **Room 13** |
+| [1.4.0](https://github.com/Alexandersv010/AsvTools/releases/tag/v1.4.0) | 9 | 2026-12-07 | Bluetooth: escáner BLE, detector de rastreadores, buscador por señal, inspector GATT y emulador de beacons; **Room 11** |
 | [1.3.0](https://github.com/Alexandersv010/AsvTools/releases/tag/v1.3.0) | 8 | 2026-12-07 | Códigos (lector ZXing de 13 formatos + generador) y Texto y datos (8 herramientas); Room 9 |
 | [1.2.0](https://github.com/Alexandersv010/AsvTools/releases/tag/v1.2.0) | 7 | 2026-12-06 | NFC: lector, escritor y emulador Type 4; historial con origen; Room 7 |
 | [1.1.0](https://github.com/Alexandersv010/AsvTools/releases/tag/v1.1.0) | 6 | 2026-12-05 | Herramientas de Red, fuera el tráfico en claro, workflow con APK firmada |

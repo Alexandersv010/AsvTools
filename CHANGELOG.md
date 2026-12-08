@@ -1,5 +1,103 @@
 # Registro de cambios de AsvTools
 
+## 1.5.0 — 2026-12-08
+
+**Brújula y ruta.** Esta versión añade la sección **Brújula y ruta** completa:
+brújula de sensores y rastreador GPS con mapa OpenStreetMap, filtro de Kalman,
+estadísticas con gráficas y exportación GPX/CSV. `versionCode` pasa a **10** y
+`versionName` a **1.5.0**; la base de datos Room sube a **13**.
+
+### Sección Brújula y ruta
+
+- Nuevo índice **Brújula y ruta** en el hub con dos herramientas: **Brújula** y
+  **Rastreador de ruta**.
+- La brújula no usa permisos; el rastreador guarda las rutas solo en el
+  dispositivo y no envía nada fuera en su uso normal.
+
+### Brújula
+
+- Rumbo con `TYPE_ROTATION_VECTOR` y respaldo de acelerómetro + magnetómetro con
+  filtro de paso bajo de 0,15; la aguja se anima sin saltos.
+- Rumbo en grados, punto cardinal de 16 posiciones, precisión del sensor,
+  inclinación del móvil y aviso de calibración en ocho.
+- Norte verdadero opcional con la declinación de `GeomagneticField` y la última
+  ubicación conocida; sin permiso de ubicación se queda en norte magnético y la
+  pantalla lo explica.
+- Pantalla encendida opcional mientras la pantalla está visible. El norte
+  verdadero y la pantalla encendida se guardan en DataStore.
+
+### Rastreador de ruta
+
+- Grabación con `LocationManager` (GPS y red, sin Google Play Services) y
+  servicio en primer plano de tipo `location`, con notificación que muestra
+  distancia y tiempo y permite terminar.
+- Mapa con **osmdroid 6.1.20** y teselas Mapnik de OpenStreetMap, con atribución
+  visible y caché privada limitada.
+- Iniciar, pausar, reanudar y terminar; la pausa no suma distancia ni tiempo en
+  movimiento.
+- Recuperación de una ruta interrumpida con el id en DataStore y los puntos en
+  Room, sin romper la grabación en curso.
+- Historial de rutas terminadas y detalle con mapa, métricas, gráficas y borrado
+  en cascada de los puntos.
+
+### Filtro Kalman y estadísticas
+
+- Filtro de **Kalman 1D** de posición y velocidad por eje, en un plano local en
+  metros y sin librerías nuevas; el punto guardado en `route_points` es el
+  filtrado.
+- Se descartan los fixes con precisión peor de **30 m** y los saltos que
+  implicarían más de **45 m/s** (unos 162 km/h); la puerta de calidad sigue
+  activa aunque el suavizado esté apagado.
+- Ajuste del filtro en la pantalla de ruta con DataStore, **activado por
+  defecto** y aplicable en caliente.
+- Estadísticas completas: distancia, duración total y en movimiento, ritmo medio
+  y mejor ritmo (kilómetro más rápido), velocidad media, máxima y final,
+  desnivel positivo y negativo, altitud mínima y máxima, precisión media y
+  porcentaje de tiempo sin señal.
+- Las velocidades se calculan con el tiempo entre puntos, no con el campo
+  `speed` del GPS; los huecos de más de 10 s cuentan como pérdida de señal.
+- Dos gráficas con **Canvas de Compose** en el detalle: perfil de altitud y
+  velocidad a lo largo de la ruta.
+
+### Exportación GPX y CSV
+
+- **GPX 1.1** con `ele`, `time` y extensiones propias `asv:speed` y
+  `asv:accuracy`; **CSV** con `timestamp`, `latitud`, `longitud`, `altitud`,
+  `velocidad` y `precisión`.
+- Botones en el detalle para compartir con el FileProvider existente y para
+  guardar en `Download/AsvTools` con MediaStore; hasta Android 9 se pide
+  `WRITE_EXTERNAL_STORAGE`.
+- Nombres `AsvTools-ruta-YYYYMMDD-HHmm.gpx` y `.csv`; si la ruta no tiene
+  puntos, los botones se desactivan y la pantalla lo avisa.
+
+### Snap a vías opcional
+
+- Ajuste **apagado por defecto** con aviso de que requiere conexión y de que
+  enviaría los puntos a un servidor público de Valhalla.
+- Endpoint `trace_route` y clave propios configurables en DataStore, con cliente
+  HTTP mínimo y mapeo de la polilínea de respuesta.
+- La estructura queda preparada sin llamar a la red en el uso normal: no hay
+  peticiones ni trabajo en segundo plano.
+
+### Base de datos
+
+- **Room 13**: la migración **11 → 12** crea `routes` y `route_points` con clave
+  foránea en cascada e índices por ruta y tiempo; la **12 → 13** añade a
+  `routes` los agregados de estadísticas con `ALTER TABLE`, sin tocar los puntos.
+- Sin migración destructiva: escaneos, tests, estabilidad, bufferbloat,
+  etiquetas NFC, códigos, Bluetooth y rutas anteriores se conservan.
+
+### Build, CI y documentación
+
+- `versionName` 1.5.0 y `versionCode` 10; el workflow publica
+  `AsvTools-1.5.0.apk` en el Release del tag.
+- Dependencia nueva: **osmdroid 6.1.20** (Apache 2.0, sin clave de API). Se añade
+  **JUnit 4.13.2** solo para pruebas JVM.
+- Prueba JVM de los exportadores (genera, relee y cuenta los puntos del GPX y
+  del CSV), de las estadísticas y del filtro de Kalman.
+- README con la sección Brújula y ruta, permisos, árbol de paquetes,
+  dependencias, tabla de versiones y esquema de Room 13.
+
 ## 1.4.0 — 2026-12-07
 
 **Bluetooth.** Esta versión añade la sección **Bluetooth** completa: escáner
