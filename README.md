@@ -1,13 +1,13 @@
 # 🧰 AsvTools
 
-**Treinta y nueve herramientas de red, imágenes, privacidad, brújula, rutas, mapas, códigos, NFC, texto, Bluetooth y medición en una sola app Android. Todo en el dispositivo: sin cuentas, sin servidores propios y sin telemetría.**
+**Cuarenta y tres herramientas de red, imágenes, privacidad, brújula, rutas, mapas, sensores, códigos, NFC, texto, Bluetooth y medición en una sola app Android. Todo en el dispositivo: sin cuentas, sin servidores propios y sin telemetría.**
 
-![Versión](https://img.shields.io/badge/versi%C3%B3n-1.8.0-blue?style=flat-square)
+![Versión](https://img.shields.io/badge/versi%C3%B3n-1.9.0-blue?style=flat-square)
 ![Android](https://img.shields.io/badge/Android-8.0%2B-3DDC84?style=flat-square&logo=android&logoColor=white)
 ![Kotlin](https://img.shields.io/badge/Kotlin-2.1.0-7F52FF?style=flat-square&logo=kotlin&logoColor=white)
 ![Compose](https://img.shields.io/badge/Compose-Material%203-4285F4?style=flat-square&logo=jetpackcompose&logoColor=white)
-![Room](https://img.shields.io/badge/Room-v15-6DB33F?style=flat-square)
-![APK](https://img.shields.io/badge/APK-4%2C61%20MB-lightgrey?style=flat-square)
+![Room](https://img.shields.io/badge/Room-v16-6DB33F?style=flat-square)
+![APK](https://img.shields.io/badge/APK-4%2C72%20MB-lightgrey?style=flat-square)
 
 [⬇️ Descargar la APK](https://github.com/Alexandersv010/AsvTools/releases/latest) · [📝 Registro de cambios](CHANGELOG.md) · [🏷️ Releases](https://github.com/Alexandersv010/AsvTools/releases) · [⚙️ Actions](https://github.com/Alexandersv010/AsvTools/actions/workflows/build-apk.yml)
 
@@ -28,16 +28,17 @@
 | 9 | [Imágenes y privacidad](#-imágenes-y-privacidad) | Metadatos, compresión, hashes y 2FA |
 | 10 | [Cálculo y medición](#-cálculo-y-medición) | Calculadora, sonómetro, lux y tonos |
 | 11 | [Mapas y GPS](#-mapas-y-gps) | Conversor, waypoints y mapa sin conexión |
-| 12 | [Texto y datos](#-texto-y-datos) | Ocho utilidades locales |
-| 13 | [Límites reales](#-límites-reales) | Qué se degrada y por qué |
-| 14 | [Exportar a CSV y GPX](#-exportar-a-csv-y-gpx) | Historiales y columnas |
-| 15 | [Permisos](#-permisos-y-por-qué) | Cada permiso y su motivo |
-| 16 | [Seguridad de red](#-seguridad-de-red-sin-tráfico-en-claro) | Solo HTTPS |
-| 17 | [Compilar](#-cómo-compilar) | Gradle, SDK, JDK |
-| 18 | [Firma y release](#-firma-y-release) | Local y GitHub Actions |
-| 19 | [Estructura](#-estructura-de-paquetes) | Paquetes y arquitectura |
-| 20 | [Base de datos](#-esquema-de-room-versión-15) | Room v15 |
-| 21 | [Versiones](#-versiones) | Historial de la app |
+| 12 | [Sensores](#-sensores) | Burbuja, altímetro, velocímetro y afinador |
+| 13 | [Texto y datos](#-texto-y-datos) | Ocho utilidades locales |
+| 14 | [Límites reales](#-límites-reales) | Qué se degrada y por qué |
+| 15 | [Exportar a CSV y GPX](#-exportar-a-csv-y-gpx) | Historiales y columnas |
+| 16 | [Permisos](#-permisos-y-por-qué) | Cada permiso y su motivo |
+| 17 | [Seguridad de red](#-seguridad-de-red-sin-tráfico-en-claro) | Solo HTTPS |
+| 18 | [Compilar](#-cómo-compilar) | Gradle, SDK, JDK |
+| 19 | [Firma y release](#-firma-y-release) | Local y GitHub Actions |
+| 20 | [Estructura](#-estructura-de-paquetes) | Paquetes y arquitectura |
+| 21 | [Base de datos](#-esquema-de-room-versión-16) | Room v16 |
+| 22 | [Versiones](#-versiones) | Historial de la app |
 
 ---
 
@@ -57,6 +58,7 @@ App Android nativa en **Kotlin + Jetpack Compose**, creada por y para **Alexande
 | 🖼️ **Imágenes y privacidad** | Limpiar metadatos, redimensionar y comprimir, comparar por hash, códigos 2FA | 1.6.0 |
 | 🧮 **Cálculo y medición** | Calculadora multiuso, sonómetro, medidor de luz, generador de tonos y ruido | 1.7.0 |
 | 🗺️ **Mapas y GPS** | Conversor de coordenadas, waypoints y mapa sin conexión | 1.8.0 |
+| 📐 **Sensores** | Nivel de burbuja, altímetro y barómetro, velocímetro HUD y afinador | 1.9.0 |
 
 **Filosofía del proyecto**
 
@@ -73,18 +75,18 @@ App Android nativa en **Kotlin + Jetpack Compose**, creada por y para **Alexande
 | Paso | Qué hacer |
 | --- | --- |
 | 1 | Abre el [último Release](https://github.com/Alexandersv010/AsvTools/releases/latest) |
-| 2 | Descarga `AsvTools-1.8.0.apk` |
+| 2 | Descarga `AsvTools-1.9.0.apk` |
 | 3 | Permite instalar apps de origen desconocido para tu navegador o gestor de archivos |
 | 4 | Instala y abre. No hace falta root ni cuenta |
 
-**Datos de la 1.8.0**
+**Datos de la 1.9.0**
 
 | Dato | Valor |
 | --- | --- |
-| APK firmada | `AsvTools-1.8.0.apk` |
-| Tamaño | 4.609.839 B (4,61 MB) |
-| SHA-256 | `ae5d89b3b5fd021151cd71642f3f253aaddcfbad7a517925084573405fb5150d` |
-| versionName / versionCode | 1.8.0 / 13 |
+| APK firmada | `AsvTools-1.9.0.apk` |
+| Tamaño | 4.722.999 B (4,72 MB) |
+| SHA-256 | `pendiente de la APK firmada` |
+| versionName / versionCode | 1.9.0 / 14 |
 | minSdk / targetSdk | 26 (Android 8.0) / 35 (Android 15) |
 | Firma | APK Signature Scheme v2, RSA 4096 |
 | Certificado | `CN=AsvTools, OU=Mobile, O=Alexandersv010, L=Madrid, C=ES` |
@@ -103,7 +105,7 @@ Si la ejecución sale de un tag `v*`, el Release lleva adjunta `AsvTools-{versi�
 **Comprobar la firma:**
 
 ```bash
-apksigner verify --print-certs AsvTools-1.8.0.apk
+apksigner verify --print-certs AsvTools-1.9.0.apk
 ```
 
 ---
@@ -535,6 +537,55 @@ Tres herramientas para trabajar con coordenadas y con el mapa. El conversor y lo
 
 ---
 
+## 📐 Sensores
+
+Cuatro herramientas para medir con los sensores del móvil. Funcionan sin conexión y no hay servicios ni notificaciones nuevas.
+
+| Herramienta | Qué hace | Persistencia |
+| --- | --- | --- |
+| **Nivel de burbuja** | Inclinación con la gravedad, burbuja, cero guardado y aviso al centrar | DataStore |
+| **Altímetro y barómetro** | Presión, altitud, tendencia, gráfica e historial de lecturas | Room + DataStore |
+| **Velocímetro HUD** | Velocidad por GPS, máximos, distancia, espejo y pantalla encendida | DataStore |
+| **Afinador** | Nota, cents, aguja, referencia A4, guitarra y bajo | DataStore |
+
+### Nivel de burbuja
+
+- Burbuja circular con `TYPE_GRAVITY` y respaldo de `TYPE_ACCELEROMETER`. Cruces, círculo central y zona de tolerancia.
+- Lectura de los ejes **X** e **Y** y de la **inclinación total** en grados.
+- **Sensibilidad y amortiguación** por niveles; el centro exige más precisión al subir el nivel.
+- **Calibrar aquí** guarda la posición actual como cero en DataStore; **Restablecer cero** vuelve al móvil plano.
+- Aviso **«¡Centrado!»** con texto y color, pitido corto y vibración al entrar en el centro, con interruptor. Sin acelerómetro, aviso claro y pantalla inerte.
+
+### Altímetro y barómetro
+
+- Presión con `TYPE_PRESSURE` en **hPa y mmHg**.
+- **Altitud barométrica** con referencia al nivel del mar ajustable (1013,25 hPa por defecto) y botón para volver al valor estándar.
+- **Tendencia** de los últimos 15 minutos con flecha y texto: sube, baja, estable o caída rápida (posible tormenta), con la tasa en hPa/h.
+- **Gráfica** de la presión de los últimos 15 minutos con Canvas y escala automática.
+- **GPS opcional**: altitud del GPS al lado y botón **Ajustar referencia con el GPS**. Sin permiso o sin señal, el barómetro sigue funcionando.
+- **Historial**: guardar ahora con nota opcional y toma automática cada 30 s. Lista con borrado por lectura y borrado total con confirmación. Room 16.
+
+### Velocímetro HUD
+
+- Velocidad por GPS con `LocationManager`; si el proveedor no la da, se calcula con la distancia y el tiempo y se suaviza con media móvil.
+- Cifra grande en **km/h o mph**, con selector guardado en DataStore.
+- **Máximo, media y distancia** del viaje, con botón de reiniciar.
+- **Pantalla encendida**, **orientación apaisada** y **modo espejo** para el parabrisas, guardados en DataStore.
+- Estado de la señal (buscando, buena o débil) con precisión en metros. Se para al salir.
+
+### Afinador
+
+- Captura con `AudioRecord` mono a 44,1 kHz y permiso `RECORD_AUDIO` como el sonómetro. El micrófono se libera al parar o salir.
+- **Detección de tono propia** (YIN simplificado) con umbral de volumen y de confianza; de 82 Hz a 2 kHz.
+- Nota y octava, frecuencia y **desviación en cents**, con aguja de −50 a +50.
+- **«Afinado»** dentro de ±5 cents con icono y texto, no solo color.
+- Referencia **A4 de 415 a 466 Hz** (440 por defecto) en DataStore.
+- Modos **cromático, guitarra y bajo**, con las cuerdas y la más cercana, barra de volumen e iniciar/parar.
+
+> 🔒 **Privacidad:** los sensores se leen solo mientras su pantalla está abierta. El afinador no guarda audio y el altímetro no guarda ubicaciones, solo presión, altitud y nota. Todo queda en el móvil.
+
+---
+
 ## 🔤 Texto y datos
 
 Ocho utilidades locales, sin permisos y sin conexión. Cada pantalla tiene su botón de copiar y funciona en tema claro y oscuro.
@@ -598,6 +649,14 @@ El PNG guardado no se borra al borrar la entrada del historial. ZXing necesita c
 - La brújula depende del magnetómetro: cerca de imanes, altavoces, coches o estructuras metálicas la flecha se desvía. Hay que calibrar en ocho si la precisión baja.
 - Sin brújula no hay flecha orientada; el mapa queda con el norte arriba y la pantalla lo avisa.
 - Las distancias usan la fórmula de Haversine y el área una proyección local. En zonas muy grandes o con relieves extremos el área es aproximada.
+
+### Sensores
+
+- El **nivel de burbuja** mide la gravedad, no la superficie: el móvil debe estar apoyado y quieto. La calibración solo toma el cero actual; no corrige una superficie torcida.
+- La **altitud barométrica** depende del tiempo: la presión cambia y la cifra deriva. La referencia y el GPS sirven para corregirla, pero no sustituyen a un altímetro calibrado.
+- La **tendencia** necesita varios minutos de muestras y es una pista del tiempo, no un pronóstico.
+- El **velocímetro** usa el GPS: tarda unos segundos en aparecer y falla entre edificios o en túneles. No sustituye al cuentakilómetros del coche.
+- El **afinador** es sensible al ruido y al micrófono del móvil; las notas muy graves del bajo pueden costar más. La detección es una ayuda para afinar de oído, no un instrumento de laboratorio.
 - El MGRS y el UTM usan WGS84. Cerca de los polos y en zonas especiales pueden aparecer avisos o límites.
 
 ### Brújula y ruta
@@ -655,7 +714,7 @@ Si la escritura falla, la pantalla muestra «No se pudo exportar el CSV. Intént
 | `CAMERA` | Leer QR y barras (`uses-feature` opcional) |
 | `VIBRATE` | Vibración corta al detectar un código y al buscar por señal |
 | `WRITE_EXTERNAL_STORAGE` | Guardar PNG en `Pictures/AsvTools` y GPX/CSV en `Download/AsvTools` solo hasta Android 9 (`maxSdkVersion="28"`) |
-| `RECORD_AUDIO` | Medir el nivel de ruido con el sonómetro; solo se pide al abrir esa herramienta |
+| `RECORD_AUDIO` | Medir el nivel de ruido con el sonómetro y afinar con el micrófono; solo se pide al abrir esas herramientas |
 
 - Los permisos se piden con un helper reutilizable (`core/permissions`) y siempre tras un diálogo que explica el motivo.
 - El analizador de red funciona aunque se denieguen: el SSID aparece como «WiFi» y la MAC/hostname pueden faltar.
@@ -693,6 +752,7 @@ Sin capturas inventadas: descripción de cada pantalla.
 | **Imágenes y privacidad** | Índice de cuatro herramientas. Metadatos con ficha, casillas y tamaño antes/después; compresión con controles, peso estimado y vista previa; hashes con dos huecos, progreso y resultado; 2FA con tarjetas, código grande y cuenta atrás |
 | **Cálculo y medición** | Índice de cuatro herramientas. Calculadora con pestañas y teclado numérico; sonómetro con número grande, gráfica de 30 s y calibración; luz con lux, gráfica y tabla; generador con pestañas de tono, ruido y barrido, deslizador y botón grande de iniciar/parar |
 | **Mapas y GPS** | Índice de tres herramientas. Conversor con campos y resultados en cinco formatos; lista de waypoints con búsqueda y detalle con distancia, enlace y QR; mapa con selector de waypoint, flecha, distancia y rumbo, y controles de medida |
+| **Sensores** | Índice de cuatro herramientas. Burbuja con círculo y lecturas; altímetro con altitud, presión, tendencia y gráfica; velocímetro con cifra grande, totales y ajustes; afinador con nota grande, aguja, volumen y cuerdas |
 | **Texto y datos** | Ocho tarjetas; cada pantalla con entrada, opciones y resultado con copiar. JWT y JSON con tarjetas separadas |
 | **Bluetooth** | Índice de cinco herramientas. Detector con ciclos, puntuaciones y pistas; inspector con MTU y árbol; emulador con bytes y estado de emisión |
 | **Brújula y ruta** | Brújula con rosa, rumbo, precisión, inclinación y declinación. Rastreador con mapa, métricas en vivo, ajustes de filtro/snap, historial y detalle con dos gráficas y exportación |
@@ -711,7 +771,7 @@ Sin capturas inventadas: descripción de cada pantalla.
 
 ```bash
 ./gradlew assembleDebug      # app/build/outputs/apk/debug/app-debug.apk
-./gradlew testDebugUnitTest  # 222 pruebas JVM
+./gradlew testDebugUnitTest  # 300 pruebas JVM
 ./gradlew assembleRelease    # R8 + shrinkResources; sin keystore sale sin firmar
 ```
 
@@ -813,6 +873,11 @@ Si faltan los secretos en un tag, el workflow **falla a propósito**: no publica
 │   │   ├── coordinates/          Conversor decimal, GMS, GDM, UTM y MGRS
 │   │   ├── waypoints/            Room, lista, detalle, geo: y QR
 │   │   └── offline/              osmdroid, brújula al waypoint y medidas
+│   ├── sensors/                  Sensores: burbuja, altímetro, velocímetro y afinador
+│   │   ├── bubble/               Nivel de burbuja, cero en DataStore y aviso
+│   │   ├── altimeter/            Barómetro, altitud, tendencia y Room 16
+│   │   ├── speedometer/          Velocímetro HUD por GPS
+│   │   └── tuner/                AudioRecord, YIN simplificado y cuerdas
 │   ├── filehash/                 Comparador por hash en streaming
 │   ├── totp/                     Base32, parser otpauth, RFC 6238 y cifrado Keystore
 │   ├── calc/                     Cálculo y medición: calculadora, sensores y audio
@@ -858,11 +923,11 @@ Recursos: textos en `values/strings.xml`, temas en `values/` y `values-night/`, 
 | **androidx.exifinterface** | **1.3.7** | Lectura y limpieza de metadatos EXIF de las fotos |
 | Accompanist Permissions | 0.37.0 | Helper de permisos |
 | kotlinx.serialization | 1.7.3 | Rutas de navegación |
-| JUnit | 4.13.2 | Pruebas JVM de GPX/CSV, estadísticas, Kalman, TOTP, hashes, calculadora, audio, coordenadas, waypoints y medidas |
+| JUnit | 4.13.2 | Pruebas JVM de GPX/CSV, estadísticas, Kalman, TOTP, hashes, calculadora, audio, coordenadas, waypoints, medidas y sensores |
 
 ---
 
-## 🗄️ Esquema de Room (versión 15)
+## 🗄️ Esquema de Room (versión 16)
 
 <details>
 <summary>Tablas y migraciones</summary>
@@ -886,8 +951,9 @@ Recursos: textos en `values/strings.xml`, temas en `values/` y `values-night/`, 
 | `route_points` | `id`, `routeId` (FK en cascada), `pointIndex`, `latitude`, `longitude`, `altitude`, `accuracy`, `speedMps`, `bearing`, `timestamp`, con índices por `routeId` y `timestamp` |
 | `totp_accounts` | `id`, `emisor`, `cuenta`, `secretoCifrado` (AES-GCM), `iv`, `digitos`, `periodo`, `algoritmo`, `orden`, `creado` |
 | `waypoints` | `id`, `name`, `notes`, `latitude`, `longitude`, `createdAt`, `updatedAt` |
+| `pressure_readings` | `id`, `pressureHpa`, `altitudeM`, `note`, `recordedAt` |
 
-**Migraciones**: 2→3, 3→4 y 4→5 añaden las tablas de Herramientas de Red; 5→6 crea `nfc_tags`; 6→7 añade `origin`; 7→8 crea `qr_scans`; 8→9 crea `qr_generated`; 9→10 crea `bt_devices` y `bt_sightings`; 10→11 crea `bt_ignored` y `bt_watch_sessions`; 11→12 crea `routes` y `route_points`; 12→13 añade a `routes` los agregados de estadísticas sin tocar los puntos; 13→14 crea `totp_accounts` con el secreto cifrado y su IV, nunca en claro; 14→15 crea `waypoints` con su índice. Todas están escritas a mano y registradas en `DatabaseModule`. **No** se usa `fallbackToDestructiveMigration`: los datos se conservan. La **1.8.0** sube a **Room 15** y exporta `15.json`.
+**Migraciones**: 2→3, 3→4 y 4→5 añaden las tablas de Herramientas de Red; 5→6 crea `nfc_tags`; 6→7 añade `origin`; 7→8 crea `qr_scans`; 8→9 crea `qr_generated`; 9→10 crea `bt_devices` y `bt_sightings`; 10→11 crea `bt_ignored` y `bt_watch_sessions`; 11→12 crea `routes` y `route_points`; 12→13 añade a `routes` los agregados de estadísticas sin tocar los puntos; 13→14 crea `totp_accounts` con el secreto cifrado y su IV, nunca en claro; 14→15 crea `waypoints` con su índice; 15→16 crea `pressure_readings` para el historial del barómetro. Todas están escritas a mano y registradas en `DatabaseModule`. **No** se usa `fallbackToDestructiveMigration`: los datos se conservan. La **1.9.0** sube a **Room 16** y exporta `16.json`.
 
 </details>
 
@@ -897,7 +963,8 @@ Recursos: textos en `values/strings.xml`, temas en `values/` y `values-night/`, 
 
 | Versión | Código | Fecha | Contenido |
 | --- | --- | --- | --- |
-| [**1.8.0**](https://github.com/Alexandersv010/AsvTools/releases/tag/v1.8.0) | 13 | 2026-12-09 | Mapas y GPS: conversor decimal/GMS/GDM/UTM/MGRS, waypoints con Room 15, mapa sin conexión con caché de teselas, flecha al waypoint con brújula y medidas de distancia y área |
+| [**1.9.0**](https://github.com/Alexandersv010/AsvTools/releases/tag/v1.9.0) | 14 | 2026-12-10 | Sensores: nivel de burbuja con calibración y aviso al centrar, altímetro y barómetro con tendencia, gráfica e historial en Room 16, velocímetro HUD con km/h y mph, máximos, distancia y espejo, y afinador con detección de tono propia, cents, referencia A4, guitarra y bajo |
+| [1.8.0](https://github.com/Alexandersv010/AsvTools/releases/tag/v1.8.0) | 13 | 2026-12-09 | Mapas y GPS: conversor decimal/GMS/GDM/UTM/MGRS, waypoints con Room 15, mapa sin conexión con caché de teselas, flecha al waypoint con brújula y medidas de distancia y área |
 | [1.7.0](https://github.com/Alexandersv010/AsvTools/releases/tag/v1.7.0) | 12 | 2026-12-09 | Cálculo y medición: calculadora multiuso de 5 pestañas con tablas de tallas, sonómetro con calibración y gráfica de 30 s, medidor de luz con lux y descripción, generador de tonos 20 Hz–20 kHz, ruido blanco/rosa y barrido con foco de audio; **Room sigue en 14** |
 | [1.6.0](https://github.com/Alexandersv010/AsvTools/releases/tag/v1.6.0) | 11 | 2026-12-08 | Imágenes y privacidad: limpiar metadatos EXIF, redimensionar y comprimir (JPEG/WebP), comparar archivos por hash y códigos 2FA TOTP con secreto cifrado en el Keystore; **Room 14** |
 | [1.5.0](https://github.com/Alexandersv010/AsvTools/releases/tag/v1.5.0) | 10 | 2026-12-08 | Brújula y ruta: brújula de sensores, rastreador GPS con osmdroid, filtro Kalman, estadísticas con gráficas, exportación GPX/CSV y snap a vías opcional; **Room 13** |

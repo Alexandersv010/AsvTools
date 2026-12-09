@@ -1,5 +1,86 @@
 # Registro de cambios de AsvTools
 
+## 1.9.0 — 2026-12-10
+
+**Sensores.** Esta versión añade la sección **Sensores** con cuatro herramientas:
+nivel de burbuja, altímetro y barómetro, velocímetro HUD y afinador. Todo se
+calcula en el móvil, sin cuentas y sin conexión. `versionCode` pasa a **14** y
+`versionName` a **1.9.0**; la base de datos Room sube a **16**.
+
+### Sección Sensores
+
+- Nuevo índice en el hub con `ToolId.SENSORS` y un grupo, **Movimiento y
+  entorno**, con las cuatro herramientas activas.
+- Sin dependencias nuevas: usa `SensorManager`, `LocationManager`, `AudioRecord`
+  y Canvas del sistema.
+
+### Nivel de burbuja
+
+- Burbuja circular con `TYPE_GRAVITY` o, si no existe, `TYPE_ACCELEROMETER`.
+- Lectura de los ejes X e Y y de la inclinación total en grados.
+- **Sensibilidad y amortiguación** por niveles y **calibración** que guarda el
+  cero actual en DataStore; al volver a abrir se mantiene.
+- Aviso **«¡Centrado!»** con texto y color; pitido corto con `ToneGenerator` y
+  vibración al entrar en el centro, con interruptor.
+- Sin acelerómetro, aviso claro y pantalla inerte. La matemática pura de
+  `BubbleMath` tiene pruebas JVM.
+
+### Altímetro y barómetro
+
+- Presión con `TYPE_PRESSURE` en hPa y mmHg.
+- **Altitud barométrica** con referencia al nivel del mar ajustable (1013,25 hPa
+  por defecto) y botón para restablecerla.
+- **Tendencia** de los últimos 15 minutos con flecha y texto: sube, baja,
+  estable o caída rápida (posible tormenta), con la tasa en hPa/h.
+- **Gráfica** de la presión de los últimos 15 minutos con Canvas.
+- **GPS opcional**: altitud del GPS junto a la barométrica y botón «Ajustar
+  referencia con el GPS». Sin permiso o sin señal, el barómetro funciona solo.
+- **Historial** con guardar ahora, nota opcional y toma automática cada 30 s.
+  Lista con borrado por lectura y borrado total con confirmación.
+- Room **15→16**: la migración crea `pressure_readings` y exporta `16.json`.
+
+### Velocímetro HUD
+
+- Velocidad por GPS con `LocationManager`; si el proveedor no la da, se calcula
+  con la distancia y el tiempo entre posiciones y se suaviza con media móvil.
+- Cifra grande en **km/h o mph**, con selector guardado en DataStore.
+- **Máximo, media y distancia** del viaje, con botón de reiniciar.
+- **Pantalla encendida**, **orientación apaisada** y **modo espejo** para el
+  parabrisas, guardados en DataStore.
+- Estado de la señal (buscando, buena o débil) con la precisión en metros.
+- Se para al salir: sin servicios ni notificaciones nuevas.
+
+### Afinador
+
+- Captura con `AudioRecord` mono a 44,1 kHz y permiso `RECORD_AUDIO` como el
+  sonómetro. El micrófono se libera al parar o salir.
+- **Detección de tono propia** (YIN simplificado) con umbral de volumen y de
+  confianza; cubre de 82 Hz a 2 kHz.
+- Nota y octava, frecuencia y **desviación en cents**, con aguja de −50 a +50.
+- **«Afinado»** dentro de ±5 cents con icono y texto, no solo color.
+- Referencia **A4 de 415 a 466 Hz** (440 por defecto) en DataStore.
+- Modos **cromático, guitarra y bajo**, con las cuerdas y la más cercana.
+- Barra de volumen de entrada e iniciar/parar.
+
+### Base de datos
+
+- **Room 16**: la migración **15→16** crea `pressure_readings` (`id`,
+  `pressureHpa`, `altitudeM`, `note`, `recordedAt`). No se toca ninguna tabla
+  anterior y las migraciones previas siguen igual.
+- Esquema exportado `16.json`.
+
+### Build, CI y documentación
+
+- `versionName` 1.9.0 y `versionCode` 14; el workflow publica
+  `AsvTools-1.9.0.apk` firmada en el Release del tag.
+- Sin dependencias nuevas: `SensorManager`, `LocationManager`, `AudioRecord` y
+  Canvas ya estaban disponibles. Sin cuentas, sin claves de API y sin servicios
+  de pago.
+- Pruebas JVM: **78 nuevas** (burbuja, altímetro, velocímetro y afinador);
+  **300 pruebas en total**, 0 fallos.
+- README con la sección Sensores, Room 16, las cuatro herramientas y los datos
+  de la APK publicada.
+
 ## 1.8.0 — 2026-12-09
 
 **Mapas y GPS.** Esta versión añade la sección **Mapas y GPS** completa:
