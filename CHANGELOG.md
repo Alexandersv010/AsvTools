@@ -1,5 +1,98 @@
 # Registro de cambios de AsvTools
 
+## 1.7.0 — 2026-12-09
+
+**Cálculo y medición.** Esta versión añade la sección **Cálculo y medición**
+completa: calculadora multiuso con cinco pestañas, sonómetro con calibración,
+medidor de luz y generador de tonos, ruido blanco/rosa y barridos. `versionCode`
+pasa a **12** y `versionName` a **1.7.0**; la base de datos Room **no cambia** y
+sigue en **14**.
+
+### Sección Cálculo y medición
+
+- Nuevo índice en el hub con `ToolId.CALC_MEASURE` y cuatro herramientas en tres
+  grupos: **Calculadoras**, **Sensores** y **Audio**.
+- Todas las herramientas están activas; ya no queda ninguna como «Próximamente».
+- Todo funciona sin conexión y sin servicios en la nube.
+
+### Calculadora multiuso
+
+- Una pantalla con cinco pestañas: **Propina y cuenta**, **Porcentajes**,
+  **Regla de tres**, **Unidades** y **Tallas**, con resultados grandes,
+  seleccionables y botón de copiar.
+- Propina con atajos 5/10/15/20 %, número de personas y redondeo hacia arriba
+  por persona; el total y la propina se ajustan para que las partes cuadren.
+- Porcentajes: X % de Y, qué % es X de Y, variación porcentual, descuento y
+  aumento con IVA opcional (21/10/4 % o importe propio).
+- Regla de tres directa e inversa.
+- Unidades de longitud, masa, temperatura, datos en base 1024 y 1000, área,
+  volumen, velocidad y tiempo; la temperatura usa su fórmula real y los datos
+  indican la base. Dos campos que se actualizan entre sí.
+- Tallas de ropa y calzado para hombre, mujer y niño en EU/US/UK/cm con tablas
+  reales; si una combinación no existe se avisa en vez de inventar un número.
+- DataStore recuerda la última categoría y unidades de cada pestaña. Sin
+  historial ni Room.
+
+### Sonómetro
+
+- Captura con `AudioRecord`: PCM 16 bits, mono, 44,1 kHz y bloques de 50 ms;
+  RMS por bloque, dBFS y nivel aproximado en dB con desfase de calibración
+  ajustable (±30 dB) guardado en DataStore.
+- Número grande con colores por tramos, gráfica de 30 s con Canvas, mínimo,
+  media, máximo y pico retenido, iniciar/parar y reiniciar estadísticas.
+- `RECORD_AUDIO` se pide al entrar con una explicación; sin permiso no se abre
+  el micrófono y la pantalla ofrece abrir los ajustes.
+- El micrófono se libera al pausar o salir: no hay captura en segundo plano.
+- Aviso visible de que no es un instrumento profesional.
+
+### Medidor de luz
+
+- Lux en vivo con `Sensor.TYPE_LIGHT`, sin permisos.
+- Gráfica de 30 s con escala logarítmica, mínimo, media y máximo, y botón de
+  reiniciar.
+- Tabla orientativa de referencia (noche, interior, oficina, nublado y sol
+  directo) y aviso claro si el móvil no tiene el sensor.
+
+### Generador de tonos, ruido y barrido
+
+- Tono senoidal de 20 Hz a 20 kHz con campo numérico, deslizador logarítmico y
+  atajos 100 Hz, 440 Hz, 1 kHz, 5 kHz, 10 kHz y 15 kHz; la fase es continua y
+  no hay clic al cambiar de frecuencia.
+- Ruido blanco y ruido rosa real (filtro de Paul Kellet).
+- Barrido de 20 Hz a 20 kHz con desde/hasta configurables, duración de 1 a 60 s,
+  lineal o logarítmico, frecuencia actual en pantalla, ascendente/descendente,
+  bucle opcional y parada en cualquier momento.
+- Audio con `AudioTrack` en streaming: PCM 16 bits, mono, 48 kHz y atributos de
+  música. Pide foco de audio y, si otra app lo toma, pausa y avisa. Un fallo de
+  AudioTrack muestra un error legible.
+- Volumen con deslizador (35 % al empezar) y aviso de que un volumen alto mucho
+  tiempo daña el oído y el altavoz. El audio se para al pausar o salir.
+- DataStore guarda la última frecuencia, el volumen y los ajustes del barrido.
+
+### Permisos
+
+- Permiso nuevo: **`RECORD_AUDIO`**, solo para el sonómetro. Se declara el
+  micrófono como hardware opcional (`uses-feature required="false"`).
+- El sensor de luz se declara opcional y no necesita permisos.
+
+### Base de datos
+
+- **Room sigue en 14**: la 1.7.0 no añade tablas ni migraciones. La calculadora,
+  el sonómetro, el medidor de luz y el generador guardan sus ajustes en
+  DataStore.
+
+### Build, CI y documentación
+
+- `versionName` 1.7.0 y `versionCode` 12; el workflow publica
+  `AsvTools-1.7.0.apk` firmada en el Release del tag.
+- Sin dependencias nuevas: Canvas, AudioRecord, AudioTrack y el sensor de luz
+  son APIs del sistema. Sin red ni servicios de pago.
+- Pruebas JVM: **73 nuevas** (calculadora, unidades, tallas, dB y estadísticas
+  del sonómetro, tramos de lux, frecuencia y fase, ruido blanco y rosa, barrido
+  y muestras PCM); **132 pruebas en total**.
+- README con la sección Cálculo y medición, el permiso nuevo, el árbol de
+  paquetes y la tabla de versiones.
+
 ## 1.6.0 — 2026-12-08
 
 **Imágenes y privacidad.** Esta versión añade la sección **Imágenes y

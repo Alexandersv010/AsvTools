@@ -1,13 +1,13 @@
 # 🧰 AsvTools
 
-**Treinta y dos herramientas de red, imágenes, privacidad, brújula, rutas, códigos, NFC, texto y Bluetooth en una sola app Android. Todo en el dispositivo: sin cuentas, sin servidores propios y sin telemetría.**
+**Treinta y seis herramientas de red, imágenes, privacidad, brújula, rutas, códigos, NFC, texto, Bluetooth y medición en una sola app Android. Todo en el dispositivo: sin cuentas, sin servidores propios y sin telemetría.**
 
-![Versión](https://img.shields.io/badge/versi%C3%B3n-1.6.0-blue?style=flat-square)
+![Versión](https://img.shields.io/badge/versi%C3%B3n-1.7.0-blue?style=flat-square)
 ![Android](https://img.shields.io/badge/Android-8.0%2B-3DDC84?style=flat-square&logo=android&logoColor=white)
 ![Kotlin](https://img.shields.io/badge/Kotlin-2.1.0-7F52FF?style=flat-square&logo=kotlin&logoColor=white)
 ![Compose](https://img.shields.io/badge/Compose-Material%203-4285F4?style=flat-square&logo=jetpackcompose&logoColor=white)
 ![Room](https://img.shields.io/badge/Room-v14-6DB33F?style=flat-square)
-![APK](https://img.shields.io/badge/APK-4%2C31%20MB-lightgrey?style=flat-square)
+![APK](https://img.shields.io/badge/APK-4%2C47%20MB-lightgrey?style=flat-square)
 
 [⬇️ Descargar la APK](https://github.com/Alexandersv010/AsvTools/releases/latest) · [📝 Registro de cambios](CHANGELOG.md) · [🏷️ Releases](https://github.com/Alexandersv010/AsvTools/releases) · [⚙️ Actions](https://github.com/Alexandersv010/AsvTools/actions/workflows/build-apk.yml)
 
@@ -26,16 +26,17 @@
 | 7 | [NFC](#-nfc) | Lector, escritor, emulador Type 4 |
 | 8 | [Códigos](#-códigos) | Lector QR/barras y generador |
 | 9 | [Imágenes y privacidad](#-imágenes-y-privacidad) | Metadatos, compresión, hashes y 2FA |
-| 10 | [Texto y datos](#-texto-y-datos) | Ocho utilidades locales |
-| 11 | [Límites reales](#-límites-reales) | Qué se degrada y por qué |
-| 12 | [Exportar a CSV y GPX](#-exportar-a-csv-y-gpx) | Historiales y columnas |
-| 13 | [Permisos](#-permisos-y-por-qué) | Cada permiso y su motivo |
-| 14 | [Seguridad de red](#-seguridad-de-red-sin-tráfico-en-claro) | Solo HTTPS |
-| 15 | [Compilar](#-cómo-compilar) | Gradle, SDK, JDK |
-| 16 | [Firma y release](#-firma-y-release) | Local y GitHub Actions |
-| 17 | [Estructura](#-estructura-de-paquetes) | Paquetes y arquitectura |
-| 18 | [Base de datos](#-esquema-de-room-versión-14) | Room v14 |
-| 19 | [Versiones](#-versiones) | Historial de la app |
+| 10 | [Cálculo y medición](#-cálculo-y-medición) | Calculadora, sonómetro, lux y tonos |
+| 11 | [Texto y datos](#-texto-y-datos) | Ocho utilidades locales |
+| 12 | [Límites reales](#-límites-reales) | Qué se degrada y por qué |
+| 13 | [Exportar a CSV y GPX](#-exportar-a-csv-y-gpx) | Historiales y columnas |
+| 14 | [Permisos](#-permisos-y-por-qué) | Cada permiso y su motivo |
+| 15 | [Seguridad de red](#-seguridad-de-red-sin-tráfico-en-claro) | Solo HTTPS |
+| 16 | [Compilar](#-cómo-compilar) | Gradle, SDK, JDK |
+| 17 | [Firma y release](#-firma-y-release) | Local y GitHub Actions |
+| 18 | [Estructura](#-estructura-de-paquetes) | Paquetes y arquitectura |
+| 19 | [Base de datos](#-esquema-de-room-versión-14) | Room v14 |
+| 20 | [Versiones](#-versiones) | Historial de la app |
 
 ---
 
@@ -53,6 +54,7 @@ App Android nativa en **Kotlin + Jetpack Compose**, creada por y para **Alexande
 | 🔵 **Bluetooth** | Escáner BLE, detector de rastreadores, buscador, GATT, beacon | 1.4.0 |
 | 🧭 **Brújula y ruta** | Brújula de sensores y rastreador de rutas con GPS | 1.5.0 |
 | 🖼️ **Imágenes y privacidad** | Limpiar metadatos, redimensionar y comprimir, comparar por hash, códigos 2FA | 1.6.0 |
+| 🧮 **Cálculo y medición** | Calculadora multiuso, sonómetro, medidor de luz, generador de tonos y ruido | 1.7.0 |
 
 **Filosofía del proyecto**
 
@@ -69,18 +71,18 @@ App Android nativa en **Kotlin + Jetpack Compose**, creada por y para **Alexande
 | Paso | Qué hacer |
 | --- | --- |
 | 1 | Abre el [último Release](https://github.com/Alexandersv010/AsvTools/releases/latest) |
-| 2 | Descarga `AsvTools-1.6.0.apk` |
+| 2 | Descarga `AsvTools-1.7.0.apk` |
 | 3 | Permite instalar apps de origen desconocido para tu navegador o gestor de archivos |
 | 4 | Instala y abre. No hace falta root ni cuenta |
 
-**Datos de la 1.6.0**
+**Datos de la 1.7.0**
 
 | Dato | Valor |
 | --- | --- |
-| APK firmada | `AsvTools-1.6.0.apk` |
-| Tamaño | 4.313.499 B (4,31 MB) |
-| SHA-256 | `1ce4988650d352802195dcac484417504bfb31acd737aced54eedf9ca9ac3e62` |
-| versionName / versionCode | 1.6.0 / 11 |
+| APK firmada | `AsvTools-1.7.0.apk` |
+| Tamaño | Lo publica el workflow |
+| SHA-256 | Lo publica el workflow |
+| versionName / versionCode | 1.7.0 / 12 |
 | minSdk / targetSdk | 26 (Android 8.0) / 35 (Android 15) |
 | Firma | APK Signature Scheme v2, RSA 4096 |
 | Certificado | `CN=AsvTools, OU=Mobile, O=Alexandersv010, L=Madrid, C=ES` |
@@ -99,7 +101,7 @@ Si la ejecución sale de un tag `v*`, el Release lleva adjunta `AsvTools-{versi�
 **Comprobar la firma:**
 
 ```bash
-apksigner verify --print-certs AsvTools-1.6.0.apk
+apksigner verify --print-certs AsvTools-1.7.0.apk
 ```
 
 ---
@@ -435,6 +437,55 @@ Cuatro herramientas para las fotos y para no enseñar más de la cuenta. Todo se
 
 ---
 
+## 🧮 Cálculo y medición
+
+Cuatro herramientas para calcular y medir con el móvil. Todo funciona sin conexión: la calculadora y el generador crean sus datos en el dispositivo, el sonómetro usa el micrófono solo mientras su pantalla está abierta y el medidor de luz no pide permisos.
+
+| Herramienta | Qué hace |
+| --- | --- |
+| **Calculadora multiuso** | Propina, porcentajes, regla de tres, unidades y tallas en una pantalla con pestañas |
+| **Sonómetro** | Nivel de ruido aproximado en dB con calibración, gráfica de 30 s y estadísticas |
+| **Medidor de luz** | Iluminación en lux en vivo, gráfica de 30 s y tabla de referencia |
+| **Generador de tonos** | Tono de 20 Hz a 20 kHz, ruido blanco/rosa y barrido lineal o logarítmico |
+
+### Calculadora multiuso
+
+- Cinco pestañas en una sola pantalla: **Propina y cuenta**, **Porcentajes**, **Regla de tres**, **Unidades** y **Tallas**. Resultados grandes, seleccionables y botón de copiar.
+- **Propina:** atajos 5/10/15/20 %, número de personas y redondeo hacia arriba por persona. El total y la propina se ajustan para que las partes cuadren al céntimo.
+- **Porcentajes:** X % de Y, qué % es X de Y, variación porcentual, descuento y aumento con IVA opcional (21/10/4 % o importe propio).
+- **Regla de tres:** directa e inversa, con el resultado y la operación visibles.
+- **Unidades:** longitud, masa, temperatura, datos en base 1024 y 1000, área, volumen, velocidad y tiempo. La temperatura usa su fórmula real y los datos indican qué base se aplica. Dos campos que se actualizan entre sí.
+- **Tallas:** ropa y calzado de hombre, mujer y niño en EU/US/UK/cm con tablas reales. Si una combinación no existe se avisa en vez de inventar un número, y el calzado muestra su equivalencia en centímetros.
+- DataStore recuerda la última categoría y las unidades de cada pestaña. Sin historial y sin Room.
+
+### Sonómetro
+
+- Captura con `AudioRecord`: PCM 16 bits, mono, 44,1 kHz y bloques de 50 ms. Calcula RMS por bloque, dBFS y un nivel aproximado en dB.
+- **Desfase de calibración** ajustable entre −30 y +30 dB, guardado en DataStore, para acercar la lectura a otro sonómetro.
+- Número grande con color por tramos, gráfica de los últimos **30 s** con Canvas, mínimo, media, máximo, pico retenido y botón de reiniciar estadísticas.
+- `RECORD_AUDIO` se pide al entrar con una explicación. Sin permiso no se abre el micrófono y la pantalla ofrece abrir los ajustes del sistema.
+- El micrófono se libera al pausar o salir de la pantalla: no hay captura en segundo plano ni grabaciones guardadas.
+- Aviso visible de que es una medida **orientativa** y no un instrumento profesional.
+
+### Medidor de luz
+
+- Lux en vivo con `Sensor.TYPE_LIGHT`, sin permisos. Si el móvil no tiene el sensor, la pantalla lo explica en vez de mostrar un cero.
+- Gráfica de los últimos **30 s** con escala logarítmica, mínimo, media y máximo, más botón de reiniciar.
+- Tabla de referencia orientativa: noche, interior con poca luz, oficina, día nublado y sol directo.
+
+### Generador de tonos, ruido y barrido
+
+- **Tono senoidal de 20 Hz a 20 kHz** con campo numérico, deslizador logarítmico y atajos de 100 Hz, 440 Hz, 1 kHz, 5 kHz, 10 kHz y 15 kHz. La fase es continua, así que no hay clic al cambiar de frecuencia.
+- **Ruido blanco** y **ruido rosa** real (filtro de Paul Kellet), con el mismo control de volumen.
+- **Barrido:** desde y hasta configurables (20 Hz a 20 kHz por defecto), duración de 1 a 60 s, lineal o logarítmico, ascendente o descendente, frecuencia actual en pantalla, bucle opcional y parada en cualquier momento.
+- **AudioTrack** en streaming: PCM 16 bits, mono, 48 kHz y atributos de música. Pide foco de audio; si otra app lo toma, pausa y avisa. Si el audio no se puede abrir, muestra un error legible.
+- Volumen con deslizador (35 % al empezar) y aviso de que un volumen alto durante mucho tiempo daña el oído y el altavoz. El audio se para al pausar o salir.
+- DataStore guarda la última frecuencia, el volumen y los ajustes del barrido.
+
+> 🔒 **Privacidad:** el sonómetro no guarda audio, el medidor de luz no pide permisos y el generador no usa la red. Los ajustes se quedan en DataStore y no hay datos nuevos en Room.
+
+---
+
 ## 🔤 Texto y datos
 
 Ocho utilidades locales, sin permisos y sin conexión. Cada pantalla tiene su botón de copiar y funciona en tema claro y oscuro.
@@ -485,6 +536,12 @@ El emulador es solo Type 4 sobre ISO-DEP: no clona tarjetas de hotel, portal, gi
 ### Códigos
 
 El PNG guardado no se borra al borrar la entrada del historial. ZXing necesita contraste y foco: códigos curvados, brillantes o muy pequeños pueden no leerse.
+
+### Cálculo y medición
+
+- El sonómetro es **orientativo**: depende del micrófono, del AGC del móvil y de la funda. La calibración solo acerca la lectura a otro medidor, no la convierte en una medida certificada.
+- El medidor de luz depende de la orientación del sensor y de las sombras; la tabla de referencia es una ayuda, no un luxómetro calibrado.
+- El generador de tonos no sustituye a un equipo de medida. Un volumen alto durante mucho tiempo daña el oído y el altavoz.
 
 ### Brújula y ruta
 
@@ -541,11 +598,13 @@ Si la escritura falla, la pantalla muestra «No se pudo exportar el CSV. Intént
 | `CAMERA` | Leer QR y barras (`uses-feature` opcional) |
 | `VIBRATE` | Vibración corta al detectar un código y al buscar por señal |
 | `WRITE_EXTERNAL_STORAGE` | Guardar PNG en `Pictures/AsvTools` y GPX/CSV en `Download/AsvTools` solo hasta Android 9 (`maxSdkVersion="28"`) |
+| `RECORD_AUDIO` | Medir el nivel de ruido con el sonómetro; solo se pide al abrir esa herramienta |
 
 - Los permisos se piden con un helper reutilizable (`core/permissions`) y siempre tras un diálogo que explica el motivo.
 - El analizador de red funciona aunque se denieguen: el SSID aparece como «WiFi» y la MAC/hostname pueden faltar.
 - El lector WiFi sí los necesita: sin permiso o con la ubicación apagada las redes salen sin nombre, con botón para revisar permisos o abrir la ubicación.
 - La cámara es opcional: sin ella, el lector lo explica y permite abrir el historial.
+- El micrófono y el sensor de luz son opcionales (`uses-feature` con `required="false"`): la app se instala sin ellos y las demás herramientas siguen funcionando.
 - En Android 10+ el PNG se guarda con MediaStore **sin** permiso de almacenamiento.
 
 ---
@@ -575,6 +634,7 @@ Sin capturas inventadas: descripción de cada pantalla.
 | **NFC** | Índice de tres herramientas. Lector con ficha y registros; escritor con formulario, NDEF y confirmación; emulador con contenido y «esperando un lector…» |
 | **Códigos** | Lector con cámara, recuadro y linterna; generador con ocho formularios, corrección y vista previa; historial con pestañas |
 | **Imágenes y privacidad** | Índice de cuatro herramientas. Metadatos con ficha, casillas y tamaño antes/después; compresión con controles, peso estimado y vista previa; hashes con dos huecos, progreso y resultado; 2FA con tarjetas, código grande y cuenta atrás |
+| **Cálculo y medición** | Índice de cuatro herramientas. Calculadora con pestañas y teclado numérico; sonómetro con número grande, gráfica de 30 s y calibración; luz con lux, gráfica y tabla; generador con pestañas de tono, ruido y barrido, deslizador y botón grande de iniciar/parar |
 | **Texto y datos** | Ocho tarjetas; cada pantalla con entrada, opciones y resultado con copiar. JWT y JSON con tarjetas separadas |
 | **Bluetooth** | Índice de cinco herramientas. Detector con ciclos, puntuaciones y pistas; inspector con MTU y árbol; emulador con bytes y estado de emisión |
 | **Brújula y ruta** | Brújula con rosa, rumbo, precisión, inclinación y declinación. Rastreador con mapa, métricas en vivo, ajustes de filtro/snap, historial y detalle con dos gráficas y exportación |
@@ -692,6 +752,11 @@ Si faltan los secretos en un tag, el workflow **falla a propósito**: no publica
 │   ├── images/                   Limpiar metadatos y compresión; catálogo de la sección
 │   ├── filehash/                 Comparador por hash en streaming
 │   ├── totp/                     Base32, parser otpauth, RFC 6238 y cifrado Keystore
+│   ├── calc/                     Cálculo y medición: calculadora, sensores y audio
+│   │   ├── Calculator*           Calculadora multiuso, lógica pura y ajustes
+│   │   ├── sound/                Sonómetro: AudioRecord, dB y estadísticas
+│   │   ├── light/                Medidor de luz: TYPE_LIGHT, lux y estadísticas
+│   │   └── tone/                 Tonos, ruido y barrido con AudioTrack
 │   └── texttools/                codec, hash, jwt, json, password, uuid, lorem, counter
 ├── settings/                     Ajustes: tema, servidores y versión
 └── data/                         Persistencia local
@@ -723,14 +788,14 @@ Recursos: textos en `values/strings.xml`, temas en `values/` y `values-night/`, 
 | Hilt | 2.53 | Inyección de dependencias |
 | Room | 2.6.1 | Historiales, rutas y puntos |
 | Navigation Compose | 2.8.5 | Rutas tipadas `@Serializable` |
-| DataStore Preferences | 1.1.1 | Tema, servidores y ajustes de ruta |
+| DataStore Preferences | 1.1.1 | Tema, servidores, ajustes de ruta, calculadora y tonos |
 | **osmdroid** | **6.1.20** | Mapa OpenStreetMap del rastreador (Apache 2.0, sin clave de API) |
 | CameraX | 1.4.1 | Vista previa del lector de códigos |
 | ZXing core | 3.5.3 | Decodificación de QR y barras |
 | **androidx.exifinterface** | **1.3.7** | Lectura y limpieza de metadatos EXIF de las fotos |
 | Accompanist Permissions | 0.37.0 | Helper de permisos |
 | kotlinx.serialization | 1.7.3 | Rutas de navegación |
-| JUnit | 4.13.2 | Pruebas JVM de GPX/CSV, estadísticas, Kalman, TOTP y hashes |
+| JUnit | 4.13.2 | Pruebas JVM de GPX/CSV, estadísticas, Kalman, TOTP, hashes, calculadora y audio |
 
 ---
 
@@ -758,7 +823,7 @@ Recursos: textos en `values/strings.xml`, temas en `values/` y `values-night/`, 
 | `route_points` | `id`, `routeId` (FK en cascada), `pointIndex`, `latitude`, `longitude`, `altitude`, `accuracy`, `speedMps`, `bearing`, `timestamp`, con índices por `routeId` y `timestamp` |
 | `totp_accounts` | `id`, `emisor`, `cuenta`, `secretoCifrado` (AES-GCM), `iv`, `digitos`, `periodo`, `algoritmo`, `orden`, `creado` |
 
-**Migraciones**: 2→3, 3→4 y 4→5 añaden las tablas de Herramientas de Red; 5→6 crea `nfc_tags`; 6→7 añade `origin`; 7→8 crea `qr_scans`; 8→9 crea `qr_generated`; 9→10 crea `bt_devices` y `bt_sightings`; 10→11 crea `bt_ignored` y `bt_watch_sessions`; 11→12 crea `routes` y `route_points`; 12→13 añade a `routes` los agregados de estadísticas sin tocar los puntos; 13→14 crea `totp_accounts` con el secreto cifrado y su IV, nunca en claro. Todas están escritas a mano y registradas en `DatabaseModule`. **No** se usa `fallbackToDestructiveMigration`: los datos se conservan.
+**Migraciones**: 2→3, 3→4 y 4→5 añaden las tablas de Herramientas de Red; 5→6 crea `nfc_tags`; 6→7 añade `origin`; 7→8 crea `qr_scans`; 8→9 crea `qr_generated`; 9→10 crea `bt_devices` y `bt_sightings`; 10→11 crea `bt_ignored` y `bt_watch_sessions`; 11→12 crea `routes` y `route_points`; 12→13 añade a `routes` los agregados de estadísticas sin tocar los puntos; 13→14 crea `totp_accounts` con el secreto cifrado y su IV, nunca en claro. Todas están escritas a mano y registradas en `DatabaseModule`. **No** se usa `fallbackToDestructiveMigration`: los datos se conservan. La **1.7.0** no toca el esquema: Room sigue en **14** y no hay migración nueva.
 
 </details>
 
@@ -768,7 +833,8 @@ Recursos: textos en `values/strings.xml`, temas en `values/` y `values-night/`, 
 
 | Versión | Código | Fecha | Contenido |
 | --- | --- | --- | --- |
-| [**1.6.0**](https://github.com/Alexandersv010/AsvTools/releases/tag/v1.6.0) | 11 | 2026-12-08 | Imágenes y privacidad: limpiar metadatos EXIF, redimensionar y comprimir (JPEG/WebP), comparar archivos por hash y códigos 2FA TOTP con secreto cifrado en el Keystore; **Room 14** |
+| [**1.7.0**](https://github.com/Alexandersv010/AsvTools/releases/tag/v1.7.0) | 12 | 2026-12-09 | Cálculo y medición: calculadora multiuso de 5 pestañas con tablas de tallas, sonómetro con calibración y gráfica de 30 s, medidor de luz con lux y descripción, generador de tonos 20 Hz–20 kHz, ruido blanco/rosa y barrido con foco de audio; **Room sigue en 14** |
+| [1.6.0](https://github.com/Alexandersv010/AsvTools/releases/tag/v1.6.0) | 11 | 2026-12-08 | Imágenes y privacidad: limpiar metadatos EXIF, redimensionar y comprimir (JPEG/WebP), comparar archivos por hash y códigos 2FA TOTP con secreto cifrado en el Keystore; **Room 14** |
 | [1.5.0](https://github.com/Alexandersv010/AsvTools/releases/tag/v1.5.0) | 10 | 2026-12-08 | Brújula y ruta: brújula de sensores, rastreador GPS con osmdroid, filtro Kalman, estadísticas con gráficas, exportación GPX/CSV y snap a vías opcional; **Room 13** |
 | [1.4.0](https://github.com/Alexandersv010/AsvTools/releases/tag/v1.4.0) | 9 | 2026-12-07 | Bluetooth: escáner BLE, detector de rastreadores, buscador por señal, inspector GATT y emulador de beacons; **Room 11** |
 | [1.3.0](https://github.com/Alexandersv010/AsvTools/releases/tag/v1.3.0) | 8 | 2026-12-07 | Códigos (lector ZXing de 13 formatos + generador) y Texto y datos (8 herramientas); Room 9 |
