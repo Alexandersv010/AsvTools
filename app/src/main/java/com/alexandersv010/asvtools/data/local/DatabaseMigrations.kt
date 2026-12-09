@@ -475,4 +475,26 @@ object DatabaseMigrations {
             )
         }
     }
+
+    /**
+     * Versión 15 → 16: añade las lecturas del altímetro de «Sensores».
+     *
+     * No se toca ninguna tabla anterior. El SQL coincide con
+     * [PressureReadingEntity]; Room valida el esquema al abrir la base de datos.
+     */
+    val MIGRATION_15_16: Migration = object : Migration(15, 16) {
+        override fun migrate(database: SupportSQLiteDatabase) {
+            database.execSQL(
+                """
+                CREATE TABLE IF NOT EXISTS `pressure_readings` (
+                    `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                    `pressureHpa` REAL NOT NULL,
+                    `altitudeM` REAL NOT NULL,
+                    `note` TEXT NOT NULL,
+                    `recordedAt` INTEGER NOT NULL
+                )
+                """.trimIndent(),
+            )
+        }
+    }
 }

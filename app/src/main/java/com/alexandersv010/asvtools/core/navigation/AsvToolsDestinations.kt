@@ -258,6 +258,10 @@ data object SensorsRoute
 @Serializable
 data object BubbleLevelRoute
 
+/** Altímetro y barómetro, con GPS opcional e historial de lecturas. */
+@Serializable
+data object AltimeterRoute
+
 /** Bluetooth: escáner BLE y futuras herramientas de radio. */
 @Serializable
 data object BtToolsRoute

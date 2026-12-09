@@ -17,6 +17,7 @@ import com.alexandersv010.asvtools.core.navigation.BtFinderRoute
 import com.alexandersv010.asvtools.core.navigation.BtGattRoute
 import com.alexandersv010.asvtools.core.navigation.BtHistoryRoute
 import com.alexandersv010.asvtools.core.navigation.BtScannerRoute
+import com.alexandersv010.asvtools.core.navigation.AltimeterRoute
 import com.alexandersv010.asvtools.core.navigation.BtToolsRoute
 import com.alexandersv010.asvtools.core.navigation.BubbleLevelRoute
 import com.alexandersv010.asvtools.core.navigation.BtTrackerRoute
@@ -195,6 +196,8 @@ import com.alexandersv010.asvtools.feature.nfc.reader.NfcReaderViewModel
 import com.alexandersv010.asvtools.feature.nfc.writer.NfcWriterScreen
 import com.alexandersv010.asvtools.feature.nfc.writer.NfcWriterViewModel
 import com.alexandersv010.asvtools.feature.sensors.SensorsScreen
+import com.alexandersv010.asvtools.feature.sensors.altimeter.AltimeterScreen
+import com.alexandersv010.asvtools.feature.sensors.altimeter.AltimeterViewModel
 import com.alexandersv010.asvtools.feature.sensors.bubble.BubbleLevelScreen
 import com.alexandersv010.asvtools.feature.sensors.bubble.BubbleLevelViewModel
 import com.alexandersv010.asvtools.feature.speedtest.SpeedTestHistoryScreen
@@ -1005,6 +1008,30 @@ fun AsvToolsApp(
                 onResetZero = viewModel::resetZero,
                 onSensitivityChanged = viewModel::setSensitivity,
                 onFeedbackChanged = viewModel::setFeedbackEnabled,
+            )
+        }
+
+        composable<AltimeterRoute> {
+            val viewModel: AltimeterViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+            AltimeterScreen(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onScreenVisible = viewModel::onScreenVisible,
+                onScreenHidden = viewModel::onScreenHidden,
+                onNoteChanged = viewModel::onNoteChanged,
+                onSaveReading = viewModel::saveReading,
+                onToggleRecording = viewModel::toggleRecording,
+                onSeaLevelChanged = viewModel::applySeaLevelHpa,
+                onAdjustWithGps = viewModel::adjustReferenceWithGps,
+                onRefreshGps = viewModel::refreshGps,
+                onDeleteReading = viewModel::requestDelete,
+                onConfirmDelete = viewModel::confirmDelete,
+                onDismissDelete = viewModel::dismissDelete,
+                onRequestDeleteAll = viewModel::requestDeleteAll,
+                onConfirmDeleteAll = viewModel::confirmDeleteAll,
+                onDismissDeleteAll = viewModel::dismissDeleteAll,
             )
         }
 

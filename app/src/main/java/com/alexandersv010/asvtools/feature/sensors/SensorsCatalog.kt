@@ -8,6 +8,7 @@ import androidx.compose.material.icons.outlined.MusicNote
 import androidx.compose.material.icons.outlined.Speed
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.alexandersv010.asvtools.R
+import com.alexandersv010.asvtools.core.navigation.AltimeterRoute
 import com.alexandersv010.asvtools.core.navigation.BubbleLevelRoute
 
 /** Identidad estable de cada herramienta de la sección. */
@@ -64,6 +65,7 @@ object SensorsCatalog {
                     titleRes = R.string.sensors_tool_altimeter_title,
                     descriptionRes = R.string.sensors_tool_altimeter_description,
                     icon = Icons.Outlined.Height,
+                    route = AltimeterRoute,
                 ),
                 SensorsTool(
                     id = SensorsToolId.SPEEDOMETER,

@@ -7,6 +7,7 @@ import com.alexandersv010.asvtools.data.local.BtDao
 import com.alexandersv010.asvtools.data.local.BufferbloatDao
 import com.alexandersv010.asvtools.data.local.DatabaseMigrations
 import com.alexandersv010.asvtools.data.local.NfcTagDao
+import com.alexandersv010.asvtools.data.local.PressureReadingDao
 import com.alexandersv010.asvtools.data.local.QrGeneratedDao
 import com.alexandersv010.asvtools.data.local.QrScanDao
 import com.alexandersv010.asvtools.data.local.RouteDao
@@ -25,7 +26,7 @@ import javax.inject.Singleton
 /**
  * Módulo de Hilt que crea la base de datos Room y expone sus DAO.
  *
- * Las migraciones 1 → 2 … 14 → 15 son explícitas: no hay borrado destructivo
+ * Las migraciones 1 → 2 … 15 → 16 son explícitas: no hay borrado destructivo
  * de datos.
  */
 @Module
@@ -55,6 +56,7 @@ object DatabaseModule {
                 DatabaseMigrations.MIGRATION_12_13,
                 DatabaseMigrations.MIGRATION_13_14,
                 DatabaseMigrations.MIGRATION_14_15,
+                DatabaseMigrations.MIGRATION_15_16,
             )
             .build()
 
@@ -93,4 +95,8 @@ object DatabaseModule {
 
     @Provides
     fun provideWaypointDao(database: AsvToolsDatabase): WaypointDao = database.waypointDao()
+
+    @Provides
+    fun providePressureReadingDao(database: AsvToolsDatabase): PressureReadingDao =
+        database.pressureReadingDao()
 }

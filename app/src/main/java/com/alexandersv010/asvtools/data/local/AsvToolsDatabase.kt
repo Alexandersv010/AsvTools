@@ -9,6 +9,7 @@ import com.alexandersv010.asvtools.data.local.entity.BtWatchSessionEntity
 import com.alexandersv010.asvtools.data.local.entity.BufferbloatResultEntity
 import com.alexandersv010.asvtools.data.local.entity.DeviceEntity
 import com.alexandersv010.asvtools.data.local.entity.NfcTagEntity
+import com.alexandersv010.asvtools.data.local.entity.PressureReadingEntity
 import com.alexandersv010.asvtools.data.local.entity.QrGeneratedEntity
 import com.alexandersv010.asvtools.data.local.entity.QrScanEntity
 import com.alexandersv010.asvtools.data.local.entity.RouteEntity
@@ -23,13 +24,14 @@ import com.alexandersv010.asvtools.data.local.entity.WaypointEntity
 /**
  * Base de datos local de AsvTools.
  *
- * Versión 15: escaneos de red, sus dispositivos, resultados del test de
+ * Versión 16: escaneos de red, sus dispositivos, resultados del test de
  * velocidad, sesiones de estabilidad, resultados de bufferbloat, etiquetas NFC,
  * códigos leídos, códigos generados, dispositivos BLE con sus avistamientos,
  * las tablas del detector de rastreadores, las rutas con sus puntos y sus
  * estadísticas (`routes` y `route_points`), las cuentas TOTP con su secreto
- * cifrado (`totp_accounts`) y los waypoints de «Mapas y GPS» (`waypoints`).
- * Las migraciones 1 → 2 … 14 → 15 están en [DatabaseMigrations] y se registran
+ * cifrado (`totp_accounts`), los waypoints de «Mapas y GPS» (`waypoints`) y las
+ * lecturas del altímetro (`pressure_readings`).
+ * Las migraciones 1 → 2 … 15 → 16 están en [DatabaseMigrations] y se registran
  * en el builder de Hilt.
  */
 @Database(
@@ -51,8 +53,9 @@ import com.alexandersv010.asvtools.data.local.entity.WaypointEntity
         RoutePointEntity::class,
         TotpAccountEntity::class,
         WaypointEntity::class,
+        PressureReadingEntity::class,
     ],
-    version = 15,
+    version = 16,
     exportSchema = true,
 )
 abstract class AsvToolsDatabase : RoomDatabase() {
@@ -78,6 +81,8 @@ abstract class AsvToolsDatabase : RoomDatabase() {
     abstract fun totpAccountDao(): TotpAccountDao
 
     abstract fun waypointDao(): WaypointDao
+
+    abstract fun pressureReadingDao(): PressureReadingDao
 
     companion object {
         const val DATABASE_NAME = "asvtools.db"
