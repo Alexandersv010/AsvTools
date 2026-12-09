@@ -1,13 +1,13 @@
 # 🧰 AsvTools
 
-**Treinta y seis herramientas de red, imágenes, privacidad, brújula, rutas, códigos, NFC, texto, Bluetooth y medición en una sola app Android. Todo en el dispositivo: sin cuentas, sin servidores propios y sin telemetría.**
+**Treinta y nueve herramientas de red, imágenes, privacidad, brújula, rutas, mapas, códigos, NFC, texto, Bluetooth y medición en una sola app Android. Todo en el dispositivo: sin cuentas, sin servidores propios y sin telemetría.**
 
-![Versión](https://img.shields.io/badge/versi%C3%B3n-1.7.0-blue?style=flat-square)
+![Versión](https://img.shields.io/badge/versi%C3%B3n-1.8.0-blue?style=flat-square)
 ![Android](https://img.shields.io/badge/Android-8.0%2B-3DDC84?style=flat-square&logo=android&logoColor=white)
 ![Kotlin](https://img.shields.io/badge/Kotlin-2.1.0-7F52FF?style=flat-square&logo=kotlin&logoColor=white)
 ![Compose](https://img.shields.io/badge/Compose-Material%203-4285F4?style=flat-square&logo=jetpackcompose&logoColor=white)
-![Room](https://img.shields.io/badge/Room-v14-6DB33F?style=flat-square)
-![APK](https://img.shields.io/badge/APK-4%2C49%20MB-lightgrey?style=flat-square)
+![Room](https://img.shields.io/badge/Room-v15-6DB33F?style=flat-square)
+![APK](https://img.shields.io/badge/APK-4%2C60%20MB-lightgrey?style=flat-square)
 
 [⬇️ Descargar la APK](https://github.com/Alexandersv010/AsvTools/releases/latest) · [📝 Registro de cambios](CHANGELOG.md) · [🏷️ Releases](https://github.com/Alexandersv010/AsvTools/releases) · [⚙️ Actions](https://github.com/Alexandersv010/AsvTools/actions/workflows/build-apk.yml)
 
@@ -27,16 +27,17 @@
 | 8 | [Códigos](#-códigos) | Lector QR/barras y generador |
 | 9 | [Imágenes y privacidad](#-imágenes-y-privacidad) | Metadatos, compresión, hashes y 2FA |
 | 10 | [Cálculo y medición](#-cálculo-y-medición) | Calculadora, sonómetro, lux y tonos |
-| 11 | [Texto y datos](#-texto-y-datos) | Ocho utilidades locales |
-| 12 | [Límites reales](#-límites-reales) | Qué se degrada y por qué |
-| 13 | [Exportar a CSV y GPX](#-exportar-a-csv-y-gpx) | Historiales y columnas |
-| 14 | [Permisos](#-permisos-y-por-qué) | Cada permiso y su motivo |
-| 15 | [Seguridad de red](#-seguridad-de-red-sin-tráfico-en-claro) | Solo HTTPS |
-| 16 | [Compilar](#-cómo-compilar) | Gradle, SDK, JDK |
-| 17 | [Firma y release](#-firma-y-release) | Local y GitHub Actions |
-| 18 | [Estructura](#-estructura-de-paquetes) | Paquetes y arquitectura |
-| 19 | [Base de datos](#-esquema-de-room-versión-14) | Room v14 |
-| 20 | [Versiones](#-versiones) | Historial de la app |
+| 11 | [Mapas y GPS](#-mapas-y-gps) | Conversor, waypoints y mapa sin conexión |
+| 12 | [Texto y datos](#-texto-y-datos) | Ocho utilidades locales |
+| 13 | [Límites reales](#-límites-reales) | Qué se degrada y por qué |
+| 14 | [Exportar a CSV y GPX](#-exportar-a-csv-y-gpx) | Historiales y columnas |
+| 15 | [Permisos](#-permisos-y-por-qué) | Cada permiso y su motivo |
+| 16 | [Seguridad de red](#-seguridad-de-red-sin-tráfico-en-claro) | Solo HTTPS |
+| 17 | [Compilar](#-cómo-compilar) | Gradle, SDK, JDK |
+| 18 | [Firma y release](#-firma-y-release) | Local y GitHub Actions |
+| 19 | [Estructura](#-estructura-de-paquetes) | Paquetes y arquitectura |
+| 20 | [Base de datos](#-esquema-de-room-versión-15) | Room v15 |
+| 21 | [Versiones](#-versiones) | Historial de la app |
 
 ---
 
@@ -55,6 +56,7 @@ App Android nativa en **Kotlin + Jetpack Compose**, creada por y para **Alexande
 | 🧭 **Brújula y ruta** | Brújula de sensores y rastreador de rutas con GPS | 1.5.0 |
 | 🖼️ **Imágenes y privacidad** | Limpiar metadatos, redimensionar y comprimir, comparar por hash, códigos 2FA | 1.6.0 |
 | 🧮 **Cálculo y medición** | Calculadora multiuso, sonómetro, medidor de luz, generador de tonos y ruido | 1.7.0 |
+| 🗺️ **Mapas y GPS** | Conversor de coordenadas, waypoints y mapa sin conexión | 1.8.0 |
 
 **Filosofía del proyecto**
 
@@ -71,18 +73,18 @@ App Android nativa en **Kotlin + Jetpack Compose**, creada por y para **Alexande
 | Paso | Qué hacer |
 | --- | --- |
 | 1 | Abre el [último Release](https://github.com/Alexandersv010/AsvTools/releases/latest) |
-| 2 | Descarga `AsvTools-1.7.0.apk` |
+| 2 | Descarga `AsvTools-1.8.0.apk` |
 | 3 | Permite instalar apps de origen desconocido para tu navegador o gestor de archivos |
 | 4 | Instala y abre. No hace falta root ni cuenta |
 
-**Datos de la 1.7.0**
+**Datos de la 1.8.0**
 
 | Dato | Valor |
 | --- | --- |
-| APK firmada | `AsvTools-1.7.0.apk` |
-| Tamaño | 4.485.915 B (4,49 MB) |
-| SHA-256 | `b8d3857ab23a33d3164920d88918910d8b6861e9c5826ffef8534bfa3da914aa` |
-| versionName / versionCode | 1.7.0 / 12 |
+| APK firmada | `AsvTools-1.8.0.apk` |
+| Tamaño | 4.597.551 B (4,60 MB), APK local sin firmar; la firmada se mide al publicar |
+| SHA-256 | Se anota con la APK firmada del Release `v1.8.0` |
+| versionName / versionCode | 1.8.0 / 13 |
 | minSdk / targetSdk | 26 (Android 8.0) / 35 (Android 15) |
 | Firma | APK Signature Scheme v2, RSA 4096 |
 | Certificado | `CN=AsvTools, OU=Mobile, O=Alexandersv010, L=Madrid, C=ES` |
@@ -101,7 +103,7 @@ Si la ejecución sale de un tag `v*`, el Release lleva adjunta `AsvTools-{versi�
 **Comprobar la firma:**
 
 ```bash
-apksigner verify --print-certs AsvTools-1.7.0.apk
+apksigner verify --print-certs AsvTools-1.8.0.apk
 ```
 
 ---
@@ -486,6 +488,53 @@ Cuatro herramientas para calcular y medir con el móvil. Todo funciona sin conex
 
 ---
 
+## 🗺️ Mapas y GPS
+
+Tres herramientas para trabajar con coordenadas y con el mapa. El conversor y los waypoints funcionan sin red; el mapa guarda las teselas que ya visitaste y sigue mostrando marcadores, medidas y la flecha al waypoint cuando no hay conexión.
+
+| Herramienta | Qué hace | Persistencia |
+| --- | --- | --- |
+| **Conversor de coordenadas** | Decimal, GMS, GDM, UTM y MGRS en las dos direcciones | No |
+| **Waypoints** | Puntos con nombre y notas, distancia, rumbo, enlace y QR | `waypoints` (Room) |
+| **Mapa sin conexión** | Mapa OpenStreetMap, brújula al waypoint y medidas | Caché de teselas |
+
+### Conversor de coordenadas
+
+- Conversión en las dos direcciones entre **decimal**, **GMS**, **GDM**, **UTM** y **MGRS**. Los resultados son grandes, seleccionables y se copian con un botón.
+- Valida latitud, longitud, zona UTM y banda MGRS; si un valor no encaja, muestra un error concreto en vez de inventar un resultado.
+- Todo se calcula en el dispositivo, sin red.
+- **Guardar como waypoint** abre el formulario con las coordenadas del resultado actual.
+
+### Waypoints
+
+- Guarda nombre, notas opcionales y coordenadas. La tabla `waypoints` está en Room.
+- Alta desde el conversor, desde la ubicación actual o escribiendo las coordenadas a mano.
+- Lista con búsqueda por nombre o notas, orden por fecha o nombre, edición y borrado con confirmación.
+- Detalle con decimal y GMS, distancia y rumbo desde la ubicación actual, copiar cada formato y compartir un enlace `geo:0,0?q=lat,lon(nombre)`.
+- **QR** del enlace con ZXing; se puede ver en pantalla o compartir como imagen.
+- Sin permiso de ubicación se pueden crear y editar waypoints; solo faltan distancia y rumbo.
+
+### Mapa sin conexión
+
+- Mapa con **osmdroid 6.1.20** y teselas Mapnik de OpenStreetMap, centrado en la ubicación actual o en la última conocida.
+- Botones de **mi ubicación**, acercar y alejar, más barra de escala. La atribución a OpenStreetMap queda visible.
+- **Caché privada de teselas** de hasta 100 MB: lo ya visitado se ve sin datos. Si no hay conexión, aparece un aviso.
+- Selector de waypoint guardado, marca en el mapa y distancia y rumbo en vivo.
+- **Ir a este waypoint** desde el detalle abre el mapa con ese punto ya elegido.
+
+### Brújula y medidas
+
+- **Flecha** desde tu ubicación al waypoint, orientada con `TYPE_ROTATION_VECTOR` y respaldo de acelerómetro y magnetómetro.
+- Si el móvil no tiene brújula, el mapa queda con el **norte arriba**, se oculta la flecha y la pantalla lo explica.
+- **Medir distancia**: toca el mapa para añadir puntos y lee la longitud total en metros o kilómetros.
+- **Medir área**: añade al menos tres puntos, cierra el polígono y lee la superficie en m², hectáreas o km².
+- **Deshacer** quita el último punto. **Borrar** limpia toda la medida.
+- La matemática de distancias y áreas está en un archivo puro y tiene pruebas JVM.
+
+> 🔒 **Privacidad:** el conversor y las medidas no usan la red. El mapa solo pide las teselas que ves a OpenStreetMap; la ubicación se queda en el móvil y no se envía a ningún servidor propio.
+
+---
+
 ## 🔤 Texto y datos
 
 Ocho utilidades locales, sin permisos y sin conexión. Cada pantalla tiene su botón de copiar y funciona en tema claro y oscuro.
@@ -542,6 +591,14 @@ El PNG guardado no se borra al borrar la entrada del historial. ZXing necesita c
 - El sonómetro es **orientativo**: depende del micrófono, del AGC del móvil y de la funda. La calibración solo acerca la lectura a otro medidor, no la convierte en una medida certificada.
 - El medidor de luz depende de la orientación del sensor y de las sombras; la tabla de referencia es una ayuda, no un luxómetro calibrado.
 - El generador de tonos no sustituye a un equipo de medida. Un volumen alto durante mucho tiempo daña el oído y el altavoz.
+
+### Mapas y GPS
+
+- La caché guarda solo las teselas que ya viste; no descarga zonas completas. Sin conexión y sin caché, el mapa queda vacío, pero los marcadores, las medidas y la flecha siguen funcionando.
+- La brújula depende del magnetómetro: cerca de imanes, altavoces, coches o estructuras metálicas la flecha se desvía. Hay que calibrar en ocho si la precisión baja.
+- Sin brújula no hay flecha orientada; el mapa queda con el norte arriba y la pantalla lo avisa.
+- Las distancias usan la fórmula de Haversine y el área una proyección local. En zonas muy grandes o con relieves extremos el área es aproximada.
+- El MGRS y el UTM usan WGS84. Cerca de los polos y en zonas especiales pueden aparecer avisos o límites.
 
 ### Brújula y ruta
 
@@ -635,6 +692,7 @@ Sin capturas inventadas: descripción de cada pantalla.
 | **Códigos** | Lector con cámara, recuadro y linterna; generador con ocho formularios, corrección y vista previa; historial con pestañas |
 | **Imágenes y privacidad** | Índice de cuatro herramientas. Metadatos con ficha, casillas y tamaño antes/después; compresión con controles, peso estimado y vista previa; hashes con dos huecos, progreso y resultado; 2FA con tarjetas, código grande y cuenta atrás |
 | **Cálculo y medición** | Índice de cuatro herramientas. Calculadora con pestañas y teclado numérico; sonómetro con número grande, gráfica de 30 s y calibración; luz con lux, gráfica y tabla; generador con pestañas de tono, ruido y barrido, deslizador y botón grande de iniciar/parar |
+| **Mapas y GPS** | Índice de tres herramientas. Conversor con campos y resultados en cinco formatos; lista de waypoints con búsqueda y detalle con distancia, enlace y QR; mapa con selector de waypoint, flecha, distancia y rumbo, y controles de medida |
 | **Texto y datos** | Ocho tarjetas; cada pantalla con entrada, opciones y resultado con copiar. JWT y JSON con tarjetas separadas |
 | **Bluetooth** | Índice de cinco herramientas. Detector con ciclos, puntuaciones y pistas; inspector con MTU y árbol; emulador con bytes y estado de emisión |
 | **Brújula y ruta** | Brújula con rosa, rumbo, precisión, inclinación y declinación. Rastreador con mapa, métricas en vivo, ajustes de filtro/snap, historial y detalle con dos gráficas y exportación |
@@ -653,6 +711,7 @@ Sin capturas inventadas: descripción de cada pantalla.
 
 ```bash
 ./gradlew assembleDebug      # app/build/outputs/apk/debug/app-debug.apk
+./gradlew testDebugUnitTest  # 222 pruebas JVM
 ./gradlew assembleRelease    # R8 + shrinkResources; sin keystore sale sin firmar
 ```
 
@@ -750,6 +809,10 @@ Si faltan los secretos en un tag, el workflow **falla a propósito**: no publica
 │   ├── nfc/                      reader, writer, emulator
 │   ├── codes/                    scanner, generator, history
 │   ├── images/                   Limpiar metadatos y compresión; catálogo de la sección
+│   ├── maps/                     Mapas y GPS: conversor, waypoints y mapa sin conexión
+│   │   ├── coordinates/          Conversor decimal, GMS, GDM, UTM y MGRS
+│   │   ├── waypoints/            Room, lista, detalle, geo: y QR
+│   │   └── offline/              osmdroid, brújula al waypoint y medidas
 │   ├── filehash/                 Comparador por hash en streaming
 │   ├── totp/                     Base32, parser otpauth, RFC 6238 y cifrado Keystore
 │   ├── calc/                     Cálculo y medición: calculadora, sensores y audio
@@ -789,17 +852,17 @@ Recursos: textos en `values/strings.xml`, temas en `values/` y `values-night/`, 
 | Room | 2.6.1 | Historiales, rutas y puntos |
 | Navigation Compose | 2.8.5 | Rutas tipadas `@Serializable` |
 | DataStore Preferences | 1.1.1 | Tema, servidores, ajustes de ruta, calculadora y tonos |
-| **osmdroid** | **6.1.20** | Mapa OpenStreetMap del rastreador (Apache 2.0, sin clave de API) |
+| **osmdroid** | **6.1.20** | Mapas OpenStreetMap del rastreador y del mapa sin conexión (Apache 2.0, sin clave de API) |
 | CameraX | 1.4.1 | Vista previa del lector de códigos |
 | ZXing core | 3.5.3 | Decodificación de QR y barras |
 | **androidx.exifinterface** | **1.3.7** | Lectura y limpieza de metadatos EXIF de las fotos |
 | Accompanist Permissions | 0.37.0 | Helper de permisos |
 | kotlinx.serialization | 1.7.3 | Rutas de navegación |
-| JUnit | 4.13.2 | Pruebas JVM de GPX/CSV, estadísticas, Kalman, TOTP, hashes, calculadora y audio |
+| JUnit | 4.13.2 | Pruebas JVM de GPX/CSV, estadísticas, Kalman, TOTP, hashes, calculadora, audio, coordenadas, waypoints y medidas |
 
 ---
 
-## 🗄️ Esquema de Room (versión 14)
+## 🗄️ Esquema de Room (versión 15)
 
 <details>
 <summary>Tablas y migraciones</summary>
@@ -822,8 +885,9 @@ Recursos: textos en `values/strings.xml`, temas en `values/` y `values-night/`, 
 | `routes` | `id`, `name`, `startedAt`, `endedAt`, `durationMs`, `movingDurationMs`, `distanceMeters`, `elevationGainMeters`, `elevationLossMeters`, `maxSpeedMps`, `averageSpeedMps`, `currentSpeedMps`, `bestPaceMps`, `minAltitudeMeters`, `maxAltitudeMeters`, `averageAccuracyMeters`, `signalLostMs`, `signalLostPercent`, `pointCount` |
 | `route_points` | `id`, `routeId` (FK en cascada), `pointIndex`, `latitude`, `longitude`, `altitude`, `accuracy`, `speedMps`, `bearing`, `timestamp`, con índices por `routeId` y `timestamp` |
 | `totp_accounts` | `id`, `emisor`, `cuenta`, `secretoCifrado` (AES-GCM), `iv`, `digitos`, `periodo`, `algoritmo`, `orden`, `creado` |
+| `waypoints` | `id`, `name`, `notes`, `latitude`, `longitude`, `createdAt`, `updatedAt` |
 
-**Migraciones**: 2→3, 3→4 y 4→5 añaden las tablas de Herramientas de Red; 5→6 crea `nfc_tags`; 6→7 añade `origin`; 7→8 crea `qr_scans`; 8→9 crea `qr_generated`; 9→10 crea `bt_devices` y `bt_sightings`; 10→11 crea `bt_ignored` y `bt_watch_sessions`; 11→12 crea `routes` y `route_points`; 12→13 añade a `routes` los agregados de estadísticas sin tocar los puntos; 13→14 crea `totp_accounts` con el secreto cifrado y su IV, nunca en claro. Todas están escritas a mano y registradas en `DatabaseModule`. **No** se usa `fallbackToDestructiveMigration`: los datos se conservan. La **1.7.0** no toca el esquema: Room sigue en **14** y no hay migración nueva.
+**Migraciones**: 2→3, 3→4 y 4→5 añaden las tablas de Herramientas de Red; 5→6 crea `nfc_tags`; 6→7 añade `origin`; 7→8 crea `qr_scans`; 8→9 crea `qr_generated`; 9→10 crea `bt_devices` y `bt_sightings`; 10→11 crea `bt_ignored` y `bt_watch_sessions`; 11→12 crea `routes` y `route_points`; 12→13 añade a `routes` los agregados de estadísticas sin tocar los puntos; 13→14 crea `totp_accounts` con el secreto cifrado y su IV, nunca en claro; 14→15 crea `waypoints` con su índice. Todas están escritas a mano y registradas en `DatabaseModule`. **No** se usa `fallbackToDestructiveMigration`: los datos se conservan. La **1.8.0** sube a **Room 15** y exporta `15.json`.
 
 </details>
 
@@ -833,7 +897,8 @@ Recursos: textos en `values/strings.xml`, temas en `values/` y `values-night/`, 
 
 | Versión | Código | Fecha | Contenido |
 | --- | --- | --- | --- |
-| [**1.7.0**](https://github.com/Alexandersv010/AsvTools/releases/tag/v1.7.0) | 12 | 2026-12-09 | Cálculo y medición: calculadora multiuso de 5 pestañas con tablas de tallas, sonómetro con calibración y gráfica de 30 s, medidor de luz con lux y descripción, generador de tonos 20 Hz–20 kHz, ruido blanco/rosa y barrido con foco de audio; **Room sigue en 14** |
+| [**1.8.0**](https://github.com/Alexandersv010/AsvTools/releases/tag/v1.8.0) | 13 | 2026-12-09 | Mapas y GPS: conversor decimal/GMS/GDM/UTM/MGRS, waypoints con Room 15, mapa sin conexión con caché de teselas, flecha al waypoint con brújula y medidas de distancia y área |
+| [1.7.0](https://github.com/Alexandersv010/AsvTools/releases/tag/v1.7.0) | 12 | 2026-12-09 | Cálculo y medición: calculadora multiuso de 5 pestañas con tablas de tallas, sonómetro con calibración y gráfica de 30 s, medidor de luz con lux y descripción, generador de tonos 20 Hz–20 kHz, ruido blanco/rosa y barrido con foco de audio; **Room sigue en 14** |
 | [1.6.0](https://github.com/Alexandersv010/AsvTools/releases/tag/v1.6.0) | 11 | 2026-12-08 | Imágenes y privacidad: limpiar metadatos EXIF, redimensionar y comprimir (JPEG/WebP), comparar archivos por hash y códigos 2FA TOTP con secreto cifrado en el Keystore; **Room 14** |
 | [1.5.0](https://github.com/Alexandersv010/AsvTools/releases/tag/v1.5.0) | 10 | 2026-12-08 | Brújula y ruta: brújula de sensores, rastreador GPS con osmdroid, filtro Kalman, estadísticas con gráficas, exportación GPX/CSV y snap a vías opcional; **Room 13** |
 | [1.4.0](https://github.com/Alexandersv010/AsvTools/releases/tag/v1.4.0) | 9 | 2026-12-07 | Bluetooth: escáner BLE, detector de rastreadores, buscador por señal, inspector GATT y emulador de beacons; **Room 11** |

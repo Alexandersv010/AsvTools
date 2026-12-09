@@ -1,5 +1,89 @@
 # Registro de cambios de AsvTools
 
+## 1.8.0 — 2026-12-09
+
+**Mapas y GPS.** Esta versión añade la sección **Mapas y GPS** completa:
+conversor de coordenadas, waypoints guardados en Room y mapa sin conexión con
+brújula al waypoint y medidas de distancia y superficie. `versionCode` pasa a
+**13** y `versionName` a **1.8.0**; la base de datos Room sube a **15**.
+
+### Sección Mapas y GPS
+
+- Nuevo índice en el hub con `ToolId.MAPS_GPS` y tres herramientas en tres
+  grupos: **Coordenadas**, **Mapas** y **Navegación**.
+- Las tres herramientas están activas: conversor, waypoints y mapa sin conexión.
+- Todo funciona sin cuentas y sin servicios de pago. El mapa usa teselas de
+  OpenStreetMap y la ubicación del móvil, sin Google Play Services.
+
+### Conversor de coordenadas
+
+- Conversión en las dos direcciones entre **decimal**, **GMS** (grados, minutos
+  y segundos), **GDM** (grados y minutos decimales), **UTM** y **MGRS**.
+- Resultados grandes y seleccionables, con botón de copiar en cada formato.
+- Validación de latitud, longitud, zona UTM y banda MGRS; los valores fuera de
+  rango muestran un error concreto en vez de un resultado inventado.
+- Sin red: toda la matemática se ejecuta en el dispositivo.
+- Botón **Guardar como waypoint** con las coordenadas del resultado actual.
+
+### Waypoints
+
+- Tabla nueva `waypoints`: `id`, `name`, `notes`, `latitude`, `longitude`,
+  `createdAt` y `updatedAt`.
+- Alta desde el conversor, desde la ubicación actual o escribiendo las
+  coordenadas a mano. Nombre obligatorio de hasta 80 caracteres y notas
+  opcionales.
+- Lista con búsqueda por nombre o notas, orden por fecha o nombre, edición y
+  borrado con confirmación.
+- Detalle con coordenadas en decimal y GMS, distancia y rumbo desde la
+  ubicación actual, copiar cada formato y compartir un enlace
+  `geo:0,0?q=lat,lon(nombre)`.
+- **QR** del enlace con ZXing, para verlo en pantalla o compartirlo como imagen.
+- Ubicación con `LocationManager` y permiso comprobado; sin permiso, la pantalla
+  pide concederlo y el resto sigue disponible.
+
+### Mapa sin conexión
+
+- Mapa con **osmdroid 6.1.20** y teselas Mapnik de OpenStreetMap, centrado en
+  la ubicación actual o en la última conocida.
+- Botones de **mi ubicación**, acercar y alejar, y barra de escala. La
+  atribución a OpenStreetMap queda siempre visible.
+- **Caché de teselas en disco** (hasta 100 MB, privada de la app): lo ya visto
+  se puede consultar sin datos. Aviso claro cuando no hay conexión.
+- Permiso de ubicación como en el rastreador de 1.5.0; la pantalla sigue siendo
+  útil sin permiso para ver el mapa y medir.
+- Selector de waypoint guardado, marca en el mapa y distancia y rumbo en vivo.
+- Botón **Ir a este waypoint** desde el detalle del waypoint.
+
+### Brújula y medidas
+
+- **Flecha** desde la ubicación actual al waypoint, orientada con
+  `TYPE_ROTATION_VECTOR` y respaldo de acelerómetro + magnetómetro.
+- Si el móvil no tiene brújula, el mapa queda con el **norte arriba**, se oculta
+  la flecha y la pantalla lo explica.
+- **Medir distancia**: toques sobre el mapa, línea y longitud total en metros o
+  kilómetros.
+- **Medir área**: polígono cerrado y superficie en m², hectáreas o km².
+- **Deshacer** el último punto y **borrar** toda la medida.
+- La matemática de distancias y áreas vive en un archivo puro, con pruebas JVM,
+  separada de la pantalla.
+
+### Base de datos
+
+- **Room 15**: la migración **14→15** crea `waypoints` y su índice. No se toca
+  ninguna tabla anterior y las migraciones previas siguen igual.
+- Esquema exportado `15.json`.
+
+### Build, CI y documentación
+
+- `versionName` 1.8.0 y `versionCode` 13; el workflow publica
+  `AsvTools-1.8.0.apk` firmada en el Release del tag.
+- Sin dependencias nuevas: osmdroid y ZXing ya estaban en el proyecto. Sin
+  cuentas, sin claves de API y sin servicios de pago.
+- Pruebas JVM: **90 nuevas** (conversor, waypoints, medidas y formatos);
+  **222 pruebas en total**, 0 fallos.
+- README con la sección Mapas y GPS, Room 15, el mapa sin conexión y las
+  medidas.
+
 ## 1.7.0 — 2026-12-09
 
 **Cálculo y medición.** Esta versión añade la sección **Cálculo y medición**
