@@ -30,4 +30,5 @@ enum class ToolId {
     COMPASS,
     IMAGES_PRIVACY,
     CALC_MEASURE,
+    MAPS_GPS,
 }

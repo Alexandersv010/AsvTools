@@ -1,0 +1,85 @@
+package com.alexandersv010.asvtools.feature.maps
+
+import androidx.annotation.StringRes
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Map
+import androidx.compose.material.icons.outlined.Place
+import androidx.compose.material.icons.outlined.Public
+import androidx.compose.ui.graphics.vector.ImageVector
+import com.alexandersv010.asvtools.R
+import com.alexandersv010.asvtools.core.navigation.CoordinateConverterRoute
+
+/** Identidad estable de cada herramienta de la sección. */
+enum class MapsToolId {
+    COORDINATES,
+    OFFLINE_MAP,
+    WAYPOINTS,
+}
+
+/**
+ * Una herramienta de «Mapas y GPS».
+ *
+ * [route] es null mientras no exista: la tarjeta se pinta atenuada como
+ * «Próximamente» y no navega a una pantalla vacía.
+ */
+data class MapsTool(
+    val id: MapsToolId,
+    @StringRes val titleRes: Int,
+    @StringRes val descriptionRes: Int,
+    val icon: ImageVector,
+    val route: Any? = null,
+) {
+    val isAvailable: Boolean get() = route != null
+}
+
+/** Grupo de herramientas con su título visible. */
+data class MapsToolsGroup(
+    @StringRes val titleRes: Int,
+    val tools: List<MapsTool>,
+)
+
+/**
+ * Catálogo de «Mapas y GPS».
+ *
+ * El conversor de coordenadas ya está disponible; el mapa sin conexión y los
+ * waypoints llegarán en piezas posteriores.
+ */
+object MapsGpsCatalog {
+
+    val groups: List<MapsToolsGroup> = listOf(
+        MapsToolsGroup(
+            titleRes = R.string.maps_tools_group_coordinates,
+            tools = listOf(
+                MapsTool(
+                    id = MapsToolId.COORDINATES,
+                    titleRes = R.string.maps_tool_coordinates_title,
+                    descriptionRes = R.string.maps_tool_coordinates_description,
+                    icon = Icons.Outlined.Public,
+                    route = CoordinateConverterRoute,
+                ),
+            ),
+        ),
+        MapsToolsGroup(
+            titleRes = R.string.maps_tools_group_maps,
+            tools = listOf(
+                MapsTool(
+                    id = MapsToolId.OFFLINE_MAP,
+                    titleRes = R.string.maps_tool_offline_title,
+                    descriptionRes = R.string.maps_tool_offline_description,
+                    icon = Icons.Outlined.Map,
+                ),
+            ),
+        ),
+        MapsToolsGroup(
+            titleRes = R.string.maps_tools_group_navigation,
+            tools = listOf(
+                MapsTool(
+                    id = MapsToolId.WAYPOINTS,
+                    titleRes = R.string.maps_tool_waypoints_title,
+                    descriptionRes = R.string.maps_tool_waypoints_description,
+                    icon = Icons.Outlined.Place,
+                ),
+            ),
+        ),
+    )
+}

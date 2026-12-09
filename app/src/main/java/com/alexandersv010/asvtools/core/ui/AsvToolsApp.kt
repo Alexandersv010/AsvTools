@@ -31,6 +31,7 @@ import com.alexandersv010.asvtools.core.navigation.CodesRoute
 import com.alexandersv010.asvtools.core.navigation.CodesScannerRoute
 import com.alexandersv010.asvtools.core.navigation.CompassRoute
 import com.alexandersv010.asvtools.core.navigation.CompassToolsRoute
+import com.alexandersv010.asvtools.core.navigation.CoordinateConverterRoute
 import com.alexandersv010.asvtools.core.navigation.DiscoveryRoute
 import com.alexandersv010.asvtools.core.navigation.DnsTestRoute
 import com.alexandersv010.asvtools.core.navigation.HubRoute
@@ -39,6 +40,7 @@ import com.alexandersv010.asvtools.core.navigation.ImageHashRoute
 import com.alexandersv010.asvtools.core.navigation.ImageMetadataRoute
 import com.alexandersv010.asvtools.core.navigation.ImagesToolsRoute
 import com.alexandersv010.asvtools.core.navigation.LightMeterRoute
+import com.alexandersv010.asvtools.core.navigation.MapsGpsRoute
 import com.alexandersv010.asvtools.core.navigation.SoundMeterRoute
 import com.alexandersv010.asvtools.core.navigation.ToneGeneratorRoute
 import com.alexandersv010.asvtools.core.navigation.TotpRoute
@@ -100,6 +102,9 @@ import com.alexandersv010.asvtools.feature.calc.sound.SoundMeterScreen
 import com.alexandersv010.asvtools.feature.calc.sound.SoundMeterViewModel
 import com.alexandersv010.asvtools.feature.calc.tone.ToneScreen
 import com.alexandersv010.asvtools.feature.calc.tone.ToneViewModel
+import com.alexandersv010.asvtools.feature.maps.MapsGpsScreen
+import com.alexandersv010.asvtools.feature.maps.coordinates.CoordinateConverterScreen
+import com.alexandersv010.asvtools.feature.maps.coordinates.CoordinateConverterViewModel
 import com.alexandersv010.asvtools.feature.codes.CodesToolsScreen
 import com.alexandersv010.asvtools.feature.codes.generator.QrGeneratorScreen
 import com.alexandersv010.asvtools.feature.codes.generator.QrGeneratorViewModel
@@ -953,6 +958,34 @@ fun AsvToolsApp(
             CalcToolsScreen(
                 onBack = { navController.popBackStack() },
                 onOpenTool = { route -> navController.navigate(route) },
+            )
+        }
+
+        composable<MapsGpsRoute> {
+            MapsGpsScreen(
+                onBack = { navController.popBackStack() },
+                onOpenTool = { route -> navController.navigate(route) },
+            )
+        }
+
+        composable<CoordinateConverterRoute> {
+            val viewModel: CoordinateConverterViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+            CoordinateConverterScreen(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onModeSelected = viewModel::onModeSelected,
+                onDecimalLatChanged = viewModel::onDecimalLatChanged,
+                onDecimalLonChanged = viewModel::onDecimalLonChanged,
+                onDmsLatChanged = viewModel::onDmsLatChanged,
+                onDmsLonChanged = viewModel::onDmsLonChanged,
+                onDdmLatChanged = viewModel::onDdmLatChanged,
+                onDdmLonChanged = viewModel::onDdmLonChanged,
+                onUtmZoneBandChanged = viewModel::onUtmZoneBandChanged,
+                onUtmEastingChanged = viewModel::onUtmEastingChanged,
+                onUtmNorthingChanged = viewModel::onUtmNorthingChanged,
+                onMgrsChanged = viewModel::onMgrsChanged,
             )
         }
 

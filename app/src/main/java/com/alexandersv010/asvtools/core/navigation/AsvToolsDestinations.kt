@@ -218,6 +218,14 @@ data object ToneGeneratorRoute
 @Serializable
 data object TotpRoute
 
+/** Mapas y GPS: índice de coordenadas, mapas y navegación. */
+@Serializable
+data object MapsGpsRoute
+
+/** Conversor de coordenadas: decimal, GMS, GDM, UTM y MGRS. */
+@Serializable
+data object CoordinateConverterRoute
+
 /** Bluetooth: escáner BLE y futuras herramientas de radio. */
 @Serializable
 data object BtToolsRoute

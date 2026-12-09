@@ -4,6 +4,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Bluetooth
 import androidx.compose.material.icons.outlined.Calculate
 import androidx.compose.material.icons.outlined.Explore
+import androidx.compose.material.icons.outlined.Map
 import androidx.compose.material.icons.outlined.Nfc
 import androidx.compose.material.icons.outlined.PrivacyTip
 import androidx.compose.material.icons.outlined.QrCodeScanner
@@ -17,6 +18,7 @@ import com.alexandersv010.asvtools.core.navigation.CalcMeasureRoute
 import com.alexandersv010.asvtools.core.navigation.CodesRoute
 import com.alexandersv010.asvtools.core.navigation.CompassToolsRoute
 import com.alexandersv010.asvtools.core.navigation.ImagesToolsRoute
+import com.alexandersv010.asvtools.core.navigation.MapsGpsRoute
 import com.alexandersv010.asvtools.core.navigation.NfcToolsRoute
 import com.alexandersv010.asvtools.core.navigation.NetworkToolsRoute
 import com.alexandersv010.asvtools.core.navigation.SpeedTestRoute
@@ -102,6 +104,13 @@ object ToolRegistry {
             descriptionRes = R.string.tool_calc_description,
             icon = Icons.Outlined.Calculate,
             route = CalcMeasureRoute,
+        ),
+        Tool(
+            id = ToolId.MAPS_GPS,
+            titleRes = R.string.tool_maps_title,
+            descriptionRes = R.string.tool_maps_description,
+            icon = Icons.Outlined.Map,
+            route = MapsGpsRoute,
         ),
     )
 }
