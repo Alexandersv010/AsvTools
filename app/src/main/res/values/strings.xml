@@ -2280,4 +2280,53 @@
     <string name="coord_error_mgrs_digits">MGRS necesita 6, 8 o 10 dígitos (100, 10 o 1 m).</string>
     <string name="coord_error_band_mismatch">La banda no corresponde a esa latitud.</string>
     <string name="coord_error_zone_mismatch">La zona no corresponde a esa longitud.</string>
+    <string name="coord_save_waypoint">Guardar como waypoint</string>
+
+    <string name="waypoints_title">Waypoints</string>
+    <string name="waypoints_add">Añadir waypoint</string>
+    <string name="waypoints_search">Buscar por nombre o notas</string>
+    <string name="waypoints_sort_date">Fecha</string>
+    <string name="waypoints_sort_name">Nombre</string>
+    <string name="waypoints_empty">Todavía no hay waypoints</string>
+    <string name="waypoints_empty_hint">Guarda un punto desde el conversor, desde tu ubicación o a mano.</string>
+    <string name="waypoints_edit">Editar</string>
+    <string name="waypoints_delete">Borrar</string>
+    <string name="waypoints_delete_title">Borrar waypoint</string>
+    <string name="waypoints_delete_message">¿Seguro que quieres borrar «%1$s»? Esta acción no se puede deshacer.</string>
+    <string name="waypoints_delete_confirm">Borrar</string>
+    <string name="waypoints_delete_cancel">Cancelar</string>
+
+    <string name="waypoint_edit_title_new">Nuevo waypoint</string>
+    <string name="waypoint_edit_title_edit">Editar waypoint</string>
+    <string name="waypoint_name">Nombre</string>
+    <string name="waypoint_notes">Notas (opcional)</string>
+    <string name="waypoint_latitude">Latitud</string>
+    <string name="waypoint_longitude">Longitud</string>
+    <string name="waypoint_use_location">Usar mi ubicación</string>
+    <string name="waypoint_location_unavailable">No hay una ubicación reciente. Activa el GPS o espera a que el móvil la obtenga.</string>
+    <string name="waypoint_save">Guardar</string>
+    <string name="waypoint_saving">Guardando…</string>
+    <string name="waypoint_save_failed">No se pudo guardar el waypoint. Inténtalo de nuevo.</string>
+    <string name="waypoint_missing">Este waypoint ya no existe.</string>
+    <string name="waypoint_permission_title">Ubicación para el waypoint</string>
+    <string name="waypoint_permission_message">AsvTools usa tu ubicación solo para rellenar las coordenadas y calcular la distancia. No se envía a ningún servidor.</string>
+    <string name="waypoint_permission_action">Permitir ubicación</string>
+    <string name="waypoint_error_empty_name">Escribe un nombre para el waypoint.</string>
+    <string name="waypoint_error_name_long">El nombre no puede pasar de 80 caracteres.</string>
+    <string name="waypoint_error_latitude">La latitud debe estar entre -90 y 90.</string>
+    <string name="waypoint_error_longitude">La longitud debe estar entre -180 y 180.</string>
+
+    <string name="waypoint_detail_title">Waypoint</string>
+    <string name="waypoint_from_here">Desde tu ubicación</string>
+    <string name="waypoint_distance">Distancia: %1$s</string>
+    <string name="waypoint_bearing">Rumbo: %1$s</string>
+    <string name="waypoint_location_permission">Falta el permiso de ubicación para calcular la distancia y el rumbo.</string>
+    <string name="waypoint_refresh_location">Volver a intentar</string>
+    <string name="waypoint_copied">Coordenada copiada al portapapeles.</string>
+    <string name="waypoint_share">Compartir</string>
+    <string name="waypoint_show_qr">Ver QR</string>
+    <string name="waypoint_qr_title">QR del waypoint</string>
+    <string name="waypoint_qr_error">No se pudo generar el QR.</string>
+    <string name="waypoint_share_qr">Compartir QR</string>
+    <string name="waypoint_delete_error">No se pudo borrar el waypoint. Inténtalo de nuevo.</string>
 </resources>

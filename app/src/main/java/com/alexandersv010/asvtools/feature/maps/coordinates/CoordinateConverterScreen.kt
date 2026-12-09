@@ -14,11 +14,13 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.outlined.ContentCopy
+import androidx.compose.material.icons.outlined.Place
 import androidx.compose.material3.Card
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.ScrollableTabRow
@@ -64,6 +66,7 @@ fun CoordinateConverterScreen(
     onUtmEastingChanged: (String) -> Unit,
     onUtmNorthingChanged: (String) -> Unit,
     onMgrsChanged: (String) -> Unit,
+    onSaveWaypoint: (Double, Double) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val clipboard = LocalClipboardManager.current
@@ -282,6 +285,20 @@ fun CoordinateConverterScreen(
                             text = stringResource(id = R.string.coord_note_utm_unavailable),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+
+                    OutlinedButton(
+                        onClick = { onSaveWaypoint(output.latitude, output.longitude) },
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Icon(
+                            imageVector = Icons.Outlined.Place,
+                            contentDescription = null,
+                        )
+                        Text(
+                            text = stringResource(id = R.string.coord_save_waypoint),
+                            modifier = Modifier.padding(start = 8.dp),
                         )
                     }
                 }

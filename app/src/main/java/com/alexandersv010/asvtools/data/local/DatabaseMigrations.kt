@@ -450,4 +450,29 @@ object DatabaseMigrations {
             )
         }
     }
+
+    /**
+     * Versión 14 → 15: añade los waypoints de «Mapas y GPS».
+     *
+     * No se toca ninguna tabla anterior: rutas, historiales y cuentas TOTP se
+     * conservan. El SQL coincide con [WaypointEntity]; Room valida el esquema al
+     * abrir la base de datos.
+     */
+    val MIGRATION_14_15: Migration = object : Migration(14, 15) {
+        override fun migrate(database: SupportSQLiteDatabase) {
+            database.execSQL(
+                """
+                CREATE TABLE IF NOT EXISTS `waypoints` (
+                    `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                    `name` TEXT NOT NULL,
+                    `notes` TEXT NOT NULL,
+                    `latitude` REAL NOT NULL,
+                    `longitude` REAL NOT NULL,
+                    `createdAt` INTEGER NOT NULL,
+                    `updatedAt` INTEGER NOT NULL
+                )
+                """.trimIndent(),
+            )
+        }
+    }
 }

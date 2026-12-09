@@ -80,6 +80,8 @@ private fun CoordinateUiState.recalculated(): CoordinateUiState {
         is CoordParse.Ok -> parsed.value
     }
     val base = CoordinateOutput(
+        latitude = latLon.latitude,
+        longitude = latLon.longitude,
         decimal = formatDecimal(latLon),
         dms = formatDms(latLon),
         ddm = formatDdm(latLon),

@@ -226,6 +226,26 @@ data object MapsGpsRoute
 @Serializable
 data object CoordinateConverterRoute
 
+/** Waypoints: lista de puntos guardados. */
+@Serializable
+data object WaypointsRoute
+
+/**
+ * Alta o edición de un waypoint. [waypointId] -1 crea uno nuevo; [hasPoint]
+ * indica que [latitude] y [longitude] vienen ya rellenas desde el conversor.
+ */
+@Serializable
+data class WaypointEditRoute(
+    val waypointId: Long = -1L,
+    val latitude: Double = 0.0,
+    val longitude: Double = 0.0,
+    val hasPoint: Boolean = false,
+)
+
+/** Detalle de un waypoint guardado. */
+@Serializable
+data class WaypointDetailRoute(val waypointId: Long)
+
 /** Bluetooth: escáner BLE y futuras herramientas de radio. */
 @Serializable
 data object BtToolsRoute

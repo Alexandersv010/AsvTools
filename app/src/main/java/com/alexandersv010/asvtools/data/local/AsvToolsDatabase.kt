@@ -18,17 +18,19 @@ import com.alexandersv010.asvtools.data.local.entity.SpeedTestResultEntity
 import com.alexandersv010.asvtools.data.local.entity.StabilitySampleEntity
 import com.alexandersv010.asvtools.data.local.entity.StabilitySessionEntity
 import com.alexandersv010.asvtools.data.local.entity.TotpAccountEntity
+import com.alexandersv010.asvtools.data.local.entity.WaypointEntity
 
 /**
  * Base de datos local de AsvTools.
  *
- * Versión 14: escaneos de red, sus dispositivos, resultados del test de
+ * Versión 15: escaneos de red, sus dispositivos, resultados del test de
  * velocidad, sesiones de estabilidad, resultados de bufferbloat, etiquetas NFC,
  * códigos leídos, códigos generados, dispositivos BLE con sus avistamientos,
  * las tablas del detector de rastreadores, las rutas con sus puntos y sus
- * estadísticas (`routes` y `route_points`) y las cuentas TOTP con su secreto
- * cifrado (`totp_accounts`). Las migraciones 1 → 2 … 13 → 14 están en
- * [DatabaseMigrations] y se registran en el builder de Hilt.
+ * estadísticas (`routes` y `route_points`), las cuentas TOTP con su secreto
+ * cifrado (`totp_accounts`) y los waypoints de «Mapas y GPS» (`waypoints`).
+ * Las migraciones 1 → 2 … 14 → 15 están en [DatabaseMigrations] y se registran
+ * en el builder de Hilt.
  */
 @Database(
     entities = [
@@ -48,8 +50,9 @@ import com.alexandersv010.asvtools.data.local.entity.TotpAccountEntity
         RouteEntity::class,
         RoutePointEntity::class,
         TotpAccountEntity::class,
+        WaypointEntity::class,
     ],
-    version = 14,
+    version = 15,
     exportSchema = true,
 )
 abstract class AsvToolsDatabase : RoomDatabase() {
@@ -73,6 +76,8 @@ abstract class AsvToolsDatabase : RoomDatabase() {
     abstract fun routeDao(): RouteDao
 
     abstract fun totpAccountDao(): TotpAccountDao
+
+    abstract fun waypointDao(): WaypointDao
 
     companion object {
         const val DATABASE_NAME = "asvtools.db"

@@ -10,6 +10,8 @@ enum class CoordinateMode { DECIMAL, DMS, DDM, UTM, MGRS }
  * pantalla muestra las demás y explica el límite.
  */
 data class CoordinateOutput(
+    val latitude: Double,
+    val longitude: Double,
     val decimal: String,
     val dms: String,
     val ddm: String,

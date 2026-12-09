@@ -74,6 +74,9 @@ import com.alexandersv010.asvtools.core.navigation.TextLoremRoute
 import com.alexandersv010.asvtools.core.navigation.TextPasswordRoute
 import com.alexandersv010.asvtools.core.navigation.TextToolsRoute
 import com.alexandersv010.asvtools.core.navigation.TextUuidRoute
+import com.alexandersv010.asvtools.core.navigation.WaypointDetailRoute
+import com.alexandersv010.asvtools.core.navigation.WaypointEditRoute
+import com.alexandersv010.asvtools.core.navigation.WaypointsRoute
 import com.alexandersv010.asvtools.core.navigation.WifiRoute
 import com.alexandersv010.asvtools.core.permissions.rememberPermissionsRequest
 import com.alexandersv010.asvtools.feature.bluetooth.BtToolsScreen
@@ -105,6 +108,12 @@ import com.alexandersv010.asvtools.feature.calc.tone.ToneViewModel
 import com.alexandersv010.asvtools.feature.maps.MapsGpsScreen
 import com.alexandersv010.asvtools.feature.maps.coordinates.CoordinateConverterScreen
 import com.alexandersv010.asvtools.feature.maps.coordinates.CoordinateConverterViewModel
+import com.alexandersv010.asvtools.feature.maps.waypoints.WaypointDetailScreen
+import com.alexandersv010.asvtools.feature.maps.waypoints.WaypointDetailViewModel
+import com.alexandersv010.asvtools.feature.maps.waypoints.WaypointEditScreen
+import com.alexandersv010.asvtools.feature.maps.waypoints.WaypointEditViewModel
+import com.alexandersv010.asvtools.feature.maps.waypoints.WaypointsScreen
+import com.alexandersv010.asvtools.feature.maps.waypoints.WaypointsViewModel
 import com.alexandersv010.asvtools.feature.codes.CodesToolsScreen
 import com.alexandersv010.asvtools.feature.codes.generator.QrGeneratorScreen
 import com.alexandersv010.asvtools.feature.codes.generator.QrGeneratorViewModel
@@ -986,6 +995,72 @@ fun AsvToolsApp(
                 onUtmEastingChanged = viewModel::onUtmEastingChanged,
                 onUtmNorthingChanged = viewModel::onUtmNorthingChanged,
                 onMgrsChanged = viewModel::onMgrsChanged,
+                onSaveWaypoint = { latitude, longitude ->
+                    navController.navigate(
+                        WaypointEditRoute(
+                            latitude = latitude,
+                            longitude = longitude,
+                            hasPoint = true,
+                        ),
+                    )
+                },
+            )
+        }
+
+        composable<WaypointsRoute> {
+            val viewModel: WaypointsViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+            WaypointsScreen(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onAdd = { navController.navigate(WaypointEditRoute()) },
+                onOpen = { id -> navController.navigate(WaypointDetailRoute(id)) },
+                onEdit = { id -> navController.navigate(WaypointEditRoute(waypointId = id)) },
+                onDeleteRequest = viewModel::requestDelete,
+                onDeleteConfirm = viewModel::confirmDelete,
+                onDeleteDismiss = viewModel::dismissDelete,
+                onQueryChanged = viewModel::onQueryChanged,
+                onSortChanged = viewModel::onSortChanged,
+            )
+        }
+
+        composable<WaypointEditRoute> {
+            val viewModel: WaypointEditViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+            WaypointEditScreen(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onNameChanged = viewModel::onNameChanged,
+                onNotesChanged = viewModel::onNotesChanged,
+                onLatitudeChanged = viewModel::onLatitudeChanged,
+                onLongitudeChanged = viewModel::onLongitudeChanged,
+                onUseCurrentLocation = viewModel::useCurrentLocation,
+                onSave = viewModel::save,
+                onSaved = { navController.popBackStack() },
+            )
+        }
+
+        composable<WaypointDetailRoute> {
+            val viewModel: WaypointDetailViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+            WaypointDetailScreen(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onEdit = {
+                    uiState.waypoint?.let { waypoint ->
+                        navController.navigate(WaypointEditRoute(waypointId = waypoint.id))
+                    }
+                },
+                onDelete = viewModel::delete,
+                onDeleted = { navController.popBackStack() },
+                onRefreshLocation = viewModel::refreshLocation,
+                onGenerateQr = viewModel::generateQr,
+                onShareQr = viewModel::shareQr,
+                onShareHandled = viewModel::onShareHandled,
+                onDismissDeleteError = viewModel::dismissDeleteError,
             )
         }
 
