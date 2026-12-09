@@ -266,6 +266,10 @@ data object AltimeterRoute
 @Serializable
 data object SpeedometerRoute
 
+/** Afinador con el micrófono: cromático, guitarra y bajo. */
+@Serializable
+data object TunerRoute
+
 /** Bluetooth: escáner BLE y futuras herramientas de radio. */
 @Serializable
 data object BtToolsRoute

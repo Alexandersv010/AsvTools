@@ -11,6 +11,7 @@ import com.alexandersv010.asvtools.R
 import com.alexandersv010.asvtools.core.navigation.AltimeterRoute
 import com.alexandersv010.asvtools.core.navigation.BubbleLevelRoute
 import com.alexandersv010.asvtools.core.navigation.SpeedometerRoute
+import com.alexandersv010.asvtools.core.navigation.TunerRoute
 
 /** Identidad estable de cada herramienta de la sección. */
 enum class SensorsToolId {
@@ -80,6 +81,7 @@ object SensorsCatalog {
                     titleRes = R.string.sensors_tool_tuner_title,
                     descriptionRes = R.string.sensors_tool_tuner_description,
                     icon = Icons.Outlined.MusicNote,
+                    route = TunerRoute,
                 ),
             ),
         ),

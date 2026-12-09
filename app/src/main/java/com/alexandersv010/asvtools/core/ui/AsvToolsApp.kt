@@ -78,6 +78,7 @@ import com.alexandersv010.asvtools.core.navigation.TextLoremRoute
 import com.alexandersv010.asvtools.core.navigation.TextPasswordRoute
 import com.alexandersv010.asvtools.core.navigation.TextToolsRoute
 import com.alexandersv010.asvtools.core.navigation.TextUuidRoute
+import com.alexandersv010.asvtools.core.navigation.TunerRoute
 import com.alexandersv010.asvtools.core.navigation.OfflineMapRoute
 import com.alexandersv010.asvtools.core.navigation.WaypointDetailRoute
 import com.alexandersv010.asvtools.core.navigation.WaypointEditRoute
@@ -203,6 +204,8 @@ import com.alexandersv010.asvtools.feature.sensors.bubble.BubbleLevelScreen
 import com.alexandersv010.asvtools.feature.sensors.bubble.BubbleLevelViewModel
 import com.alexandersv010.asvtools.feature.sensors.speedometer.SpeedometerScreen
 import com.alexandersv010.asvtools.feature.sensors.speedometer.SpeedometerViewModel
+import com.alexandersv010.asvtools.feature.sensors.tuner.TunerScreen
+import com.alexandersv010.asvtools.feature.sensors.tuner.TunerViewModel
 import com.alexandersv010.asvtools.feature.speedtest.SpeedTestHistoryScreen
 import com.alexandersv010.asvtools.feature.speedtest.SpeedTestHistoryViewModel
 import com.alexandersv010.asvtools.feature.speedtest.SpeedTestScreen
@@ -1052,6 +1055,23 @@ fun AsvToolsApp(
                 onLandscapeChanged = viewModel::setLandscape,
                 onMirrorChanged = viewModel::setMirror,
                 onResetStats = viewModel::resetStats,
+                onRefreshPermission = viewModel::refreshPermission,
+            )
+        }
+
+        composable<TunerRoute> {
+            val viewModel: TunerViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+            TunerScreen(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onStart = viewModel::start,
+                onStop = viewModel::stop,
+                onReferenceChanged = viewModel::previewReferenceA4,
+                onReferenceCommitted = viewModel::commitReferenceA4,
+                onInstrumentChanged = viewModel::setInstrument,
+                onScreenHidden = viewModel::onScreenHidden,
                 onRefreshPermission = viewModel::refreshPermission,
             )
         }
