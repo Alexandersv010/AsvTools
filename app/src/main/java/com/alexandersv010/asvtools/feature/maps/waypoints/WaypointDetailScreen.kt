@@ -19,6 +19,7 @@ import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.outlined.ContentCopy
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.Edit
+import androidx.compose.material.icons.outlined.Map
 import androidx.compose.material.icons.outlined.MyLocation
 import androidx.compose.material.icons.outlined.QrCode2
 import androidx.compose.material.icons.outlined.Share
@@ -73,6 +74,7 @@ fun WaypointDetailScreen(
     onDelete: () -> Unit,
     onDeleted: () -> Unit,
     onRefreshLocation: () -> Unit,
+    onGoToMap: () -> Unit,
     onGenerateQr: () -> Unit,
     onShareQr: () -> Unit,
     onShareHandled: () -> Unit,
@@ -340,6 +342,20 @@ fun WaypointDetailScreen(
                                 modifier = Modifier.padding(start = 8.dp),
                             )
                         }
+                    }
+
+                    OutlinedButton(
+                        onClick = onGoToMap,
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Icon(
+                            imageVector = Icons.Outlined.Map,
+                            contentDescription = null,
+                        )
+                        Text(
+                            text = stringResource(id = R.string.waypoint_go_to_map),
+                            modifier = Modifier.padding(start = 8.dp),
+                        )
                     }
 
                     if (uiState.deleteError) {

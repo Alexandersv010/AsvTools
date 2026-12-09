@@ -2220,7 +2220,7 @@
     <string name="maps_tool_coordinates_title">Conversor de coordenadas</string>
     <string name="maps_tool_coordinates_description">Decimal, GMS, GDM, UTM y MGRS en las dos direcciones, sin red.</string>
     <string name="maps_tool_offline_title">Mapa sin conexión</string>
-    <string name="maps_tool_offline_description">Descarga una zona y consúltala sin datos.</string>
+    <string name="maps_tool_offline_description">Mapa con teselas guardadas, brújula al waypoint y medidas.</string>
     <string name="maps_tool_waypoints_title">Waypoints y rutas</string>
     <string name="maps_tool_waypoints_description">Guarda puntos y recorre rutas sobre el mapa.</string>
 
@@ -2329,4 +2329,28 @@
     <string name="waypoint_qr_error">No se pudo generar el QR.</string>
     <string name="waypoint_share_qr">Compartir QR</string>
     <string name="waypoint_delete_error">No se pudo borrar el waypoint. Inténtalo de nuevo.</string>
+    <string name="waypoint_go_to_map">Ir a este waypoint</string>
+
+    <string name="offline_map_title">Mapa sin conexión</string>
+    <string name="offline_map_no_network">Sin conexión. Solo se ven las teselas que ya visitaste.</string>
+    <string name="offline_map_location_needed">El permiso de ubicación permite centrar el mapa y calcular la distancia al waypoint. Las medidas funcionan sin él.</string>
+    <string name="offline_map_permission_title">Permiso de ubicación</string>
+    <string name="offline_map_permission_message">AsvTools usa tu ubicación solo en el móvil para centrar el mapa y calcular distancia y rumbo. No la envía a ningún servidor.</string>
+    <string name="offline_map_permission_action">Permitir ubicación</string>
+    <string name="offline_map_my_location">Centrar en mi ubicación</string>
+    <string name="offline_map_zoom_in">Acercar</string>
+    <string name="offline_map_zoom_out">Alejar</string>
+    <string name="offline_map_waypoint_label">Waypoint en el mapa</string>
+    <string name="offline_map_waypoint_none">Ninguno</string>
+    <string name="offline_map_waypoints_empty">No hay waypoints guardados. Crea uno desde la lista de waypoints.</string>
+    <string name="offline_map_waypoint_distance">A %1$s · rumbo %2$s</string>
+    <string name="offline_map_no_location">Sin ubicación actual: no se puede calcular la distancia.</string>
+    <string name="offline_map_no_compass">Sin brújula: el mapa queda con el norte arriba.</string>
+    <string name="offline_map_mode_navigate">Navegar</string>
+    <string name="offline_map_mode_distance">Distancia</string>
+    <string name="offline_map_mode_area">Área</string>
+    <string name="offline_map_measure_distance_result">%1$d puntos · %2$s</string>
+    <string name="offline_map_measure_area_result">%1$d puntos · %2$s</string>
+    <string name="offline_map_undo">Deshacer</string>
+    <string name="offline_map_clear">Borrar</string>
 </resources>

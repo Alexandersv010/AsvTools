@@ -74,6 +74,7 @@ import com.alexandersv010.asvtools.core.navigation.TextLoremRoute
 import com.alexandersv010.asvtools.core.navigation.TextPasswordRoute
 import com.alexandersv010.asvtools.core.navigation.TextToolsRoute
 import com.alexandersv010.asvtools.core.navigation.TextUuidRoute
+import com.alexandersv010.asvtools.core.navigation.OfflineMapRoute
 import com.alexandersv010.asvtools.core.navigation.WaypointDetailRoute
 import com.alexandersv010.asvtools.core.navigation.WaypointEditRoute
 import com.alexandersv010.asvtools.core.navigation.WaypointsRoute
@@ -114,6 +115,8 @@ import com.alexandersv010.asvtools.feature.maps.waypoints.WaypointEditScreen
 import com.alexandersv010.asvtools.feature.maps.waypoints.WaypointEditViewModel
 import com.alexandersv010.asvtools.feature.maps.waypoints.WaypointsScreen
 import com.alexandersv010.asvtools.feature.maps.waypoints.WaypointsViewModel
+import com.alexandersv010.asvtools.feature.maps.offline.OfflineMapScreen
+import com.alexandersv010.asvtools.feature.maps.offline.OfflineMapViewModel
 import com.alexandersv010.asvtools.feature.codes.CodesToolsScreen
 import com.alexandersv010.asvtools.feature.codes.generator.QrGeneratorScreen
 import com.alexandersv010.asvtools.feature.codes.generator.QrGeneratorViewModel
@@ -1057,10 +1060,33 @@ fun AsvToolsApp(
                 onDelete = viewModel::delete,
                 onDeleted = { navController.popBackStack() },
                 onRefreshLocation = viewModel::refreshLocation,
+                onGoToMap = {
+                    uiState.waypoint?.let { waypoint ->
+                        navController.navigate(OfflineMapRoute(waypointId = waypoint.id))
+                    }
+                },
                 onGenerateQr = viewModel::generateQr,
                 onShareQr = viewModel::shareQr,
                 onShareHandled = viewModel::onShareHandled,
                 onDismissDeleteError = viewModel::dismissDeleteError,
+            )
+        }
+
+        composable<OfflineMapRoute> {
+            val viewModel: OfflineMapViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+            OfflineMapScreen(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onScreenVisible = viewModel::onScreenVisible,
+                onScreenHidden = viewModel::onScreenHidden,
+                onRefreshPermissions = viewModel::refreshPermissions,
+                onSelectWaypoint = viewModel::selectWaypoint,
+                onModeChanged = viewModel::onModeChanged,
+                onMapTap = viewModel::onMapTap,
+                onUndo = viewModel::undoMeasurePoint,
+                onClear = viewModel::clearMeasure,
             )
         }
 

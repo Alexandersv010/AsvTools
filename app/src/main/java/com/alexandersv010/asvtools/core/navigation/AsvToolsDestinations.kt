@@ -246,6 +246,10 @@ data class WaypointEditRoute(
 @Serializable
 data class WaypointDetailRoute(val waypointId: Long)
 
+/** Mapa sin conexión; [waypointId] mayor que 0 abre con ese waypoint elegido. */
+@Serializable
+data class OfflineMapRoute(val waypointId: Long = -1L)
+
 /** Bluetooth: escáner BLE y futuras herramientas de radio. */
 @Serializable
 data object BtToolsRoute

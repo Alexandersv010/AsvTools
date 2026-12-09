@@ -41,7 +41,7 @@ import java.io.File
 object OsmMapConfig {
 
     /** Política de uso de OSM: identifica la app y su paquete. */
-    const val USER_AGENT = "AsvTools/1.5.0 (com.alexandersv010.asvtools)"
+    const val USER_AGENT = "AsvTools/1.8.0 (com.alexandersv010.asvtools)"
 
     private var configured = false
 

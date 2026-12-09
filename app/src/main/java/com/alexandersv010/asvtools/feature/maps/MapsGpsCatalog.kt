@@ -8,6 +8,7 @@ import androidx.compose.material.icons.outlined.Public
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.alexandersv010.asvtools.R
 import com.alexandersv010.asvtools.core.navigation.CoordinateConverterRoute
+import com.alexandersv010.asvtools.core.navigation.OfflineMapRoute
 import com.alexandersv010.asvtools.core.navigation.WaypointsRoute
 
 /** Identidad estable de cada herramienta de la sección. */
@@ -42,8 +43,7 @@ data class MapsToolsGroup(
 /**
  * Catálogo de «Mapas y GPS».
  *
- * El conversor de coordenadas y los waypoints ya están disponibles; el mapa
- * sin conexión llegará en una pieza posterior.
+ * El conversor, los waypoints y el mapa sin conexión ya están disponibles.
  */
 object MapsGpsCatalog {
 
@@ -68,6 +68,7 @@ object MapsGpsCatalog {
                     titleRes = R.string.maps_tool_offline_title,
                     descriptionRes = R.string.maps_tool_offline_description,
                     icon = Icons.Outlined.Map,
+                    route = OfflineMapRoute,
                 ),
             ),
         ),
