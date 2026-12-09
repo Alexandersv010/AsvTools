@@ -2437,4 +2437,27 @@
     <string name="altimeter_delete_all_message">¿Seguro que quieres borrar las %1$d lecturas? Esta acción no se puede deshacer.</string>
     <string name="altimeter_delete_confirm">Borrar</string>
     <string name="altimeter_delete_cancel">Cancelar</string>
+
+    <string name="speedometer_title">Velocímetro HUD</string>
+    <string name="speedometer_signal_searching">Buscando GPS…</string>
+    <string name="speedometer_signal_good">Señal buena</string>
+    <string name="speedometer_signal_weak">Señal débil</string>
+    <string name="speedometer_stats_max">Máximo</string>
+    <string name="speedometer_stats_average">Media</string>
+    <string name="speedometer_stats_distance">Distancia</string>
+    <string name="speedometer_reset">Reiniciar totales</string>
+    <string name="speedometer_unit_kmh">km/h</string>
+    <string name="speedometer_unit_mph">mph</string>
+    <string name="speedometer_settings_title">Pantalla y ajustes</string>
+    <string name="speedometer_unit_label">Unidad</string>
+    <string name="speedometer_keep_screen_on">Mantener la pantalla encendida</string>
+    <string name="speedometer_keep_screen_on_help">La pantalla no se apaga mientras esta herramienta está abierta.</string>
+    <string name="speedometer_landscape">Orientación apaisada</string>
+    <string name="speedometer_landscape_help">Gira la pantalla para llevar el móvil en horizontal en el coche.</string>
+    <string name="speedometer_mirror">Modo espejo</string>
+    <string name="speedometer_mirror_help">Voltea el texto para reflejarlo en el parabrisas.</string>
+    <string name="speedometer_permission_title">Permiso de ubicación</string>
+    <string name="speedometer_permission_body">El velocímetro usa el GPS para medir la velocidad. La ubicación no sale del móvil.</string>
+    <string name="speedometer_permission_action">Permitir ubicación</string>
+    <string name="speedometer_help">La velocidad depende del GPS: tarda unos segundos en aparecer y puede fallar entre edificios o en túneles. No sustituye al cuentakilómetros del coche.</string>
 </resources>

@@ -262,6 +262,10 @@ data object BubbleLevelRoute
 @Serializable
 data object AltimeterRoute
 
+/** Velocímetro HUD por GPS. */
+@Serializable
+data object SpeedometerRoute
+
 /** Bluetooth: escáner BLE y futuras herramientas de radio. */
 @Serializable
 data object BtToolsRoute

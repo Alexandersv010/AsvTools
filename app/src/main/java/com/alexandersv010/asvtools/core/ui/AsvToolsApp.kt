@@ -63,6 +63,7 @@ import com.alexandersv010.asvtools.core.navigation.ScanDetailRoute
 import com.alexandersv010.asvtools.core.navigation.ScanHistoryRoute
 import com.alexandersv010.asvtools.core.navigation.SensorsRoute
 import com.alexandersv010.asvtools.core.navigation.SettingsRoute
+import com.alexandersv010.asvtools.core.navigation.SpeedometerRoute
 import com.alexandersv010.asvtools.core.navigation.SpeedTestHistoryRoute
 import com.alexandersv010.asvtools.core.navigation.SpeedTestRoute
 import com.alexandersv010.asvtools.core.navigation.StabilityDetailRoute
@@ -200,6 +201,8 @@ import com.alexandersv010.asvtools.feature.sensors.altimeter.AltimeterScreen
 import com.alexandersv010.asvtools.feature.sensors.altimeter.AltimeterViewModel
 import com.alexandersv010.asvtools.feature.sensors.bubble.BubbleLevelScreen
 import com.alexandersv010.asvtools.feature.sensors.bubble.BubbleLevelViewModel
+import com.alexandersv010.asvtools.feature.sensors.speedometer.SpeedometerScreen
+import com.alexandersv010.asvtools.feature.sensors.speedometer.SpeedometerViewModel
 import com.alexandersv010.asvtools.feature.speedtest.SpeedTestHistoryScreen
 import com.alexandersv010.asvtools.feature.speedtest.SpeedTestHistoryViewModel
 import com.alexandersv010.asvtools.feature.speedtest.SpeedTestScreen
@@ -1032,6 +1035,24 @@ fun AsvToolsApp(
                 onRequestDeleteAll = viewModel::requestDeleteAll,
                 onConfirmDeleteAll = viewModel::confirmDeleteAll,
                 onDismissDeleteAll = viewModel::dismissDeleteAll,
+            )
+        }
+
+        composable<SpeedometerRoute> {
+            val viewModel: SpeedometerViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+            SpeedometerScreen(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onScreenVisible = viewModel::onScreenVisible,
+                onScreenHidden = viewModel::onScreenHidden,
+                onUnitChanged = viewModel::setUnit,
+                onKeepScreenOnChanged = viewModel::setKeepScreenOn,
+                onLandscapeChanged = viewModel::setLandscape,
+                onMirrorChanged = viewModel::setMirror,
+                onResetStats = viewModel::resetStats,
+                onRefreshPermission = viewModel::refreshPermission,
             )
         }
 

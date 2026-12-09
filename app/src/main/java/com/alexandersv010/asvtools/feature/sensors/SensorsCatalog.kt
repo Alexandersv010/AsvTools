@@ -10,6 +10,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import com.alexandersv010.asvtools.R
 import com.alexandersv010.asvtools.core.navigation.AltimeterRoute
 import com.alexandersv010.asvtools.core.navigation.BubbleLevelRoute
+import com.alexandersv010.asvtools.core.navigation.SpeedometerRoute
 
 /** Identidad estable de cada herramienta de la sección. */
 enum class SensorsToolId {
@@ -72,6 +73,7 @@ object SensorsCatalog {
                     titleRes = R.string.sensors_tool_speedometer_title,
                     descriptionRes = R.string.sensors_tool_speedometer_description,
                     icon = Icons.Outlined.Speed,
+                    route = SpeedometerRoute,
                 ),
                 SensorsTool(
                     id = SensorsToolId.TUNER,
