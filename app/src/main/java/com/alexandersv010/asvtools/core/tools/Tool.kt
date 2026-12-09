@@ -31,4 +31,5 @@ enum class ToolId {
     IMAGES_PRIVACY,
     CALC_MEASURE,
     MAPS_GPS,
+    SENSORS,
 }

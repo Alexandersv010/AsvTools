@@ -250,6 +250,14 @@ data class WaypointDetailRoute(val waypointId: Long)
 @Serializable
 data class OfflineMapRoute(val waypointId: Long = -1L)
 
+/** Sensores: índice de movimiento y entorno. */
+@Serializable
+data object SensorsRoute
+
+/** Nivel de burbuja con el acelerómetro y el cero guardado. */
+@Serializable
+data object BubbleLevelRoute
+
 /** Bluetooth: escáner BLE y futuras herramientas de radio. */
 @Serializable
 data object BtToolsRoute

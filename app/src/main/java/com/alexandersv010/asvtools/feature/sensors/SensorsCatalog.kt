@@ -1,0 +1,83 @@
+package com.alexandersv010.asvtools.feature.sensors
+
+import androidx.annotation.StringRes
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.CenterFocusStrong
+import androidx.compose.material.icons.outlined.Height
+import androidx.compose.material.icons.outlined.MusicNote
+import androidx.compose.material.icons.outlined.Speed
+import androidx.compose.ui.graphics.vector.ImageVector
+import com.alexandersv010.asvtools.R
+import com.alexandersv010.asvtools.core.navigation.BubbleLevelRoute
+
+/** Identidad estable de cada herramienta de la sección. */
+enum class SensorsToolId {
+    BUBBLE_LEVEL,
+    ALTIMETER,
+    SPEEDOMETER,
+    TUNER,
+}
+
+/**
+ * Una herramienta de «Sensores».
+ *
+ * [route] es null mientras no exista: la tarjeta se pinta atenuada como
+ * «Próximamente» y no navega a una pantalla vacía.
+ */
+data class SensorsTool(
+    val id: SensorsToolId,
+    @StringRes val titleRes: Int,
+    @StringRes val descriptionRes: Int,
+    val icon: ImageVector,
+    val route: Any? = null,
+) {
+    val isAvailable: Boolean get() = route != null
+}
+
+/** Grupo de herramientas con su título visible. */
+data class SensorsToolGroup(
+    @StringRes val titleRes: Int,
+    val tools: List<SensorsTool>,
+)
+
+/**
+ * Catálogo de «Sensores».
+ *
+ * En esta pieza solo el nivel de burbuja está disponible; el altímetro, el
+ * velocímetro y el afinador se añadirán en las siguientes piezas de la 1.9.0.
+ */
+object SensorsCatalog {
+
+    val groups: List<SensorsToolGroup> = listOf(
+        SensorsToolGroup(
+            titleRes = R.string.sensors_tools_group_motion,
+            tools = listOf(
+                SensorsTool(
+                    id = SensorsToolId.BUBBLE_LEVEL,
+                    titleRes = R.string.sensors_tool_bubble_title,
+                    descriptionRes = R.string.sensors_tool_bubble_description,
+                    icon = Icons.Outlined.CenterFocusStrong,
+                    route = BubbleLevelRoute,
+                ),
+                SensorsTool(
+                    id = SensorsToolId.ALTIMETER,
+                    titleRes = R.string.sensors_tool_altimeter_title,
+                    descriptionRes = R.string.sensors_tool_altimeter_description,
+                    icon = Icons.Outlined.Height,
+                ),
+                SensorsTool(
+                    id = SensorsToolId.SPEEDOMETER,
+                    titleRes = R.string.sensors_tool_speedometer_title,
+                    descriptionRes = R.string.sensors_tool_speedometer_description,
+                    icon = Icons.Outlined.Speed,
+                ),
+                SensorsTool(
+                    id = SensorsToolId.TUNER,
+                    titleRes = R.string.sensors_tool_tuner_title,
+                    descriptionRes = R.string.sensors_tool_tuner_description,
+                    icon = Icons.Outlined.MusicNote,
+                ),
+            ),
+        ),
+    )
+}

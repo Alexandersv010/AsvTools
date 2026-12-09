@@ -18,6 +18,7 @@ import com.alexandersv010.asvtools.core.navigation.BtGattRoute
 import com.alexandersv010.asvtools.core.navigation.BtHistoryRoute
 import com.alexandersv010.asvtools.core.navigation.BtScannerRoute
 import com.alexandersv010.asvtools.core.navigation.BtToolsRoute
+import com.alexandersv010.asvtools.core.navigation.BubbleLevelRoute
 import com.alexandersv010.asvtools.core.navigation.BtTrackerRoute
 import com.alexandersv010.asvtools.core.navigation.BtTrackerSettingsRoute
 import com.alexandersv010.asvtools.core.navigation.BufferbloatDetailRoute
@@ -59,6 +60,7 @@ import com.alexandersv010.asvtools.core.navigation.RouteTrackerRoute
 import com.alexandersv010.asvtools.core.navigation.ScanComparisonRoute
 import com.alexandersv010.asvtools.core.navigation.ScanDetailRoute
 import com.alexandersv010.asvtools.core.navigation.ScanHistoryRoute
+import com.alexandersv010.asvtools.core.navigation.SensorsRoute
 import com.alexandersv010.asvtools.core.navigation.SettingsRoute
 import com.alexandersv010.asvtools.core.navigation.SpeedTestHistoryRoute
 import com.alexandersv010.asvtools.core.navigation.SpeedTestRoute
@@ -192,6 +194,9 @@ import com.alexandersv010.asvtools.feature.nfc.reader.NfcReaderScreen
 import com.alexandersv010.asvtools.feature.nfc.reader.NfcReaderViewModel
 import com.alexandersv010.asvtools.feature.nfc.writer.NfcWriterScreen
 import com.alexandersv010.asvtools.feature.nfc.writer.NfcWriterViewModel
+import com.alexandersv010.asvtools.feature.sensors.SensorsScreen
+import com.alexandersv010.asvtools.feature.sensors.bubble.BubbleLevelScreen
+import com.alexandersv010.asvtools.feature.sensors.bubble.BubbleLevelViewModel
 import com.alexandersv010.asvtools.feature.speedtest.SpeedTestHistoryScreen
 import com.alexandersv010.asvtools.feature.speedtest.SpeedTestHistoryViewModel
 import com.alexandersv010.asvtools.feature.speedtest.SpeedTestScreen
@@ -977,6 +982,29 @@ fun AsvToolsApp(
             MapsGpsScreen(
                 onBack = { navController.popBackStack() },
                 onOpenTool = { route -> navController.navigate(route) },
+            )
+        }
+
+        composable<SensorsRoute> {
+            SensorsScreen(
+                onBack = { navController.popBackStack() },
+                onOpenTool = { route -> navController.navigate(route) },
+            )
+        }
+
+        composable<BubbleLevelRoute> {
+            val viewModel: BubbleLevelViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+            BubbleLevelScreen(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onScreenVisible = viewModel::onScreenVisible,
+                onScreenHidden = viewModel::onScreenHidden,
+                onCalibrate = viewModel::calibrate,
+                onResetZero = viewModel::resetZero,
+                onSensitivityChanged = viewModel::setSensitivity,
+                onFeedbackChanged = viewModel::setFeedbackEnabled,
             )
         }
 

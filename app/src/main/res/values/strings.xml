@@ -2353,4 +2353,44 @@
     <string name="offline_map_measure_area_result">%1$d puntos · %2$s</string>
     <string name="offline_map_undo">Deshacer</string>
     <string name="offline_map_clear">Borrar</string>
+
+    <string name="tool_sensors_title">Sensores</string>
+    <string name="tool_sensors_description">Nivel de burbuja, altímetro y sensores del móvil.</string>
+    <string name="sensors_tools_title">Sensores</string>
+    <string name="sensors_tools_intro">Mide la inclinación y, muy pronto, la altura, la velocidad y el sonido con los sensores del móvil. Todo se calcula aquí, sin conexión.</string>
+    <string name="sensors_tools_group_motion">Movimiento y entorno</string>
+    <string name="sensors_tools_coming_soon">Próximamente</string>
+    <string name="sensors_tool_bubble_title">Nivel de burbuja</string>
+    <string name="sensors_tool_bubble_description">Comprueba si una superficie está nivelada con la burbuja y el cero guardado.</string>
+    <string name="sensors_tool_altimeter_title">Altímetro y barómetro</string>
+    <string name="sensors_tool_altimeter_description">Presión, altura relativa y tendencia del tiempo.</string>
+    <string name="sensors_tool_speedometer_title">Velocímetro HUD</string>
+    <string name="sensors_tool_speedometer_description">Velocidad con el GPS en un panel grande para el cristal.</string>
+    <string name="sensors_tool_tuner_title">Afinador</string>
+    <string name="sensors_tool_tuner_description">Detecta la nota con el micrófono y afina instrumentos.</string>
+
+    <string name="bubble_title">Nivel de burbuja</string>
+    <string name="bubble_intro">Apoya el móvil sobre la superficie. La burbuja sube al lado más alto y las cifras muestran cuánto se inclina cada eje.</string>
+    <string name="bubble_no_sensor_title">Este móvil no tiene acelerómetro</string>
+    <string name="bubble_no_sensor_body">Sin acelerómetro no se puede medir la inclinación. La pantalla queda desactivada.</string>
+    <string name="bubble_waiting">Esperando al sensor…</string>
+    <string name="bubble_centered">¡Centrado!</string>
+    <string name="bubble_off_center">Mueve el móvil poco a poco hasta centrar la burbuja en el círculo.</string>
+    <string name="bubble_axis_x">Eje X</string>
+    <string name="bubble_axis_y">Eje Y</string>
+    <string name="bubble_total">Total</string>
+    <string name="bubble_settings_title">Ajustes</string>
+    <string name="bubble_sensitivity">Sensibilidad</string>
+    <string name="bubble_sensitivity_value">Nivel %1$d de 5</string>
+    <string name="bubble_sensitivity_help">Más sensibilidad mueve antes la burbuja y exige más precisión para centrarla. Menos sensibilidad la mueve más despacio y perdona más.</string>
+    <string name="bubble_feedback">Aviso al centrar</string>
+    <string name="bubble_feedback_help">Un pitido corto y una vibración al entrar en el centro.</string>
+    <string name="bubble_calibration_title">Calibración</string>
+    <string name="bubble_calibrate">Calibrar aquí</string>
+    <string name="bubble_calibrate_help">Deja el móvil en la posición que quieras tomar como cero y pulsa «Calibrar aquí». El cero se guarda y se mantiene al cerrar la app.</string>
+    <string name="bubble_reset_zero">Restablecer cero</string>
+    <string name="bubble_zero_active">Cero guardado: X %1$s · Y %2$s</string>
+    <string name="bubble_zero_none">Sin cero guardado: el cero es el móvil plano.</string>
+    <string name="bubble_help_title">Cómo se usa</string>
+    <string name="bubble_help_body">Mide la gravedad con el acelerómetro, no con la cámara. Para una superficie, apoya el móvil y mira la burbuja. Para un objeto que no admite apoyar el móvil, calibra sobre una cara conocida y compara. Evita mover el móvil mientras lees las cifras.</string>
 </resources>
