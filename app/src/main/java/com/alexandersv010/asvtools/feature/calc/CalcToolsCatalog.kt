@@ -9,6 +9,8 @@ import androidx.compose.material.icons.outlined.MusicNote
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.alexandersv010.asvtools.R
 import com.alexandersv010.asvtools.core.navigation.CalculatorRoute
+import com.alexandersv010.asvtools.core.navigation.LightMeterRoute
+import com.alexandersv010.asvtools.core.navigation.SoundMeterRoute
 
 /** Identidad estable de cada herramienta de la sección. */
 enum class CalcToolId {
@@ -43,8 +45,8 @@ data class CalcToolsGroup(
 /**
  * Catálogo de «Cálculo y medición».
  *
- * La calculadora multiuso está disponible; el sonómetro, el medidor de luz y
- * el generador de tonos llegarán en piezas posteriores.
+ * La calculadora, el sonómetro y el medidor de luz están disponibles; el
+ * generador de tonos llegará en una pieza posterior.
  */
 object CalcToolsCatalog {
 
@@ -69,12 +71,14 @@ object CalcToolsCatalog {
                     titleRes = R.string.calc_tool_sound_level_title,
                     descriptionRes = R.string.calc_tool_sound_level_description,
                     icon = Icons.Outlined.GraphicEq,
+                    route = SoundMeterRoute,
                 ),
                 CalcTool(
                     id = CalcToolId.LIGHT_METER,
                     titleRes = R.string.calc_tool_light_meter_title,
                     descriptionRes = R.string.calc_tool_light_meter_description,
                     icon = Icons.Outlined.LightMode,
+                    route = LightMeterRoute,
                 ),
             ),
         ),

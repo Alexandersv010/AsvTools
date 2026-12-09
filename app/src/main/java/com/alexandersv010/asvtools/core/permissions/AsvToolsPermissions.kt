@@ -35,6 +35,9 @@ object AsvToolsPermissions {
     /** Permiso de cámara para el lector de códigos. */
     val camera: List<String> = listOf(Manifest.permission.CAMERA)
 
+    /** Micrófono del sonómetro; solo se pide al abrir esa herramienta. */
+    val microphone: List<String> = listOf(Manifest.permission.RECORD_AUDIO)
+
     /**
      * Permisos de ejecución del escáner BLE.
      *

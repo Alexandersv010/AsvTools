@@ -61,6 +61,18 @@
         android:name="android.hardware.camera.autofocus"
         android:required="false" />
 
+    <!-- Sonómetro: micrófono solo mientras la pantalla está abierta. El
+         hardware es opcional y la pantalla lo explica. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-feature
+        android:name="android.hardware.microphone"
+        android:required="false" />
+
+    <!-- Medidor de luz: sensor de luz ambiental opcional, sin permisos. -->
+    <uses-feature
+        android:name="android.hardware.sensor.light"
+        android:required="false" />
+
     <!-- NFC: leer etiquetas. El hardware es opcional: la pantalla lo explica. -->
     <uses-permission android:name="android.permission.NFC" />
     <uses-feature

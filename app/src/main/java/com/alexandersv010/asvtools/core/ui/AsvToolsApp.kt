@@ -38,6 +38,8 @@ import com.alexandersv010.asvtools.core.navigation.ImageCompressRoute
 import com.alexandersv010.asvtools.core.navigation.ImageHashRoute
 import com.alexandersv010.asvtools.core.navigation.ImageMetadataRoute
 import com.alexandersv010.asvtools.core.navigation.ImagesToolsRoute
+import com.alexandersv010.asvtools.core.navigation.LightMeterRoute
+import com.alexandersv010.asvtools.core.navigation.SoundMeterRoute
 import com.alexandersv010.asvtools.core.navigation.TotpRoute
 import com.alexandersv010.asvtools.core.navigation.NetworkScanRoute
 import com.alexandersv010.asvtools.core.navigation.NetworkToolsRoute
@@ -91,6 +93,10 @@ import com.alexandersv010.asvtools.feature.bluetooth.tracker.BtTrackerViewModel
 import com.alexandersv010.asvtools.feature.calc.CalculatorScreen
 import com.alexandersv010.asvtools.feature.calc.CalculatorViewModel
 import com.alexandersv010.asvtools.feature.calc.CalcToolsScreen
+import com.alexandersv010.asvtools.feature.calc.light.LightMeterScreen
+import com.alexandersv010.asvtools.feature.calc.light.LightMeterViewModel
+import com.alexandersv010.asvtools.feature.calc.sound.SoundMeterScreen
+import com.alexandersv010.asvtools.feature.calc.sound.SoundMeterViewModel
 import com.alexandersv010.asvtools.feature.codes.CodesToolsScreen
 import com.alexandersv010.asvtools.feature.codes.generator.QrGeneratorScreen
 import com.alexandersv010.asvtools.feature.codes.generator.QrGeneratorViewModel
@@ -978,6 +984,34 @@ fun AsvToolsApp(
                 onSizeAudienceChanged = viewModel::onSizeAudienceChanged,
                 onSizeUnitChanged = viewModel::onSizeUnitChanged,
                 onSizeValueChanged = viewModel::onSizeValueChanged,
+            )
+        }
+
+        composable<SoundMeterRoute> {
+            val viewModel: SoundMeterViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+            SoundMeterScreen(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onStart = viewModel::start,
+                onStop = viewModel::stop,
+                onResetStats = viewModel::resetStats,
+                onCalibrationChanged = viewModel::onCalibrationChanged,
+                onScreenHidden = viewModel::onScreenHidden,
+            )
+        }
+
+        composable<LightMeterRoute> {
+            val viewModel: LightMeterViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+            LightMeterScreen(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onReset = viewModel::reset,
+                onScreenVisible = viewModel::onScreenVisible,
+                onScreenHidden = viewModel::onScreenHidden,
             )
         }
 

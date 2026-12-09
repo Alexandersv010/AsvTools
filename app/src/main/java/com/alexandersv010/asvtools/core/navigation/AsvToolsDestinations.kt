@@ -202,6 +202,14 @@ data object CalcMeasureRoute
 @Serializable
 data object CalculatorRoute
 
+/** Sonómetro aproximado con el micrófono. */
+@Serializable
+data object SoundMeterRoute
+
+/** Medidor de luz con el sensor de luz ambiental. */
+@Serializable
+data object LightMeterRoute
+
 /** Códigos 2FA (TOTP) con las cuentas cifradas en el Keystore. */
 @Serializable
 data object TotpRoute
