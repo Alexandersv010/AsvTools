@@ -11,6 +11,7 @@ import com.alexandersv010.asvtools.R
 import com.alexandersv010.asvtools.core.navigation.CalculatorRoute
 import com.alexandersv010.asvtools.core.navigation.LightMeterRoute
 import com.alexandersv010.asvtools.core.navigation.SoundMeterRoute
+import com.alexandersv010.asvtools.core.navigation.ToneGeneratorRoute
 
 /** Identidad estable de cada herramienta de la sección. */
 enum class CalcToolId {
@@ -45,8 +46,8 @@ data class CalcToolsGroup(
 /**
  * Catálogo de «Cálculo y medición».
  *
- * La calculadora, el sonómetro y el medidor de luz están disponibles; el
- * generador de tonos llegará en una pieza posterior.
+ * Las cuatro herramientas están disponibles: calculadora, sonómetro, medidor
+ * de luz y generador de tonos, ruido y barridos.
  */
 object CalcToolsCatalog {
 
@@ -90,6 +91,7 @@ object CalcToolsCatalog {
                     titleRes = R.string.calc_tool_tone_title,
                     descriptionRes = R.string.calc_tool_tone_description,
                     icon = Icons.Outlined.MusicNote,
+                    route = ToneGeneratorRoute,
                 ),
             ),
         ),

@@ -40,6 +40,7 @@ import com.alexandersv010.asvtools.core.navigation.ImageMetadataRoute
 import com.alexandersv010.asvtools.core.navigation.ImagesToolsRoute
 import com.alexandersv010.asvtools.core.navigation.LightMeterRoute
 import com.alexandersv010.asvtools.core.navigation.SoundMeterRoute
+import com.alexandersv010.asvtools.core.navigation.ToneGeneratorRoute
 import com.alexandersv010.asvtools.core.navigation.TotpRoute
 import com.alexandersv010.asvtools.core.navigation.NetworkScanRoute
 import com.alexandersv010.asvtools.core.navigation.NetworkToolsRoute
@@ -97,6 +98,8 @@ import com.alexandersv010.asvtools.feature.calc.light.LightMeterScreen
 import com.alexandersv010.asvtools.feature.calc.light.LightMeterViewModel
 import com.alexandersv010.asvtools.feature.calc.sound.SoundMeterScreen
 import com.alexandersv010.asvtools.feature.calc.sound.SoundMeterViewModel
+import com.alexandersv010.asvtools.feature.calc.tone.ToneScreen
+import com.alexandersv010.asvtools.feature.calc.tone.ToneViewModel
 import com.alexandersv010.asvtools.feature.codes.CodesToolsScreen
 import com.alexandersv010.asvtools.feature.codes.generator.QrGeneratorScreen
 import com.alexandersv010.asvtools.feature.codes.generator.QrGeneratorViewModel
@@ -1011,6 +1014,31 @@ fun AsvToolsApp(
                 onBack = { navController.popBackStack() },
                 onReset = viewModel::reset,
                 onScreenVisible = viewModel::onScreenVisible,
+                onScreenHidden = viewModel::onScreenHidden,
+            )
+        }
+
+        composable<ToneGeneratorRoute> {
+            val viewModel: ToneViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+            ToneScreen(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onTabSelected = viewModel::onTabSelected,
+                onStartStop = viewModel::onStartStop,
+                onFrequencyTextChanged = viewModel::onFrequencyTextChanged,
+                onFrequencySliderChanged = viewModel::onFrequencySliderChanged,
+                onFrequencySliderFinished = viewModel::onFrequencySliderFinished,
+                onVolumeChanged = viewModel::onVolumeChanged,
+                onVolumeChangedFinished = viewModel::onVolumeChangedFinished,
+                onNoiseKindChanged = viewModel::onNoiseKindChanged,
+                onSweepStartChanged = viewModel::onSweepStartChanged,
+                onSweepEndChanged = viewModel::onSweepEndChanged,
+                onSweepDurationChanged = viewModel::onSweepDurationChanged,
+                onSweepLogarithmicChanged = viewModel::onSweepLogarithmicChanged,
+                onSweepLoopChanged = viewModel::onSweepLoopChanged,
+                onDismissFocusNotice = viewModel::onDismissFocusNotice,
                 onScreenHidden = viewModel::onScreenHidden,
             )
         }

@@ -210,6 +210,10 @@ data object SoundMeterRoute
 @Serializable
 data object LightMeterRoute
 
+/** Generador de tonos, ruido blanco/rosa y barridos de frecuencia. */
+@Serializable
+data object ToneGeneratorRoute
+
 /** Códigos 2FA (TOTP) con las cuentas cifradas en el Keystore. */
 @Serializable
 data object TotpRoute

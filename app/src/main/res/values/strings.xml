@@ -1995,7 +1995,7 @@
     <string name="calc_tool_light_meter_title">Medidor de luz</string>
     <string name="calc_tool_light_meter_description">Mide la iluminación en lux con el sensor del móvil.</string>
     <string name="calc_tool_tone_title">Generador de tonos</string>
-    <string name="calc_tool_tone_description">Emite tonos con frecuencia y volumen ajustables.</string>
+    <string name="calc_tool_tone_description">Genera tonos, ruido blanco o rosa y barridos de frecuencia.</string>
 
     <string name="calc_title">Calculadora multiuso</string>
     <string name="calc_intro">Escribe los datos y el resultado aparece al momento. No se envía nada fuera del móvil.</string>
@@ -2164,4 +2164,48 @@
     <string name="light_reference_sun">Sol directo</string>
     <string name="light_reference_sun_value">hasta 100.000 lux</string>
     <string name="light_note">La lectura depende de la orientación del móvil y de la sombra de tu mano. No es un luxómetro calibrado.</string>
+
+    <!-- Generador de tonos, ruido y barrido -->
+    <string name="tone_title">Generador de tonos</string>
+    <string name="tone_intro">Genera tonos, ruido blanco o rosa y barridos de frecuencia. Todo se crea en el móvil, sin permisos ni conexión.</string>
+    <string name="tone_tab_tone">Tono</string>
+    <string name="tone_tab_noise">Ruido</string>
+    <string name="tone_tab_sweep">Barrido</string>
+    <string name="tone_tone_label">Tono senoidal continuo</string>
+    <string name="tone_frequency_label">Frecuencia (Hz)</string>
+    <string name="tone_frequency_range">De 20 Hz a 20 kHz.</string>
+    <string name="tone_frequency_shortcuts">Atajos</string>
+    <string name="tone_volume">Volumen</string>
+    <string name="tone_volume_value">%1$d %%</string>
+    <string name="tone_volume_active">El volumen se aplica al audio en curso.</string>
+    <string name="tone_volume_idle">Volumen moderado al empezar.</string>
+    <string name="tone_start">Iniciar</string>
+    <string name="tone_stop">Parar</string>
+    <string name="tone_playing">Reproduciendo</string>
+    <string name="tone_stopped">Parado</string>
+    <string name="tone_warning_title">Cuidado con el volumen</string>
+    <string name="tone_warning_body">Un volumen alto durante mucho tiempo puede dañar el oído y el altavoz. Empieza bajito y sube poco a poco.</string>
+    <string name="tone_noise_white">Ruido blanco</string>
+    <string name="tone_noise_pink">Ruido rosa</string>
+    <string name="tone_noise_white_body">El mismo nivel en todas las frecuencias. Suena como un siseo continuo.</string>
+    <string name="tone_noise_pink_body">Más energía en las frecuencias bajas. Suena más suave que el ruido blanco.</string>
+    <string name="tone_sweep_from">Desde (Hz)</string>
+    <string name="tone_sweep_to">Hasta (Hz)</string>
+    <string name="tone_sweep_duration">Duración</string>
+    <string name="tone_sweep_duration_value">%1$d s</string>
+    <string name="tone_sweep_linear">Lineal</string>
+    <string name="tone_sweep_logarithmic">Logarítmico</string>
+    <string name="tone_sweep_loop">Repetir en bucle</string>
+    <string name="tone_sweep_ascending">Ascendente</string>
+    <string name="tone_sweep_descending">Descendente</string>
+    <string name="tone_sweep_note">El barrido recorre el rango elegido y se detiene al terminar, salvo que el bucle esté activo.</string>
+    <string name="tone_error_open_title">No se pudo abrir el altavoz</string>
+    <string name="tone_error_open_body">Cierra otras apps de audio, comprueba el volumen del móvil e inténtalo de nuevo.</string>
+    <string name="tone_error_write_title">El audio se ha detenido</string>
+    <string name="tone_error_write_body">No se pudo escribir en el altavoz. Prueba a iniciar el tono otra vez.</string>
+    <string name="tone_error_focus_title">Otra app tiene el audio</string>
+    <string name="tone_error_focus_body">No se pudo obtener el foco de audio. Cierra la llamada o la música y vuelve a intentarlo.</string>
+    <string name="tone_focus_lost_title">Audio en pausa</string>
+    <string name="tone_focus_lost_body">Otra app ha tomado el audio, por ejemplo una llamada o un reproductor. El tono se ha parado; pulsa Iniciar para reanudarlo.</string>
+    <string name="tone_focus_lost_dismiss">Entendido</string>
 </resources>
