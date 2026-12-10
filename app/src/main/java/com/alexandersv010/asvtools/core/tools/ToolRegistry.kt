@@ -10,9 +10,7 @@ import androidx.compose.material.icons.outlined.PrivacyTip
 import androidx.compose.material.icons.outlined.QrCodeScanner
 import androidx.compose.material.icons.outlined.Sensors
 import androidx.compose.material.icons.outlined.SettingsEthernet
-import androidx.compose.material.icons.outlined.Speed
 import androidx.compose.material.icons.outlined.TextFields
-import androidx.compose.material.icons.outlined.Wifi
 import com.alexandersv010.asvtools.R
 import com.alexandersv010.asvtools.core.navigation.BtToolsRoute
 import com.alexandersv010.asvtools.core.navigation.CalcMeasureRoute
@@ -23,9 +21,7 @@ import com.alexandersv010.asvtools.core.navigation.MapsGpsRoute
 import com.alexandersv010.asvtools.core.navigation.NfcToolsRoute
 import com.alexandersv010.asvtools.core.navigation.NetworkToolsRoute
 import com.alexandersv010.asvtools.core.navigation.SensorsRoute
-import com.alexandersv010.asvtools.core.navigation.SpeedTestRoute
 import com.alexandersv010.asvtools.core.navigation.TextToolsRoute
-import com.alexandersv010.asvtools.core.navigation.WifiRoute
 
 /**
  * Registro central de herramientas del hub.
@@ -43,20 +39,6 @@ object ToolRegistry {
             descriptionRes = R.string.tool_network_tools_description,
             icon = Icons.Outlined.SettingsEthernet,
             route = NetworkToolsRoute,
-        ),
-        Tool(
-            id = ToolId.SPEED_TEST,
-            titleRes = R.string.tool_speed_test_title,
-            descriptionRes = R.string.tool_speed_test_description,
-            icon = Icons.Outlined.Speed,
-            route = SpeedTestRoute,
-        ),
-        Tool(
-            id = ToolId.WIFI_INFO,
-            titleRes = R.string.tool_wifi_title,
-            descriptionRes = R.string.tool_wifi_description,
-            icon = Icons.Outlined.Wifi,
-            route = WifiRoute,
         ),
         Tool(
             id = ToolId.NFC,

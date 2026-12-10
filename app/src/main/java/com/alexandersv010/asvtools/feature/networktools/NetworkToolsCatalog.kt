@@ -8,23 +8,31 @@ import androidx.compose.material.icons.outlined.Router
 import androidx.compose.material.icons.outlined.Sensors
 import androidx.compose.material.icons.outlined.SettingsEthernet
 import androidx.compose.material.icons.outlined.Speed
+import androidx.compose.material.icons.outlined.Wifi
+import androidx.compose.material.icons.outlined.WifiFind
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.alexandersv010.asvtools.R
 import com.alexandersv010.asvtools.core.navigation.BufferbloatRoute
 import com.alexandersv010.asvtools.core.navigation.DiscoveryRoute
 import com.alexandersv010.asvtools.core.navigation.DnsTestRoute
+import com.alexandersv010.asvtools.core.navigation.NetworkAlertsRoute
 import com.alexandersv010.asvtools.core.navigation.NetworkScanRoute
 import com.alexandersv010.asvtools.core.navigation.PortScanRoute
+import com.alexandersv010.asvtools.core.navigation.SpeedTestRoute
 import com.alexandersv010.asvtools.core.navigation.StabilityRoute
+import com.alexandersv010.asvtools.core.navigation.WifiRoute
 
 /** Herramientas de la sección, con identidad estable para las claves de la UI. */
 enum class NetworkToolId {
-    NETWORK_SCAN,
-    PORT_SCAN,
-    MDNS_SSDP,
+    WIFI,
+    NETWORK_ALERTS,
+    SPEED_TEST,
     STABILITY,
     BUFFERBLOAT,
+    NETWORK_SCAN,
+    MDNS_SSDP,
     DNS,
+    PORT_SCAN,
 }
 
 /**
@@ -47,48 +55,41 @@ data class NetworkTool(
 data class NetworkToolsGroup(
     @StringRes val titleRes: Int,
     val tools: List<NetworkTool>,
-    @StringRes val emptyHintRes: Int? = null,
 )
 
 /**
  * Catálogo de la sección «Herramientas de Red».
  *
- * El analizador de red, el escáner de puertos, mDNS/SSDP, estabilidad,
- * bufferbloat y DNS ya están disponibles. Utilidades se muestra vacía a
- * propósito.
+ * Aquí vive todo lo de red: WiFi y el test de velocidad ya no tienen tarjeta
+ * propia en el hub. Los grupos siguen el orden pedido: WiFi, velocidad y
+ * estabilidad, dispositivos y red local, Internet y DNS, y herramientas
+ * avanzadas.
  */
 object NetworkToolsCatalog {
 
     val groups: List<NetworkToolsGroup> = listOf(
         NetworkToolsGroup(
-            titleRes = R.string.network_tools_group_discovery,
+            titleRes = R.string.network_tools_group_wifi,
             tools = listOf(
                 NetworkTool(
-                    id = NetworkToolId.NETWORK_SCAN,
-                    titleRes = R.string.tool_network_scan_title,
-                    descriptionRes = R.string.tool_network_scan_description,
-                    icon = Icons.Outlined.Router,
-                    route = NetworkScanRoute,
-                ),
-                NetworkTool(
-                    id = NetworkToolId.PORT_SCAN,
-                    titleRes = R.string.network_tool_port_scan_title,
-                    descriptionRes = R.string.network_tool_port_scan_description,
-                    icon = Icons.Outlined.SettingsEthernet,
-                    route = PortScanRoute,
-                ),
-                NetworkTool(
-                    id = NetworkToolId.MDNS_SSDP,
-                    titleRes = R.string.network_tool_mdns_title,
-                    descriptionRes = R.string.network_tool_mdns_description,
-                    icon = Icons.Outlined.Sensors,
-                    route = DiscoveryRoute,
+                    id = NetworkToolId.WIFI,
+                    titleRes = R.string.tool_wifi_title,
+                    descriptionRes = R.string.tool_wifi_description,
+                    icon = Icons.Outlined.Wifi,
+                    route = WifiRoute,
                 ),
             ),
         ),
         NetworkToolsGroup(
-            titleRes = R.string.network_tools_group_diagnostics,
+            titleRes = R.string.network_tools_group_speed,
             tools = listOf(
+                NetworkTool(
+                    id = NetworkToolId.SPEED_TEST,
+                    titleRes = R.string.tool_speed_test_title,
+                    descriptionRes = R.string.tool_speed_test_description,
+                    icon = Icons.Outlined.Speed,
+                    route = SpeedTestRoute,
+                ),
                 NetworkTool(
                     id = NetworkToolId.STABILITY,
                     titleRes = R.string.network_tool_stability_title,
@@ -106,7 +107,33 @@ object NetworkToolsCatalog {
             ),
         ),
         NetworkToolsGroup(
-            titleRes = R.string.network_tools_group_privacy,
+            titleRes = R.string.network_tools_group_devices,
+            tools = listOf(
+                NetworkTool(
+                    id = NetworkToolId.NETWORK_SCAN,
+                    titleRes = R.string.tool_network_scan_title,
+                    descriptionRes = R.string.tool_network_scan_description,
+                    icon = Icons.Outlined.Router,
+                    route = NetworkScanRoute,
+                ),
+                NetworkTool(
+                    id = NetworkToolId.NETWORK_ALERTS,
+                    titleRes = R.string.network_tool_alerts_title,
+                    descriptionRes = R.string.network_tool_alerts_description,
+                    icon = Icons.Outlined.WifiFind,
+                    route = NetworkAlertsRoute,
+                ),
+                NetworkTool(
+                    id = NetworkToolId.MDNS_SSDP,
+                    titleRes = R.string.network_tool_mdns_title,
+                    descriptionRes = R.string.network_tool_mdns_description,
+                    icon = Icons.Outlined.Sensors,
+                    route = DiscoveryRoute,
+                ),
+            ),
+        ),
+        NetworkToolsGroup(
+            titleRes = R.string.network_tools_group_internet,
             tools = listOf(
                 NetworkTool(
                     id = NetworkToolId.DNS,
@@ -118,9 +145,16 @@ object NetworkToolsCatalog {
             ),
         ),
         NetworkToolsGroup(
-            titleRes = R.string.network_tools_group_utilities,
-            tools = emptyList(),
-            emptyHintRes = R.string.network_tools_utilities_empty,
+            titleRes = R.string.network_tools_group_advanced,
+            tools = listOf(
+                NetworkTool(
+                    id = NetworkToolId.PORT_SCAN,
+                    titleRes = R.string.network_tool_port_scan_title,
+                    descriptionRes = R.string.network_tool_port_scan_description,
+                    icon = Icons.Outlined.SettingsEthernet,
+                    route = PortScanRoute,
+                ),
+            ),
         ),
     )
 }

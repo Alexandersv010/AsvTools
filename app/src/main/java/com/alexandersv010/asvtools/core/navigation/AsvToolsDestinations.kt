@@ -53,6 +53,10 @@ data class BufferbloatDetailRoute(val resultId: Long)
 @Serializable
 data object DnsTestRoute
 
+/** Alertas de red: dispositivos conocidos y aviso de apariciones nuevas. */
+@Serializable
+data object NetworkAlertsRoute
+
 /** Historial de escaneos guardados. */
 @Serializable
 data object ScanHistoryRoute

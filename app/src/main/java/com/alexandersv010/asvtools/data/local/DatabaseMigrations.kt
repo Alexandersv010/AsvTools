@@ -497,4 +497,54 @@ object DatabaseMigrations {
             )
         }
     }
+
+    /**
+     * Versión 16 → 17: añade los dispositivos conocidos y sus avistamientos de
+     * las alertas de red. No se toca ninguna tabla anterior.
+     *
+     * El SQL coincide con [KnownNetworkDeviceEntity] y [NetworkSightingEntity],
+     * con la clave foránea en cascada y los dos índices; Room valida el esquema
+     * al abrir la base de datos.
+     */
+    val MIGRATION_16_17: Migration = object : Migration(16, 17) {
+        override fun migrate(database: SupportSQLiteDatabase) {
+            database.execSQL(
+                """
+                CREATE TABLE IF NOT EXISTS `network_known_devices` (
+                    `deviceKey` TEXT NOT NULL,
+                    `name` TEXT NOT NULL,
+                    `ip` TEXT NOT NULL,
+                    `mac` TEXT,
+                    `vendor` TEXT,
+                    `deviceType` TEXT NOT NULL,
+                    `firstSeen` INTEGER NOT NULL,
+                    `lastSeen` INTEGER NOT NULL,
+                    `seenCount` INTEGER NOT NULL,
+                    `isKnown` INTEGER NOT NULL,
+                    PRIMARY KEY(`deviceKey`)
+                )
+                """.trimIndent(),
+            )
+            database.execSQL(
+                """
+                CREATE TABLE IF NOT EXISTS `network_sightings` (
+                    `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                    `deviceKey` TEXT NOT NULL,
+                    `ip` TEXT NOT NULL,
+                    `seenAt` INTEGER NOT NULL,
+                    FOREIGN KEY(`deviceKey`) REFERENCES `network_known_devices`(`deviceKey`)
+                        ON UPDATE NO ACTION ON DELETE CASCADE
+                )
+                """.trimIndent(),
+            )
+            database.execSQL(
+                "CREATE INDEX IF NOT EXISTS `index_network_sightings_deviceKey` " +
+                    "ON `network_sightings` (`deviceKey`)",
+            )
+            database.execSQL(
+                "CREATE INDEX IF NOT EXISTS `index_network_sightings_seenAt` " +
+                    "ON `network_sightings` (`seenAt`)",
+            )
+        }
+    }
 }

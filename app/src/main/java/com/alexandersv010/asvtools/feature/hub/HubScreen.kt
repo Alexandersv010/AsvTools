@@ -26,22 +26,18 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.compose.LifecycleEventEffect
 import com.alexandersv010.asvtools.BuildConfig
 import com.alexandersv010.asvtools.R
 import com.alexandersv010.asvtools.core.tools.Tool
 import com.alexandersv010.asvtools.core.ui.relativeTimeText
 import com.alexandersv010.asvtools.feature.nfc.reader.nfcTagLabel
-import com.alexandersv010.asvtools.feature.speedtest.formatMbps
-import com.alexandersv010.asvtools.feature.wifi.labelRes
 
 /**
  * Hub de herramientas de AsvTools.
  *
  * Pinta una cuadrícula con una tarjeta por herramienta leída del registro
- * central, con su dato real de estado (último escaneo, último test o red
- * actual). El pie muestra la versión y, si no hay datos todavía, una pista.
+ * central, con su dato real de estado (último escaneo o última etiqueta NFC).
+ * El pie muestra la versión y, si no hay datos todavía, una pista.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -49,13 +45,8 @@ fun HubScreen(
     uiState: HubUiState,
     onToolClick: (Tool) -> Unit,
     onSettingsClick: () -> Unit,
-    onScreenResumed: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    LifecycleEventEffect(event = Lifecycle.Event.ON_RESUME) {
-        onScreenResumed()
-    }
-
     Scaffold(
         modifier = modifier,
         topBar = {
@@ -125,24 +116,6 @@ private fun hubStatusText(status: HubToolStatus): String = when (status) {
         relativeTimeText(status.timestamp),
         status.deviceCount,
     )
-
-    is HubToolStatus.LastSpeedTest -> stringResource(
-        id = R.string.hub_status_last_speed,
-        formatMbps(status.downloadMbps),
-        formatMbps(status.uploadMbps),
-        relativeTimeText(status.timestamp),
-    )
-
-    is HubToolStatus.Wifi -> if (!status.hasWifi) {
-        stringResource(id = R.string.hub_status_wifi_off)
-    } else {
-        stringResource(
-            id = R.string.hub_status_wifi,
-            status.ssid ?: stringResource(id = R.string.hub_status_wifi_unknown),
-            status.quality?.let { quality -> stringResource(id = quality.labelRes()) }
-                ?: stringResource(id = R.string.wifi_unavailable),
-        )
-    }
 
     is HubToolStatus.LastNfcTag -> stringResource(
         id = R.string.hub_status_last_nfc,

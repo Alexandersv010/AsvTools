@@ -9,10 +9,6 @@
     <string name="hub_tools_header">Herramientas</string>
     <string name="hub_status_no_data">Sin datos todavía</string>
     <string name="hub_status_last_scan">Último escaneo: %1$s · %2$d dispositivos</string>
-    <string name="hub_status_last_speed">Último test: %1$s ↓ / %2$s ↑ Mbps · %3$s</string>
-    <string name="hub_status_wifi">Red actual: %1$s · señal %2$s</string>
-    <string name="hub_status_wifi_unknown">WiFi sin nombre</string>
-    <string name="hub_status_wifi_off">Sin WiFi</string>
     <string name="hub_empty_hint">Sin datos todavía. Abre una herramienta para empezar.</string>
 
     <!-- Tiempo relativo compartido -->
@@ -33,12 +29,12 @@
 
     <!-- Herramientas de Red: índice -->
     <string name="network_tools_title">Herramientas de Red</string>
-    <string name="network_tools_group_discovery">Descubrimiento</string>
-    <string name="network_tools_group_diagnostics">Diagnóstico</string>
-    <string name="network_tools_group_privacy">Privacidad</string>
-    <string name="network_tools_group_utilities">Utilidades</string>
+    <string name="network_tools_group_wifi">WiFi</string>
+    <string name="network_tools_group_speed">Velocidad y estabilidad</string>
+    <string name="network_tools_group_devices">Dispositivos y red local</string>
+    <string name="network_tools_group_internet">Internet y DNS</string>
+    <string name="network_tools_group_advanced">Herramientas avanzadas</string>
     <string name="network_tools_coming_soon">Próximamente</string>
-    <string name="network_tools_utilities_empty">Todavía no hay utilidades en esta sección. Llegarán en una próxima pieza.</string>
     <string name="network_tool_port_scan_title">Escáner de puertos</string>
     <string name="network_tool_port_scan_description">Comprueba qué puertos TCP están abiertos en un host.</string>
     <string name="network_tool_mdns_title">mDNS / SSDP</string>
@@ -49,6 +45,43 @@
     <string name="network_tool_bufferbloat_description">Compara la latencia en reposo y bajo carga.</string>
     <string name="network_tool_dns_title">Comprobador de DNS</string>
     <string name="network_tool_dns_description">Compara tu DNS con resolutores públicos y busca posibles secuestros.</string>
+    <string name="network_tool_alerts_title">Alertas de red</string>
+    <string name="network_tool_alerts_description">Avisa cuando un dispositivo nuevo aparece en tu red local.</string>
+
+    <!-- Alertas de red -->
+    <string name="network_alerts_title">Alertas de red</string>
+    <string name="network_alerts_intro">Los dispositivos conocidos de tu red, con su primera y última vez visto. Un dispositivo nuevo se marca en pantalla y, si activas los avisos, también con una notificación.</string>
+    <string name="network_alerts_enable_label">Avisos de red</string>
+    <string name="network_alerts_enable_hint">Notificación local cuando aparece un dispositivo nuevo y la pantalla no está abierta. Sin servidores ni cuentas.</string>
+    <string name="network_alerts_scan_action">Buscar ahora</string>
+    <string name="network_alerts_scanning">Escaneando la red: %1$d de %2$d</string>
+    <string name="network_alerts_mark_all_action">Marcar todos</string>
+    <string name="network_alerts_forget_all_action">Olvidar todos</string>
+    <string name="network_alerts_forget_all_title">¿Olvidar todos los dispositivos?</string>
+    <string name="network_alerts_forget_all_text">Se borrará la lista de dispositivos conocidos y su historial de apariciones. Podrás volver a descubrirlos con una búsqueda.</string>
+    <string name="network_alerts_forget_confirm">Olvidar todos</string>
+    <string name="network_alerts_cancel">Cancelar</string>
+    <string name="network_alerts_new_section">Nuevos (%1$d)</string>
+    <string name="network_alerts_known_section">Conocidos</string>
+    <string name="network_alerts_new_badge">Nuevo</string>
+    <string name="network_alerts_known_badge">Conocido</string>
+    <string name="network_alerts_first_seen">Primera vez: %1$s</string>
+    <string name="network_alerts_last_seen">Última vez: %1$s · %2$d avistamientos</string>
+    <string name="network_alerts_mark_known_action">Marcar como conocido</string>
+    <string name="network_alerts_forget_action">Olvidar</string>
+    <string name="network_alerts_empty_title">Todavía no hay dispositivos</string>
+    <string name="network_alerts_empty_hint">Pulsa «Buscar ahora» para descubrir los aparatos de tu red local.</string>
+    <string name="network_alerts_saved">Escaneo guardado.</string>
+    <string name="network_alerts_scan_failed">No se pudo completar el escaneo. Inténtalo otra vez.</string>
+    <string name="network_alerts_no_network">No hay ninguna red conectada.</string>
+    <string name="network_alerts_not_local_network">Conéctate a una WiFi o Ethernet: los datos móviles no tienen red local que escanear.</string>
+    <string name="network_alerts_forgotten">Dispositivo olvidado.</string>
+    <string name="network_alerts_forgotten_all">Se han olvidado todos los dispositivos.</string>
+    <string name="network_alerts_marked_all">Todos los dispositivos están marcados como conocidos.</string>
+    <string name="network_alerts_footer">%1$d dispositivos recordados. Se repasa la red cada 5 minutos.</string>
+    <string name="network_alerts_notification_title">Dispositivo nuevo en tu red</string>
+    <string name="network_alerts_notification_channel">Alertas de red</string>
+    <string name="network_alerts_notification_channel_description">Avisos de dispositivos nuevos en la red local.</string>
 
     <!-- Escáner de puertos -->
     <string name="port_scan_title">Escáner de puertos</string>

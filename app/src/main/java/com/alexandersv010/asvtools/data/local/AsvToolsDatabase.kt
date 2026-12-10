@@ -8,6 +8,8 @@ import com.alexandersv010.asvtools.data.local.entity.BtSightingEntity
 import com.alexandersv010.asvtools.data.local.entity.BtWatchSessionEntity
 import com.alexandersv010.asvtools.data.local.entity.BufferbloatResultEntity
 import com.alexandersv010.asvtools.data.local.entity.DeviceEntity
+import com.alexandersv010.asvtools.data.local.entity.KnownNetworkDeviceEntity
+import com.alexandersv010.asvtools.data.local.entity.NetworkSightingEntity
 import com.alexandersv010.asvtools.data.local.entity.NfcTagEntity
 import com.alexandersv010.asvtools.data.local.entity.PressureReadingEntity
 import com.alexandersv010.asvtools.data.local.entity.QrGeneratedEntity
@@ -24,14 +26,15 @@ import com.alexandersv010.asvtools.data.local.entity.WaypointEntity
 /**
  * Base de datos local de AsvTools.
  *
- * Versión 16: escaneos de red, sus dispositivos, resultados del test de
+ * Versión 17: escaneos de red, sus dispositivos, resultados del test de
  * velocidad, sesiones de estabilidad, resultados de bufferbloat, etiquetas NFC,
  * códigos leídos, códigos generados, dispositivos BLE con sus avistamientos,
  * las tablas del detector de rastreadores, las rutas con sus puntos y sus
  * estadísticas (`routes` y `route_points`), las cuentas TOTP con su secreto
- * cifrado (`totp_accounts`), los waypoints de «Mapas y GPS» (`waypoints`) y las
- * lecturas del altímetro (`pressure_readings`).
- * Las migraciones 1 → 2 … 15 → 16 están en [DatabaseMigrations] y se registran
+ * cifrado (`totp_accounts`), los waypoints de «Mapas y GPS» (`waypoints`), las
+ * lecturas del altímetro (`pressure_readings`) y los dispositivos conocidos de
+ * las alertas de red (`network_known_devices` y `network_sightings`).
+ * Las migraciones 1 → 2 … 16 → 17 están en [DatabaseMigrations] y se registran
  * en el builder de Hilt.
  */
 @Database(
@@ -54,8 +57,10 @@ import com.alexandersv010.asvtools.data.local.entity.WaypointEntity
         TotpAccountEntity::class,
         WaypointEntity::class,
         PressureReadingEntity::class,
+        KnownNetworkDeviceEntity::class,
+        NetworkSightingEntity::class,
     ],
-    version = 16,
+    version = 17,
     exportSchema = true,
 )
 abstract class AsvToolsDatabase : RoomDatabase() {
@@ -83,6 +88,8 @@ abstract class AsvToolsDatabase : RoomDatabase() {
     abstract fun waypointDao(): WaypointDao
 
     abstract fun pressureReadingDao(): PressureReadingDao
+
+    abstract fun networkAlertsDao(): NetworkAlertsDao
 
     companion object {
         const val DATABASE_NAME = "asvtools.db"

@@ -21,8 +21,6 @@ data class Tool(
 /** Identificadores estables de las herramientas (no dependen del texto visible). */
 enum class ToolId {
     NETWORK_TOOLS,
-    SPEED_TEST,
-    WIFI_INFO,
     NFC,
     CODES,
     TEXT_TOOLS,

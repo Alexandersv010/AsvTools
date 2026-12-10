@@ -65,6 +65,7 @@ import com.alexandersv010.asvtools.core.navigation.SensorsRoute
 import com.alexandersv010.asvtools.core.navigation.SettingsRoute
 import com.alexandersv010.asvtools.core.navigation.SpeedometerRoute
 import com.alexandersv010.asvtools.core.navigation.SpeedTestHistoryRoute
+import com.alexandersv010.asvtools.core.navigation.NetworkAlertsRoute
 import com.alexandersv010.asvtools.core.navigation.SpeedTestRoute
 import com.alexandersv010.asvtools.core.navigation.StabilityDetailRoute
 import com.alexandersv010.asvtools.core.navigation.StabilityHistoryRoute
@@ -168,6 +169,7 @@ import com.alexandersv010.asvtools.feature.networkscan.ScanDetailViewModel
 import com.alexandersv010.asvtools.feature.networkscan.ScanHistoryScreen
 import com.alexandersv010.asvtools.feature.networkscan.ScanHistoryViewModel
 import com.alexandersv010.asvtools.feature.networktools.NetworkToolsScreen
+import com.alexandersv010.asvtools.feature.networktools.alerts.NetworkAlertsScreen
 import com.alexandersv010.asvtools.feature.networktools.bufferbloat.BufferbloatDetailScreen
 import com.alexandersv010.asvtools.feature.networktools.bufferbloat.BufferbloatDetailViewModel
 import com.alexandersv010.asvtools.feature.networktools.bufferbloat.BufferbloatHistoryScreen
@@ -251,7 +253,6 @@ fun AsvToolsApp(
                 uiState = uiState,
                 onToolClick = { tool -> navController.navigate(tool.route) },
                 onSettingsClick = { navController.navigate(SettingsRoute) },
-                onScreenResumed = viewModel::refreshWifi,
             )
         }
 
@@ -259,6 +260,12 @@ fun AsvToolsApp(
             NetworkToolsScreen(
                 onBack = { navController.popBackStack() },
                 onOpenTool = { route -> navController.navigate(route) },
+            )
+        }
+
+        composable<NetworkAlertsRoute> {
+            NetworkAlertsScreen(
+                onBack = { navController.popBackStack() },
             )
         }
 

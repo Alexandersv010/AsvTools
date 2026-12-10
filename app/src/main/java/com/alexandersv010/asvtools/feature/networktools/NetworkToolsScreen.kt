@@ -14,7 +14,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -73,25 +72,17 @@ fun NetworkToolsScreen(
                     )
                 }
 
-                if (group.tools.isEmpty()) {
-                    item(key = "network-tools-empty-${group.titleRes}") {
-                        EmptyGroupCard(
-                            hintRes = group.emptyHintRes ?: R.string.network_tools_utilities_empty,
-                        )
-                    }
-                } else {
-                    items(
-                        items = group.tools,
-                        key = { tool -> "${group.titleRes}-${tool.id.name}" },
-                    ) { tool ->
-                        NetworkToolCard(
-                            tool = tool,
-                            onOpen = {
-                                val route = tool.route
-                                if (route != null) onOpenTool(route)
-                            },
-                        )
-                    }
+                items(
+                    items = group.tools,
+                    key = { tool -> "${group.titleRes}-${tool.id.name}" },
+                ) { tool ->
+                    NetworkToolCard(
+                        tool = tool,
+                        onOpen = {
+                            val route = tool.route
+                            if (route != null) onOpenTool(route)
+                        },
+                    )
                 }
             }
         }
@@ -164,25 +155,5 @@ private fun NetworkToolCard(
                 )
             }
         }
-    }
-}
-
-@Composable
-private fun EmptyGroupCard(
-    hintRes: Int,
-    modifier: Modifier = Modifier,
-) {
-    Card(
-        modifier = modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceVariant,
-        ),
-    ) {
-        Text(
-            text = stringResource(id = hintRes),
-            modifier = Modifier.padding(16.dp),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
     }
 }
