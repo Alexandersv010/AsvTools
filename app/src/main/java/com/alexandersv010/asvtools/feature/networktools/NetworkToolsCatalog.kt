@@ -8,9 +8,13 @@ import androidx.compose.material.icons.outlined.DataUsage
 import androidx.compose.material.icons.outlined.Dns
 import androidx.compose.material.icons.outlined.Power
 import androidx.compose.material.icons.outlined.Public
+import androidx.compose.material.icons.outlined.PhoneAndroid
 import androidx.compose.material.icons.outlined.Route
+import androidx.compose.material.icons.outlined.PhoneAndroid
 import androidx.compose.material.icons.outlined.Router
 import androidx.compose.material.icons.outlined.Schedule
+import androidx.compose.material.icons.outlined.SignalCellularAlt
+import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.SportsEsports
 import androidx.compose.material.icons.outlined.TravelExplore
 import androidx.compose.material.icons.outlined.Sensors
@@ -23,6 +27,7 @@ import com.alexandersv010.asvtools.R
 import com.alexandersv010.asvtools.core.navigation.BufferbloatRoute
 import com.alexandersv010.asvtools.core.navigation.DiscoveryRoute
 import com.alexandersv010.asvtools.core.navigation.DataUsageRoute
+import com.alexandersv010.asvtools.core.navigation.CarrierQualityRoute
 import com.alexandersv010.asvtools.core.navigation.DnsLookupRoute
 import com.alexandersv010.asvtools.core.navigation.DnsTestRoute
 import com.alexandersv010.asvtools.core.navigation.GamePingRoute
@@ -35,7 +40,9 @@ import com.alexandersv010.asvtools.core.navigation.StabilityRoute
 import com.alexandersv010.asvtools.core.navigation.SpeedMonitorRoute
 import com.alexandersv010.asvtools.core.navigation.SubnetRoute
 import com.alexandersv010.asvtools.core.navigation.TracerouteRoute
+import com.alexandersv010.asvtools.core.navigation.SelfPortsRoute
 import com.alexandersv010.asvtools.core.navigation.WhoisRoute
+import com.alexandersv010.asvtools.core.navigation.WifiCoverageRoute
 import com.alexandersv010.asvtools.core.navigation.WolRoute
 import com.alexandersv010.asvtools.core.navigation.WifiRoute
 
@@ -59,6 +66,9 @@ enum class NetworkToolId {
     WOL,
     GAME_PING,
     SPEED_MONITOR,
+    CARRIER_QUALITY,
+    WIFI_COVERAGE,
+    SELF_PORTS,
 }
 
 /**
@@ -103,6 +113,13 @@ object NetworkToolsCatalog {
                     descriptionRes = R.string.tool_wifi_description,
                     icon = Icons.Outlined.Wifi,
                     route = WifiRoute,
+                ),
+                NetworkTool(
+                    id = NetworkToolId.WIFI_COVERAGE,
+                    titleRes = R.string.network_tool_coverage_title,
+                    descriptionRes = R.string.network_tool_coverage_description,
+                    icon = Icons.Outlined.Home,
+                    route = WifiCoverageRoute,
                 ),
             ),
         ),
@@ -217,6 +234,13 @@ object NetworkToolsCatalog {
                     icon = Icons.Outlined.Dns,
                     route = DnsLookupRoute,
                 ),
+                NetworkTool(
+                    id = NetworkToolId.CARRIER_QUALITY,
+                    titleRes = R.string.network_tool_carrier_title,
+                    descriptionRes = R.string.network_tool_carrier_description,
+                    icon = Icons.Outlined.SignalCellularAlt,
+                    route = CarrierQualityRoute,
+                ),
             ),
         ),
         NetworkToolsGroup(
@@ -228,6 +252,13 @@ object NetworkToolsCatalog {
                     descriptionRes = R.string.network_tool_port_scan_description,
                     icon = Icons.Outlined.SettingsEthernet,
                     route = PortScanRoute,
+                ),
+                NetworkTool(
+                    id = NetworkToolId.SELF_PORTS,
+                    titleRes = R.string.network_tool_self_ports_title,
+                    descriptionRes = R.string.network_tool_self_ports_description,
+                    icon = Icons.Outlined.PhoneAndroid,
+                    route = SelfPortsRoute,
                 ),
                 NetworkTool(
                     id = NetworkToolId.SUBNET,

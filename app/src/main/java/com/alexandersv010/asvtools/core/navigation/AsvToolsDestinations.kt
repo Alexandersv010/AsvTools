@@ -77,6 +77,18 @@ data object DnsLookupRoute
 @Serializable
 data object SubnetRoute
 
+/** Calidad de la red móvil por operador y roaming. */
+@Serializable
+data object CarrierQualityRoute
+
+/** Mapa de cobertura WiFi por habitaciones. */
+@Serializable
+data object WifiCoverageRoute
+
+/** Puertos abiertos del propio móvil. */
+@Serializable
+data object SelfPortsRoute
+
 /** Ping a servidores de juegos con TCP. */
 @Serializable
 data object GamePingRoute

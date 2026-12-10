@@ -5,6 +5,7 @@ import androidx.room.Room
 import com.alexandersv010.asvtools.data.local.AsvToolsDatabase
 import com.alexandersv010.asvtools.data.local.BtDao
 import com.alexandersv010.asvtools.data.local.BufferbloatDao
+import com.alexandersv010.asvtools.data.local.CarrierQualityDao
 import com.alexandersv010.asvtools.data.local.DatabaseMigrations
 import com.alexandersv010.asvtools.data.local.NetworkAlertsDao
 import com.alexandersv010.asvtools.data.local.NfcTagDao
@@ -18,6 +19,7 @@ import com.alexandersv010.asvtools.data.local.SpeedTestDao
 import com.alexandersv010.asvtools.data.local.StabilityDao
 import com.alexandersv010.asvtools.data.local.TotpAccountDao
 import com.alexandersv010.asvtools.data.local.WaypointDao
+import com.alexandersv010.asvtools.data.local.WifiCoverageDao
 import com.alexandersv010.asvtools.data.local.WolDeviceDao
 import dagger.Module
 import dagger.Provides
@@ -29,7 +31,7 @@ import javax.inject.Singleton
 /**
  * Módulo de Hilt que crea la base de datos Room y expone sus DAO.
  *
- * Las migraciones 1 → 2 … 18 → 19 son explícitas: no hay borrado destructivo
+ * Las migraciones 1 → 2 … 19 → 20 son explícitas: no hay borrado destructivo
  * de datos.
  */
 @Module
@@ -63,6 +65,7 @@ object DatabaseModule {
                 DatabaseMigrations.MIGRATION_16_17,
                 DatabaseMigrations.MIGRATION_17_18,
                 DatabaseMigrations.MIGRATION_18_19,
+                DatabaseMigrations.MIGRATION_19_20,
             )
             .build()
 
@@ -117,4 +120,12 @@ object DatabaseModule {
     @Provides
     fun provideSpeedScheduleDao(database: AsvToolsDatabase): SpeedScheduleDao =
         database.speedScheduleDao()
+
+    @Provides
+    fun provideCarrierQualityDao(database: AsvToolsDatabase): CarrierQualityDao =
+        database.carrierQualityDao()
+
+    @Provides
+    fun provideWifiCoverageDao(database: AsvToolsDatabase): WifiCoverageDao =
+        database.wifiCoverageDao()
 }

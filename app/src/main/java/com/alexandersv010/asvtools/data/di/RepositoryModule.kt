@@ -8,6 +8,7 @@ import com.alexandersv010.asvtools.data.repository.QrGeneratedRepository
 import com.alexandersv010.asvtools.data.repository.QrScanRepository
 import com.alexandersv010.asvtools.data.repository.RoomBtRepository
 import com.alexandersv010.asvtools.data.repository.RoomBufferbloatRepository
+import com.alexandersv010.asvtools.data.repository.RoomCarrierQualityRepository
 import com.alexandersv010.asvtools.data.repository.RoomNetworkAlertsRepository
 import com.alexandersv010.asvtools.data.repository.RoomNfcTagRepository
 import com.alexandersv010.asvtools.data.repository.RoomQrGeneratedRepository
@@ -18,13 +19,16 @@ import com.alexandersv010.asvtools.data.repository.RoomSpeedScheduleRepository
 import com.alexandersv010.asvtools.data.repository.RoomSpeedTestResultRepository
 import com.alexandersv010.asvtools.data.repository.RoomStabilityRepository
 import com.alexandersv010.asvtools.data.repository.RoomTotpRepository
+import com.alexandersv010.asvtools.data.repository.RoomWifiCoverageRepository
 import com.alexandersv010.asvtools.data.repository.RoomWolRepository
 import com.alexandersv010.asvtools.data.repository.RouteRepository
 import com.alexandersv010.asvtools.data.repository.ScanRepository
 import com.alexandersv010.asvtools.data.repository.SpeedTestResultRepository
 import com.alexandersv010.asvtools.data.repository.StabilityRepository
 import com.alexandersv010.asvtools.data.repository.TotpRepository
+import com.alexandersv010.asvtools.feature.networktools.carrierquality.CarrierQualityRepository
 import com.alexandersv010.asvtools.feature.networktools.scheduledspeed.SpeedScheduleRepository
+import com.alexandersv010.asvtools.feature.networktools.wificoverage.WifiCoverageRepository
 import com.alexandersv010.asvtools.feature.networktools.wol.WolRepository
 import com.alexandersv010.asvtools.feature.speedtest.data.DataStoreSpeedTestTargetsRepository
 import com.alexandersv010.asvtools.feature.speedtest.data.SpeedTestTargetsRepository
@@ -134,4 +138,16 @@ abstract class RepositoryModule {
     abstract fun bindSpeedScheduleRepository(
         implementation: RoomSpeedScheduleRepository,
     ): SpeedScheduleRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindCarrierQualityRepository(
+        implementation: RoomCarrierQualityRepository,
+    ): CarrierQualityRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindWifiCoverageRepository(
+        implementation: RoomWifiCoverageRepository,
+    ): WifiCoverageRepository
 }

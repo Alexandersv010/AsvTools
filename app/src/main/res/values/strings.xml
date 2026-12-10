@@ -132,6 +132,12 @@
     <string name="network_tool_game_ping_description">Latencia y pérdida hacia servidores de juegos populares, con TCP y sin root.</string>
     <string name="network_tool_speed_monitor_title">Monitor de velocidad</string>
     <string name="network_tool_speed_monitor_description">Pruebas de velocidad programadas con umbrales y aviso solo si algo va mal.</string>
+    <string name="network_tool_coverage_title">Cobertura WiFi</string>
+    <string name="network_tool_coverage_description">Mapa de señal por habitaciones y recomendación de canal en 2,4 y 5 GHz.</string>
+    <string name="network_tool_carrier_title">Calidad por operador</string>
+    <string name="network_tool_carrier_description">Latencia, pérdida y descarga agrupadas por operador y roaming.</string>
+    <string name="network_tool_self_ports_title">Puertos del móvil</string>
+    <string name="network_tool_self_ports_description">Puertos abiertos en el propio móvil, con servicio probable e interfaz.</string>
 
     <!-- Traceroute y MTU -->
     <string name="traceroute_title">Traceroute y MTU</string>
@@ -261,6 +267,86 @@
     <string name="speed_monitor_notification_channel_description">Avisos de umbral cruzado o prueba fallida</string>
     <string name="speed_monitor_notification_threshold">%1$s: umbral cruzado</string>
     <string name="speed_monitor_notification_failed">%1$s: la prueba falló</string>
+
+    <!-- Calidad por operador y roaming -->
+    <string name="carrier_title">Calidad por operador</string>
+    <string name="carrier_current_title">Red móvil actual</string>
+    <string name="carrier_roaming_yes">En roaming</string>
+    <string name="carrier_roaming_no">Sin roaming</string>
+    <string name="carrier_network_type">Tipo de red: %1$s</string>
+    <string name="carrier_permission_hint">Sin el permiso de teléfono se ve el operador y el roaming, pero no el tipo de red (2G/3G/4G/5G). Es opcional.</string>
+    <string name="carrier_permission_action">Permitir tipo de red</string>
+    <string name="carrier_saved">Muestra guardada.</string>
+    <string name="carrier_failed">No se pudo completar la medida.</string>
+    <string name="carrier_no_network">Sin respuesta del destino. Comprueba la conexión.</string>
+    <string name="carrier_deleted">Historial actualizado.</string>
+    <string name="carrier_download_toggle">Medir también la descarga</string>
+    <string name="carrier_download_hint">Opcional: consume unos 25 MB de datos.</string>
+    <string name="carrier_measure">Medir ahora</string>
+    <string name="carrier_cancel">Cancelar</string>
+    <string name="carrier_empty">Aún no hay muestras. Pulsa «Medir ahora».</string>
+    <string name="carrier_ranking_title">Operadores, del mejor al peor</string>
+    <string name="carrier_group_stats">%1$d muestras · mediana %2$d ms · jitter %3$d ms · pérdida %4$s %%</string>
+    <string name="carrier_group_download">Descarga mediana: %1$s</string>
+    <string name="carrier_chart_title">Latencia en el tiempo</string>
+    <string name="carrier_chart_scale">Escala: 0 a %1$d ms</string>
+    <string name="carrier_delete_all">Borrar todo el historial</string>
+    <string name="carrier_delete_title">Borrar operador</string>
+    <string name="carrier_delete_text">¿Borrar las muestras de «%1$s»?</string>
+    <string name="carrier_delete_action">Borrar</string>
+    <string name="carrier_quality_excellent">Excelente</string>
+    <string name="carrier_quality_good">Buena</string>
+    <string name="carrier_quality_fair">Regular</string>
+    <string name="carrier_quality_poor">Mala</string>
+
+    <!-- Cobertura WiFi por habitaciones -->
+    <string name="coverage_title">Cobertura WiFi</string>
+    <string name="coverage_hint">Crea habitaciones y mide en cada una. Se guardan las redes visibles con su señal y canal. Para ver los nombres de las redes hacen falta el permiso de WiFi y los servicios de ubicación.</string>
+    <string name="coverage_error_permission">Falta el permiso para escanear redes WiFi. Concédelo en Ajustes.</string>
+    <string name="coverage_error_location">Activa los servicios de ubicación: Android los pide para ver los nombres de las redes.</string>
+    <string name="coverage_error_throttled">Android está limitando los escaneos. Espera unos segundos y vuelve a medir.</string>
+    <string name="coverage_error_no_results">No se vio ninguna red con señal. Acércate al router y vuelve a medir.</string>
+    <string name="coverage_added">Habitación añadida.</string>
+    <string name="coverage_deleted">Habitación borrada con sus medidas.</string>
+    <string name="coverage_measured">Medidas guardadas.</string>
+    <string name="coverage_add_room">Añadir habitación</string>
+    <string name="coverage_empty">Aún no hay habitaciones. Añade «Salón», «Cocina» o como llames a cada zona.</string>
+    <string name="coverage_measuring">Midiendo…</string>
+    <string name="coverage_measure">Medir</string>
+    <string name="coverage_delete_title">Borrar habitación</string>
+    <string name="coverage_delete_text">¿Borrar «%1$s» y todas sus medidas?</string>
+    <string name="coverage_delete_action">Borrar</string>
+    <string name="coverage_cancel">Cancelar</string>
+    <string name="coverage_channel_title">Canal menos saturado</string>
+    <string name="coverage_channel_own">Red propia: %1$s (no cuenta como interferencia)</string>
+    <string name="coverage_channel_own_unknown">red desconocida</string>
+    <string name="coverage_channel_best_24">2,4 GHz: canal %1$d</string>
+    <string name="coverage_channel_best_5">5 GHz: canal %1$d</string>
+    <string name="coverage_channel_note">Redes por canal en el entorno. Es una recomendación informativa: no cambia nada del router.</string>
+    <string name="coverage_networks_title">Señal por red y habitación</string>
+    <string name="coverage_best_room">Mejor: %1$s (%2$d dBm)</string>
+    <string name="coverage_worst_room">Peor: %1$s (%2$d dBm)</string>
+    <string name="coverage_signal_good">buena</string>
+    <string name="coverage_signal_fair">regular</string>
+    <string name="coverage_signal_poor">mala</string>
+    <string name="coverage_new_room">Nueva habitación</string>
+    <string name="coverage_room_name">Nombre</string>
+    <string name="coverage_save">Guardar</string>
+
+    <!-- Puertos del propio móvil -->
+    <string name="self_ports_title">Puertos del móvil</string>
+    <string name="self_ports_hint">Escanea solo este móvil: 127.0.0.1 y sus direcciones locales. No toca otras máquinas de la red. Los resultados cambian si otra app abre o cierra un puerto.</string>
+    <string name="self_ports_error_range">Rango no válido. Usa por ejemplo 1-1024 o un solo puerto; máximo 2048 puertos.</string>
+    <string name="self_ports_error_targets">No hay direcciones locales que escanear. Comprueba que hay red.</string>
+    <string name="self_ports_cancelled">Escaneo cancelado.</string>
+    <string name="self_ports_range">Rango de puertos</string>
+    <string name="self_ports_start">Escanear</string>
+    <string name="self_ports_cancel">Cancelar</string>
+    <string name="self_ports_targets">Direcciones: %1$s</string>
+    <string name="self_ports_progress">%1$d de %2$d puertos</string>
+    <string name="self_ports_none">No se encontró ningún puerto abierto en ese rango.</string>
+    <string name="self_ports_open_title">Puertos abiertos (%1$d)</string>
+    <string name="self_ports_interface">Interfaz: %1$s</string>
 
     <!-- Whois / RDAP -->
     <string name="whois_title">Whois / RDAP</string>

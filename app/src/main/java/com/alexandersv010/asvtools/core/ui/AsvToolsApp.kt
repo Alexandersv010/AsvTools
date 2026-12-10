@@ -35,7 +35,10 @@ import com.alexandersv010.asvtools.core.navigation.CompassRoute
 import com.alexandersv010.asvtools.core.navigation.CompassToolsRoute
 import com.alexandersv010.asvtools.core.navigation.CoordinateConverterRoute
 import com.alexandersv010.asvtools.core.navigation.DiscoveryRoute
+import com.alexandersv010.asvtools.core.navigation.CarrierQualityRoute
 import com.alexandersv010.asvtools.core.navigation.DnsTestRoute
+import com.alexandersv010.asvtools.core.navigation.SelfPortsRoute
+import com.alexandersv010.asvtools.core.navigation.WifiCoverageRoute
 import com.alexandersv010.asvtools.core.navigation.GamePingRoute
 import com.alexandersv010.asvtools.core.navigation.SpeedMonitorRoute
 import com.alexandersv010.asvtools.core.navigation.HubRoute
@@ -180,7 +183,10 @@ import com.alexandersv010.asvtools.feature.networkscan.ScanHistoryViewModel
 import com.alexandersv010.asvtools.feature.networktools.NetworkToolsScreen
 import com.alexandersv010.asvtools.feature.networktools.alerts.NetworkAlertsScreen
 import com.alexandersv010.asvtools.feature.networktools.datausage.DataUsageScreen
+import com.alexandersv010.asvtools.feature.networktools.carrierquality.CarrierQualityScreen
 import com.alexandersv010.asvtools.feature.networktools.dns.DnsLookupScreen
+import com.alexandersv010.asvtools.feature.networktools.selfports.SelfPortsScreen
+import com.alexandersv010.asvtools.feature.networktools.wificoverage.WifiCoverageScreen
 import com.alexandersv010.asvtools.feature.networktools.gameping.GamePingScreen
 import com.alexandersv010.asvtools.feature.networktools.scheduledspeed.SpeedMonitorScreen
 import com.alexandersv010.asvtools.feature.networktools.publicip.PublicIpScreen
@@ -313,6 +319,24 @@ fun AsvToolsApp(
 
         composable<SubnetRoute> {
             SubnetScreen(
+                onBack = { navController.popBackStack() },
+            )
+        }
+
+        composable<CarrierQualityRoute> {
+            CarrierQualityScreen(
+                onBack = { navController.popBackStack() },
+            )
+        }
+
+        composable<WifiCoverageRoute> {
+            WifiCoverageScreen(
+                onBack = { navController.popBackStack() },
+            )
+        }
+
+        composable<SelfPortsRoute> {
+            SelfPortsScreen(
                 onBack = { navController.popBackStack() },
             )
         }

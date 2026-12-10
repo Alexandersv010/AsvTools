@@ -619,4 +619,61 @@ object DatabaseMigrations {
             )
         }
     }
+
+    /**
+     * Versión 19 → 20: añade la calidad por operador y el mapa de cobertura
+     * WiFi. No se toca ninguna tabla anterior.
+     *
+     * `wifi_room_scans` lleva clave foránea en cascada sobre `wifi_rooms` y su
+     * índice. El SQL coincide con [CarrierQualitySampleEntity],
+     * [WifiRoomEntity] y [WifiRoomScanEntity].
+     */
+    val MIGRATION_19_20: Migration = object : Migration(19, 20) {
+        override fun migrate(database: SupportSQLiteDatabase) {
+            database.execSQL(
+                """
+                CREATE TABLE IF NOT EXISTS `carrier_quality_samples` (
+                    `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                    `operator` TEXT NOT NULL,
+                    `roaming` INTEGER NOT NULL,
+                    `networkType` TEXT NOT NULL,
+                    `latencyMs` INTEGER NOT NULL,
+                    `jitterMs` INTEGER NOT NULL,
+                    `lossPercent` REAL NOT NULL,
+                    `downMbps` REAL,
+                    `createdAt` INTEGER NOT NULL
+                )
+                """.trimIndent(),
+            )
+            database.execSQL(
+                """
+                CREATE TABLE IF NOT EXISTS `wifi_rooms` (
+                    `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                    `name` TEXT NOT NULL,
+                    `createdAt` INTEGER NOT NULL
+                )
+                """.trimIndent(),
+            )
+            database.execSQL(
+                """
+                CREATE TABLE IF NOT EXISTS `wifi_room_scans` (
+                    `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                    `roomId` INTEGER NOT NULL,
+                    `ssid` TEXT NOT NULL,
+                    `bssid` TEXT NOT NULL,
+                    `rssi` INTEGER NOT NULL,
+                    `channel` INTEGER,
+                    `band` TEXT NOT NULL,
+                    `createdAt` INTEGER NOT NULL,
+                    FOREIGN KEY(`roomId`) REFERENCES `wifi_rooms`(`id`)
+                        ON UPDATE NO ACTION ON DELETE CASCADE
+                )
+                """.trimIndent(),
+            )
+            database.execSQL(
+                "CREATE INDEX IF NOT EXISTS `index_wifi_room_scans_roomId` " +
+                    "ON `wifi_room_scans` (`roomId`)",
+            )
+        }
+    }
 }

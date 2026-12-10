@@ -7,6 +7,7 @@ import com.alexandersv010.asvtools.data.local.entity.BtIgnoredEntity
 import com.alexandersv010.asvtools.data.local.entity.BtSightingEntity
 import com.alexandersv010.asvtools.data.local.entity.BtWatchSessionEntity
 import com.alexandersv010.asvtools.data.local.entity.BufferbloatResultEntity
+import com.alexandersv010.asvtools.data.local.entity.CarrierQualitySampleEntity
 import com.alexandersv010.asvtools.data.local.entity.DeviceEntity
 import com.alexandersv010.asvtools.data.local.entity.KnownNetworkDeviceEntity
 import com.alexandersv010.asvtools.data.local.entity.NetworkSightingEntity
@@ -24,12 +25,14 @@ import com.alexandersv010.asvtools.data.local.entity.StabilitySampleEntity
 import com.alexandersv010.asvtools.data.local.entity.StabilitySessionEntity
 import com.alexandersv010.asvtools.data.local.entity.TotpAccountEntity
 import com.alexandersv010.asvtools.data.local.entity.WaypointEntity
+import com.alexandersv010.asvtools.data.local.entity.WifiRoomEntity
+import com.alexandersv010.asvtools.data.local.entity.WifiRoomScanEntity
 import com.alexandersv010.asvtools.data.local.entity.WolDeviceEntity
 
 /**
  * Base de datos local de AsvTools.
  *
- * Versión 19: escaneos de red, sus dispositivos, resultados del test de
+ * Versión 20: escaneos de red, sus dispositivos, resultados del test de
  * velocidad, sesiones de estabilidad, resultados de bufferbloat, etiquetas NFC,
  * códigos leídos, códigos generados, dispositivos BLE con sus avistamientos,
  * las tablas del detector de rastreadores, las rutas con sus puntos y sus
@@ -38,8 +41,10 @@ import com.alexandersv010.asvtools.data.local.entity.WolDeviceEntity
  * lecturas del altímetro (`pressure_readings`), los dispositivos conocidos de
  * las alertas de red (`network_known_devices` y `network_sightings`) y los
  * equipos de Wake-on-LAN (`wol_devices`) y las programaciones del test de
- * velocidad con su historial (`speed_schedules` y `speed_schedule_results`).
- * Las migraciones 1 → 2 … 18 → 19 están en [DatabaseMigrations] y se registran
+ * velocidad con su historial (`speed_schedules` y `speed_schedule_results`), la
+ * calidad por operador (`carrier_quality_samples`) y el mapa de cobertura WiFi
+ * (`wifi_rooms` y `wifi_room_scans`).
+ * Las migraciones 1 → 2 … 19 → 20 están en [DatabaseMigrations] y se registran
  * en el builder de Hilt.
  */
 @Database(
@@ -67,8 +72,11 @@ import com.alexandersv010.asvtools.data.local.entity.WolDeviceEntity
         WolDeviceEntity::class,
         SpeedScheduleEntity::class,
         SpeedScheduleResultEntity::class,
+        CarrierQualitySampleEntity::class,
+        WifiRoomEntity::class,
+        WifiRoomScanEntity::class,
     ],
-    version = 19,
+    version = 20,
     exportSchema = true,
 )
 abstract class AsvToolsDatabase : RoomDatabase() {
@@ -102,6 +110,10 @@ abstract class AsvToolsDatabase : RoomDatabase() {
     abstract fun wolDeviceDao(): WolDeviceDao
 
     abstract fun speedScheduleDao(): SpeedScheduleDao
+
+    abstract fun carrierQualityDao(): CarrierQualityDao
+
+    abstract fun wifiCoverageDao(): WifiCoverageDao
 
     companion object {
         const val DATABASE_NAME = "asvtools.db"

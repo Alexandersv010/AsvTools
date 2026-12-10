@@ -8,6 +8,9 @@
     <!-- Estado de la conexión WiFi (lectura y control para futuros escaneos) -->
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
     <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+    <!-- Calidad por operador: el operador y el roaming no lo necesitan; el
+         tipo de red (2G/3G/4G/5G) solo se lee con este permiso opcional. -->
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
     <!-- Acceso a Internet para futuros test de velocidad -->
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- Consumo de datos por app: permiso especial que el dueño concede en
