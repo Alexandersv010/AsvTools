@@ -77,6 +77,14 @@ data object DnsLookupRoute
 @Serializable
 data object SubnetRoute
 
+/** Traceroute con comprobación de MTU. */
+@Serializable
+data object TracerouteRoute
+
+/** Wake-on-LAN: equipos guardados y paquete mágico. */
+@Serializable
+data object WolRoute
+
 /** Historial de escaneos guardados. */
 @Serializable
 data object ScanHistoryRoute

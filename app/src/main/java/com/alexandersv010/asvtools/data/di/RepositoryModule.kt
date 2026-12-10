@@ -17,11 +17,13 @@ import com.alexandersv010.asvtools.data.repository.RoomScanRepository
 import com.alexandersv010.asvtools.data.repository.RoomSpeedTestResultRepository
 import com.alexandersv010.asvtools.data.repository.RoomStabilityRepository
 import com.alexandersv010.asvtools.data.repository.RoomTotpRepository
+import com.alexandersv010.asvtools.data.repository.RoomWolRepository
 import com.alexandersv010.asvtools.data.repository.RouteRepository
 import com.alexandersv010.asvtools.data.repository.ScanRepository
 import com.alexandersv010.asvtools.data.repository.SpeedTestResultRepository
 import com.alexandersv010.asvtools.data.repository.StabilityRepository
 import com.alexandersv010.asvtools.data.repository.TotpRepository
+import com.alexandersv010.asvtools.feature.networktools.wol.WolRepository
 import com.alexandersv010.asvtools.feature.speedtest.data.DataStoreSpeedTestTargetsRepository
 import com.alexandersv010.asvtools.feature.speedtest.data.SpeedTestTargetsRepository
 import com.alexandersv010.asvtools.settings.data.DataStoreThemeRepository
@@ -118,4 +120,10 @@ abstract class RepositoryModule {
     abstract fun bindNetworkAlertsRepository(
         implementation: RoomNetworkAlertsRepository,
     ): NetworkAlertsRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindWolRepository(
+        implementation: RoomWolRepository,
+    ): WolRepository
 }

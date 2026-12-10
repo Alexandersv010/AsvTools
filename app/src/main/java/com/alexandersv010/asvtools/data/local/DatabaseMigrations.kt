@@ -547,4 +547,28 @@ object DatabaseMigrations {
             )
         }
     }
+
+    /**
+     * Versión 17 → 18: añade los equipos de Wake-on-LAN.
+     *
+     * No se toca ninguna tabla anterior. El SQL coincide con
+     * [WolDeviceEntity]; Room valida el esquema al abrir la base de datos.
+     */
+    val MIGRATION_17_18: Migration = object : Migration(17, 18) {
+        override fun migrate(database: SupportSQLiteDatabase) {
+            database.execSQL(
+                """
+                CREATE TABLE IF NOT EXISTS `wol_devices` (
+                    `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                    `name` TEXT NOT NULL,
+                    `mac` TEXT NOT NULL,
+                    `broadcast` TEXT NOT NULL,
+                    `port` INTEGER NOT NULL,
+                    `createdAt` INTEGER NOT NULL,
+                    `updatedAt` INTEGER NOT NULL
+                )
+                """.trimIndent(),
+            )
+        }
+    }
 }

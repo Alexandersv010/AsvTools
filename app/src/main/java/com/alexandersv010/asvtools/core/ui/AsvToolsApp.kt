@@ -70,7 +70,9 @@ import com.alexandersv010.asvtools.core.navigation.DnsLookupRoute
 import com.alexandersv010.asvtools.core.navigation.NetworkAlertsRoute
 import com.alexandersv010.asvtools.core.navigation.PublicIpRoute
 import com.alexandersv010.asvtools.core.navigation.SubnetRoute
+import com.alexandersv010.asvtools.core.navigation.TracerouteRoute
 import com.alexandersv010.asvtools.core.navigation.WhoisRoute
+import com.alexandersv010.asvtools.core.navigation.WolRoute
 import com.alexandersv010.asvtools.core.navigation.SpeedTestRoute
 import com.alexandersv010.asvtools.core.navigation.StabilityDetailRoute
 import com.alexandersv010.asvtools.core.navigation.StabilityHistoryRoute
@@ -179,7 +181,9 @@ import com.alexandersv010.asvtools.feature.networktools.datausage.DataUsageScree
 import com.alexandersv010.asvtools.feature.networktools.dns.DnsLookupScreen
 import com.alexandersv010.asvtools.feature.networktools.publicip.PublicIpScreen
 import com.alexandersv010.asvtools.feature.networktools.subnet.SubnetScreen
+import com.alexandersv010.asvtools.feature.networktools.traceroute.TracerouteScreen
 import com.alexandersv010.asvtools.feature.networktools.whois.WhoisScreen
+import com.alexandersv010.asvtools.feature.networktools.wol.WolScreen
 import com.alexandersv010.asvtools.feature.networktools.bufferbloat.BufferbloatDetailScreen
 import com.alexandersv010.asvtools.feature.networktools.bufferbloat.BufferbloatDetailViewModel
 import com.alexandersv010.asvtools.feature.networktools.bufferbloat.BufferbloatHistoryScreen
@@ -305,6 +309,18 @@ fun AsvToolsApp(
 
         composable<SubnetRoute> {
             SubnetScreen(
+                onBack = { navController.popBackStack() },
+            )
+        }
+
+        composable<TracerouteRoute> {
+            TracerouteScreen(
+                onBack = { navController.popBackStack() },
+            )
+        }
+
+        composable<WolRoute> {
+            WolScreen(
                 onBack = { navController.popBackStack() },
             )
         }

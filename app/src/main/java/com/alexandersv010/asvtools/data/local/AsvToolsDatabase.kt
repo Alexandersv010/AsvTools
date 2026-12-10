@@ -22,19 +22,21 @@ import com.alexandersv010.asvtools.data.local.entity.StabilitySampleEntity
 import com.alexandersv010.asvtools.data.local.entity.StabilitySessionEntity
 import com.alexandersv010.asvtools.data.local.entity.TotpAccountEntity
 import com.alexandersv010.asvtools.data.local.entity.WaypointEntity
+import com.alexandersv010.asvtools.data.local.entity.WolDeviceEntity
 
 /**
  * Base de datos local de AsvTools.
  *
- * Versión 17: escaneos de red, sus dispositivos, resultados del test de
+ * Versión 18: escaneos de red, sus dispositivos, resultados del test de
  * velocidad, sesiones de estabilidad, resultados de bufferbloat, etiquetas NFC,
  * códigos leídos, códigos generados, dispositivos BLE con sus avistamientos,
  * las tablas del detector de rastreadores, las rutas con sus puntos y sus
  * estadísticas (`routes` y `route_points`), las cuentas TOTP con su secreto
  * cifrado (`totp_accounts`), los waypoints de «Mapas y GPS» (`waypoints`), las
- * lecturas del altímetro (`pressure_readings`) y los dispositivos conocidos de
- * las alertas de red (`network_known_devices` y `network_sightings`).
- * Las migraciones 1 → 2 … 16 → 17 están en [DatabaseMigrations] y se registran
+ * lecturas del altímetro (`pressure_readings`), los dispositivos conocidos de
+ * las alertas de red (`network_known_devices` y `network_sightings`) y los
+ * equipos de Wake-on-LAN (`wol_devices`).
+ * Las migraciones 1 → 2 … 17 → 18 están en [DatabaseMigrations] y se registran
  * en el builder de Hilt.
  */
 @Database(
@@ -59,8 +61,9 @@ import com.alexandersv010.asvtools.data.local.entity.WaypointEntity
         PressureReadingEntity::class,
         KnownNetworkDeviceEntity::class,
         NetworkSightingEntity::class,
+        WolDeviceEntity::class,
     ],
-    version = 17,
+    version = 18,
     exportSchema = true,
 )
 abstract class AsvToolsDatabase : RoomDatabase() {
@@ -90,6 +93,8 @@ abstract class AsvToolsDatabase : RoomDatabase() {
     abstract fun pressureReadingDao(): PressureReadingDao
 
     abstract fun networkAlertsDao(): NetworkAlertsDao
+
+    abstract fun wolDeviceDao(): WolDeviceDao
 
     companion object {
         const val DATABASE_NAME = "asvtools.db"

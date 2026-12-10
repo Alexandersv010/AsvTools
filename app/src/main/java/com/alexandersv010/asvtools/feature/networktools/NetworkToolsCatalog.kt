@@ -6,7 +6,9 @@ import androidx.compose.material.icons.automirrored.outlined.ShowChart
 import androidx.compose.material.icons.outlined.AccountTree
 import androidx.compose.material.icons.outlined.DataUsage
 import androidx.compose.material.icons.outlined.Dns
+import androidx.compose.material.icons.outlined.Power
 import androidx.compose.material.icons.outlined.Public
+import androidx.compose.material.icons.outlined.Route
 import androidx.compose.material.icons.outlined.Router
 import androidx.compose.material.icons.outlined.TravelExplore
 import androidx.compose.material.icons.outlined.Sensors
@@ -28,7 +30,9 @@ import com.alexandersv010.asvtools.core.navigation.PublicIpRoute
 import com.alexandersv010.asvtools.core.navigation.SpeedTestRoute
 import com.alexandersv010.asvtools.core.navigation.StabilityRoute
 import com.alexandersv010.asvtools.core.navigation.SubnetRoute
+import com.alexandersv010.asvtools.core.navigation.TracerouteRoute
 import com.alexandersv010.asvtools.core.navigation.WhoisRoute
+import com.alexandersv010.asvtools.core.navigation.WolRoute
 import com.alexandersv010.asvtools.core.navigation.WifiRoute
 
 /** Herramientas de la sección, con identidad estable para las claves de la UI. */
@@ -47,6 +51,8 @@ enum class NetworkToolId {
     DNS_LOOKUP,
     PORT_SCAN,
     SUBNET,
+    TRACEROUTE,
+    WOL,
 }
 
 /**
@@ -151,6 +157,13 @@ object NetworkToolsCatalog {
                     icon = Icons.Outlined.Sensors,
                     route = DiscoveryRoute,
                 ),
+                NetworkTool(
+                    id = NetworkToolId.WOL,
+                    titleRes = R.string.network_tool_wol_title,
+                    descriptionRes = R.string.network_tool_wol_description,
+                    icon = Icons.Outlined.Power,
+                    route = WolRoute,
+                ),
             ),
         ),
         NetworkToolsGroup(
@@ -202,6 +215,13 @@ object NetworkToolsCatalog {
                     descriptionRes = R.string.network_tool_subnet_description,
                     icon = Icons.Outlined.AccountTree,
                     route = SubnetRoute,
+                ),
+                NetworkTool(
+                    id = NetworkToolId.TRACEROUTE,
+                    titleRes = R.string.network_tool_traceroute_title,
+                    descriptionRes = R.string.network_tool_traceroute_description,
+                    icon = Icons.Outlined.Route,
+                    route = TracerouteRoute,
                 ),
             ),
         ),

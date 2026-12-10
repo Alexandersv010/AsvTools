@@ -124,6 +124,66 @@
     <string name="network_tool_dns_lookup_description">Consulta A, AAAA, MX, TXT, NS, CNAME, SOA y PTR y compara la propagación.</string>
     <string name="network_tool_subnet_title">Calculadora de subred</string>
     <string name="network_tool_subnet_description">Red, máscara, rango, hosts y subredes de una dirección IPv4 o IPv6, sin red.</string>
+    <string name="network_tool_traceroute_title">Traceroute y MTU</string>
+    <string name="network_tool_traceroute_description">Saltos hasta un destino con latencia y MTU estimado del camino.</string>
+    <string name="network_tool_wol_title">Wake-on-LAN</string>
+    <string name="network_tool_wol_description">Despierta equipos de la red local con el paquete mágico por UDP.</string>
+
+    <!-- Traceroute y MTU -->
+    <string name="traceroute_title">Traceroute y MTU</string>
+    <string name="traceroute_destination_label">Destino</string>
+    <string name="traceroute_destination_hint">example.com o 8.8.8.8</string>
+    <string name="traceroute_max_hops_label">Máximo de saltos (1–64)</string>
+    <string name="traceroute_start">Iniciar</string>
+    <string name="traceroute_cancel">Cancelar</string>
+    <string name="traceroute_progress">Salto %1$d de %2$d</string>
+    <string name="traceroute_hops_title">Saltos</string>
+    <string name="traceroute_summary_reached">Destino alcanzado en el salto %1$d.</string>
+    <string name="traceroute_summary_limit">Se llegó al máximo de %2$d saltos sin respuesta del destino.</string>
+    <string name="traceroute_summary_none">El destino no respondió en %2$d saltos.</string>
+    <string name="traceroute_cancelled">Recorrido cancelado.</string>
+    <string name="traceroute_error_invalid">Escribe un destino válido: un nombre o una IP sin espacios.</string>
+    <string name="traceroute_error_resolve">No se pudo resolver el destino, no tiene IPv4 o la red no respondió.</string>
+    <string name="traceroute_error_icmp">Este Android no permite abrir el socket ICMP sin privilegios. El recorrido de saltos no puede medir la red.</string>
+    <string name="traceroute_method_body">Método: socket ICMP sin privilegios (SOCK_DGRAM + IPPROTO_ICMP) con el TTL ajustado en cada salto. Los avisos de los routers se leen de la cola de errores del socket. Sin root, binarios externos ni claves. Límites: solo IPv4; la IP de los saltos necesita Android 12 o superior (antes solo se sabe si el destino responde); si la red filtra ICMP, los saltos salen sin respuesta.</string>
+    <string name="traceroute_mtu_title">Comprobación de MTU</string>
+    <string name="traceroute_mtu_body">Activa el bit de no fragmentar y baja desde 1500 bytes con búsqueda binaria: el mayor eco que el kernel acepta sin error es el MTU estimado.</string>
+    <string name="traceroute_mtu_check">Comprobar MTU</string>
+    <string name="traceroute_mtu_checking">Comprobando…</string>
+    <string name="traceroute_mtu_result">MTU estimado: %1$s</string>
+    <string name="traceroute_mtu_warning">Aviso: en Android es una estimación. No se puede fijar «no fragmentar», así que el MTU real del camino puede ser menor.</string>
+
+    <!-- Wake-on-LAN -->
+    <string name="wol_title">Wake-on-LAN</string>
+    <string name="wol_hint">Solo funciona en la misma red y si el equipo tiene Wake-on-LAN activado. No funciona con datos móviles. El paquete mágico no sale a internet.</string>
+    <string name="wol_add_action">Añadir equipo</string>
+    <string name="wol_also_port7">Enviar también al puerto 7</string>
+    <string name="wol_empty_title">Sin equipos guardados</string>
+    <string name="wol_empty_hint">Añade el nombre, la MAC y la difusión de la red. La difusión se rellena con la red WiFi actual.</string>
+    <string name="wol_sent">Paquete mágico enviado. El equipo puede tardar unos segundos en encenderse.</string>
+    <string name="wol_send_failed">No se pudo enviar el paquete. Revisa la difusión y que estés en la misma red.</string>
+    <string name="wol_saved">Equipo guardado.</string>
+    <string name="wol_deleted">Equipo borrado.</string>
+    <string name="wol_save_failed">No se pudo guardar el cambio. Inténtalo de nuevo.</string>
+    <string name="wol_network_hint">Difusión sugerida para esta red: %1$s</string>
+    <string name="wol_device_target">%1$s · puerto %2$d</string>
+    <string name="wol_wake_action">Despertar</string>
+    <string name="wol_edit_action">Editar</string>
+    <string name="wol_delete_title">Borrar equipo</string>
+    <string name="wol_delete_text">¿Borrar «%1$s» de la lista?</string>
+    <string name="wol_delete_confirm">Borrar</string>
+    <string name="wol_new_title">Nuevo equipo</string>
+    <string name="wol_edit_title">Editar equipo</string>
+    <string name="wol_name_label">Nombre</string>
+    <string name="wol_mac_label">MAC</string>
+    <string name="wol_broadcast_label">Difusión</string>
+    <string name="wol_port_label">Puerto UDP</string>
+    <string name="wol_save_action">Guardar</string>
+    <string name="wol_cancel">Cancelar</string>
+    <string name="wol_error_name">Escribe un nombre.</string>
+    <string name="wol_error_mac">La MAC no es válida. Usa AA:BB:CC:DD:EE:FF.</string>
+    <string name="wol_error_broadcast">La difusión no es una IPv4 válida (por ejemplo 192.168.1.255).</string>
+    <string name="wol_error_port">El puerto debe ir de 1 a 65535.</string>
 
     <!-- Whois / RDAP -->
     <string name="whois_title">Whois / RDAP</string>
