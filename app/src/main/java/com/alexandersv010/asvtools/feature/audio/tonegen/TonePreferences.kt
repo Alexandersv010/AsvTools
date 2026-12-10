@@ -1,4 +1,4 @@
-package com.alexandersv010.asvtools.feature.calc.tone
+package com.alexandersv010.asvtools.feature.audio.tonegen
 
 import android.content.Context
 import androidx.datastore.preferences.core.booleanPreferencesKey

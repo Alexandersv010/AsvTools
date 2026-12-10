@@ -11,6 +11,9 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.alexandersv010.asvtools.BuildConfig
 import com.alexandersv010.asvtools.core.content.SharedFileInbox
+import com.alexandersv010.asvtools.core.navigation.AudioEmergencyRoute
+import com.alexandersv010.asvtools.core.navigation.AudioRoute
+import com.alexandersv010.asvtools.core.navigation.MorseRoute
 import com.alexandersv010.asvtools.core.navigation.BtBeaconRoute
 import com.alexandersv010.asvtools.core.navigation.BtDeviceDetailRoute
 import com.alexandersv010.asvtools.core.navigation.BtFinderRoute
@@ -122,8 +125,13 @@ import com.alexandersv010.asvtools.feature.calc.light.LightMeterScreen
 import com.alexandersv010.asvtools.feature.calc.light.LightMeterViewModel
 import com.alexandersv010.asvtools.feature.calc.sound.SoundMeterScreen
 import com.alexandersv010.asvtools.feature.calc.sound.SoundMeterViewModel
-import com.alexandersv010.asvtools.feature.calc.tone.ToneScreen
-import com.alexandersv010.asvtools.feature.calc.tone.ToneViewModel
+import com.alexandersv010.asvtools.feature.audio.AudioScreen
+import com.alexandersv010.asvtools.feature.audio.emergency.EmergencyScreen
+import com.alexandersv010.asvtools.feature.audio.emergency.EmergencyViewModel
+import com.alexandersv010.asvtools.feature.audio.morse.MorseScreen
+import com.alexandersv010.asvtools.feature.audio.morse.MorseViewModel
+import com.alexandersv010.asvtools.feature.audio.tonegen.ToneScreen
+import com.alexandersv010.asvtools.feature.audio.tonegen.ToneViewModel
 import com.alexandersv010.asvtools.feature.maps.MapsGpsScreen
 import com.alexandersv010.asvtools.feature.maps.coordinates.CoordinateConverterScreen
 import com.alexandersv010.asvtools.feature.maps.coordinates.CoordinateConverterViewModel
@@ -282,6 +290,13 @@ fun AsvToolsApp(
 
         composable<NetworkToolsRoute> {
             NetworkToolsScreen(
+                onBack = { navController.popBackStack() },
+                onOpenTool = { route -> navController.navigate(route) },
+            )
+        }
+
+        composable<AudioRoute> {
+            AudioScreen(
                 onBack = { navController.popBackStack() },
                 onOpenTool = { route -> navController.navigate(route) },
             )
@@ -1372,6 +1387,39 @@ fun AsvToolsApp(
                 onSweepLogarithmicChanged = viewModel::onSweepLogarithmicChanged,
                 onSweepLoopChanged = viewModel::onSweepLoopChanged,
                 onDismissFocusNotice = viewModel::onDismissFocusNotice,
+                onScreenHidden = viewModel::onScreenHidden,
+            )
+        }
+
+        composable<AudioEmergencyRoute> {
+            val viewModel: EmergencyViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+            EmergencyScreen(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onSoundSelected = viewModel::onSoundSelected,
+                onTorchChanged = viewModel::onTorchChanged,
+                onStartStop = viewModel::onStartStop,
+                onCameraPermissionResult = viewModel::onCameraPermissionResult,
+                onScreenHidden = viewModel::onScreenHidden,
+            )
+        }
+
+        composable<MorseRoute> {
+            val viewModel: MorseViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+            MorseScreen(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onTextChanged = viewModel::onTextChanged,
+                onModeSelected = viewModel::onModeSelected,
+                onWpmChanged = viewModel::onWpmChanged,
+                onToneChanged = viewModel::onToneChanged,
+                onSos = viewModel::onSos,
+                onStartStop = viewModel::onStartStop,
+                onCameraPermissionResult = viewModel::onCameraPermissionResult,
                 onScreenHidden = viewModel::onScreenHidden,
             )
         }

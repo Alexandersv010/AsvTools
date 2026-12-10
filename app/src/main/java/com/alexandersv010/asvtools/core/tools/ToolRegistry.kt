@@ -4,6 +4,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Bluetooth
 import androidx.compose.material.icons.outlined.Calculate
 import androidx.compose.material.icons.outlined.Explore
+import androidx.compose.material.icons.outlined.GraphicEq
 import androidx.compose.material.icons.outlined.Map
 import androidx.compose.material.icons.outlined.Nfc
 import androidx.compose.material.icons.outlined.PrivacyTip
@@ -12,6 +13,7 @@ import androidx.compose.material.icons.outlined.Sensors
 import androidx.compose.material.icons.outlined.SettingsEthernet
 import androidx.compose.material.icons.outlined.TextFields
 import com.alexandersv010.asvtools.R
+import com.alexandersv010.asvtools.core.navigation.AudioRoute
 import com.alexandersv010.asvtools.core.navigation.BtToolsRoute
 import com.alexandersv010.asvtools.core.navigation.CalcMeasureRoute
 import com.alexandersv010.asvtools.core.navigation.CodesRoute
@@ -102,6 +104,13 @@ object ToolRegistry {
             descriptionRes = R.string.tool_sensors_description,
             icon = Icons.Outlined.Sensors,
             route = SensorsRoute,
+        ),
+        Tool(
+            id = ToolId.AUDIO,
+            titleRes = R.string.tool_audio_title,
+            descriptionRes = R.string.tool_audio_description,
+            icon = Icons.Outlined.GraphicEq,
+            route = AudioRoute,
         ),
     )
 }

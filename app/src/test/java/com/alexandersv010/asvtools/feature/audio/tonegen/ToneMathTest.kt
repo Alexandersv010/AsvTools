@@ -1,4 +1,4 @@
-package com.alexandersv010.asvtools.feature.calc.tone
+package com.alexandersv010.asvtools.feature.audio.tonegen
 
 import kotlin.math.abs
 import kotlin.math.sqrt
@@ -143,6 +143,30 @@ class ToneMathTest {
         assertFalse(isAscendingSweep(config))
         assertTrue(isAscendingSweep(config.copy(startHz = 20.0, endHz = 20_000.0)))
         assertTrue(isAscendingSweep(config.copy(startHz = 440.0, endHz = 440.0)))
+    }
+
+    @Test
+    fun `las notas se calculan por semitonos desde La4`() {
+        assertEquals(440.0, noteFrequency(0), 0.001)
+        assertEquals(880.0, noteFrequency(12), 0.001)
+        assertEquals(220.0, noteFrequency(-12), 0.001)
+        assertEquals(261.6255, noteFrequency(-9), 0.01)
+    }
+
+    @Test
+    fun `los atajos de notas incluyen La4 a 440 Hz`() {
+        val la4 = NOTE_SHORTCUTS.firstOrNull { note -> note.name == "La4" }
+        assertEquals(440.0, la4?.frequency ?: 0.0, 0.0)
+        assertTrue(NOTE_SHORTCUTS.all { note -> note.frequency in MIN_FREQUENCY_HZ..MAX_FREQUENCY_HZ })
+    }
+
+    @Test
+    fun `el aviso de audición cambia por rangos`() {
+        assertEquals(AudibilityHint.AUDIBLE, audibilityHint(440.0))
+        assertEquals(AudibilityHint.AUDIBLE, audibilityHint(15_000.0))
+        assertEquals(AudibilityHint.HIGH, audibilityHint(16_500.0))
+        assertEquals(AudibilityHint.HIGH, audibilityHint(18_000.0))
+        assertEquals(AudibilityHint.VERY_HIGH, audibilityHint(19_500.0))
     }
 
     @Test

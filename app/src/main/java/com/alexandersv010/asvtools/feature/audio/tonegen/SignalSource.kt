@@ -1,4 +1,4 @@
-package com.alexandersv010.asvtools.feature.calc.tone
+package com.alexandersv010.asvtools.feature.audio.tonegen
 
 import kotlin.random.Random
 

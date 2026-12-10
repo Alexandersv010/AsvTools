@@ -1,4 +1,4 @@
-package com.alexandersv010.asvtools.feature.calc.tone
+package com.alexandersv010.asvtools.feature.audio.tonegen
 
 import com.alexandersv010.asvtools.feature.calc.formatNumber
 import kotlin.math.PI
@@ -163,3 +163,37 @@ fun sweepFrequencyAt(config: SweepConfig, elapsedSeconds: Double): Double {
 /** Indica si el barrido va de una frecuencia menor a una mayor. */
 fun isAscendingSweep(config: SweepConfig): Boolean =
     clampFrequency(config.endHz) >= clampFrequency(config.startHz)
+
+/** Nota con su nombre en español y su frecuencia en Hz. */
+data class NoteShortcut(val name: String, val frequency: Double)
+
+/** Notas habituales para saltar rápido desde el control de frecuencia. */
+val NOTE_SHORTCUTS: List<NoteShortcut> = listOf(
+    NoteShortcut("La3", 220.0),
+    NoteShortcut("Do4", 261.63),
+    NoteShortcut("Mi4", 329.63),
+    NoteShortcut("Sol4", 392.0),
+    NoteShortcut("La4", 440.0),
+    NoteShortcut("Do5", 523.25),
+    NoteShortcut("Mi5", 659.25),
+)
+
+/** Frecuencia de una nota por semitonos desde La4 (0 = 440 Hz, 12 = 880 Hz). */
+fun noteFrequency(semitonesFromA4: Int): Double =
+    440.0 * 2.0.pow(semitonesFromA4 / 12.0)
+
+/** Aviso informativo sobre si el altavoz del móvil reproduce la frecuencia. */
+enum class AudibilityHint { AUDIBLE, HIGH, VERY_HIGH }
+
+/**
+ * Estimación por rango: no consulta el hardware y no bloquea el tono.
+ * Sirve solo para avisar de que un tono muy agudo puede no oírse bien.
+ */
+fun audibilityHint(frequency: Double): AudibilityHint {
+    val hz = clampFrequency(frequency)
+    return when {
+        hz <= 15_000.0 -> AudibilityHint.AUDIBLE
+        hz <= 18_000.0 -> AudibilityHint.HIGH
+        else -> AudibilityHint.VERY_HIGH
+    }
+}

@@ -30,4 +30,5 @@ enum class ToolId {
     CALC_MEASURE,
     MAPS_GPS,
     SENSORS,
+    AUDIO,
 }

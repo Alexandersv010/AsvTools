@@ -1,9 +1,11 @@
-package com.alexandersv010.asvtools.feature.calc.tone
+package com.alexandersv010.asvtools.feature.audio
+
 
 import android.media.AudioAttributes
 import android.media.AudioFormat
 import android.media.AudioManager
 import android.media.AudioTrack
+import com.alexandersv010.asvtools.feature.audio.tonegen.TONE_SAMPLE_RATE
 import kotlin.math.max
 
 /**
@@ -13,7 +15,7 @@ import kotlin.math.max
  * el bloque entra en el búfer; el hilo lo controla el ViewModel y [release]
  * libera la pista siempre, también cuando la reproducción se cancela.
  */
-class ToneEngine {
+class AudioOutput {
 
     private var track: AudioTrack? = null
 
@@ -67,13 +69,14 @@ class ToneEngine {
         return true
     }
 
-    /** Escribe el bloque completo; false si la pista ya no acepta audio. */
-    fun write(block: ShortArray): Boolean {
+    /** Escribe las primeras [length] muestras; false si la pista ya no acepta audio. */
+    fun write(block: ShortArray, length: Int = block.size): Boolean {
         val audioTrack = track ?: return false
+        val total = length.coerceIn(0, block.size)
         var offset = 0
-        while (offset < block.size) {
+        while (offset < total) {
             val written = runCatching {
-                audioTrack.write(block, offset, block.size - offset)
+                audioTrack.write(block, offset, total - offset)
             }.getOrDefault(0)
             if (written <= 0) return false
             offset += written

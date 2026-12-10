@@ -2408,7 +2408,6 @@
     <string name="calc_tools_intro">Calcula propinas, porcentajes, reglas de tres, unidades y tallas. Todo se hace en el móvil, sin conexión y sin permisos.</string>
     <string name="calc_tools_group_calculators">Calculadoras</string>
     <string name="calc_tools_group_sensors">Sensores</string>
-    <string name="calc_tools_group_audio">Audio</string>
     <string name="calc_tools_coming_soon">Próximamente</string>
     <string name="calc_tool_calculator_title">Calculadora multiuso</string>
     <string name="calc_tool_calculator_description">Propina, porcentajes, regla de tres, unidades y tallas en una sola pantalla.</string>
@@ -2416,8 +2415,6 @@
     <string name="calc_tool_sound_level_description">Mide el nivel de ruido con el micrófono y muestra el máximo.</string>
     <string name="calc_tool_light_meter_title">Medidor de luz</string>
     <string name="calc_tool_light_meter_description">Mide la iluminación en lux con el sensor del móvil.</string>
-    <string name="calc_tool_tone_title">Generador de tonos</string>
-    <string name="calc_tool_tone_description">Genera tonos, ruido blanco o rosa y barridos de frecuencia.</string>
 
     <string name="calc_title">Calculadora multiuso</string>
     <string name="calc_intro">Escribe los datos y el resultado aparece al momento. No se envía nada fuera del móvil.</string>
@@ -2630,6 +2627,78 @@
     <string name="tone_focus_lost_title">Audio en pausa</string>
     <string name="tone_focus_lost_body">Otra app ha tomado el audio, por ejemplo una llamada o un reproductor. El tono se ha parado; pulsa Iniciar para reanudarlo.</string>
     <string name="tone_focus_lost_dismiss">Entendido</string>
+    <string name="tone_notes_label">Notas</string>
+    <string name="tone_note_chip">%1$s · %2$s</string>
+    <string name="tone_audibility_audible">La mayoría de altavoces de móvil reproduce bien este rango.</string>
+    <string name="tone_audibility_high">Por encima de 15 kHz pocos altavoces de móvil y pocos oídos lo oyen bien.</string>
+    <string name="tone_audibility_very_high">Casi ningún altavoz de móvil reproduce bien esta frecuencia; el tono puede sonar muy flojo o no sonar.</string>
+
+    <!-- Sección Audio -->
+    <string name="tool_audio_title">Audio</string>
+    <string name="tool_audio_description">Tonos, silbato, sirena y morse con linterna y sonido.</string>
+    <string name="audio_tools_title">Audio</string>
+    <string name="audio_tools_intro">Genera tonos y barridos, haz sonar un silbato o una sirena y transmite morse con luz y sonido. Todo se crea en el móvil, sin conexión.</string>
+    <string name="audio_tools_group_generators">Generadores</string>
+    <string name="audio_tools_group_signals">Señales</string>
+    <string name="audio_tools_coming_soon">Próximamente</string>
+    <string name="audio_tool_tone_title">Tono y barrido</string>
+    <string name="audio_tool_tone_description">Seno de 20 Hz a 20 kHz, ruido blanco y rosa, y barrido con duración.</string>
+    <string name="audio_tool_emergency_title">Silbato y sirena</string>
+    <string name="audio_tool_emergency_description">Sonido agudo al máximo con linterna opcional, para emergencias y pruebas.</string>
+    <string name="audio_tool_morse_title">Morse con luz y sonido</string>
+    <string name="audio_tool_morse_description">Texto a morse internacional por linterna, por tonos o por los dos.</string>
+
+    <!-- Silbato y sirena de emergencia -->
+    <string name="emergency_title">Silbato y sirena</string>
+    <string name="emergency_intro">Silbato agudo y sirena que sube y baja, al volumen máximo del audio. Sirve para pedir ayuda y para probar el altavoz del móvil.</string>
+    <string name="emergency_mode_whistle">Silbato</string>
+    <string name="emergency_mode_siren">Sirena</string>
+    <string name="emergency_sound_value">Volumen al máximo</string>
+    <string name="emergency_start">Iniciar sonido</string>
+    <string name="emergency_stop">Parar sonido</string>
+    <string name="emergency_playing">Sonando</string>
+    <string name="emergency_stopped">Parado</string>
+    <string name="emergency_torch">Parpadear la linterna</string>
+    <string name="emergency_torch_note">La linterna parpadea mientras suena el audio.</string>
+    <string name="emergency_torch_unavailable">Este móvil no tiene linterna. El sonido funciona igual.</string>
+    <string name="emergency_torch_permission">La linterna necesita el permiso de cámara. El sonido funciona sin él.</string>
+    <string name="emergency_torch_permission_action">Dar permiso</string>
+    <string name="emergency_error_title">No se pudo abrir el altavoz</string>
+    <string name="emergency_error_body">Cierra otras apps de audio, comprueba el volumen del móvil e inténtalo otra vez.</string>
+    <string name="emergency_close">Cerrar</string>
+    <string name="emergency_warning_title">Solo para emergencias y pruebas</string>
+    <string name="emergency_warning_body">El volumen máximo del sistema puede limitar el sonido. No acerques el móvil al oído. El altavoz y la linterna gastan batería.</string>
+    <string name="emergency_note">La sirena sube y baja en ciclos de cuatro segundos. El silbato mantiene un tono agudo constante.</string>
+
+    <!-- Morse con linterna y sonido -->
+    <string name="morse_title">Morse con luz y sonido</string>
+    <string name="morse_intro">Escribe un texto y se convierte en morse internacional. Elige linterna, tonos o los dos.</string>
+    <string name="morse_text_label">Texto</string>
+    <string name="morse_text_placeholder">Hola, mundo</string>
+    <string name="morse_output_label">Morse</string>
+    <string name="morse_mode_label">Transmitir con</string>
+    <string name="morse_mode_light">Linterna</string>
+    <string name="morse_mode_tone">Tono</string>
+    <string name="morse_mode_both">Los dos</string>
+    <string name="morse_tone_value">Tono: %1$d Hz</string>
+    <string name="morse_speed_value">Velocidad: %1$d ppm</string>
+    <string name="morse_speed_note">De 5 a 25 palabras por minuto. El punto dura 1.200 ms divididos por la velocidad.</string>
+    <string name="morse_start">Transmitir</string>
+    <string name="morse_stop">Cancelar</string>
+    <string name="morse_sos">SOS a un toque</string>
+    <string name="morse_progress_value">Transmitiendo: %1$d de %2$d pasos</string>
+    <string name="morse_progress_idle">Listo para transmitir</string>
+    <string name="morse_done">Transmisión terminada</string>
+    <string name="morse_empty">Escribe un texto con letras, números o los signos de la tabla.</string>
+    <string name="morse_light_permission">La linterna necesita el permiso de cámara. El tono funciona sin él.</string>
+    <string name="morse_light_permission_action">Dar permiso</string>
+    <string name="morse_light_note">Sin permiso de cámara el morse se transmite solo con tonos.</string>
+    <string name="morse_tone_error_title">No se pudo abrir el altavoz</string>
+    <string name="morse_tone_error_body">Cierra otras apps de audio y vuelve a intentarlo.</string>
+    <string name="morse_table_title">Tabla de referencia</string>
+    <string name="morse_table_letters">Letras</string>
+    <string name="morse_table_numbers">Números y signos</string>
+    <string name="morse_note">La linterna parpadea con cada punto y raya. Algunos móviles limitan los parpadeos muy rápidos.</string>
 
     <string name="tool_maps_title">Mapas y GPS</string>
     <string name="tool_maps_description">Convierte coordenadas y prepara mapas y rutas sin conexión.</string>

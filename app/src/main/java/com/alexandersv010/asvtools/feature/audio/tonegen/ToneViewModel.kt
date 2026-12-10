@@ -1,4 +1,4 @@
-package com.alexandersv010.asvtools.feature.calc.tone
+package com.alexandersv010.asvtools.feature.audio.tonegen
 
 import android.content.Context
 import android.media.AudioAttributes
@@ -7,6 +7,7 @@ import android.media.AudioManager
 import android.os.SystemClock
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.alexandersv010.asvtools.feature.audio.AudioOutput
 import com.alexandersv010.asvtools.feature.calc.formatNumber
 import com.alexandersv010.asvtools.feature.calc.parseNumber
 import com.alexandersv010.asvtools.feature.calc.sanitizeDecimalInput
@@ -27,7 +28,7 @@ import kotlinx.coroutines.launch
  * ViewModel del generador de tonos, ruido y barrido.
  *
  * La reproducción corre en un trabajo de corrutinas: genera bloques PCM en
- * segundo plano y los escribe con [ToneEngine]. Pide foco de audio y lo
+ * segundo plano y los escribe con [AudioOutput]. Pide foco de audio y lo
  * abandona al parar; si otra app toma el audio, pausa y avisa. Al pausar la
  * pantalla o salir se cancela el trabajo y se libera AudioTrack.
  */
@@ -192,7 +193,7 @@ class ToneViewModel @Inject constructor(
         }
 
         audioJob = viewModelScope.launch(Dispatchers.Default) {
-            val engine = ToneEngine()
+            val engine = AudioOutput()
             if (!engine.open()) {
                 _uiState.update { state ->
                     state.copy(playingMode = null, error = ToneError.AUDIO_OPEN_FAILED)
@@ -202,7 +203,7 @@ class ToneViewModel @Inject constructor(
             }
 
             val source = SignalSource()
-            val buffer = ShortArray(ToneEngine.BLOCK_FRAMES)
+            val buffer = ShortArray(AudioOutput.BLOCK_FRAMES)
             var lastPublished = 0L
 
             try {

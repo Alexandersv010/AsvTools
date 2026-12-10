@@ -5,20 +5,17 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Calculate
 import androidx.compose.material.icons.outlined.GraphicEq
 import androidx.compose.material.icons.outlined.LightMode
-import androidx.compose.material.icons.outlined.MusicNote
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.alexandersv010.asvtools.R
 import com.alexandersv010.asvtools.core.navigation.CalculatorRoute
 import com.alexandersv010.asvtools.core.navigation.LightMeterRoute
 import com.alexandersv010.asvtools.core.navigation.SoundMeterRoute
-import com.alexandersv010.asvtools.core.navigation.ToneGeneratorRoute
 
 /** Identidad estable de cada herramienta de la sección. */
 enum class CalcToolId {
     CALCULATOR,
     SOUND_LEVEL,
     LIGHT_METER,
-    TONE_GENERATOR,
 }
 
 /**
@@ -46,8 +43,8 @@ data class CalcToolsGroup(
 /**
  * Catálogo de «Cálculo y medición».
  *
- * Las cuatro herramientas están disponibles: calculadora, sonómetro, medidor
- * de luz y generador de tonos, ruido y barridos.
+ * Las tres herramientas están disponibles: calculadora, sonómetro y medidor
+ * de luz. El generador de tonos vive ahora en la sección «Audio».
  */
 object CalcToolsCatalog {
 
@@ -80,18 +77,6 @@ object CalcToolsCatalog {
                     descriptionRes = R.string.calc_tool_light_meter_description,
                     icon = Icons.Outlined.LightMode,
                     route = LightMeterRoute,
-                ),
-            ),
-        ),
-        CalcToolsGroup(
-            titleRes = R.string.calc_tools_group_audio,
-            tools = listOf(
-                CalcTool(
-                    id = CalcToolId.TONE_GENERATOR,
-                    titleRes = R.string.calc_tool_tone_title,
-                    descriptionRes = R.string.calc_tool_tone_description,
-                    icon = Icons.Outlined.MusicNote,
-                    route = ToneGeneratorRoute,
                 ),
             ),
         ),

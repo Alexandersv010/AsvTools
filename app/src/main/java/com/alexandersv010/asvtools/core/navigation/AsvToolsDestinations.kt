@@ -262,9 +262,21 @@ data object SoundMeterRoute
 @Serializable
 data object LightMeterRoute
 
+/** Audio: índice de tonos, emergencias y morse. */
+@Serializable
+data object AudioRoute
+
 /** Generador de tonos, ruido blanco/rosa y barridos de frecuencia. */
 @Serializable
 data object ToneGeneratorRoute
+
+/** Silbato y sirena de emergencia, con linterna opcional. */
+@Serializable
+data object AudioEmergencyRoute
+
+/** Morse con linterna, tonos o los dos. */
+@Serializable
+data object MorseRoute
 
 /** Códigos 2FA (TOTP) con las cuentas cifradas en el Keystore. */
 @Serializable

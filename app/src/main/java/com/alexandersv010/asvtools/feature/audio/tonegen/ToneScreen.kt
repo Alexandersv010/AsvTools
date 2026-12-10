@@ -1,4 +1,4 @@
-package com.alexandersv010.asvtools.feature.calc.tone
+package com.alexandersv010.asvtools.feature.audio.tonegen
 
 import androidx.annotation.StringRes
 import androidx.compose.foundation.horizontalScroll
@@ -229,6 +229,17 @@ private fun ToneSection(
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
+    Text(
+        text = stringResource(
+            id = when (audibilityHint(uiState.frequency)) {
+                AudibilityHint.AUDIBLE -> R.string.tone_audibility_audible
+                AudibilityHint.HIGH -> R.string.tone_audibility_high
+                AudibilityHint.VERY_HIGH -> R.string.tone_audibility_very_high
+            },
+        ),
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.secondary,
+    )
 
     Text(
         text = stringResource(id = R.string.tone_frequency_shortcuts),
@@ -244,6 +255,32 @@ private fun ToneSection(
                 selected = abs(uiState.frequency - frequency) < 0.5,
                 onClick = { onFrequencyTextChanged(frequency.roundToInt().toString()) },
                 label = { Text(text = formatFrequency(frequency)) },
+            )
+        }
+    }
+
+    Text(
+        text = stringResource(id = R.string.tone_notes_label),
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+    Row(
+        modifier = Modifier.horizontalScroll(rememberScrollState()),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        NOTE_SHORTCUTS.forEach { note ->
+            FilterChip(
+                selected = abs(uiState.frequency - note.frequency) < 0.5,
+                onClick = { onFrequencyTextChanged(note.frequency.roundToInt().toString()) },
+                label = {
+                    Text(
+                        text = stringResource(
+                            id = R.string.tone_note_chip,
+                            note.name,
+                            formatFrequency(note.frequency),
+                        ),
+                    )
+                },
             )
         }
     }
