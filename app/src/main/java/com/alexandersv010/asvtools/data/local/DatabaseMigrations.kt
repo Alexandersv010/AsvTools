@@ -571,4 +571,52 @@ object DatabaseMigrations {
             )
         }
     }
+
+    /**
+     * Versión 18 → 19: añade las programaciones del test de velocidad y sus
+     * resultados. No se toca ninguna tabla anterior.
+     *
+     * `speed_schedule_results` no lleva clave foránea: borrar una programación
+     * conserva su historial. El SQL coincide con [SpeedScheduleEntity] y
+     * [SpeedScheduleResultEntity].
+     */
+    val MIGRATION_18_19: Migration = object : Migration(18, 19) {
+        override fun migrate(database: SupportSQLiteDatabase) {
+            database.execSQL(
+                """
+                CREATE TABLE IF NOT EXISTS `speed_schedules` (
+                    `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                    `label` TEXT NOT NULL,
+                    `mode` TEXT NOT NULL,
+                    `intervalHours` INTEGER NOT NULL,
+                    `hourOfDay` INTEGER NOT NULL,
+                    `minuteOfHour` INTEGER NOT NULL,
+                    `thresholdDownloadMbps` REAL,
+                    `thresholdUploadMbps` REAL,
+                    `thresholdPingMs` INTEGER,
+                    `enabled` INTEGER NOT NULL,
+                    `createdAt` INTEGER NOT NULL
+                )
+                """.trimIndent(),
+            )
+            database.execSQL(
+                """
+                CREATE TABLE IF NOT EXISTS `speed_schedule_results` (
+                    `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                    `scheduleId` INTEGER NOT NULL,
+                    `scheduleName` TEXT NOT NULL,
+                    `timestamp` INTEGER NOT NULL,
+                    `downloadMbps` REAL NOT NULL,
+                    `uploadMbps` REAL NOT NULL,
+                    `pingMs` INTEGER NOT NULL,
+                    `jitterMs` INTEGER NOT NULL,
+                    `failed` INTEGER NOT NULL,
+                    `errorText` TEXT,
+                    `thresholdCrossed` INTEGER NOT NULL,
+                    `thresholdText` TEXT
+                )
+                """.trimIndent(),
+            )
+        }
+    }
 }

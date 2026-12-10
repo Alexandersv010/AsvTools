@@ -14,6 +14,7 @@ import com.alexandersv010.asvtools.data.repository.RoomQrGeneratedRepository
 import com.alexandersv010.asvtools.data.repository.RoomRouteRepository
 import com.alexandersv010.asvtools.data.repository.RoomQrScanRepository
 import com.alexandersv010.asvtools.data.repository.RoomScanRepository
+import com.alexandersv010.asvtools.data.repository.RoomSpeedScheduleRepository
 import com.alexandersv010.asvtools.data.repository.RoomSpeedTestResultRepository
 import com.alexandersv010.asvtools.data.repository.RoomStabilityRepository
 import com.alexandersv010.asvtools.data.repository.RoomTotpRepository
@@ -23,6 +24,7 @@ import com.alexandersv010.asvtools.data.repository.ScanRepository
 import com.alexandersv010.asvtools.data.repository.SpeedTestResultRepository
 import com.alexandersv010.asvtools.data.repository.StabilityRepository
 import com.alexandersv010.asvtools.data.repository.TotpRepository
+import com.alexandersv010.asvtools.feature.networktools.scheduledspeed.SpeedScheduleRepository
 import com.alexandersv010.asvtools.feature.networktools.wol.WolRepository
 import com.alexandersv010.asvtools.feature.speedtest.data.DataStoreSpeedTestTargetsRepository
 import com.alexandersv010.asvtools.feature.speedtest.data.SpeedTestTargetsRepository
@@ -126,4 +128,10 @@ abstract class RepositoryModule {
     abstract fun bindWolRepository(
         implementation: RoomWolRepository,
     ): WolRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindSpeedScheduleRepository(
+        implementation: RoomSpeedScheduleRepository,
+    ): SpeedScheduleRepository
 }

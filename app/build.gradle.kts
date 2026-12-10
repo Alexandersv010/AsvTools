@@ -137,6 +137,9 @@ dependencies {
 
     // Ajustes persistentes y helpers de permisos
     implementation(libs.androidx.datastore.preferences)
+
+    // Trabajo en segundo plano del monitor de velocidad programado
+    implementation(libs.androidx.work.runtime.ktx)
     implementation(libs.accompanist.permissions)
 
     // Cámara (CameraX) y lectura de códigos con ZXing (Java puro)

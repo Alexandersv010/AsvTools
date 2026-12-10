@@ -10,6 +10,8 @@ import androidx.compose.material.icons.outlined.Power
 import androidx.compose.material.icons.outlined.Public
 import androidx.compose.material.icons.outlined.Route
 import androidx.compose.material.icons.outlined.Router
+import androidx.compose.material.icons.outlined.Schedule
+import androidx.compose.material.icons.outlined.SportsEsports
 import androidx.compose.material.icons.outlined.TravelExplore
 import androidx.compose.material.icons.outlined.Sensors
 import androidx.compose.material.icons.outlined.SettingsEthernet
@@ -23,12 +25,14 @@ import com.alexandersv010.asvtools.core.navigation.DiscoveryRoute
 import com.alexandersv010.asvtools.core.navigation.DataUsageRoute
 import com.alexandersv010.asvtools.core.navigation.DnsLookupRoute
 import com.alexandersv010.asvtools.core.navigation.DnsTestRoute
+import com.alexandersv010.asvtools.core.navigation.GamePingRoute
 import com.alexandersv010.asvtools.core.navigation.NetworkAlertsRoute
 import com.alexandersv010.asvtools.core.navigation.NetworkScanRoute
 import com.alexandersv010.asvtools.core.navigation.PortScanRoute
 import com.alexandersv010.asvtools.core.navigation.PublicIpRoute
 import com.alexandersv010.asvtools.core.navigation.SpeedTestRoute
 import com.alexandersv010.asvtools.core.navigation.StabilityRoute
+import com.alexandersv010.asvtools.core.navigation.SpeedMonitorRoute
 import com.alexandersv010.asvtools.core.navigation.SubnetRoute
 import com.alexandersv010.asvtools.core.navigation.TracerouteRoute
 import com.alexandersv010.asvtools.core.navigation.WhoisRoute
@@ -53,6 +57,8 @@ enum class NetworkToolId {
     SUBNET,
     TRACEROUTE,
     WOL,
+    GAME_PING,
+    SPEED_MONITOR,
 }
 
 /**
@@ -123,6 +129,20 @@ object NetworkToolsCatalog {
                     descriptionRes = R.string.network_tool_bufferbloat_description,
                     icon = Icons.Outlined.Speed,
                     route = BufferbloatRoute,
+                ),
+                NetworkTool(
+                    id = NetworkToolId.GAME_PING,
+                    titleRes = R.string.network_tool_game_ping_title,
+                    descriptionRes = R.string.network_tool_game_ping_description,
+                    icon = Icons.Outlined.SportsEsports,
+                    route = GamePingRoute,
+                ),
+                NetworkTool(
+                    id = NetworkToolId.SPEED_MONITOR,
+                    titleRes = R.string.network_tool_speed_monitor_title,
+                    descriptionRes = R.string.network_tool_speed_monitor_description,
+                    icon = Icons.Outlined.Schedule,
+                    route = SpeedMonitorRoute,
                 ),
             ),
         ),

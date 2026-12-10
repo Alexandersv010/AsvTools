@@ -17,6 +17,8 @@ import com.alexandersv010.asvtools.data.local.entity.QrScanEntity
 import com.alexandersv010.asvtools.data.local.entity.RouteEntity
 import com.alexandersv010.asvtools.data.local.entity.RoutePointEntity
 import com.alexandersv010.asvtools.data.local.entity.ScanEntity
+import com.alexandersv010.asvtools.data.local.entity.SpeedScheduleEntity
+import com.alexandersv010.asvtools.data.local.entity.SpeedScheduleResultEntity
 import com.alexandersv010.asvtools.data.local.entity.SpeedTestResultEntity
 import com.alexandersv010.asvtools.data.local.entity.StabilitySampleEntity
 import com.alexandersv010.asvtools.data.local.entity.StabilitySessionEntity
@@ -27,7 +29,7 @@ import com.alexandersv010.asvtools.data.local.entity.WolDeviceEntity
 /**
  * Base de datos local de AsvTools.
  *
- * Versión 18: escaneos de red, sus dispositivos, resultados del test de
+ * Versión 19: escaneos de red, sus dispositivos, resultados del test de
  * velocidad, sesiones de estabilidad, resultados de bufferbloat, etiquetas NFC,
  * códigos leídos, códigos generados, dispositivos BLE con sus avistamientos,
  * las tablas del detector de rastreadores, las rutas con sus puntos y sus
@@ -35,8 +37,9 @@ import com.alexandersv010.asvtools.data.local.entity.WolDeviceEntity
  * cifrado (`totp_accounts`), los waypoints de «Mapas y GPS» (`waypoints`), las
  * lecturas del altímetro (`pressure_readings`), los dispositivos conocidos de
  * las alertas de red (`network_known_devices` y `network_sightings`) y los
- * equipos de Wake-on-LAN (`wol_devices`).
- * Las migraciones 1 → 2 … 17 → 18 están en [DatabaseMigrations] y se registran
+ * equipos de Wake-on-LAN (`wol_devices`) y las programaciones del test de
+ * velocidad con su historial (`speed_schedules` y `speed_schedule_results`).
+ * Las migraciones 1 → 2 … 18 → 19 están en [DatabaseMigrations] y se registran
  * en el builder de Hilt.
  */
 @Database(
@@ -62,8 +65,10 @@ import com.alexandersv010.asvtools.data.local.entity.WolDeviceEntity
         KnownNetworkDeviceEntity::class,
         NetworkSightingEntity::class,
         WolDeviceEntity::class,
+        SpeedScheduleEntity::class,
+        SpeedScheduleResultEntity::class,
     ],
-    version = 18,
+    version = 19,
     exportSchema = true,
 )
 abstract class AsvToolsDatabase : RoomDatabase() {
@@ -95,6 +100,8 @@ abstract class AsvToolsDatabase : RoomDatabase() {
     abstract fun networkAlertsDao(): NetworkAlertsDao
 
     abstract fun wolDeviceDao(): WolDeviceDao
+
+    abstract fun speedScheduleDao(): SpeedScheduleDao
 
     companion object {
         const val DATABASE_NAME = "asvtools.db"

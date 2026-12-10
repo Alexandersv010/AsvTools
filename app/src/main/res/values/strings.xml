@@ -128,6 +128,10 @@
     <string name="network_tool_traceroute_description">Saltos hasta un destino con latencia y MTU estimado del camino.</string>
     <string name="network_tool_wol_title">Wake-on-LAN</string>
     <string name="network_tool_wol_description">Despierta equipos de la red local con el paquete mágico por UDP.</string>
+    <string name="network_tool_game_ping_title">Ping a juegos</string>
+    <string name="network_tool_game_ping_description">Latencia y pérdida hacia servidores de juegos populares, con TCP y sin root.</string>
+    <string name="network_tool_speed_monitor_title">Monitor de velocidad</string>
+    <string name="network_tool_speed_monitor_description">Pruebas de velocidad programadas con umbrales y aviso solo si algo va mal.</string>
 
     <!-- Traceroute y MTU -->
     <string name="traceroute_title">Traceroute y MTU</string>
@@ -184,6 +188,79 @@
     <string name="wol_error_mac">La MAC no es válida. Usa AA:BB:CC:DD:EE:FF.</string>
     <string name="wol_error_broadcast">La difusión no es una IPv4 válida (por ejemplo 192.168.1.255).</string>
     <string name="wol_error_port">El puerto debe ir de 1 a 65535.</string>
+
+    <!-- Ping a servidores de juegos -->
+    <string name="game_ping_title">Ping a juegos</string>
+    <string name="game_ping_hint">Mide con TCP connect al puerto del servidor: no usa ICMP ni root. Son endpoints públicos de cada juego (inicio de sesión, tienda o API), no los servidores de partida. La latencia es una referencia.</string>
+    <string name="game_ping_attempts">Intentos por servidor (3–20)</string>
+    <string name="game_ping_start">Medir</string>
+    <string name="game_ping_cancel">Cancelar</string>
+    <string name="game_ping_add">Añadir servidor propio</string>
+    <string name="game_ping_progress">%1$d de %2$d intentos</string>
+    <string name="game_ping_cancelled">Medición cancelada.</string>
+    <string name="game_ping_servers_title">Servidores incluidos</string>
+    <string name="game_ping_results_title">Resultados, del mejor al peor</string>
+    <string name="game_ping_remove">Quitar servidor</string>
+    <string name="game_ping_stats">Mín %1$d · Mediana %2$d · Media %3$d · Jitter %4$d ms · Pérdida %5$s</string>
+    <string name="game_ping_no_response">Sin respuesta en ningún intento.</string>
+    <string name="game_ping_add_title">Servidor propio</string>
+    <string name="game_ping_name_label">Nombre</string>
+    <string name="game_ping_host_label">Host</string>
+    <string name="game_ping_port_label">Puerto</string>
+    <string name="game_ping_error_name">Escribe un nombre.</string>
+    <string name="game_ping_error_host">El host no es válido. Escribe solo el nombre o la IP, sin puerto.</string>
+    <string name="game_ping_error_port">El puerto debe ir de 1 a 65535.</string>
+    <string name="game_ping_error_duplicate">Ese host ya está en la lista.</string>
+    <string name="game_ping_save">Guardar</string>
+    <string name="game_ping_close">Cerrar</string>
+
+    <!-- Monitor de velocidad programado -->
+    <string name="speed_monitor_title">Monitor de velocidad</string>
+    <string name="speed_monitor_hint">Cada prueba programada consume datos: descarga unos 25 MB y sube unos 4 MB por bloque durante unos 25 s. Solo avisa si se cruza un umbral o si la prueba falla. Android puede retrasar la ejecución por ahorro de batería (Doze) o por falta de red: el resultado aparecerá cuando se pueda.</string>
+    <string name="speed_monitor_permission_hint">Sin permiso de notificaciones no habrá avisos, pero los resultados se guardan igual.</string>
+    <string name="speed_monitor_permission_action">Permitir notificaciones</string>
+    <string name="speed_monitor_saved">Programación guardada.</string>
+    <string name="speed_monitor_updated">Programación actualizada.</string>
+    <string name="speed_monitor_deleted">Programación borrada. Su historial se conserva.</string>
+    <string name="speed_monitor_failed_save">No se pudo guardar el cambio.</string>
+    <string name="speed_monitor_add">Nueva programación</string>
+    <string name="speed_monitor_empty">Aún no hay programaciones. Crea una para medir la velocidad cada cierto tiempo.</string>
+    <string name="speed_monitor_chart_title">Descarga y subida en el tiempo</string>
+    <string name="speed_monitor_download">Descarga</string>
+    <string name="speed_monitor_upload">Subida</string>
+    <string name="speed_monitor_chart_scale">Escala: 0 a %1$.1f Mbps</string>
+    <string name="speed_monitor_history_title">Historial</string>
+    <string name="speed_monitor_delete_title">Borrar programación</string>
+    <string name="speed_monitor_delete_text">¿Borrar «%1$s»? Los resultados guardados se conservan.</string>
+    <string name="speed_monitor_delete_action">Borrar</string>
+    <string name="speed_monitor_cancel">Cancelar</string>
+    <string name="speed_monitor_edit">Editar</string>
+    <string name="speed_monitor_no_thresholds">Sin umbrales: solo se avisa si la prueba falla.</string>
+    <string name="speed_monitor_threshold_download">Baja si menos de %1$.2f Mbps</string>
+    <string name="speed_monitor_threshold_upload">Sube si menos de %1$.2f Mbps</string>
+    <string name="speed_monitor_threshold_ping">Ping si más de %1$d ms</string>
+    <string name="speed_monitor_result_failed">Falló: %1$s</string>
+    <string name="speed_monitor_new_title">Nueva programación</string>
+    <string name="speed_monitor_edit_title">Editar programación</string>
+    <string name="speed_monitor_label">Nombre</string>
+    <string name="speed_monitor_mode_interval">Cada X horas</string>
+    <string name="speed_monitor_mode_once">Una vez</string>
+    <string name="speed_monitor_hour">Hora (0–23)</string>
+    <string name="speed_monitor_minute">Minuto (0–59)</string>
+    <string name="speed_monitor_thresholds_hint">Umbrales opcionales: se avisa si la descarga o la subida bajan del mínimo, o si el ping sube del máximo.</string>
+    <string name="speed_monitor_threshold_download_label">Descarga mínima (Mbps)</string>
+    <string name="speed_monitor_threshold_upload_label">Subida mínima (Mbps)</string>
+    <string name="speed_monitor_threshold_ping_label">Ping máximo (ms)</string>
+    <string name="speed_monitor_error_interval">Elige 1, 2, 3, 6, 12 o 24 horas.</string>
+    <string name="speed_monitor_error_hour">La hora va de 0 a 23 y el minuto de 0 a 59.</string>
+    <string name="speed_monitor_error_download">La descarga mínima debe ser mayor que 0 Mbps.</string>
+    <string name="speed_monitor_error_upload">La subida mínima debe ser mayor que 0 Mbps.</string>
+    <string name="speed_monitor_error_ping">El ping máximo debe ser mayor que 0 ms.</string>
+    <string name="speed_monitor_save">Guardar</string>
+    <string name="speed_monitor_notification_channel">Monitor de velocidad</string>
+    <string name="speed_monitor_notification_channel_description">Avisos de umbral cruzado o prueba fallida</string>
+    <string name="speed_monitor_notification_threshold">%1$s: umbral cruzado</string>
+    <string name="speed_monitor_notification_failed">%1$s: la prueba falló</string>
 
     <!-- Whois / RDAP -->
     <string name="whois_title">Whois / RDAP</string>

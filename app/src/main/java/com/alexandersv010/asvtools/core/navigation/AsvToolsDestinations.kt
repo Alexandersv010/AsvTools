@@ -77,6 +77,14 @@ data object DnsLookupRoute
 @Serializable
 data object SubnetRoute
 
+/** Ping a servidores de juegos con TCP. */
+@Serializable
+data object GamePingRoute
+
+/** Programaciones del test de velocidad y su historial. */
+@Serializable
+data object SpeedMonitorRoute
+
 /** Traceroute con comprobación de MTU. */
 @Serializable
 data object TracerouteRoute

@@ -13,6 +13,7 @@ import com.alexandersv010.asvtools.data.local.QrGeneratedDao
 import com.alexandersv010.asvtools.data.local.QrScanDao
 import com.alexandersv010.asvtools.data.local.RouteDao
 import com.alexandersv010.asvtools.data.local.ScanDao
+import com.alexandersv010.asvtools.data.local.SpeedScheduleDao
 import com.alexandersv010.asvtools.data.local.SpeedTestDao
 import com.alexandersv010.asvtools.data.local.StabilityDao
 import com.alexandersv010.asvtools.data.local.TotpAccountDao
@@ -28,7 +29,7 @@ import javax.inject.Singleton
 /**
  * Módulo de Hilt que crea la base de datos Room y expone sus DAO.
  *
- * Las migraciones 1 → 2 … 17 → 18 son explícitas: no hay borrado destructivo
+ * Las migraciones 1 → 2 … 18 → 19 son explícitas: no hay borrado destructivo
  * de datos.
  */
 @Module
@@ -61,6 +62,7 @@ object DatabaseModule {
                 DatabaseMigrations.MIGRATION_15_16,
                 DatabaseMigrations.MIGRATION_16_17,
                 DatabaseMigrations.MIGRATION_17_18,
+                DatabaseMigrations.MIGRATION_18_19,
             )
             .build()
 
@@ -111,4 +113,8 @@ object DatabaseModule {
     @Provides
     fun provideWolDeviceDao(database: AsvToolsDatabase): WolDeviceDao =
         database.wolDeviceDao()
+
+    @Provides
+    fun provideSpeedScheduleDao(database: AsvToolsDatabase): SpeedScheduleDao =
+        database.speedScheduleDao()
 }
