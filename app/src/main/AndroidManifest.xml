@@ -10,6 +10,11 @@
     <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
     <!-- Acceso a Internet para futuros test de velocidad -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Consumo de datos por app: permiso especial que el dueño concede en
+         Ajustes («Acceso de uso»). Sin él, la pantalla solo explica cómo darlo. -->
+    <uses-permission
+        android:name="android.permission.PACKAGE_USAGE_STATS"
+        tools:ignore="ProtectedPermissions" />
     <!-- mDNS: multicast en la WiFi local (MulticastLock) -->
     <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
     <!-- Sin maxSdkVersion: WiFi la necesita en Android 12, y BLE también la usa

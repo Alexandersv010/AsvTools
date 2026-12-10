@@ -57,6 +57,14 @@ data object DnsTestRoute
 @Serializable
 data object NetworkAlertsRoute
 
+/** Consumo de datos por app, con móvil y WiFi separados. */
+@Serializable
+data object DataUsageRoute
+
+/** IP pública con país, ciudad, ASN, proveedor y estado de VPN. */
+@Serializable
+data object PublicIpRoute
+
 /** Historial de escaneos guardados. */
 @Serializable
 data object ScanHistoryRoute

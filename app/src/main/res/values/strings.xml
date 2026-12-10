@@ -47,6 +47,77 @@
     <string name="network_tool_dns_description">Compara tu DNS con resolutores públicos y busca posibles secuestros.</string>
     <string name="network_tool_alerts_title">Alertas de red</string>
     <string name="network_tool_alerts_description">Avisa cuando un dispositivo nuevo aparece en tu red local.</string>
+    <string name="network_tool_data_usage_title">Consumo de datos</string>
+    <string name="network_tool_data_usage_description">Mira cuántos datos gasta cada app, separando móvil y WiFi.</string>
+    <string name="network_tool_public_ip_title">IP pública</string>
+    <string name="network_tool_public_ip_description">Tu IP pública, país, ciudad, ASN, proveedor y si hay VPN.</string>
+
+    <!-- Consumo de datos por app -->
+    <string name="data_usage_title">Consumo de datos</string>
+    <string name="data_usage_refresh">Actualizar consumo</string>
+    <string name="data_usage_period_today">Hoy</string>
+    <string name="data_usage_period_yesterday">Ayer</string>
+    <string name="data_usage_period_week">Esta semana</string>
+    <string name="data_usage_period_month">Este mes</string>
+    <string name="data_usage_period_custom">Rango propio</string>
+    <string name="data_usage_custom_start">Inicio</string>
+    <string name="data_usage_custom_end">Fin</string>
+    <string name="data_usage_custom_apply">Aplicar</string>
+    <string name="data_usage_custom_cancel">Cancelar</string>
+    <string name="data_usage_totals_title">Consumo del periodo</string>
+    <string name="data_usage_mobile">Datos móviles</string>
+    <string name="data_usage_wifi">WiFi</string>
+    <string name="data_usage_total">Total</string>
+    <string name="data_usage_app_split">Móvil %1$s · WiFi %2$s</string>
+    <string name="data_usage_empty">No hay consumo de apps en este periodo.</string>
+    <string name="data_usage_error_permission">Falta el permiso de acceso de uso. Concedelo en los ajustes de Android.</string>
+    <string name="data_usage_error_no_stats">Este móvil no ofrece estadísticas de red.</string>
+    <string name="data_usage_error_unexpected">No se pudieron leer las estadísticas. Inténtalo otra vez.</string>
+    <string name="data_usage_note">El sistema cuenta los datos; pueden tardar unas horas en cuadrar con la operadora.</string>
+    <string name="data_usage_permission_title">Falta un permiso de Android</string>
+    <string name="data_usage_permission_body">Para leer cuántos datos gasta cada app, AsvTools necesita «Acceso de uso». Es un permiso especial: se concede en los ajustes de Android y no aparece un diálogo dentro de la app.</string>
+    <string name="data_usage_permission_steps">Ajustes → Acceso de uso (o Uso de datos) → AsvTools → Permitir.</string>
+    <string name="data_usage_open_settings">Abrir ajustes de acceso de uso</string>
+    <string name="data_usage_permission_return">Vuelve a esta pantalla cuando lo concedas: la lista se carga sola.</string>
+
+    <!-- IP pública, ASN y VPN -->
+    <string name="public_ip_title">IP pública</string>
+    <string name="public_ip_refresh">Actualizar IP pública</string>
+    <string name="public_ip_addresses_title">Tu conexión</string>
+    <string name="public_ip_ipv4">IPv4</string>
+    <string name="public_ip_ipv6">IPv6</string>
+    <string name="public_ip_ipv6_missing">Sin IPv6</string>
+    <string name="public_ip_value_missing">No disponible</string>
+    <string name="public_ip_connection">Tipo de red</string>
+    <string name="public_ip_last_query">Consultado</string>
+    <string name="public_ip_transport_wifi">WiFi</string>
+    <string name="public_ip_transport_mobile">Datos móviles</string>
+    <string name="public_ip_transport_ethernet">Ethernet</string>
+    <string name="public_ip_transport_vpn">VPN</string>
+    <string name="public_ip_transport_other">Otra red</string>
+    <string name="public_ip_internet_notice">Esta consulta sale a internet: se piden la IP, el país, la ciudad y el ASN a servicios públicos y gratuitos. No se envía ningún dato tuyo.</string>
+    <string name="public_ip_vpn_active">VPN activa</string>
+    <string name="public_ip_vpn_off">Sin VPN</string>
+    <string name="public_ip_vpn_service">El servicio externo también marca proxy o VPN.</string>
+    <string name="public_ip_geo_title">País, ASN y proveedor</string>
+    <string name="public_ip_country">País</string>
+    <string name="public_ip_city">Ciudad</string>
+    <string name="public_ip_asn">ASN</string>
+    <string name="public_ip_provider">Proveedor</string>
+    <string name="public_ip_asn_value">AS%1$d · %2$s</string>
+    <string name="public_ip_asn_number">AS%1$d</string>
+    <string name="public_ip_proxy_flag">El servicio marca proxy o VPN.</string>
+    <string name="public_ip_hosting_flag">El servicio marca alojamiento o centro de datos.</string>
+    <string name="public_ip_offline">No se pudo consultar la IP pública. Comprueba la conexión y pulsa actualizar.</string>
+    <string name="public_ip_geo_failed">Se obtuvo la IP, pero el servicio de país y ASN no respondió. Pulsa actualizar más tarde.</string>
+    <string name="public_ip_all_failed">Sin respuesta de los servicios. Se muestra la información del sistema.</string>
+    <string name="public_ip_nat_title">IP local y NAT</string>
+    <string name="public_ip_nat_none">La IP local coincide con la pública: no hay NAT.</string>
+    <string name="public_ip_nat_router">La IP local es privada y la pública, distinta: el router hace NAT.</string>
+    <string name="public_ip_nat_cgnat">La IP pública o la local está en 100.64.0.0/10: el operador usa CGNAT (varias casas comparten una IP pública).</string>
+    <string name="public_ip_nat_unknown">No se pudo comparar: falta la IP local o la pública es IPv6.</string>
+    <string name="public_ip_nat_local">IP local: %1$s</string>
+    <string name="public_ip_note">Servicios usados: ipify (IP) e ipapi.co (país, ciudad y ASN). Sin clave ni cuenta.</string>
 
     <!-- Alertas de red -->
     <string name="network_alerts_title">Alertas de red</string>

@@ -3,7 +3,9 @@ package com.alexandersv010.asvtools.feature.networktools
 import androidx.annotation.StringRes
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ShowChart
+import androidx.compose.material.icons.outlined.DataUsage
 import androidx.compose.material.icons.outlined.Dns
+import androidx.compose.material.icons.outlined.Public
 import androidx.compose.material.icons.outlined.Router
 import androidx.compose.material.icons.outlined.Sensors
 import androidx.compose.material.icons.outlined.SettingsEthernet
@@ -14,10 +16,12 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import com.alexandersv010.asvtools.R
 import com.alexandersv010.asvtools.core.navigation.BufferbloatRoute
 import com.alexandersv010.asvtools.core.navigation.DiscoveryRoute
+import com.alexandersv010.asvtools.core.navigation.DataUsageRoute
 import com.alexandersv010.asvtools.core.navigation.DnsTestRoute
 import com.alexandersv010.asvtools.core.navigation.NetworkAlertsRoute
 import com.alexandersv010.asvtools.core.navigation.NetworkScanRoute
 import com.alexandersv010.asvtools.core.navigation.PortScanRoute
+import com.alexandersv010.asvtools.core.navigation.PublicIpRoute
 import com.alexandersv010.asvtools.core.navigation.SpeedTestRoute
 import com.alexandersv010.asvtools.core.navigation.StabilityRoute
 import com.alexandersv010.asvtools.core.navigation.WifiRoute
@@ -30,8 +34,10 @@ enum class NetworkToolId {
     STABILITY,
     BUFFERBLOAT,
     NETWORK_SCAN,
+    DATA_USAGE,
     MDNS_SSDP,
     DNS,
+    PUBLIC_IP,
     PORT_SCAN,
 }
 
@@ -124,6 +130,13 @@ object NetworkToolsCatalog {
                     route = NetworkAlertsRoute,
                 ),
                 NetworkTool(
+                    id = NetworkToolId.DATA_USAGE,
+                    titleRes = R.string.network_tool_data_usage_title,
+                    descriptionRes = R.string.network_tool_data_usage_description,
+                    icon = Icons.Outlined.DataUsage,
+                    route = DataUsageRoute,
+                ),
+                NetworkTool(
                     id = NetworkToolId.MDNS_SSDP,
                     titleRes = R.string.network_tool_mdns_title,
                     descriptionRes = R.string.network_tool_mdns_description,
@@ -141,6 +154,13 @@ object NetworkToolsCatalog {
                     descriptionRes = R.string.network_tool_dns_description,
                     icon = Icons.Outlined.Dns,
                     route = DnsTestRoute,
+                ),
+                NetworkTool(
+                    id = NetworkToolId.PUBLIC_IP,
+                    titleRes = R.string.network_tool_public_ip_title,
+                    descriptionRes = R.string.network_tool_public_ip_description,
+                    icon = Icons.Outlined.Public,
+                    route = PublicIpRoute,
                 ),
             ),
         ),
