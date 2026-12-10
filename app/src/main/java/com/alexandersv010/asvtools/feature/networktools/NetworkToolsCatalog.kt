@@ -3,10 +3,12 @@ package com.alexandersv010.asvtools.feature.networktools
 import androidx.annotation.StringRes
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ShowChart
+import androidx.compose.material.icons.outlined.AccountTree
 import androidx.compose.material.icons.outlined.DataUsage
 import androidx.compose.material.icons.outlined.Dns
 import androidx.compose.material.icons.outlined.Public
 import androidx.compose.material.icons.outlined.Router
+import androidx.compose.material.icons.outlined.TravelExplore
 import androidx.compose.material.icons.outlined.Sensors
 import androidx.compose.material.icons.outlined.SettingsEthernet
 import androidx.compose.material.icons.outlined.Speed
@@ -17,6 +19,7 @@ import com.alexandersv010.asvtools.R
 import com.alexandersv010.asvtools.core.navigation.BufferbloatRoute
 import com.alexandersv010.asvtools.core.navigation.DiscoveryRoute
 import com.alexandersv010.asvtools.core.navigation.DataUsageRoute
+import com.alexandersv010.asvtools.core.navigation.DnsLookupRoute
 import com.alexandersv010.asvtools.core.navigation.DnsTestRoute
 import com.alexandersv010.asvtools.core.navigation.NetworkAlertsRoute
 import com.alexandersv010.asvtools.core.navigation.NetworkScanRoute
@@ -24,6 +27,8 @@ import com.alexandersv010.asvtools.core.navigation.PortScanRoute
 import com.alexandersv010.asvtools.core.navigation.PublicIpRoute
 import com.alexandersv010.asvtools.core.navigation.SpeedTestRoute
 import com.alexandersv010.asvtools.core.navigation.StabilityRoute
+import com.alexandersv010.asvtools.core.navigation.SubnetRoute
+import com.alexandersv010.asvtools.core.navigation.WhoisRoute
 import com.alexandersv010.asvtools.core.navigation.WifiRoute
 
 /** Herramientas de la sección, con identidad estable para las claves de la UI. */
@@ -38,7 +43,10 @@ enum class NetworkToolId {
     MDNS_SSDP,
     DNS,
     PUBLIC_IP,
+    WHOIS,
+    DNS_LOOKUP,
     PORT_SCAN,
+    SUBNET,
 }
 
 /**
@@ -162,6 +170,20 @@ object NetworkToolsCatalog {
                     icon = Icons.Outlined.Public,
                     route = PublicIpRoute,
                 ),
+                NetworkTool(
+                    id = NetworkToolId.WHOIS,
+                    titleRes = R.string.network_tool_whois_title,
+                    descriptionRes = R.string.network_tool_whois_description,
+                    icon = Icons.Outlined.TravelExplore,
+                    route = WhoisRoute,
+                ),
+                NetworkTool(
+                    id = NetworkToolId.DNS_LOOKUP,
+                    titleRes = R.string.network_tool_dns_lookup_title,
+                    descriptionRes = R.string.network_tool_dns_lookup_description,
+                    icon = Icons.Outlined.Dns,
+                    route = DnsLookupRoute,
+                ),
             ),
         ),
         NetworkToolsGroup(
@@ -173,6 +195,13 @@ object NetworkToolsCatalog {
                     descriptionRes = R.string.network_tool_port_scan_description,
                     icon = Icons.Outlined.SettingsEthernet,
                     route = PortScanRoute,
+                ),
+                NetworkTool(
+                    id = NetworkToolId.SUBNET,
+                    titleRes = R.string.network_tool_subnet_title,
+                    descriptionRes = R.string.network_tool_subnet_description,
+                    icon = Icons.Outlined.AccountTree,
+                    route = SubnetRoute,
                 ),
             ),
         ),

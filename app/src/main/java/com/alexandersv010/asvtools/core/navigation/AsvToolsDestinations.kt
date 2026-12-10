@@ -65,6 +65,18 @@ data object DataUsageRoute
 @Serializable
 data object PublicIpRoute
 
+/** Whois/RDAP de un dominio o una IP. */
+@Serializable
+data object WhoisRoute
+
+/** Consultas DNS por tipo y propagación entre resolutores. */
+@Serializable
+data object DnsLookupRoute
+
+/** Calculadora de subred IPv4 e IPv6, sin red. */
+@Serializable
+data object SubnetRoute
+
 /** Historial de escaneos guardados. */
 @Serializable
 data object ScanHistoryRoute
