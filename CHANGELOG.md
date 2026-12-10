@@ -1,5 +1,96 @@
 # Registro de cambios de AsvTools
 
+## [1.10.0] — 2026-12-10
+
+**Red, todo en uno.** Esta versión reúne en **Herramientas de Red** el WiFi y el
+test de velocidad y añade trece herramientas nuevas: alertas de red, consumo de
+datos, IP pública, whois, consultas DNS, calculadora de subred, traceroute con
+MTU, Wake-on-LAN, ping a juegos, monitor de velocidad programado, calidad por
+operador, cobertura WiFi por habitaciones y puertos del propio móvil.
+`versionCode` pasa a **15** y `versionName` a **1.10.0**; la base de datos Room
+sube de **16 a 20**.
+
+### Herramientas de Red
+
+- WiFi y test de velocidad dejan el hub y pasan a **Herramientas de Red**, sin
+  tarjetas duplicadas y manteniendo sus rutas e historiales.
+- Cinco grupos con orden estable: **WiFi**, **Velocidad y estabilidad**,
+  **Dispositivos y red local**, **Internet y DNS** y **Herramientas avanzadas**.
+- El hub sigue mostrando el estado real de cada herramienta.
+
+### Alertas de red
+
+- Dispositivos conocidos y avistamientos con Room 17
+  (`network_known_devices` y `network_sightings`).
+- Aviso local opcional cuando aparece un equipo nuevo; el aviso en pantalla
+  funciona aunque no haya permiso de notificaciones.
+
+### Consumo de datos e IP pública
+
+- Consumo por app con `NetworkStatsManager` y `PACKAGE_USAGE_STATS`, separado
+  en móvil y WiFi, con el permiso explicado en pantalla.
+- IP pública con país, ciudad, ASN y proveedor, más el estado de VPN del
+  sistema y el aviso de CGNAT.
+
+### Whois, DNS y subred
+
+- **Whois/RDAP** propio para dominios e IP con respuesta en bruto copiable.
+- **Consultas DNS** por UDP/53 a Cloudflare, Google, Quad9, OpenDNS y el DNS de
+  la red, con A, AAAA, MX, TXT, NS, CNAME, SOA y PTR, y comparación de
+  propagación.
+- **Calculadora de subred** IPv4 e IPv6 con máscara, rango, hosts y subredes,
+  sin red.
+
+### Traceroute y Wake-on-LAN
+
+- **Traceroute** con socket ICMP sin privilegios, TTL creciente, máximo de
+  saltos configurable, cancelación y parada al salir.
+- **MTU estimado** con el bit de no fragmentar y búsqueda binaria, con aviso de
+  que en Android es una estimación.
+- **Wake-on-LAN** con equipos guardados en Room 18 (`wol_devices`), paquete
+  mágico estándar por UDP al 9 o al 7, puerto propio y difusión calculada de la
+  red WiFi actual.
+
+### Ping a juegos y monitor de velocidad
+
+- **Ping a juegos** con TCP connect a diez servicios populares y servidores
+  propios, mínimo, mediana, media, jitter y pérdida, tabla ordenada y mejor
+  destacado.
+- **Monitor de velocidad programado** cada X horas o una vez a una hora, con
+  umbrales opcionales de descarga, subida y ping, historial y gráfica en Room
+  19 (`speed_schedules` y `speed_schedule_results`).
+- Aviso solo al cruzar un umbral o si la prueba falla, con WorkManager y aviso
+  del consumo de datos.
+
+### Calidad, cobertura y puertos propios
+
+- **Calidad por operador y roaming** con historial agrupado, orden por calidad,
+  gráfica de latencia, descarga opcional y borrado por operador en Room 20
+  (`carrier_quality_samples`).
+- **Cobertura WiFi por habitaciones** con señal media, colores de buena,
+  regular y mala, mejor y peor habitación y canal menos saturado en 2,4 y
+  5 GHz (`wifi_rooms` y `wifi_room_scans`).
+- **Puertos del propio móvil** en 127.0.0.1 y las IPv4 locales, con rango
+  configurable, servicio probable e interfaz, sin escanear otras máquinas.
+
+### Base de datos
+
+- **Room 20** con cinco migraciones nuevas y explícitas: **16→17** alertas de
+  red, **17→18** Wake-on-LAN, **18→19** monitor de velocidad, **19→20**
+  calidad por operador y cobertura WiFi. No se toca ninguna tabla anterior y
+  no hay borrado destructivo.
+- Esquemas exportados `17.json`, `18.json`, `19.json` y `20.json`.
+
+### Build, CI y documentación
+
+- `versionName` 1.10.0 y `versionCode` 15; el workflow publica
+  `AsvTools-1.10.0.apk` firmada en el Release del tag.
+- Dependencia nueva: `androidx.work:work-runtime-ktx` 2.9.1, gratuita. Sin
+  cuentas, sin claves de API y sin servicios de pago.
+- Pruebas JVM: **486 en total**, 0 fallos (186 nuevas desde la 1.9.0).
+- README con las 21 herramientas de red, Room 20, los permisos nuevos y los
+  datos de la APK publicada.
+
 ## 1.9.0 — 2026-12-10
 
 **Sensores.** Esta versión añade la sección **Sensores** con cuatro herramientas:

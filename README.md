@@ -1,13 +1,13 @@
 # 🧰 AsvTools
 
-**Cuarenta y tres herramientas de red, imágenes, privacidad, brújula, rutas, mapas, sensores, códigos, NFC, texto, Bluetooth y medición en una sola app Android. Todo en el dispositivo: sin cuentas, sin servidores propios y sin telemetría.**
+**Cincuenta y seis herramientas de red, imágenes, privacidad, brújula, rutas, mapas, sensores, códigos, NFC, texto, Bluetooth y medición en una sola app Android. Todo en el dispositivo: sin cuentas, sin servidores propios y sin telemetría.**
 
-![Versión](https://img.shields.io/badge/versi%C3%B3n-1.9.0-blue?style=flat-square)
+![Versión](https://img.shields.io/badge/versi%C3%B3n-1.10.0-blue?style=flat-square)
 ![Android](https://img.shields.io/badge/Android-8.0%2B-3DDC84?style=flat-square&logo=android&logoColor=white)
 ![Kotlin](https://img.shields.io/badge/Kotlin-2.1.0-7F52FF?style=flat-square&logo=kotlin&logoColor=white)
 ![Compose](https://img.shields.io/badge/Compose-Material%203-4285F4?style=flat-square&logo=jetpackcompose&logoColor=white)
-![Room](https://img.shields.io/badge/Room-v16-6DB33F?style=flat-square)
-![APK](https://img.shields.io/badge/APK-4%2C74%20MB-lightgrey?style=flat-square)
+![Room](https://img.shields.io/badge/Room-v20-6DB33F?style=flat-square)
+![APK](https://img.shields.io/badge/APK-5%2C4%20MB-lightgrey?style=flat-square)
 
 [⬇️ Descargar la APK](https://github.com/Alexandersv010/AsvTools/releases/latest) · [📝 Registro de cambios](CHANGELOG.md) · [🏷️ Releases](https://github.com/Alexandersv010/AsvTools/releases) · [⚙️ Actions](https://github.com/Alexandersv010/AsvTools/actions/workflows/build-apk.yml)
 
@@ -19,8 +19,8 @@
 | --- | --- | --- |
 | 1 | [Qué es AsvTools](#-qué-es-asvtools) | Resumen y mapa de la app |
 | 2 | [Descarga e instalación](#-descarga-e-instalación) | APK firmada, requisitos, firma |
-| 3 | [Red](#-red) | Analizador, velocidad, WiFi |
-| 4 | [Herramientas de Red](#-herramientas-de-red) | Puertos, mDNS/SSDP, estabilidad, bufferbloat, DNS |
+| 3 | [Red](#-red) | Analizador de red |
+| 4 | [Herramientas de Red](#-herramientas-de-red) | 21 herramientas en cinco grupos |
 | 5 | [Bluetooth](#-bluetooth) | Escáner, detector, buscador, GATT, beacon |
 | 6 | [Brújula y ruta](#-brújula-y-ruta) | Brújula, rastreador GPS, estadísticas, GPX/CSV |
 | 7 | [NFC](#-nfc) | Lector, escritor, emulador Type 4 |
@@ -37,7 +37,7 @@
 | 18 | [Compilar](#-cómo-compilar) | Gradle, SDK, JDK |
 | 19 | [Firma y release](#-firma-y-release) | Local y GitHub Actions |
 | 20 | [Estructura](#-estructura-de-paquetes) | Paquetes y arquitectura |
-| 21 | [Base de datos](#-esquema-de-room-versión-16) | Room v16 |
+| 21 | [Base de datos](#-esquema-de-room-versión-20) | Room v20 |
 | 22 | [Versiones](#-versiones) | Historial de la app |
 
 ---
@@ -48,8 +48,8 @@ App Android nativa en **Kotlin + Jetpack Compose**, creada por y para **Alexande
 
 | Área | Herramientas | Desde |
 | --- | --- | --- |
-| 📶 **Red** | Analizador de red, test de velocidad, lector WiFi | 1.0.0 |
-| 🛠️ **Herramientas de Red** | Puertos, mDNS/SSDP, estabilidad, bufferbloat, DNS | 1.1.0 |
+| 📶 **Red** | Analizador de red; el resto de la red vive en Herramientas de Red | 1.0.0 |
+| 🛠️ **Herramientas de Red** | 21 herramientas: WiFi, velocidad, alertas, datos, IP, whois, DNS, subred, traceroute, WoL, juegos, monitor, operador, cobertura y puertos propios | 1.1.0 |
 | 📡 **NFC** | Lector, escritor, emulador Type 4 | 1.2.0 |
 | ▦ **Códigos** | Lector QR/barras, generador QR | 1.3.0 |
 | 🔤 **Texto y datos** | Base64, hashes, JWT, JSON, contraseñas, UUID, lorem, contador | 1.3.0 |
@@ -75,18 +75,18 @@ App Android nativa en **Kotlin + Jetpack Compose**, creada por y para **Alexande
 | Paso | Qué hacer |
 | --- | --- |
 | 1 | Abre el [último Release](https://github.com/Alexandersv010/AsvTools/releases/latest) |
-| 2 | Descarga `AsvTools-1.9.0.apk` |
+| 2 | Descarga `AsvTools-1.10.0.apk` |
 | 3 | Permite instalar apps de origen desconocido para tu navegador o gestor de archivos |
 | 4 | Instala y abre. No hace falta root ni cuenta |
 
-**Datos de la 1.9.0**
+**Datos de la 1.10.0**
 
 | Dato | Valor |
 | --- | --- |
-| APK firmada | `AsvTools-1.9.0.apk` |
-| Tamaño | 4.735.287 B (4,74 MB) |
-| SHA-256 | `e59084d3df1c984ccd13fc61ad74be3def8baf8ef7e51000d16122440801dc30` |
-| versionName / versionCode | 1.9.0 / 14 |
+| APK firmada | `AsvTools-1.10.0.apk` |
+| Tamaño | pendiente de publicación |
+| SHA-256 | pendiente de publicación |
+| versionName / versionCode | 1.10.0 / 15 |
 | minSdk / targetSdk | 26 (Android 8.0) / 35 (Android 15) |
 | Firma | APK Signature Scheme v2, RSA 4096 |
 | Certificado | `CN=AsvTools, OU=Mobile, O=Alexandersv010, L=Madrid, C=ES` |
@@ -105,20 +105,36 @@ Si la ejecución sale de un tag `v*`, el Release lleva adjunta `AsvTools-{versi�
 **Comprobar la firma:**
 
 ```bash
-apksigner verify --print-certs AsvTools-1.9.0.apk
+apksigner verify --print-certs AsvTools-1.10.0.apk
 ```
 
 ---
 
 ## 📶 Red
 
-Tres herramientas base de la app, con estado real en el hub.
+El **Analizador de red** sigue en el hub. El lector WiFi y el test de velocidad se movieron a **Herramientas de Red**, con la misma ruta y el mismo historial, para no tener tarjetas duplicadas.
 
 | Herramienta | Qué hace | Historial |
 | --- | --- | --- |
 | **Analizador de red** | Descubre los dispositivos de la red local y compara escaneos | Sí, con comparación |
 | **Test de velocidad** | Descarga, subida, ping y jitter con servidor configurable | Sí, con comparación |
 | **Lector WiFi** | Red conectada y redes cercanas, canal, banda y seguridad | No |
+
+### Herramientas de Red
+
+- **Alertas de red:** solo ve equipos que respondan al escaneo; la MAC puede ser aleatoria y el fabricante es aproximado. La notificación necesita permiso; sin él, el aviso queda en pantalla.
+- **Consumo de datos:** `NetworkStatsManager` no separa el tráfico de una VPN por app y el sistema puede tardar en cuadrar los totales. Sin «Acceso de uso» no hay datos.
+- **IP pública:** depende de ipify y ipapi.co; sin conexión o con bloqueo, la pantalla lo dice. La geolocalización es aproximada y la VPN del sistema puede ocultar la IP real.
+- **Whois/RDAP:** algunos registros no publican contactos o limitan las consultas; la respuesta en bruto puede ser larga y se muestra tal cual.
+- **Consultas DNS:** una red puede bloquear el puerto 53 y entonces ese resolutor no responde. La propagación es una foto del momento, no una garantía.
+- **Calculadora de subred:** IPv4 e IPv6 sin clase; el tope de 256 subredes recorta la lista en redes muy grandes.
+- **Traceroute y MTU:** los routers pueden ocultar saltos y Android 8–11 no siempre da la IP del salto. El MTU es una **estimación**: el camino real puede variar por túneles, VPN o CGNAT.
+- **Wake-on-LAN:** solo en la misma red, con el equipo y la BIOS preparados; no cruza internet ni funciona con datos móviles.
+- **Ping a juegos:** mide el endpoint público del servicio, no el servidor de la partida; el cortafuegos de un servicio puede no contestar y sale «sin respuesta».
+- **Monitor de velocidad:** Doze y la optimización de batería retrasan las pruebas; solo avisa al cruzar un umbral o si falla, y gasta datos.
+- **Calidad por operador:** el tipo de red necesita `READ_PHONE_STATE`; sin él se mide igual con el operador y el roaming. La descarga opcional consume datos.
+- **Cobertura WiFi:** el RSSI cambia con la orientación y el cuerpo; los muros y el mobiliario no se miden. La recomendación de canal es informativa y el escaneo tiene el límite de Android.
+- **Puertos del propio móvil:** solo mira 127.0.0.1 y las IPv4 locales; los resultados cambian si otra app abre o cierra un puerto. No escanea otras máquinas.
 
 ### Analizador de red
 
@@ -159,15 +175,31 @@ Sin librerías de terceros: solo `HttpURLConnection`, `Socket` y corrutinas.
 
 ## 🛠️ Herramientas de Red
 
-Módulo propio dentro del hub, con cinco herramientas agrupadas por tipo.
+Módulo propio dentro del hub con **21 herramientas** en cinco grupos de orden fijo: **WiFi**, **Velocidad y estabilidad**, **Dispositivos y red local**, **Internet y DNS** y **Herramientas avanzadas**.
 
-| Herramienta | Qué hace | Dónde se ejecuta | Historial |
+| Grupo | Herramienta | Qué hace | Historial |
 | --- | --- | --- | --- |
-| **Escáner de puertos** | Comprueba puertos TCP habituales de un host | Dispositivo y red local | Sí |
-| **mDNS/SSDP** | Descubre servicios y dispositivos anunciados | Multidifusión local | No |
-| **Monitor de estabilidad** | Latencia, pérdida y jitter continuos | Servicio en primer plano | Sí + CSV |
-| **Bufferbloat** | Latencia en reposo frente a latencia bajo carga, nota A-F | Servidor HTTPS | Sí + CSV |
-| **Comprobador de DNS** | Compara DNS del sistema, del router y DoH | UDP/53 y HTTPS | No |
+| WiFi | **Lector WiFi** | Red conectada, redes cercanas, canal y seguridad | No |
+| WiFi | **Cobertura WiFi** | Señal por habitaciones y canal menos saturado | Sí |
+| Velocidad | **Test de velocidad** | Descarga, subida, ping y jitter | Sí |
+| Velocidad | **Monitor de estabilidad** | Latencia, pérdida y jitter continuos | Sí + CSV |
+| Velocidad | **Bufferbloat** | Latencia en reposo frente a carga, nota A-F | Sí + CSV |
+| Velocidad | **Ping a juegos** | TCP a servidores de juegos, mediana y pérdida | No |
+| Velocidad | **Monitor de velocidad** | Pruebas programadas con umbrales y aviso | Sí |
+| Dispositivos | **Analizador de red** | Dispositivos de la red local y comparación | Sí + CSV |
+| Dispositivos | **Alertas de red** | Equipos conocidos y avisos de apariciones | Sí |
+| Dispositivos | **Consumo de datos** | Datos por app en móvil y WiFi | No |
+| Dispositivos | **mDNS/SSDP** | Servicios y equipos anunciados | No |
+| Dispositivos | **Wake-on-LAN** | Despierta equipos con el paquete mágico | Sí |
+| Internet | **Comprobador de DNS** | DNS del sistema, del router y DoH | No |
+| Internet | **IP pública** | País, ciudad, ASN, proveedor y VPN | No |
+| Internet | **Whois / RDAP** | Registro de un dominio o una IP | No |
+| Internet | **Consultas DNS** | Tipos DNS y propagación en cinco resolutores | No |
+| Internet | **Calidad por operador** | Latencia, pérdida y descarga por operador y roaming | Sí |
+| Avanzadas | **Escáner de puertos** | Puertos TCP de un host | Sí |
+| Avanzadas | **Puertos del móvil** | Puertos abiertos del propio dispositivo | No |
+| Avanzadas | **Calculadora de subred** | Red, máscara, rango y subredes IPv4/IPv6 | No |
+| Avanzadas | **Traceroute y MTU** | Saltos hasta un destino y MTU estimado | No |
 
 ### Escáner de puertos
 
@@ -202,6 +234,100 @@ Módulo propio dentro del hub, con cinco herramientas agrupadas por tipo.
 - Compara respuestas y avisa de un posible secuestro de DNS **sin afirmarlo con certeza**.
 - Permite compartir el resultado como texto; no guarda consultas en Room.
 - No cambia la configuración DNS del dispositivo ni necesita root.
+
+### Lector WiFi y test de velocidad
+
+- Se abren desde **Herramientas de Red** con la misma pantalla y el mismo historial que antes. El hub ya no repite sus tarjetas.
+- El lector WiFi sigue mostrando la red conectada, las redes cercanas, el canal, la banda y la seguridad, con el límite de escaneos de Android.
+- El test de velocidad mide latencia con handshakes TCP, descarga y subida contra el servidor configurado, guarda cada resultado en Room y permite CSV.
+
+### Alertas de red
+
+- Guarda los equipos vistos con su IP, MAC, nombre y fabricante, y cuenta cuántas veces aparecen.
+- Marca los que aún no están reconocidos y, si el dueño lo activa, lanza una notificación local; la marca en pantalla funciona sin permiso.
+- Room 17 con `network_known_devices` y `network_sightings`, con borrado en cascada.
+
+### Consumo de datos
+
+- Datos por app con `NetworkStatsManager`, separados en móvil y WiFi, en el periodo elegido.
+- Necesita el permiso especial **Acceso de uso**; sin él, la pantalla explica cómo darlo.
+- Ordena por consumo y muestra el total del periodo.
+
+### IP pública
+
+- Consulta la IP en **ipify** y el país, la ciudad y el ASN en **ipapi.co**, dos servicios públicos sin clave.
+- Compara la IP local con la pública y avisa de NAT y de CGNAT.
+- Lee el estado de VPN del sistema y si el servicio externo marca proxy o VPN.
+
+### Whois / RDAP
+
+- Consulta `rdap.org` para dominios e IP, sin clave.
+- Muestra registrador, fechas, servidores, estado y contactos, con la respuesta en bruto copiable.
+- Avisa de que la consulta sale a internet y solo envía el dominio o la IP escrita.
+
+### Consultas DNS
+
+- Pregunta por **A, AAAA, MX, TXT, NS, CNAME, SOA y PTR** a Cloudflare, Google, Quad9, OpenDNS y el DNS de la red.
+- Muestra registros, TTL y tiempo de cada resolutor, y compara la propagación con la mayoría.
+- UDP/53 directo, sin HTTP ni claves; avisa si una red bloquea el puerto 53.
+
+### Calculadora de subred
+
+- IPv4 e IPv6 con máscara, red, difusión, rango, hosts y lista de subredes.
+- Acepta la máscara escrita como `255.255.255.0` o como prefijo.
+- Todo local, con `BigInteger`; tope de 256 subredes en la lista.
+
+### Traceroute y MTU
+
+- Socket ICMP sin privilegios (`SOCK_DGRAM` + `IPPROTO_ICMP`) con TTL creciente; sin root ni binarios externos.
+- Número de saltos, IP del router cuando el sistema la entrega, latencia y «sin respuesta» donde toque.
+- En Android 8–11 solo se sabe si el destino responde; desde Android 12 se lee la cola de errores del socket.
+- MTU estimado con el bit de no fragmentar y búsqueda binaria; la pantalla avisa de que es una estimación.
+- Máximo de saltos configurable (30 por defecto), cancelación y parada al salir.
+
+### Wake-on-LAN
+
+- Equipos con nombre, MAC y difusión, guardados en Room 18 (`wol_devices`).
+- Paquete mágico estándar (seis `0xFF` y 16 repeticiones de la MAC) por UDP al puerto 9 o al 7, con puerto propio.
+- La difusión se calcula de la IP y la máscara de la WiFi actual; si no se puede, se escribe a mano.
+- Solo funciona en la misma red y con el equipo preparado; no funciona con datos móviles.
+
+### Ping a juegos
+
+- Diez servicios populares (Fortnite, Valorant, League of Legends, CS2, Minecraft, Roblox, Call of Duty, Battle.net, PlayStation y Xbox) más servidores propios.
+- TCP connect al puerto, sin ICMP ni root: mínimo, mediana, media, jitter y pérdida.
+- Tabla ordenada con el mejor destacado, zona y «sin respuesta» sin inventar cifras.
+- Los servidores son endpoints públicos de cada servicio, no los servidores de partida.
+
+### Monitor de velocidad programado
+
+- Pruebas cada 1, 2, 3, 6, 12 o 24 horas, o una vez a una hora concreta.
+- Umbrales opcionales: descarga y subida mínimas, ping máximo.
+- Guarda descarga, subida, ping, jitter y si falló en Room 19; historial con gráfica.
+- Aviso solo al cruzar un umbral o si la prueba falla; la pantalla avisa del consumo de datos.
+- WorkManager con red obligatoria; Doze puede retrasar la ejecución y forzar la parada la cancela.
+
+### Calidad por operador
+
+- Operador, roaming y tipo de red (2G/3G/4G/5G); el tipo de red necesita `READ_PHONE_STATE`, el operador no.
+- Latencia, jitter y pérdida con TCP; descarga opcional con aviso de datos.
+- Historial agrupado por operador y roaming, ordenado por calidad, con gráfica y borrado por operador.
+- Room 20 con `carrier_quality_samples`.
+
+### Cobertura WiFi por habitaciones
+
+- Habitaciones con nombre; medir guarda SSID, BSSID, RSSI, canal y banda de cada red visible.
+- Vista por red y habitación con tres colores (buena, regular y mala), mejor y peor habitación.
+- Recomendación informativa del canal menos saturado en 2,4 y 5 GHz, sin contar la red propia.
+- Al volver a medir se actualiza la habitación; borrar una habitación borra sus medidas.
+- Room 20 con `wifi_rooms` y `wifi_room_scans`.
+
+### Puertos del propio móvil
+
+- Escanea 127.0.0.1 y las IPv4 locales de las interfaces activas.
+- Puertos comunes más un rango configurable (1–1024 por defecto, tope de 2048).
+- Muestra puerto, servicio probable e interfaz, con progreso y cancelación.
+- Solo el propio móvil: no escanea otras máquinas y los resultados cambian si otra app abre o cierra un puerto.
 
 ---
 
@@ -699,10 +825,12 @@ Si la escritura falla, la pantalla muestra «No se pudo exportar el CSV. Intént
 | `ACCESS_WIFI_STATE` | Leer el estado y los datos de la WiFi |
 | `CHANGE_WIFI_STATE` | Lanzar escaneos de redes WiFi cercanas |
 | `CHANGE_WIFI_MULTICAST_STATE` | Recibir mDNS/SSDP en la red local |
-| `INTERNET` | Test de velocidad, DNS, escáner de puertos y consultas HTTPS |
+| `INTERNET` | Test de velocidad, DNS, escáner de puertos, whois, IP pública y consultas HTTPS |
+| `READ_PHONE_STATE` | Tipo de red (2G/3G/4G/5G) en calidad por operador; es opcional |
 | `ACCESS_FINE_LOCATION` | Escanear WiFi en Android 12 y anteriores, leer el SSID, conservar beacons BLE sin `neverForLocation` y grabar rutas con el GPS |
 | `ACCESS_COARSE_LOCATION` | Apoyo a la ubicación aproximada |
 | `NEARBY_WIFI_DEVICES` | Escanear WiFi en Android 13+ sin ubicación (`neverForLocation`) |
+| `PACKAGE_USAGE_STATS` | Consumo de datos por app; es un permiso especial que se concede en «Acceso de uso» |
 | `BLUETOOTH` / `BLUETOOTH_ADMIN` | Escanear BLE en Android 6-11 (`maxSdkVersion="30"`) |
 | `BLUETOOTH_SCAN` / `BLUETOOTH_CONNECT` | Buscar y leer dispositivos BLE en Android 12+, sin `neverForLocation` |
 | `BLUETOOTH_ADVERTISE` | Emitir beacons en Android 12+ |
@@ -746,7 +874,7 @@ Sin capturas inventadas: descripción de cada pantalla.
 | **Analizador** | Resumen de la red, botón de escanear, progreso y lista con icono, IP, fabricante y tipo. Historial con comparar y exportar |
 | **Test de velocidad** | Velocímetro grande, fases (Latencia → Descarga → Subida), botón Iniciar/Cancelar y tarjeta con ping, jitter, descarga, subida, servidor y fecha |
 | **WiFi** | Ficha de la red conectada, lista de redes con barras, filtros, agrupación mesh, gráfico de congestión y detalle |
-| **Herramientas de Red** | Índice de cinco herramientas. Puertos con tabla; mDNS/SSDP con servicios; estabilidad con gráfica; bufferbloat con tres fases y nota; DNS con tres resoluciones |
+| **Herramientas de Red** | Índice de **21 herramientas en cinco grupos**. WiFi con ficha y barras; velocidad con velocímetro; alertas con equipos y avisos; consumo con barras por app; IP pública con ficha; whois y DNS con resultados; subred con máscara; traceroute con saltos y MTU; WoL con equipos; ping a juegos con tabla; monitor con umbrales; operador con gráfica; cobertura por habitaciones con colores; puertos propios con tabla |
 | **NFC** | Índice de tres herramientas. Lector con ficha y registros; escritor con formulario, NDEF y confirmación; emulador con contenido y «esperando un lector…» |
 | **Códigos** | Lector con cámara, recuadro y linterna; generador con ocho formularios, corrección y vista previa; historial con pestañas |
 | **Imágenes y privacidad** | Índice de cuatro herramientas. Metadatos con ficha, casillas y tamaño antes/después; compresión con controles, peso estimado y vista previa; hashes con dos huecos, progreso y resultado; 2FA con tarjetas, código grande y cuenta atrás |
@@ -771,7 +899,7 @@ Sin capturas inventadas: descripción de cada pantalla.
 
 ```bash
 ./gradlew assembleDebug      # app/build/outputs/apk/debug/app-debug.apk
-./gradlew testDebugUnitTest  # 300 pruebas JVM
+./gradlew testDebugUnitTest  # 486 pruebas JVM
 ./gradlew assembleRelease    # R8 + shrinkResources; sin keystore sale sin firmar
 ```
 
@@ -859,7 +987,8 @@ Si faltan los secretos en un tag, el workflow **falla a propósito**: no publica
 │   ├── networkscan/              Analizador de red
 │   ├── speedtest/                Test de velocidad
 │   ├── wifi/                     Lector WiFi
-│   ├── networktools/             Puertos, discovery, stability, bufferbloat, dnstest
+│   ├── networktools/             WiFi, velocidad, alertas, datos, IP, whois, DNS, subred,
+│   │                             traceroute, WoL, juegos, monitor, operador, cobertura y puertos
 │   ├── bluetooth/                scanner, tracker, finder, gatt, beacon
 │   ├── compass/                  Brújula y ruta
 │   │   ├── Compass*              Sensores, rosa, declinación y ajustes
@@ -917,6 +1046,7 @@ Recursos: textos en `values/strings.xml`, temas en `values/` y `values-night/`, 
 | Room | 2.6.1 | Historiales, rutas y puntos |
 | Navigation Compose | 2.8.5 | Rutas tipadas `@Serializable` |
 | DataStore Preferences | 1.1.1 | Tema, servidores, ajustes de ruta, calculadora y tonos |
+| **androidx.work** | **2.9.1** | Monitor de velocidad programado con WorkManager (sin cuentas ni servicios) |
 | **osmdroid** | **6.1.20** | Mapas OpenStreetMap del rastreador y del mapa sin conexión (Apache 2.0, sin clave de API) |
 | CameraX | 1.4.1 | Vista previa del lector de códigos |
 | ZXing core | 3.5.3 | Decodificación de QR y barras |
@@ -927,7 +1057,7 @@ Recursos: textos en `values/strings.xml`, temas en `values/` y `values-night/`, 
 
 ---
 
-## 🗄️ Esquema de Room (versión 16)
+## 🗄️ Esquema de Room (versión 20)
 
 <details>
 <summary>Tablas y migraciones</summary>
@@ -952,8 +1082,16 @@ Recursos: textos en `values/strings.xml`, temas en `values/` y `values-night/`, 
 | `totp_accounts` | `id`, `emisor`, `cuenta`, `secretoCifrado` (AES-GCM), `iv`, `digitos`, `periodo`, `algoritmo`, `orden`, `creado` |
 | `waypoints` | `id`, `name`, `notes`, `latitude`, `longitude`, `createdAt`, `updatedAt` |
 | `pressure_readings` | `id`, `pressureHpa`, `altitudeM`, `note`, `recordedAt` |
+| `network_known_devices` | `deviceKey` (PK), `name`, `ip`, `mac`, `vendor`, `deviceType`, `firstSeen`, `lastSeen`, `seenCount`, `isKnown` |
+| `network_sightings` | `id`, `deviceKey` (FK en cascada), `ip`, `seenAt` |
+| `wol_devices` | `id`, `name`, `mac`, `broadcast`, `port`, `createdAt`, `updatedAt` |
+| `speed_schedules` | `id`, `label`, `mode`, `intervalHours`, `hourOfDay`, `minuteOfHour`, `thresholdDownloadMbps`, `thresholdUploadMbps`, `thresholdPingMs`, `enabled`, `createdAt` |
+| `speed_schedule_results` | `id`, `scheduleId` (FK en cascada), `scheduleName`, `timestamp`, `downloadMbps`, `uploadMbps`, `pingMs`, `jitterMs`, `failed`, `errorText`, `thresholdCrossed`, `thresholdText` |
+| `carrier_quality_samples` | `id`, `operator`, `roaming`, `networkType`, `latencyMs`, `jitterMs`, `lossPercent`, `downMbps`, `createdAt` |
+| `wifi_rooms` | `id`, `name`, `createdAt` |
+| `wifi_room_scans` | `id`, `roomId` (FK en cascada), `ssid`, `bssid`, `rssi`, `channel`, `band`, `createdAt` |
 
-**Migraciones**: 2→3, 3→4 y 4→5 añaden las tablas de Herramientas de Red; 5→6 crea `nfc_tags`; 6→7 añade `origin`; 7→8 crea `qr_scans`; 8→9 crea `qr_generated`; 9→10 crea `bt_devices` y `bt_sightings`; 10→11 crea `bt_ignored` y `bt_watch_sessions`; 11→12 crea `routes` y `route_points`; 12→13 añade a `routes` los agregados de estadísticas sin tocar los puntos; 13→14 crea `totp_accounts` con el secreto cifrado y su IV, nunca en claro; 14→15 crea `waypoints` con su índice; 15→16 crea `pressure_readings` para el historial del barómetro. Todas están escritas a mano y registradas en `DatabaseModule`. **No** se usa `fallbackToDestructiveMigration`: los datos se conservan. La **1.9.0** sube a **Room 16** y exporta `16.json`.
+**Migraciones**: 2→3, 3→4 y 4→5 añaden las tablas de Herramientas de Red; 5→6 crea `nfc_tags`; 6→7 añade `origin`; 7→8 crea `qr_scans`; 8→9 crea `qr_generated`; 9→10 crea `bt_devices` y `bt_sightings`; 10→11 crea `bt_ignored` y `bt_watch_sessions`; 11→12 crea `routes` y `route_points`; 12→13 añade a `routes` los agregados de estadísticas sin tocar los puntos; 13→14 crea `totp_accounts` con el secreto cifrado y su IV, nunca en claro; 14→15 crea `waypoints` con su índice; 15→16 crea `pressure_readings` para el historial del barómetro. Todas están escritas a mano y registradas en `DatabaseModule`. **No** se usa `fallbackToDestructiveMigration`: los datos se conservan. La **1.9.0** sube a **Room 16** y exporta `16.json`; la **1.10.0** encadena **16→17** (alertas de red), **17→18** (Wake-on-LAN), **18→19** (monitor de velocidad) y **19→20** (calidad por operador y cobertura WiFi), y exporta `17.json`, `18.json`, `19.json` y `20.json`. Ninguna migración toca tablas anteriores ni borra datos.
 
 </details>
 
@@ -963,7 +1101,8 @@ Recursos: textos en `values/strings.xml`, temas en `values/` y `values-night/`, 
 
 | Versión | Código | Fecha | Contenido |
 | --- | --- | --- | --- |
-| [**1.9.0**](https://github.com/Alexandersv010/AsvTools/releases/tag/v1.9.0) | 14 | 2026-12-10 | Sensores: nivel de burbuja con calibración y aviso al centrar, altímetro y barómetro con tendencia, gráfica e historial en Room 16, velocímetro HUD con km/h y mph, máximos, distancia y espejo, y afinador con detección de tono propia, cents, referencia A4, guitarra y bajo |
+| [**1.10.0**](https://github.com/Alexandersv010/AsvTools/releases/tag/v1.10.0) | 15 | 2026-12-10 | Red, todo en uno: WiFi y test de velocidad dentro de Herramientas de Red, alertas de red, consumo de datos, IP pública, whois, DNS con propagación, subred, traceroute con MTU, Wake-on-LAN, ping a juegos, monitor de velocidad programado, calidad por operador, cobertura por habitaciones y puertos del propio móvil; **Room 20** |
+| [1.9.0](https://github.com/Alexandersv010/AsvTools/releases/tag/v1.9.0) | 14 | 2026-12-10 | Sensores: nivel de burbuja con calibración y aviso al centrar, altímetro y barómetro con tendencia, gráfica e historial en Room 16, velocímetro HUD con km/h y mph, máximos, distancia y espejo, y afinador con detección de tono propia, cents, referencia A4, guitarra y bajo |
 | [1.8.0](https://github.com/Alexandersv010/AsvTools/releases/tag/v1.8.0) | 13 | 2026-12-09 | Mapas y GPS: conversor decimal/GMS/GDM/UTM/MGRS, waypoints con Room 15, mapa sin conexión con caché de teselas, flecha al waypoint con brújula y medidas de distancia y área |
 | [1.7.0](https://github.com/Alexandersv010/AsvTools/releases/tag/v1.7.0) | 12 | 2026-12-09 | Cálculo y medición: calculadora multiuso de 5 pestañas con tablas de tallas, sonómetro con calibración y gráfica de 30 s, medidor de luz con lux y descripción, generador de tonos 20 Hz–20 kHz, ruido blanco/rosa y barrido con foco de audio; **Room sigue en 14** |
 | [1.6.0](https://github.com/Alexandersv010/AsvTools/releases/tag/v1.6.0) | 11 | 2026-12-08 | Imágenes y privacidad: limpiar metadatos EXIF, redimensionar y comprimir (JPEG/WebP), comparar archivos por hash y códigos 2FA TOTP con secreto cifrado en el Keystore; **Room 14** |
