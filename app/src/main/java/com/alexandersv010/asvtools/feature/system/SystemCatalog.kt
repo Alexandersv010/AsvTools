@@ -1,0 +1,89 @@
+package com.alexandersv010.asvtools.feature.system
+
+import androidx.annotation.StringRes
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.BatteryChargingFull
+import androidx.compose.material.icons.outlined.History
+import androidx.compose.material.icons.outlined.PhoneAndroid
+import androidx.compose.material.icons.outlined.Star
+import androidx.compose.ui.graphics.vector.ImageVector
+import com.alexandersv010.asvtools.R
+import com.alexandersv010.asvtools.core.navigation.ChargingDiagnosticRoute
+import com.alexandersv010.asvtools.core.navigation.GlobalHistoryRoute
+import com.alexandersv010.asvtools.core.navigation.ScreenTestRoute
+import com.alexandersv010.asvtools.core.navigation.ShortcutsWidgetRoute
+
+/** Identidad estable de cada herramienta de la sección. */
+enum class SystemToolId {
+    CHARGING,
+    SCREEN_TEST,
+    SHORTCUTS,
+    HISTORY,
+}
+
+/** Una herramienta de «Batería y sistema». */
+data class SystemTool(
+    val id: SystemToolId,
+    @StringRes val titleRes: Int,
+    @StringRes val descriptionRes: Int,
+    val icon: ImageVector,
+    val route: Any? = null,
+) {
+    val isAvailable: Boolean get() = route != null
+}
+
+/** Grupo de herramientas con su título visible. */
+data class SystemToolGroup(
+    @StringRes val titleRes: Int,
+    val tools: List<SystemTool>,
+)
+
+/**
+ * Catálogo de «Batería y sistema».
+ *
+ * Dos grupos: energía y pantalla, y acceso rápido con el historial global. Las
+ * cuatro herramientas están disponibles sin permisos especiales.
+ */
+object SystemCatalog {
+
+    val groups: List<SystemToolGroup> = listOf(
+        SystemToolGroup(
+            titleRes = R.string.system_tools_group_device,
+            tools = listOf(
+                SystemTool(
+                    id = SystemToolId.CHARGING,
+                    titleRes = R.string.system_tool_charging_title,
+                    descriptionRes = R.string.system_tool_charging_description,
+                    icon = Icons.Outlined.BatteryChargingFull,
+                    route = ChargingDiagnosticRoute,
+                ),
+                SystemTool(
+                    id = SystemToolId.SCREEN_TEST,
+                    titleRes = R.string.system_tool_screen_test_title,
+                    descriptionRes = R.string.system_tool_screen_test_description,
+                    icon = Icons.Outlined.PhoneAndroid,
+                    route = ScreenTestRoute,
+                ),
+            ),
+        ),
+        SystemToolGroup(
+            titleRes = R.string.system_tools_group_access,
+            tools = listOf(
+                SystemTool(
+                    id = SystemToolId.SHORTCUTS,
+                    titleRes = R.string.system_tool_shortcuts_title,
+                    descriptionRes = R.string.system_tool_shortcuts_description,
+                    icon = Icons.Outlined.Star,
+                    route = ShortcutsWidgetRoute,
+                ),
+                SystemTool(
+                    id = SystemToolId.HISTORY,
+                    titleRes = R.string.system_tool_history_title,
+                    descriptionRes = R.string.system_tool_history_description,
+                    icon = Icons.Outlined.History,
+                    route = GlobalHistoryRoute,
+                ),
+            ),
+        ),
+    )
+}

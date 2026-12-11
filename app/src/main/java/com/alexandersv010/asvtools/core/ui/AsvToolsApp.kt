@@ -12,6 +12,13 @@ import androidx.navigation.compose.rememberNavController
 import com.alexandersv010.asvtools.BuildConfig
 import com.alexandersv010.asvtools.core.content.SharedFileInbox
 import com.alexandersv010.asvtools.core.navigation.AudioEmergencyRoute
+import com.alexandersv010.asvtools.core.navigation.ChargingDiagnosticRoute
+import com.alexandersv010.asvtools.core.navigation.GlobalHistoryRoute
+import com.alexandersv010.asvtools.core.navigation.ScreenTestRoute
+import com.alexandersv010.asvtools.core.navigation.ShortcutsWidgetRoute
+import com.alexandersv010.asvtools.core.navigation.SystemToolsRoute
+import com.alexandersv010.asvtools.core.navigation.ToolLaunch
+import com.alexandersv010.asvtools.core.tools.ToolRegistry
 import com.alexandersv010.asvtools.core.navigation.AudioRoute
 import com.alexandersv010.asvtools.core.navigation.MorseRoute
 import com.alexandersv010.asvtools.core.navigation.BtBeaconRoute
@@ -132,6 +139,14 @@ import com.alexandersv010.asvtools.feature.audio.morse.MorseScreen
 import com.alexandersv010.asvtools.feature.audio.morse.MorseViewModel
 import com.alexandersv010.asvtools.feature.audio.tonegen.ToneScreen
 import com.alexandersv010.asvtools.feature.audio.tonegen.ToneViewModel
+import com.alexandersv010.asvtools.feature.system.SystemScreen
+import com.alexandersv010.asvtools.feature.system.charging.ChargingScreen
+import com.alexandersv010.asvtools.feature.system.charging.ChargingViewModel
+import com.alexandersv010.asvtools.feature.system.history.GlobalHistoryScreen
+import com.alexandersv010.asvtools.feature.system.history.GlobalHistoryViewModel
+import com.alexandersv010.asvtools.feature.system.screentest.ScreenTestScreen
+import com.alexandersv010.asvtools.feature.system.shortcuts.ShortcutsScreen
+import com.alexandersv010.asvtools.feature.system.shortcuts.ShortcutsViewModel
 import com.alexandersv010.asvtools.feature.maps.MapsGpsScreen
 import com.alexandersv010.asvtools.feature.maps.coordinates.CoordinateConverterScreen
 import com.alexandersv010.asvtools.feature.maps.coordinates.CoordinateConverterViewModel
@@ -273,6 +288,16 @@ fun AsvToolsApp(
         }
     }
 
+    // Un atajo dinámico o el widget piden una herramienta concreta.
+    val pendingTool by ToolLaunch.pending.collectAsStateWithLifecycle()
+    LaunchedEffect(pendingTool) {
+        val toolId = pendingTool ?: return@LaunchedEffect
+        ToolLaunch.consume()
+        ToolRegistry.tools.firstOrNull { tool -> tool.id == toolId }?.let { tool ->
+            navController.navigate(tool.route)
+        }
+    }
+
     NavHost(
         navController = navController,
         startDestination = HubRoute,
@@ -284,6 +309,7 @@ fun AsvToolsApp(
             HubScreen(
                 uiState = uiState,
                 onToolClick = { tool -> navController.navigate(tool.route) },
+                onToggleFavorite = viewModel::onToggleFavorite,
                 onSettingsClick = { navController.navigate(SettingsRoute) },
             )
         }
@@ -1438,6 +1464,64 @@ fun AsvToolsApp(
                 onScreenVisible = viewModel::onScreenVisible,
                 onScreenHidden = viewModel::onScreenHidden,
                 onAppMovedToBackground = viewModel::onAppMovedToBackground,
+            )
+        }
+
+        composable<SystemToolsRoute> {
+            SystemScreen(
+                onBack = { navController.popBackStack() },
+                onOpenTool = { route -> navController.navigate(route) },
+            )
+        }
+
+        composable<ChargingDiagnosticRoute> {
+            val viewModel: ChargingViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+            ChargingScreen(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onMarkComparison = viewModel::onMarkComparison,
+                onClearComparison = viewModel::onClearComparison,
+                onSaveToHistory = viewModel::onSaveToHistory,
+                onSavedNoticeShown = viewModel::onSavedNoticeShown,
+            )
+        }
+
+        composable<ScreenTestRoute> {
+            ScreenTestScreen(
+                onBack = { navController.popBackStack() },
+            )
+        }
+
+        composable<ShortcutsWidgetRoute> {
+            val viewModel: ShortcutsViewModel = hiltViewModel()
+            val favorites by viewModel.favorites.collectAsStateWithLifecycle()
+
+            ShortcutsScreen(
+                favorites = favorites,
+                onBack = { navController.popBackStack() },
+                onToggleFavorite = viewModel::toggle,
+            )
+        }
+
+        composable<GlobalHistoryRoute> {
+            val viewModel: GlobalHistoryViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+            GlobalHistoryScreen(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onQueryChanged = viewModel::onQueryChanged,
+                onKindSelected = viewModel::onKindSelected,
+                onSinceSelected = viewModel::onSinceSelected,
+                onDeleteEntry = viewModel::deleteEntry,
+                onDeleteAll = viewModel::deleteAll,
+                onOpenEntry = { entry ->
+                    entry.toolId
+                        ?.let { id -> ToolRegistry.tools.firstOrNull { tool -> tool.id == id } }
+                        ?.let { tool -> navController.navigate(tool.route) }
+                },
             )
         }
 

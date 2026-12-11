@@ -262,6 +262,26 @@ data object SoundMeterRoute
 @Serializable
 data object LightMeterRoute
 
+/** Batería y sistema: índice de carga, pantalla, atajos e historial. */
+@Serializable
+data object SystemToolsRoute
+
+/** Diagnóstico de carga en vivo y comparación de cargadores. */
+@Serializable
+data object ChargingDiagnosticRoute
+
+/** Test de colores, píxeles y multitáctil. */
+@Serializable
+data object ScreenTestRoute
+
+/** Favoritas, atajos dinámicos y widget. */
+@Serializable
+data object ShortcutsWidgetRoute
+
+/** Historial global de todas las herramientas. */
+@Serializable
+data object GlobalHistoryRoute
+
 /** Audio: índice de tonos, emergencias y morse. */
 @Serializable
 data object AudioRoute

@@ -17,6 +17,13 @@ interface QrScanDao {
     @Query("SELECT * FROM qr_scans ORDER BY timestamp DESC")
     fun observeScans(): Flow<List<QrScanEntity>>
 
+    /** Últimas lecturas, para el historial global. */
+    @Query("SELECT * FROM qr_scans ORDER BY timestamp DESC LIMIT :limit")
+    fun observeRecent(limit: Int = 20): Flow<List<QrScanEntity>>
+
+    @Query("DELETE FROM qr_scans WHERE id = :scanId")
+    suspend fun deleteById(scanId: Long)
+
     /** Borra todo el historial. */
     @Query("DELETE FROM qr_scans")
     suspend fun deleteAll()

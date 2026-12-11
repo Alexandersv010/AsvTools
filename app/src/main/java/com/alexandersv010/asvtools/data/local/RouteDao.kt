@@ -129,4 +129,7 @@ interface RouteDao {
     /** Borra una ruta; sus puntos se borran en cascada. */
     @Query("DELETE FROM routes WHERE id = :routeId")
     suspend fun deleteRoute(routeId: Long)
+
+    @Query("DELETE FROM routes")
+    suspend fun deleteAllRoutes()
 }

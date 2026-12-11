@@ -10,6 +10,7 @@ import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.alexandersv010.asvtools.core.content.SharedFileInbox
+import com.alexandersv010.asvtools.core.navigation.ToolLaunch
 import com.alexandersv010.asvtools.core.theme.AsvToolsTheme
 import com.alexandersv010.asvtools.core.ui.AsvToolsApp
 import com.alexandersv010.asvtools.feature.nfc.writer.NfcWriteDispatcher
@@ -37,6 +38,8 @@ class MainActivity : ComponentActivity() {
         // Solo en la creación inicial: tras rotar o recrear no se repite.
         if (savedInstanceState == null) {
             SharedFileInbox.publish(intent)
+            // Un atajo o el widget pueden pedir una herramienta concreta.
+            ToolLaunch.publishFromIntent(intent)
         }
 
         setContent {
@@ -62,5 +65,6 @@ class MainActivity : ComponentActivity() {
         setIntent(intent)
         NfcWriteDispatcher.publish(intent)
         SharedFileInbox.publish(intent)
+        ToolLaunch.publishFromIntent(intent)
     }
 }

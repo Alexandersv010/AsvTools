@@ -42,6 +42,17 @@ interface ScanDao {
     @Query("SELECT * FROM scans ORDER BY timestamp DESC LIMIT 1")
     fun observeLatestScan(): Flow<List<ScanEntity>>
 
+    /** Últimos escaneos sin cargar dispositivos, para el historial global. */
+    @Query("SELECT * FROM scans ORDER BY timestamp DESC LIMIT :limit")
+    fun observeRecentScans(limit: Int = 20): Flow<List<ScanEntity>>
+
+    /** Borra un escaneo y, en cascada, sus dispositivos. */
+    @Query("DELETE FROM scans WHERE id = :scanId")
+    suspend fun deleteScan(scanId: Long)
+
+    @Query("DELETE FROM scans")
+    suspend fun deleteAllScans()
+
     /** Un escaneo concreto con sus dispositivos. */
     @Transaction
     @Query("SELECT * FROM scans WHERE id = :scanId")

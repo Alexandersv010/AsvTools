@@ -23,6 +23,7 @@ import com.alexandersv010.asvtools.data.local.entity.SpeedScheduleResultEntity
 import com.alexandersv010.asvtools.data.local.entity.SpeedTestResultEntity
 import com.alexandersv010.asvtools.data.local.entity.StabilitySampleEntity
 import com.alexandersv010.asvtools.data.local.entity.StabilitySessionEntity
+import com.alexandersv010.asvtools.data.local.entity.ToolHistoryEntity
 import com.alexandersv010.asvtools.data.local.entity.TotpAccountEntity
 import com.alexandersv010.asvtools.data.local.entity.WaypointEntity
 import com.alexandersv010.asvtools.data.local.entity.WifiRoomEntity
@@ -31,6 +32,8 @@ import com.alexandersv010.asvtools.data.local.entity.WolDeviceEntity
 
 /**
  * Base de datos local de AsvTools.
+ *
+ * Versión 21: añade `tool_history` para las acciones del historial global.
  *
  * Versión 20: escaneos de red, sus dispositivos, resultados del test de
  * velocidad, sesiones de estabilidad, resultados de bufferbloat, etiquetas NFC,
@@ -75,8 +78,9 @@ import com.alexandersv010.asvtools.data.local.entity.WolDeviceEntity
         CarrierQualitySampleEntity::class,
         WifiRoomEntity::class,
         WifiRoomScanEntity::class,
+        ToolHistoryEntity::class,
     ],
-    version = 20,
+    version = 21,
     exportSchema = true,
 )
 abstract class AsvToolsDatabase : RoomDatabase() {
@@ -114,6 +118,8 @@ abstract class AsvToolsDatabase : RoomDatabase() {
     abstract fun carrierQualityDao(): CarrierQualityDao
 
     abstract fun wifiCoverageDao(): WifiCoverageDao
+
+    abstract fun toolHistoryDao(): ToolHistoryDao
 
     companion object {
         const val DATABASE_NAME = "asvtools.db"

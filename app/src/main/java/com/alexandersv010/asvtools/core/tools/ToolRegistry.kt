@@ -1,6 +1,7 @@
 package com.alexandersv010.asvtools.core.tools
 
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.BatteryChargingFull
 import androidx.compose.material.icons.outlined.Bluetooth
 import androidx.compose.material.icons.outlined.Calculate
 import androidx.compose.material.icons.outlined.Explore
@@ -23,6 +24,7 @@ import com.alexandersv010.asvtools.core.navigation.MapsGpsRoute
 import com.alexandersv010.asvtools.core.navigation.NfcToolsRoute
 import com.alexandersv010.asvtools.core.navigation.NetworkToolsRoute
 import com.alexandersv010.asvtools.core.navigation.SensorsRoute
+import com.alexandersv010.asvtools.core.navigation.SystemToolsRoute
 import com.alexandersv010.asvtools.core.navigation.TextToolsRoute
 
 /**
@@ -111,6 +113,13 @@ object ToolRegistry {
             descriptionRes = R.string.tool_audio_description,
             icon = Icons.Outlined.GraphicEq,
             route = AudioRoute,
+        ),
+        Tool(
+            id = ToolId.SYSTEM,
+            titleRes = R.string.tool_system_title,
+            descriptionRes = R.string.tool_system_description,
+            icon = Icons.Outlined.BatteryChargingFull,
+            route = SystemToolsRoute,
         ),
     )
 }

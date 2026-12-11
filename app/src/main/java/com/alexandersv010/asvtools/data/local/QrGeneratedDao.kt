@@ -22,4 +22,7 @@ interface QrGeneratedDao {
 
     @Query("DELETE FROM qr_generated WHERE id = :generatedId")
     suspend fun deleteById(generatedId: Long)
+
+    @Query("DELETE FROM qr_generated")
+    suspend fun deleteAllGenerated()
 }

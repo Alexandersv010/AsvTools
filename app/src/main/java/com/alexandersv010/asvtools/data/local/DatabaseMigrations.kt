@@ -676,4 +676,37 @@ object DatabaseMigrations {
             )
         }
     }
+
+    /**
+     * Versión 20 → 21: añade el registro ligero del historial global.
+     *
+     * Solo se crea `tool_history` con sus dos índices. Ninguna tabla anterior
+     * cambia, así que escaneos, rutas, códigos, etiquetas NFC y medidas se
+     * conservan. El SQL coincide con [ToolHistoryEntity]; Room valida el
+     * esquema al abrir la base de datos.
+     */
+    val MIGRATION_20_21: Migration = object : Migration(20, 21) {
+        override fun migrate(database: SupportSQLiteDatabase) {
+            database.execSQL(
+                """
+                CREATE TABLE IF NOT EXISTS `tool_history` (
+                    `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                    `kind` TEXT NOT NULL,
+                    `title` TEXT NOT NULL,
+                    `subtitle` TEXT NOT NULL,
+                    `timestamp` INTEGER NOT NULL,
+                    `toolId` TEXT
+                )
+                """.trimIndent(),
+            )
+            database.execSQL(
+                "CREATE INDEX IF NOT EXISTS `index_tool_history_timestamp` " +
+                    "ON `tool_history` (`timestamp`)",
+            )
+            database.execSQL(
+                "CREATE INDEX IF NOT EXISTS `index_tool_history_kind` " +
+                    "ON `tool_history` (`kind`)",
+            )
+        }
+    }
 }

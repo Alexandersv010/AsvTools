@@ -31,4 +31,5 @@ enum class ToolId {
     MAPS_GPS,
     SENSORS,
     AUDIO,
+    SYSTEM,
 }

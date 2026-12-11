@@ -2988,4 +2988,109 @@
     <string name="tuner_reference_value">Afinación de concierto: %1$s</string>
     <string name="tuner_reference_help">440 Hz es lo habitual. El rango de 415 a 466 Hz cubre música antigua y orquestas.</string>
     <string name="tuner_help">Toca una nota clara y deja sonar la cuerda. La aguja se mueve de −50 a +50 cents: a la izquierda está grave y a la derecha agudo. «Afinado» aparece dentro de ±5 cents. El micrófono se libera al parar o salir.</string>
+    <!-- Sección Batería y sistema -->
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_dismiss">Entendido</string>
+    <string name="tool_system_title">Batería y sistema</string>
+    <string name="tool_system_description">Carga, test de pantalla, atajos, widget e historial global.</string>
+    <string name="system_tools_title">Batería y sistema</string>
+    <string name="system_tools_intro">Mira cómo carga el móvil, revisa la pantalla, guarda tus herramientas favoritas y busca en todo lo que has hecho. Todo se queda en el móvil.</string>
+    <string name="system_tools_group_device">Batería y pantalla</string>
+    <string name="system_tools_group_access">Acceso e historial</string>
+    <string name="system_tool_charging_title">Diagnóstico de carga</string>
+    <string name="system_tool_charging_description">Corriente, voltaje, potencia, %/hora y comparación de cargadores.</string>
+    <string name="system_tool_screen_test_title">Test de pantalla</string>
+    <string name="system_tool_screen_test_description">Colores planos, píxeles muertos y prueba multitáctil con brillo máximo.</string>
+    <string name="system_tool_shortcuts_title">Atajos y widget</string>
+    <string name="system_tool_shortcuts_description">Favoritas con estrella, atajos del lanzador y widget de inicio.</string>
+    <string name="system_tool_history_title">Historial global</string>
+    <string name="system_tool_history_description">Lo último de cada herramienta, con búsqueda, filtro y borrado.</string>
+
+    <!-- Diagnóstico de carga -->
+    <string name="charging_title">Diagnóstico de carga</string>
+    <string name="charging_intro">Datos en vivo de la batería mientras cargas. Deja la pantalla abierta y cambia de cargador o de cable para comparar la potencia real.</string>
+    <string name="charging_waiting">Leyendo la batería…</string>
+    <string name="charging_current">Corriente</string>
+    <string name="charging_voltage">Voltaje</string>
+    <string name="charging_power">Potencia</string>
+    <string name="charging_temperature">Temperatura</string>
+    <string name="charging_level">Nivel</string>
+    <string name="charging_status">Estado</string>
+    <string name="charging_status_charging">Cargando</string>
+    <string name="charging_status_full">Lleno</string>
+    <string name="charging_status_discharging">Descargando</string>
+    <string name="charging_status_not_charging">Sin carga</string>
+    <string name="charging_status_unknown">Desconocido</string>
+    <string name="charging_current_unsupported">Este móvil no da la corriente al sistema. El voltaje, la potencia aproximada y el estado sí se muestran.</string>
+    <string name="charging_sign_corrected">El móvil daba la corriente con el signo invertido. Se ha corregido con el nivel, que está subiendo o bajando.</string>
+    <string name="charging_rate_title">Ritmo de carga</string>
+    <string name="charging_rate_value">%1$s %%/hora</string>
+    <string name="charging_rate_waiting">Necesita al menos un minuto de muestras reales.</string>
+    <string name="charging_time_to_full">Hasta el 100 %%: %1$s</string>
+    <string name="charging_time_unknown">Sin estimación: el nivel aún no ha subido o la batería ya está llena.</string>
+    <string name="charging_rate_note">Calculado con %1$d muestras de nivel con marca de tiempo. No usa fórmulas fijas.</string>
+    <string name="charging_compare_title">Comparar cargador o cable</string>
+    <string name="charging_compare_body">Pulsa «Marcar cambio» justo antes de cambiar el cargador o el cable. La pantalla separa las muestras de antes y de después.</string>
+    <string name="charging_compare_mark">Marcar cambio</string>
+    <string name="charging_compare_clear">Borrar comparación</string>
+    <string name="charging_compare_before">Antes</string>
+    <string name="charging_compare_after">Después</string>
+    <string name="charging_compare_empty">%1$s: sin muestras todavía</string>
+    <string name="charging_compare_value">%1$s: %2$s W · %3$s mA</string>
+    <string name="charging_compare_diff">Diferencia de potencia: %1$s W</string>
+    <string name="charging_save_history">Guardar resumen en el historial</string>
+    <string name="charging_saved">Resumen guardado en el historial global.</string>
+    <string name="charging_warning_title">La corriente es orientativa</string>
+    <string name="charging_warning_body">Muchos móviles dan la corriente con el signo invertido o en cero, y algunos la redondean. El signo se corrige con el nivel; la potencia es una estimación con el voltaje del sistema, no una medida de laboratorio.</string>
+
+    <!-- Test de pantalla -->
+    <string name="screen_test_exit">Salir</string>
+    <string name="screen_test_color_hint">Toca para pasar al siguiente color. Mira píxeles muertos y manchas.</string>
+    <string name="screen_test_progress">Color %1$d de %2$d</string>
+    <string name="screen_test_touch_count">Dedos ahora: %1$d · Máximo: %2$d</string>
+    <string name="screen_test_touch_hint">Apoya varios dedos a la vez para ver cuántos detecta la pantalla.</string>
+    <string name="screen_test_reset">Reiniciar máximo</string>
+
+    <!-- Atajos y widget -->
+    <string name="shortcuts_title">Atajos y widget</string>
+    <string name="shortcuts_intro">Marca favoritas con la estrella del hub. Aparecen como atajos del lanzador y en el widget del escritorio.</string>
+    <string name="shortcuts_empty">Todavía no hay favoritas. Vuelve al hub y toca la estrella de una tarjeta.</string>
+    <string name="shortcuts_update">Actualizar atajos</string>
+    <string name="shortcuts_updated">Atajos actualizados. Si el lanzador no los admite, no cambia nada.</string>
+    <string name="shortcuts_widget">Añadir widget al escritorio</string>
+    <string name="shortcuts_widget_requested">El lanzador pedirá confirmación para colocar el widget.</string>
+    <string name="shortcuts_widget_unsupported">Este lanzador no permite colocar el widget desde aquí. Añádelo desde la lista de widgets del escritorio.</string>
+    <string name="shortcuts_not_supported">Este lanzador no admite atajos dinámicos. Las favoritas y el historial siguen funcionando.</string>
+    <string name="shortcuts_widget_note">El widget muestra hasta cuatro favoritas y abre AsvTools en la herramienta elegida.</string>
+    <string name="shortcuts_limits">Los atajos y el widget dependen del lanzador. Si cambias de favoritas, se actualizan al momento.</string>
+    <string name="shortcuts_remove">Quitar de favoritas</string>
+    <string name="hub_favorite_add">Añadir a favoritas</string>
+    <string name="hub_favorite_remove">Quitar de favoritas</string>
+    <string name="widget_title">AsvTools · Favoritas</string>
+    <string name="widget_empty">Abre AsvTools y marca favoritas</string>
+    <string name="widget_description">Abre tus herramientas favoritas de AsvTools con un toque.</string>
+
+    <!-- Historial global -->
+    <string name="global_history_title">Historial global</string>
+    <string name="global_history_search">Buscar en el historial</string>
+    <string name="global_history_all">Todo</string>
+    <string name="global_history_range_all">Siempre</string>
+    <string name="global_history_range_day">24 h</string>
+    <string name="global_history_range_week">7 días</string>
+    <string name="global_history_empty">No hay entradas con estos filtros.</string>
+    <string name="global_history_today">Hoy</string>
+    <string name="global_history_yesterday">Ayer</string>
+    <string name="global_history_kind_network">Red</string>
+    <string name="global_history_kind_codes">Códigos</string>
+    <string name="global_history_kind_nfc">NFC</string>
+    <string name="global_history_kind_routes">Rutas</string>
+    <string name="global_history_kind_measures">Medidas</string>
+    <string name="global_history_kind_system">Sistema</string>
+    <string name="global_history_delete">Borrar entrada</string>
+    <string name="global_history_delete_all">Borrar todo el historial</string>
+    <string name="global_history_delete_title">¿Borrar esta entrada?</string>
+    <string name="global_history_delete_body">Se borrará «%1$s» de su historial. No se puede deshacer.</string>
+    <string name="global_history_delete_all_title">¿Borrar todo el historial?</string>
+    <string name="global_history_delete_all_body">Se borrarán los escaneos, códigos, etiquetas NFC, rutas, medidas y el registro de sistema. Los ajustes y las favoritas no cambian. No se puede deshacer.</string>
+    <string name="global_history_delete_confirm">Borrar</string>
 </resources>

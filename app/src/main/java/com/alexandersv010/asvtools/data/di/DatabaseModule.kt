@@ -17,6 +17,7 @@ import com.alexandersv010.asvtools.data.local.ScanDao
 import com.alexandersv010.asvtools.data.local.SpeedScheduleDao
 import com.alexandersv010.asvtools.data.local.SpeedTestDao
 import com.alexandersv010.asvtools.data.local.StabilityDao
+import com.alexandersv010.asvtools.data.local.ToolHistoryDao
 import com.alexandersv010.asvtools.data.local.TotpAccountDao
 import com.alexandersv010.asvtools.data.local.WaypointDao
 import com.alexandersv010.asvtools.data.local.WifiCoverageDao
@@ -31,7 +32,7 @@ import javax.inject.Singleton
 /**
  * Módulo de Hilt que crea la base de datos Room y expone sus DAO.
  *
- * Las migraciones 1 → 2 … 19 → 20 son explícitas: no hay borrado destructivo
+ * Las migraciones 1 → 2 … 20 → 21 son explícitas: no hay borrado destructivo
  * de datos.
  */
 @Module
@@ -66,6 +67,7 @@ object DatabaseModule {
                 DatabaseMigrations.MIGRATION_17_18,
                 DatabaseMigrations.MIGRATION_18_19,
                 DatabaseMigrations.MIGRATION_19_20,
+                DatabaseMigrations.MIGRATION_20_21,
             )
             .build()
 
@@ -128,4 +130,8 @@ object DatabaseModule {
     @Provides
     fun provideWifiCoverageDao(database: AsvToolsDatabase): WifiCoverageDao =
         database.wifiCoverageDao()
+
+    @Provides
+    fun provideToolHistoryDao(database: AsvToolsDatabase): ToolHistoryDao =
+        database.toolHistoryDao()
 }

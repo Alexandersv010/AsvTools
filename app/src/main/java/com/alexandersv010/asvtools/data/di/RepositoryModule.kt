@@ -2,12 +2,14 @@ package com.alexandersv010.asvtools.data.di
 
 import com.alexandersv010.asvtools.data.repository.BtRepository
 import com.alexandersv010.asvtools.data.repository.BufferbloatRepository
+import com.alexandersv010.asvtools.data.repository.GlobalHistoryRepository
 import com.alexandersv010.asvtools.data.repository.NetworkAlertsRepository
 import com.alexandersv010.asvtools.data.repository.NfcTagRepository
 import com.alexandersv010.asvtools.data.repository.QrGeneratedRepository
 import com.alexandersv010.asvtools.data.repository.QrScanRepository
 import com.alexandersv010.asvtools.data.repository.RoomBtRepository
 import com.alexandersv010.asvtools.data.repository.RoomBufferbloatRepository
+import com.alexandersv010.asvtools.data.repository.RoomGlobalHistoryRepository
 import com.alexandersv010.asvtools.data.repository.RoomCarrierQualityRepository
 import com.alexandersv010.asvtools.data.repository.RoomNetworkAlertsRepository
 import com.alexandersv010.asvtools.data.repository.RoomNfcTagRepository
@@ -32,6 +34,8 @@ import com.alexandersv010.asvtools.feature.networktools.wificoverage.WifiCoverag
 import com.alexandersv010.asvtools.feature.networktools.wol.WolRepository
 import com.alexandersv010.asvtools.feature.speedtest.data.DataStoreSpeedTestTargetsRepository
 import com.alexandersv010.asvtools.feature.speedtest.data.SpeedTestTargetsRepository
+import com.alexandersv010.asvtools.feature.system.shortcuts.DataStoreFavoritesRepository
+import com.alexandersv010.asvtools.feature.system.shortcuts.FavoritesRepository
 import com.alexandersv010.asvtools.settings.data.DataStoreThemeRepository
 import com.alexandersv010.asvtools.settings.data.ThemeRepository
 import dagger.Binds
@@ -150,4 +154,16 @@ abstract class RepositoryModule {
     abstract fun bindWifiCoverageRepository(
         implementation: RoomWifiCoverageRepository,
     ): WifiCoverageRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindGlobalHistoryRepository(
+        implementation: RoomGlobalHistoryRepository,
+    ): GlobalHistoryRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindFavoritesRepository(
+        implementation: DataStoreFavoritesRepository,
+    ): FavoritesRepository
 }

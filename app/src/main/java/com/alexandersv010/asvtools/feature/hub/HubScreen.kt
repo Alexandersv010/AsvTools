@@ -44,6 +44,7 @@ import com.alexandersv010.asvtools.feature.nfc.reader.nfcTagLabel
 fun HubScreen(
     uiState: HubUiState,
     onToolClick: (Tool) -> Unit,
+    onToggleFavorite: (com.alexandersv010.asvtools.core.tools.ToolId) -> Unit,
     onSettingsClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -95,6 +96,8 @@ fun HubScreen(
                     status = hubStatusText(
                         uiState.statuses[tool.id] ?: HubToolStatus.Empty,
                     ),
+                    isFavorite = tool.id in uiState.favorites,
+                    onToggleFavorite = { onToggleFavorite(tool.id) },
                     onClick = { onToolClick(tool) },
                 )
             }

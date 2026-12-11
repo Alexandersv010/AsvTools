@@ -28,4 +28,6 @@ data class HubUiState(
     val statuses: Map<ToolId, HubToolStatus> = emptyMap(),
     /** Si al menos una herramienta tiene datos (para el pie discreto). */
     val hasAnyData: Boolean = false,
+    /** Herramientas marcadas con la estrella. */
+    val favorites: Set<ToolId> = emptySet(),
 )

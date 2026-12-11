@@ -153,6 +153,18 @@
             android:foregroundServiceType="location"
             android:stopWithTask="false" />
 
+        <!-- Widget de favoritas: usa RemoteViews y abre la herramienta elegida. -->
+        <receiver
+            android:name=".feature.system.shortcuts.FavoritesWidgetProvider"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/favorites_widget_info" />
+        </receiver>
+
         <!-- singleTop: el PendingIntent del escritor reutiliza esta actividad
              y entrega la etiqueta en onNewIntent, sin abrir otra instancia. -->
         <activity
