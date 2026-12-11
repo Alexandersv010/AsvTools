@@ -1,5 +1,52 @@
 # Registro de cambios de AsvTools
 
+## [1.14.0] — 2026-12-11
+
+**Altas de clientes.** Sección nueva «Clientes» para preparar la cuenta de Google
+de cada cliente y guardarla con su Chromecast. `versionCode` pasa a **19** y
+`versionName` a **1.14.0**; Room sube de **22 a 23** con una migración y no hay
+permisos nuevos. **697 pruebas** en verde.
+
+### Clientes
+
+- Sección nueva **Clientes** con la herramienta **Altas y cuentas de clientes**.
+  El hub ya tiene 15 secciones y 71 herramientas.
+- Alta con nombre del cliente, etiqueta o número del Chromecast (opcional) y
+  correo. El correo se propone solo: prefijo configurable, nombre en minúsculas
+  sin tildes ni espacios y número de dos cifras si el nombre se repite
+  (`asv.juanperez01@gmail.com`). Se puede editar siempre.
+- Contraseña simple y dictable: de 2 a 4 palabras cortas en minúsculas y dos
+  cifras opcionales (`faro-mesa-73`). «Otra» genera una nueva y el campo se puede
+  escribir a mano.
+- «Copiar correo» y «Copiar contraseña» con un toque y aviso breve.
+- «Añadir cuenta» copia el correo y abre la pantalla del sistema para añadir la
+  cuenta de Google (`ACTION_ADD_ACCOUNT` con `com.google`, luego el selector de
+  cuentas y, si no hay, el registro en el navegador). La cuenta se crea allí, no
+  en AsvTools; la app no automatiza el registro.
+- «Guardar» deja el alta como **Pendiente** y vuelve a la lista.
+- Lista con cliente, correo, etiqueta y estado; el estado cambia con un toque
+  (**Pendiente → Creada → Entregada**), con contador de pendientes y creadas.
+- Buscador por cliente, correo o etiqueta, sin acentos ni mayúsculas.
+- Detalle para ver los datos, mostrar la contraseña, copiar correo o contraseña,
+  editar y borrar con confirmación.
+- Exportar a CSV las cuentas elegidas con FileProvider y el selector del sistema.
+  Por defecto no lleva contraseñas; hay una casilla aparte para incluirlas.
+- Ajustes de la herramienta: prefijo del correo, dominio (`gmail.com` por
+  defecto), 2, 3 o 4 palabras y si lleva cifras.
+
+### Datos y seguridad
+
+- `client_accounts` con id, cliente, correo, etiqueta, estado, notas, fecha de
+  creación y fecha de cambio de estado. Migración **22 → 23** explícita, sin
+  tocar ninguna tabla anterior.
+- La contraseña se guarda cifrada con AES-256-GCM y una clave propia del Android
+  Keystore. Nunca en claro ni en los logs; se descifra solo al mostrarla o
+  copiarla. Si el Keystore falla, el alta no se guarda.
+- Todo local: sin cuentas, sin nube, sin permisos nuevos y sin subir la APK de
+  forma notable.
+- 25 pruebas JVM nuevas: correo con tildes y nombres repetidos, contraseña,
+  validación, cifrado y descifrado con clave de prueba, y migración 22 → 23.
+
 ## [1.13.0] — 2026-12-11
 
 **Ajustes finos y README simple.** El test de velocidad deja de pedir direcciones a

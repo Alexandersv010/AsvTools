@@ -1,6 +1,6 @@
 # 🧰 AsvTools
 
-Setenta herramientas de red, sensores, imágenes, texto y diagnóstico en una app Android. Para resolver cosas del móvil sin cuentas, sin anuncios y sin telemetría: todo se queda en el dispositivo.
+Setenta y una herramientas de red, sensores, imágenes, texto, documentos y cuentas de clientes en una app Android. Para resolver cosas del móvil sin cuentas, sin anuncios y sin telemetría: todo se queda en el dispositivo.
 
 [⬇️ Descargar la última APK](https://github.com/Alexandersv010/AsvTools/releases/latest) · [Cambios](CHANGELOG.md)
 
@@ -24,6 +24,7 @@ Setenta herramientas de red, sensores, imágenes, texto y diagnóstico en una ap
 | 🔋 Sistema | 4 | Carga, pantalla, atajos e historial |
 | 📄 Documentos | 2 | Escáner a PDF y biblioteca |
 | 🔧 Diagnóstico | 6 | Sensores, batería, hardware, audio, benchmark y apps |
+| 👥 Clientes | 1 | Altas de cuentas de Google: correo, contraseña y Chromecast |
 
 ## Compilar
 
