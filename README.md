@@ -1,8 +1,8 @@
 # 🧰 AsvTools
 
-**Setenta herramientas de red, imágenes, privacidad, brújula, rutas, mapas, sensores, códigos, NFC, texto, Bluetooth, medición, audio, documentos y diagnóstico en una sola app Android. Todo en el dispositivo: sin cuentas, sin servidores propios y sin telemetría.**
+**Setenta herramientas de red, imágenes, privacidad, brújula, rutas, mapas, sensores, códigos, NFC, texto, Bluetooth, medición, audio, documentos y diagnóstico en una sola app Android, con un hub que se busca y se ordena a tu gusto. Todo en el dispositivo: sin cuentas, sin servidores propios y sin telemetría.**
 
-![Versión](https://img.shields.io/badge/versi%C3%B3n-1.11.0-blue?style=flat-square)
+![Versión](https://img.shields.io/badge/versi%C3%B3n-1.12.0-blue?style=flat-square)
 ![Android](https://img.shields.io/badge/Android-8.0%2B-3DDC84?style=flat-square&logo=android&logoColor=white)
 ![Kotlin](https://img.shields.io/badge/Kotlin-2.1.0-7F52FF?style=flat-square&logo=kotlin&logoColor=white)
 ![Compose](https://img.shields.io/badge/Compose-Material%203-4285F4?style=flat-square&logo=jetpackcompose&logoColor=white)
@@ -18,31 +18,32 @@
 | | Sección | Contenido |
 | --- | --- | --- |
 | 1 | [Qué es AsvTools](#-qué-es-asvtools) | Resumen y mapa de la app |
-| 2 | [Descarga e instalación](#-descarga-e-instalación) | APK firmada, requisitos, firma |
-| 3 | [Red](#-red) | Analizador de red |
-| 4 | [Herramientas de Red](#-herramientas-de-red) | 21 herramientas en cinco grupos |
-| 5 | [Bluetooth](#-bluetooth) | Escáner, detector, buscador, GATT, beacon |
-| 6 | [Brújula y ruta](#-brújula-y-ruta) | Brújula, rastreador GPS, estadísticas, GPX/CSV |
-| 7 | [NFC](#-nfc) | Lector, escritor, emulador Type 4 |
-| 8 | [Códigos](#-códigos) | Lector QR/barras y generador |
-| 9 | [Imágenes y privacidad](#-imágenes-y-privacidad) | Metadatos, compresión, hashes y 2FA |
-| 10 | [Cálculo y medición](#-cálculo-y-medición) | Calculadora, sonómetro y lux |
-| 11 | [Audio](#-audio) | Tonos, emergencia y morse |
-| 12 | [Batería y sistema](#-batería-y-sistema) | Carga, pantalla, atajos e historial |
-| 13 | [Documentos](#-documentos) | Escáner a PDF y biblioteca |
-| 14 | [Diagnóstico del dispositivo](#-diagnóstico-del-dispositivo) | Sensores, batería, hardware, audio, benchmark y apps |
-| 15 | [Mapas y GPS](#-mapas-y-gps) | Conversor, waypoints y mapa sin conexión |
-| 16 | [Sensores](#-sensores) | Burbuja, altímetro, velocímetro y afinador |
-| 17 | [Texto y datos](#-texto-y-datos) | Ocho utilidades locales |
-| 18 | [Límites reales](#-límites-reales) | Qué se degrada y por qué |
-| 19 | [Exportar a CSV y GPX](#-exportar-a-csv-y-gpx) | Historiales y columnas |
-| 20 | [Permisos](#-permisos-y-por-qué) | Cada permiso y su motivo |
-| 21 | [Seguridad de red](#-seguridad-de-red-sin-tráfico-en-claro) | Solo HTTPS |
-| 22 | [Compilar](#-cómo-compilar) | Gradle, SDK, JDK |
-| 23 | [Firma y release](#-firma-y-release) | Local y GitHub Actions |
-| 24 | [Estructura](#-estructura-de-paquetes) | Paquetes y arquitectura |
-| 25 | [Base de datos](#-esquema-de-room-versión-22) | Room v22 |
-| 26 | [Versiones](#-versiones) | Historial de la app |
+| 2 | [Hub, diseño y ajustes](#-hub-diseño-y-ajustes) | Buscador, favoritas, recientes, orden y ajustes |
+| 3 | [Descarga e instalación](#-descarga-e-instalación) | APK firmada, requisitos, firma |
+| 4 | [Red](#-red) | Analizador de red |
+| 5 | [Herramientas de Red](#-herramientas-de-red) | 21 herramientas en cinco grupos |
+| 6 | [Bluetooth](#-bluetooth) | Escáner, detector, buscador, GATT, beacon |
+| 7 | [Brújula y ruta](#-brújula-y-ruta) | Brújula, rastreador GPS, estadísticas, GPX/CSV |
+| 8 | [NFC](#-nfc) | Lector, escritor, emulador Type 4 |
+| 9 | [Códigos](#-códigos) | Lector QR/barras y generador |
+| 10 | [Imágenes y privacidad](#-imágenes-y-privacidad) | Metadatos, compresión, hashes y 2FA |
+| 11 | [Cálculo y medición](#-cálculo-y-medición) | Calculadora, sonómetro y lux |
+| 12 | [Audio](#-audio) | Tonos, emergencia y morse |
+| 13 | [Batería y sistema](#-batería-y-sistema) | Carga, pantalla, atajos e historial |
+| 14 | [Documentos](#-documentos) | Escáner a PDF y biblioteca |
+| 15 | [Diagnóstico del dispositivo](#-diagnóstico-del-dispositivo) | Sensores, batería, hardware, audio, benchmark y apps |
+| 16 | [Mapas y GPS](#-mapas-y-gps) | Conversor, waypoints y mapa sin conexión |
+| 17 | [Sensores](#-sensores) | Burbuja, altímetro, velocímetro y afinador |
+| 18 | [Texto y datos](#-texto-y-datos) | Ocho utilidades locales |
+| 19 | [Límites reales](#-límites-reales) | Qué se degrada y por qué |
+| 20 | [Exportar a CSV y GPX](#-exportar-a-csv-y-gpx) | Historiales y columnas |
+| 21 | [Permisos](#-permisos-y-por-qué) | Cada permiso y su motivo |
+| 22 | [Seguridad de red](#-seguridad-de-red-sin-tráfico-en-claro) | Solo HTTPS |
+| 23 | [Compilar](#-cómo-compilar) | Gradle, SDK, JDK |
+| 24 | [Firma y release](#-firma-y-release) | Local y GitHub Actions |
+| 25 | [Estructura](#-estructura-de-paquetes) | Paquetes y arquitectura |
+| 26 | [Base de datos](#-esquema-de-room-versión-22) | Room v22 |
+| 27 | [Versiones](#-versiones) | Historial de la app |
 
 ---
 
@@ -80,7 +81,41 @@ diagnóstico del dispositivo.
 - Sin dependencias de pago: nada de servicios obligatorios ni suscripciones.
 - Historial local en **Room**; ajustes en **DataStore**.
 - Interfaz y documentación en **español**; los identificadores del código, en inglés.
-- Material 3 con color semilla azul-cian, modo claro y oscuro.
+- Material 3 con color semilla azul-cian, modo claro y oscuro, y tokens propios de espacio, radio y movimiento.
+
+---
+
+## 🧭 Hub, diseño y ajustes
+
+La 1.12.0 «Más claro y a tu orden» cambia la forma de entrar a las 70 herramientas y de configurarlas. El diseño sigue siendo minimalista, pero hay menos texto, más aire y todo se encuentra antes.
+
+### Hub
+
+| Pieza | Qué hace |
+| --- | --- |
+| **Cabecera compacta** | Nombre, buscar, ordenar y ajustes en una sola barra |
+| **Buscador** | Filtra las 70 herramientas por nombre y descripción, sin acentos, agrupadas por sección; el icono de buscar pone el foco y atrás limpia |
+| **Favoritas** | Fila de secciones marcadas; pulsación larga en una herramienta con vibración corta y aviso |
+| **Recientes** | Las 5 últimas acciones de `tool_history`; si no hay, la fila no aparece |
+| **Secciones plegables** | 14 tarjetas con icono, nombre, contador y sus herramientas; el estado se guarda en DataStore |
+| **Modo Ordenar** | Asa de arrastre, flechas arriba/abajo de 48 dp y «Restablecer orden»; el orden se guarda al instante |
+
+El orden de secciones vive en `hub_section_order`. Al leer se descartan ids desconocidos y duplicados, y una sección nueva se añade al final sin perder lo elegido. Las secciones plegadas viven en `hub_collapsed_sections`.
+
+### Sistema visual
+
+- Tokens en `core/theme/DesignTokens.kt`: espaciado de 4, 8, 12, 16 y 24 dp; radios de 12, 16 y 24; movimiento de 150 a 220 ms; un acento sobrio por sección para claro y oscuro.
+- Componentes compartidos en `core/ui/components/`: campo de búsqueda, cabecera de sección, fila de herramienta, fila de dato, estado vacío, aviso y botón de icono de 48 dp.
+- Superficies planas, filetes finos y separación por espacio; sin sombras fuertes ni degradados.
+- Las transiciones de pantalla y de plegado duran 150–220 ms y respetan la escala de animación del sistema.
+
+### Ajustes generales
+
+Ajustes queda corto y en cinco grupos: **Aspecto** (tema, tamaño de letra normal/grande/muy grande y restablecer orden de secciones), **Uso** (historial global, favoritas y atajos, borrar recientes y borrar historial), **Almacenamiento** (caché con tamaño y borrar), **Privacidad** (todo local, sin cuentas ni nube, qué herramientas usan red y estado de permisos) y **Acerca de** (versión, firma, actualización manual y licencias).
+
+Los ajustes de una sola herramienta no están en Ajustes: se quedan con su herramienta. Los servidores del test de velocidad, por ejemplo, se editan en la hoja «Ajustes del test de velocidad», con las mismas claves `speed_test_download_url`, `speed_test_upload_url`, `speed_test_latency_host` y `speed_test_latency_port`. El resto de preferencias (tonos, afinador, velocímetro, sonómetro, altímetro, calculadora, burbuja, ruta y emuladores) siguen en la pantalla de su herramienta, sin copias en Ajustes.
+
+**649 pruebas JVM** cubren la lógica, incluidas las 10 del orden del hub y las 6 de los ajustes generales.
 
 ---
 
@@ -89,18 +124,18 @@ diagnóstico del dispositivo.
 | Paso | Qué hacer |
 | --- | --- |
 | 1 | Abre el [último Release](https://github.com/Alexandersv010/AsvTools/releases/latest) |
-| 2 | Descarga `AsvTools-1.11.0.apk` |
+| 2 | Descarga `AsvTools-1.12.0.apk` |
 | 3 | Permite instalar apps de origen desconocido para tu navegador o gestor de archivos |
 | 4 | Instala y abre. No hace falta root ni cuenta |
 
-**Datos de la 1.11.0**
+**Datos de la 1.12.0**
 
 | Dato | Valor |
 | --- | --- |
-| APK firmada | `AsvTools-1.11.0.apk` |
-| Tamaño | 5.681.620 B (5,68 MB) |
-| SHA-256 | `762cd36560aa4e36bab1d49bd2c1806d4cd36a1a6dd3a141cb8e745d846fda5d` |
-| versionName / versionCode | 1.11.0 / 16 |
+| APK firmada | `AsvTools-1.12.0.apk` |
+| Tamaño | Ver el Release v1.12.0 |
+| SHA-256 | Ver el Release v1.12.0 |
+| versionName / versionCode | 1.12.0 / 17 |
 | minSdk / targetSdk | 26 (Android 8.0) / 35 (Android 15) |
 | Firma | APK Signature Scheme v2, RSA 4096 |
 | Certificado | `CN=AsvTools, OU=Mobile, O=Alexandersv010, L=Madrid, C=ES` |
@@ -119,7 +154,7 @@ Si la ejecución sale de un tag `v*`, el Release lleva adjunta `AsvTools-{versi�
 **Comprobar la firma:**
 
 ```bash
-apksigner verify --print-certs AsvTools-1.11.0.apk
+apksigner verify --print-certs AsvTools-1.12.0.apk
 ```
 
 ---
@@ -170,7 +205,7 @@ Sin librerías de terceros: solo `HttpURLConnection`, `Socket` y corrutinas.
 | Subida | POST de bloques de 4 MB; misma ventana, pico y media |
 | Guardado | Room, con fecha, servidor y cifras; comparación con el test anterior |
 
-- Servidores configurables en Ajustes: URL de descarga, URL de subida, host y puerto de latencia. **Solo HTTPS**.
+- Servidores configurables en los ajustes del test de velocidad: URL de descarga, URL de subida, host y puerto de latencia. **Solo HTTPS**.
 - Cancelar corta de verdad la conexión, también al pasar a segundo plano.
 - Los resultados **no son comparables 1:1 con Ookla**.
 
@@ -240,7 +275,7 @@ Módulo propio dentro del hub con **21 herramientas** en cinco grupos de orden f
 - Mide latencia sin carga y después bajo descargas y subidas en paralelo.
 - Compara ambas y calcula una nota **A-F** comprensible.
 - Muestra las tres fases, el resultado, el historial y **CSV** con comparación entre pruebas.
-- Usa el servidor HTTPS configurado en Ajustes.
+- Usa el servidor HTTPS configurado en los ajustes del test de velocidad.
 
 ### Comprobador de DNS
 
@@ -966,7 +1001,7 @@ La 1.1.0 **retiró** `android:usesCleartextTraffic="true"` del manifiesto.
 
 - Los servidores de velocidad incluidos usan **solo HTTPS**.
 - DoH usa TLS; mDNS/SSDP son multidifusión local y el escáner de puertos no habla HTTP.
-- Los servidores personalizados de Ajustes deben ser **HTTPS**: no se admite `http`.
+- Los servidores personalizados del test de velocidad deben ser **HTTPS**: no se admite `http`.
 - No hay `networkSecurityConfig` porque no hay dominios HTTP concretos que permitir.
 
 ---
@@ -991,7 +1026,8 @@ Sin capturas inventadas: descripción de cada pantalla.
 | **Texto y datos** | Ocho tarjetas; cada pantalla con entrada, opciones y resultado con copiar. JWT y JSON con tarjetas separadas |
 | **Bluetooth** | Índice de cinco herramientas. Detector con ciclos, puntuaciones y pistas; inspector con MTU y árbol; emulador con bytes y estado de emisión |
 | **Brújula y ruta** | Brújula con rosa, rumbo, precisión, inclinación y declinación. Rastreador con mapa, métricas en vivo, ajustes de filtro/snap, historial y detalle con dos gráficas y exportación |
-| **Ajustes** | Tema (sistema/claro/oscuro), servidores del test, estado de permisos y versión |
+| **Hub** | Cabecera compacta, buscador de las 70 herramientas, favoritas, 5 recientes, 14 secciones plegables y modo Ordenar con arrastre, flechas y restablecer |
+| **Ajustes** | Aspecto (tema, letra y orden de secciones), Uso (historial, favoritas y recientes), Almacenamiento (caché), Privacidad y Acerca de |
 
 ---
 
@@ -1122,7 +1158,7 @@ Si faltan los secretos en un tag, el workflow **falla a propósito**: no publica
 │   │   ├── light/                Medidor de luz: TYPE_LIGHT, lux y estadísticas
 │   │   └── tone/                 Tonos, ruido y barrido con AudioTrack
 │   └── texttools/                codec, hash, jwt, json, password, uuid, lorem, counter
-├── settings/                     Ajustes: tema, servidores y versión
+├── settings/                     Ajustes generales: tema, letra, caché, privacidad y versión
 └── data/                         Persistencia local
     ├── di/                       Módulos de Hilt
     ├── local/                    Room, DAO y entidades
@@ -1152,7 +1188,7 @@ Recursos: textos en `values/strings.xml`, temas en `values/` y `values-night/`, 
 | Hilt | 2.53 | Inyección de dependencias |
 | Room | 2.6.1 | Historiales, rutas y puntos |
 | Navigation Compose | 2.8.5 | Rutas tipadas `@Serializable` |
-| DataStore Preferences | 1.1.1 | Tema, servidores, ajustes de ruta, calculadora y tonos |
+| DataStore Preferences | 1.1.1 | Tema, letra, orden del hub, servidores, ajustes de ruta, calculadora y tonos |
 | **androidx.work** | **2.9.1** | Monitor de velocidad programado con WorkManager (sin cuentas ni servicios) |
 | **osmdroid** | **6.1.20** | Mapas OpenStreetMap del rastreador y del mapa sin conexión (Apache 2.0, sin clave de API) |
 | CameraX | 1.4.1 | Vista previa del lector de códigos |
@@ -1210,7 +1246,8 @@ Recursos: textos en `values/strings.xml`, temas en `values/` y `values-night/`, 
 
 | Versión | Código | Fecha | Contenido |
 | --- | --- | --- | --- |
-| [**1.11.0**](https://github.com/Alexandersv010/AsvTools/releases/tag/v1.11.0) | 16 | 2026-12-11 | Audio (tonos, emergencia y morse), Batería y sistema (carga, pantalla, atajos/widget e historial global), Documentos (escáner a PDF y biblioteca) y Diagnóstico del dispositivo (sensores, batería, hardware, altavoz/micrófono, benchmark y apps); **Room 22** |
+| [**1.12.0**](https://github.com/Alexandersv010/AsvTools/releases/tag/v1.12.0) | 17 | 2026-12-11 | «Más claro y a tu orden»: hub con buscador de las 70 herramientas, favoritas, recientes, secciones plegables y reordenables; sistema visual con tokens y componentes; Ajustes cortos en cinco grupos, tamaño de letra y cada ajuste de herramienta en su herramienta; **Room 22** |
+| [1.11.0](https://github.com/Alexandersv010/AsvTools/releases/tag/v1.11.0) | 16 | 2026-12-11 | Audio (tonos, emergencia y morse), Batería y sistema (carga, pantalla, atajos/widget e historial global), Documentos (escáner a PDF y biblioteca) y Diagnóstico del dispositivo (sensores, batería, hardware, altavoz/micrófono, benchmark y apps); **Room 22** |
 | [1.10.0](https://github.com/Alexandersv010/AsvTools/releases/tag/v1.10.0) | 15 | 2026-12-10 | Red, todo en uno: WiFi y test de velocidad dentro de Herramientas de Red, alertas de red, consumo de datos, IP pública, whois, DNS con propagación, subred, traceroute con MTU, Wake-on-LAN, ping a juegos, monitor de velocidad programado, calidad por operador, cobertura por habitaciones y puertos del propio móvil; **Room 20** |
 | [1.9.0](https://github.com/Alexandersv010/AsvTools/releases/tag/v1.9.0) | 14 | 2026-12-10 | Sensores: nivel de burbuja con calibración y aviso al centrar, altímetro y barómetro con tendencia, gráfica e historial en Room 16, velocímetro HUD con km/h y mph, máximos, distancia y espejo, y afinador con detección de tono propia, cents, referencia A4, guitarra y bajo |
 | [1.8.0](https://github.com/Alexandersv010/AsvTools/releases/tag/v1.8.0) | 13 | 2026-12-09 | Mapas y GPS: conversor decimal/GMS/GDM/UTM/MGRS, waypoints con Room 15, mapa sin conexión con caché de teselas, flecha al waypoint con brújula y medidas de distancia y área |

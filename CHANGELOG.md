@@ -1,5 +1,53 @@
 # Registro de cambios de AsvTools
 
+## [1.12.0] — 2026-12-11
+
+**Más claro y a tu orden.** El hub se rediseña para buscar, plegar y reordenar,
+y Ajustes se queda solo con lo que afecta a toda la app. `versionCode` pasa a **17**
+y `versionName` a **1.12.0**; Room sigue en **22** y no hay permisos nuevos.
+
+### Diseño
+
+- Tokens centralizados en `core/theme/DesignTokens.kt`: espaciado de 4, 8, 12,
+  16 y 24 dp, radios de 12, 16 y 24, movimiento de 150 a 220 ms y un acento
+  sobrio por sección para claro y oscuro.
+- Componentes compartidos para buscador, cabecera de sección, fila de herramienta,
+  fila de dato, estado vacío, aviso y botón de icono de 48 dp.
+- Superficies planas con filetes finos, menos texto por pantalla y transiciones
+  cortas que respetan la escala de animación del sistema.
+- Tamaño de letra de la app: normal, grande (1,15×) y muy grande (1,3×).
+
+### Hub
+
+- Cabecera compacta con nombre, buscador, ordenar y ajustes.
+- Buscador de las **70 herramientas** por nombre y descripción, sin acentos,
+  agrupado por sección y con estado vacío.
+- Fila de favoritas reutilizando atajos y widget, con pulsación larga, vibración
+  corta y aviso.
+- Fila de las **5 últimas acciones** leída de `tool_history`; si está vacía, no se
+  muestra.
+- **14 secciones plegables** con icono, nombre, contador y sus herramientas; el
+  estado se guarda en `hub_collapsed_sections`.
+- Modo **Ordenar** con asa de arrastre, flechas arriba/abajo de 48 dp y
+  «Restablecer orden». El orden vive en `hub_section_order` y una sección nueva
+  se añade al final sin perder lo elegido.
+
+### Ajustes
+
+- Ajustes generales cortos en cinco grupos: Aspecto, Uso, Almacenamiento,
+  Privacidad y Acerca de. Fuera los servidores del test de velocidad.
+- Aspecto: tema, tamaño de letra y restablecer orden de secciones.
+- Uso: historial global, favoritas y atajos, borrar recientes y borrar historial.
+- Almacenamiento: caché con tamaño real y borrado con confirmación.
+- Privacidad: todo local, sin cuentas ni nube, qué herramientas usan red y estado
+  de permisos. Acerca de: versión, firma, actualización manual y licencias.
+- Los servidores del test de velocidad pasan a la hoja «Ajustes del test de
+  velocidad», con las **mismas claves** de DataStore y los mismos valores por
+  defecto. El resto de ajustes de herramienta siguen en su pantalla, sin copias
+  en Ajustes.
+- **649 pruebas JVM**, 6 nuevas de la lógica de ajustes y 10 del orden del hub.
+- Sin claves renombradas: solo se añade `app_font_scale`. Room 22 no cambia.
+
 ## [1.11.0] — 2026-12-11
 
 **Todo lo que queda.** Cuatro secciones nuevas, quince herramientas más y Room 22.
