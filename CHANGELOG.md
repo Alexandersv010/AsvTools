@@ -1,5 +1,65 @@
 # Registro de cambios de AsvTools
 
+## [1.11.0] — 2026-12-11
+
+**Todo lo que queda.** Cuatro secciones nuevas, quince herramientas más y Room 22.
+`versionCode` pasa a **16** y `versionName` a **1.11.0**; la base sube de **20 a 22**
+con dos migraciones explícitas. Ya está todo lo planificado: red, dispositivos,
+imágenes, texto, audio, documentos y diagnóstico en una sola app local.
+
+### Audio
+
+- **Tonos y ruido** con `AudioTrack`: tono de 20 Hz a 20 kHz, ruido blanco y rosa,
+  barrido lineal o logarítmico, volumen con deslizador y foco de audio.
+- **Silbato y sirena** de emergencia, con antorcha intermitente opcional y aviso
+  de volumen alto.
+- **Morse** con texto a puntos y rayas, reproducción por tono, linterna o ambos.
+
+### Batería y sistema
+
+- **Diagnóstico de carga** con corriente, voltaje, potencia, temperatura y %/hora
+  a partir de muestras reales; comparación de dos cargadores con marca de cambio.
+- **Test de pantalla** con seis colores, píxeles muertos, uniformidad y multitáctil;
+  brillo al 100 % y restauración al salir.
+- **Atajos y widget**: favoritas con estrella, hasta cuatro atajos dinámicos y un
+  widget `RemoteViews` 2×2 que abre la herramienta elegida.
+- **Historial global** de todas las herramientas, con búsqueda sin acentos, filtros
+  por tipo y fecha, salto a la herramienta y borrado con confirmación.
+
+### Documentos
+
+- **Escáner** con cámara o galería, detección local de esquinas, ajuste manual,
+  recorte en perspectiva y mejora en grises con contraste y vista previa.
+- **Varias páginas** con reordenación, nombre editable y resolución de 1240,
+  1653 o 2480 px.
+- **PDF A4** con `PdfDocument`, guardado en el almacenamiento propio y compartido
+  con FileProvider, sin permisos de almacenamiento.
+- **Biblioteca** con miniatura, páginas, fecha y tamaño; abrir, compartir, renombrar
+  y borrar con confirmación, más búsqueda por nombre.
+
+### Diagnóstico del dispositivo
+
+- **Sensores en vivo** con lista completa y gráficas de acelerómetro, giroscopio,
+  magnetómetro y luz, pausa y reinicio.
+- **Batería real** con salud, capacidad estimada, temperatura, voltaje, tecnología
+  y ciclos cuando el sistema los publica; gráficas de nivel y temperatura.
+- **Almacenamiento y hardware** con disco, RAM, núcleos, frecuencias, ABI, modelo,
+  Android, parche, kernel, densidad, resolución y huella.
+- **Altavoz y micrófono**: barrido por canal y grabación con nivel en vivo.
+- **Benchmark ligero** de CPU y RAM con nota orientativa y comparación.
+- **Apps y permisos**: lista con versión, tamaño y permisos, exportación del APK
+  con el selector del sistema y revisión de permisos peligrosos con salto a ajustes.
+
+### Datos y privacidad
+
+- **Room 22** con dos migraciones: **20→21** crea `tool_history` y **21→22** crea
+  `scanned_documents`; ninguna tabla anterior cambia.
+- **633 pruebas JVM**, 54 nuevas en esta versión, sin emulador.
+- Nuevo permiso `QUERY_ALL_PACKAGES`, explicado en la app y usado solo para listar
+  apps y exportar su APK. `RECORD_AUDIO` y `CAMERA` amplían su uso al test de
+  micrófono, el escáner y la antorcha.
+- Sin cuentas, sin nube, sin OCR y sin telemetría: todo se queda en el móvil.
+
 ## [1.10.0] — 2026-12-10
 
 **Red, todo en uno.** Esta versión reúne en **Herramientas de Red** el WiFi y el

@@ -1,13 +1,13 @@
 # 🧰 AsvTools
 
-**Cincuenta y seis herramientas de red, imágenes, privacidad, brújula, rutas, mapas, sensores, códigos, NFC, texto, Bluetooth y medición en una sola app Android. Todo en el dispositivo: sin cuentas, sin servidores propios y sin telemetría.**
+**Setenta herramientas de red, imágenes, privacidad, brújula, rutas, mapas, sensores, códigos, NFC, texto, Bluetooth, medición, audio, documentos y diagnóstico en una sola app Android. Todo en el dispositivo: sin cuentas, sin servidores propios y sin telemetría.**
 
-![Versión](https://img.shields.io/badge/versi%C3%B3n-1.10.0-blue?style=flat-square)
+![Versión](https://img.shields.io/badge/versi%C3%B3n-1.11.0-blue?style=flat-square)
 ![Android](https://img.shields.io/badge/Android-8.0%2B-3DDC84?style=flat-square&logo=android&logoColor=white)
 ![Kotlin](https://img.shields.io/badge/Kotlin-2.1.0-7F52FF?style=flat-square&logo=kotlin&logoColor=white)
 ![Compose](https://img.shields.io/badge/Compose-Material%203-4285F4?style=flat-square&logo=jetpackcompose&logoColor=white)
-![Room](https://img.shields.io/badge/Room-v20-6DB33F?style=flat-square)
-![APK](https://img.shields.io/badge/APK-5%2C34%20MB-lightgrey?style=flat-square)
+![Room](https://img.shields.io/badge/Room-v22-6DB33F?style=flat-square)
+![APK](https://img.shields.io/badge/APK-5%2C7%20MB-lightgrey?style=flat-square)
 
 [⬇️ Descargar la APK](https://github.com/Alexandersv010/AsvTools/releases/latest) · [📝 Registro de cambios](CHANGELOG.md) · [🏷️ Releases](https://github.com/Alexandersv010/AsvTools/releases) · [⚙️ Actions](https://github.com/Alexandersv010/AsvTools/actions/workflows/build-apk.yml)
 
@@ -26,19 +26,23 @@
 | 7 | [NFC](#-nfc) | Lector, escritor, emulador Type 4 |
 | 8 | [Códigos](#-códigos) | Lector QR/barras y generador |
 | 9 | [Imágenes y privacidad](#-imágenes-y-privacidad) | Metadatos, compresión, hashes y 2FA |
-| 10 | [Cálculo y medición](#-cálculo-y-medición) | Calculadora, sonómetro, lux y tonos |
-| 11 | [Mapas y GPS](#-mapas-y-gps) | Conversor, waypoints y mapa sin conexión |
-| 12 | [Sensores](#-sensores) | Burbuja, altímetro, velocímetro y afinador |
-| 13 | [Texto y datos](#-texto-y-datos) | Ocho utilidades locales |
-| 14 | [Límites reales](#-límites-reales) | Qué se degrada y por qué |
-| 15 | [Exportar a CSV y GPX](#-exportar-a-csv-y-gpx) | Historiales y columnas |
-| 16 | [Permisos](#-permisos-y-por-qué) | Cada permiso y su motivo |
-| 17 | [Seguridad de red](#-seguridad-de-red-sin-tráfico-en-claro) | Solo HTTPS |
-| 18 | [Compilar](#-cómo-compilar) | Gradle, SDK, JDK |
-| 19 | [Firma y release](#-firma-y-release) | Local y GitHub Actions |
-| 20 | [Estructura](#-estructura-de-paquetes) | Paquetes y arquitectura |
-| 21 | [Base de datos](#-esquema-de-room-versión-20) | Room v20 |
-| 22 | [Versiones](#-versiones) | Historial de la app |
+| 10 | [Cálculo y medición](#-cálculo-y-medición) | Calculadora, sonómetro y lux |
+| 11 | [Audio](#-audio) | Tonos, emergencia y morse |
+| 12 | [Batería y sistema](#-batería-y-sistema) | Carga, pantalla, atajos e historial |
+| 13 | [Documentos](#-documentos) | Escáner a PDF y biblioteca |
+| 14 | [Diagnóstico del dispositivo](#-diagnóstico-del-dispositivo) | Sensores, batería, hardware, audio, benchmark y apps |
+| 15 | [Mapas y GPS](#-mapas-y-gps) | Conversor, waypoints y mapa sin conexión |
+| 16 | [Sensores](#-sensores) | Burbuja, altímetro, velocímetro y afinador |
+| 17 | [Texto y datos](#-texto-y-datos) | Ocho utilidades locales |
+| 18 | [Límites reales](#-límites-reales) | Qué se degrada y por qué |
+| 19 | [Exportar a CSV y GPX](#-exportar-a-csv-y-gpx) | Historiales y columnas |
+| 20 | [Permisos](#-permisos-y-por-qué) | Cada permiso y su motivo |
+| 21 | [Seguridad de red](#-seguridad-de-red-sin-tráfico-en-claro) | Solo HTTPS |
+| 22 | [Compilar](#-cómo-compilar) | Gradle, SDK, JDK |
+| 23 | [Firma y release](#-firma-y-release) | Local y GitHub Actions |
+| 24 | [Estructura](#-estructura-de-paquetes) | Paquetes y arquitectura |
+| 25 | [Base de datos](#-esquema-de-room-versión-22) | Room v22 |
+| 26 | [Versiones](#-versiones) | Historial de la app |
 
 ---
 
@@ -56,13 +60,23 @@ App Android nativa en **Kotlin + Jetpack Compose**, creada por y para **Alexande
 | 🔵 **Bluetooth** | Escáner BLE, detector de rastreadores, buscador, GATT, beacon | 1.4.0 |
 | 🧭 **Brújula y ruta** | Brújula de sensores y rastreador de rutas con GPS | 1.5.0 |
 | 🖼️ **Imágenes y privacidad** | Limpiar metadatos, redimensionar y comprimir, comparar por hash, códigos 2FA | 1.6.0 |
-| 🧮 **Cálculo y medición** | Calculadora multiuso, sonómetro, medidor de luz, generador de tonos y ruido | 1.7.0 |
+| 🧮 **Cálculo y medición** | Calculadora multiuso, sonómetro y medidor de luz | 1.7.0 |
 | 🗺️ **Mapas y GPS** | Conversor de coordenadas, waypoints y mapa sin conexión | 1.8.0 |
 | 📐 **Sensores** | Nivel de burbuja, altímetro y barómetro, velocímetro HUD y afinador | 1.9.0 |
+| 🔊 **Audio** | Generador de tonos, ruido y barrido, silbato/sirena y morse | 1.11.0 |
+| 🔋 **Batería y sistema** | Diagnóstico de carga, test de pantalla, atajos/widget e historial global | 1.11.0 |
+| 📄 **Documentos** | Escáner de documentos a PDF y biblioteca local | 1.11.0 |
+| 🧪 **Diagnóstico del dispositivo** | Sensores, batería real, hardware, altavoz/micrófono, benchmark y apps | 1.11.0 |
+
+**70 herramientas en total**, repartidas así: 21 de red, 5 de Bluetooth, 2 de brújula y ruta,
+3 de NFC, 2 de códigos, 4 de imágenes y privacidad, 3 de cálculo y medición, 3 de mapas,
+4 de sensores, 8 de texto, 3 de audio, 4 de batería y sistema, 2 de documentos y 6 de
+diagnóstico del dispositivo.
 
 **Filosofía del proyecto**
 
-- Todo se ejecuta **en el dispositivo**. No hay backend propio, ni cuentas, ni telemetría.
+- Todo se ejecuta **en el dispositivo**. No hay backend propio, ni cuentas, ni nube, ni telemetría.
+- **Sin OCR y sin IA descargable**: el escáner crea PDF de imágenes y el recorte es geométrico y local.
 - Sin dependencias de pago: nada de servicios obligatorios ni suscripciones.
 - Historial local en **Room**; ajustes en **DataStore**.
 - Interfaz y documentación en **español**; los identificadores del código, en inglés.
@@ -75,18 +89,18 @@ App Android nativa en **Kotlin + Jetpack Compose**, creada por y para **Alexande
 | Paso | Qué hacer |
 | --- | --- |
 | 1 | Abre el [último Release](https://github.com/Alexandersv010/AsvTools/releases/latest) |
-| 2 | Descarga `AsvTools-1.10.0.apk` |
+| 2 | Descarga `AsvTools-1.11.0.apk` |
 | 3 | Permite instalar apps de origen desconocido para tu navegador o gestor de archivos |
 | 4 | Instala y abre. No hace falta root ni cuenta |
 
-**Datos de la 1.10.0**
+**Datos de la 1.11.0**
 
 | Dato | Valor |
 | --- | --- |
-| APK firmada | `AsvTools-1.10.0.apk` |
-| Tamaño | 5.339.048 B (5,34 MB) |
-| SHA-256 | `f7e15d70e1c945f158774c149ad167cba0f8bcd42974b3bcfcb2317b9a9aa90f` |
-| versionName / versionCode | 1.10.0 / 15 |
+| APK firmada | `AsvTools-1.11.0.apk` |
+| Tamaño | Ver el Release v1.11.0 |
+| SHA-256 | Ver el Release v1.11.0 |
+| versionName / versionCode | 1.11.0 / 16 |
 | minSdk / targetSdk | 26 (Android 8.0) / 35 (Android 15) |
 | Firma | APK Signature Scheme v2, RSA 4096 |
 | Certificado | `CN=AsvTools, OU=Mobile, O=Alexandersv010, L=Madrid, C=ES` |
@@ -105,7 +119,7 @@ Si la ejecución sale de un tag `v*`, el Release lleva adjunta `AsvTools-{versi�
 **Comprobar la firma:**
 
 ```bash
-apksigner verify --print-certs AsvTools-1.10.0.apk
+apksigner verify --print-certs AsvTools-1.11.0.apk
 ```
 
 ---
@@ -569,14 +583,13 @@ Cuatro herramientas para las fotos y para no enseñar más de la cuenta. Todo se
 
 ## 🧮 Cálculo y medición
 
-Cuatro herramientas para calcular y medir con el móvil. Todo funciona sin conexión: la calculadora y el generador crean sus datos en el dispositivo, el sonómetro usa el micrófono solo mientras su pantalla está abierta y el medidor de luz no pide permisos.
+Tres herramientas para calcular y medir con el móvil. Todo funciona sin conexión: el sonómetro usa el micrófono solo mientras su pantalla está abierta y el medidor de luz no pide permisos.
 
 | Herramienta | Qué hace |
 | --- | --- |
 | **Calculadora multiuso** | Propina, porcentajes, regla de tres, unidades y tallas en una pantalla con pestañas |
 | **Sonómetro** | Nivel de ruido aproximado en dB con calibración, gráfica de 30 s y estadísticas |
 | **Medidor de luz** | Iluminación en lux en vivo, gráfica de 30 s y tabla de referencia |
-| **Generador de tonos** | Tono de 20 Hz a 20 kHz, ruido blanco/rosa y barrido lineal o logarítmico |
 
 ### Calculadora multiuso
 
@@ -603,14 +616,88 @@ Cuatro herramientas para calcular y medir con el móvil. Todo funciona sin conex
 - Gráfica de los últimos **30 s** con escala logarítmica, mínimo, media y máximo, más botón de reiniciar.
 - Tabla de referencia orientativa: noche, interior con poca luz, oficina, día nublado y sol directo.
 
-### Generador de tonos, ruido y barrido
+---
 
-- **Tono senoidal de 20 Hz a 20 kHz** con campo numérico, deslizador logarítmico y atajos de 100 Hz, 440 Hz, 1 kHz, 5 kHz, 10 kHz y 15 kHz. La fase es continua, así que no hay clic al cambiar de frecuencia.
-- **Ruido blanco** y **ruido rosa** real (filtro de Paul Kellet), con el mismo control de volumen.
-- **Barrido:** desde y hasta configurables (20 Hz a 20 kHz por defecto), duración de 1 a 60 s, lineal o logarítmico, ascendente o descendente, frecuencia actual en pantalla, bucle opcional y parada en cualquier momento.
-- **AudioTrack** en streaming: PCM 16 bits, mono, 48 kHz y atributos de música. Pide foco de audio; si otra app lo toma, pausa y avisa. Si el audio no se puede abrir, muestra un error legible.
-- Volumen con deslizador (35 % al empezar) y aviso de que un volumen alto durante mucho tiempo daña el oído y el altavoz. El audio se para al pausar o salir.
-- DataStore guarda la última frecuencia, el volumen y los ajustes del barrido.
+## 🔊 Audio
+
+Tres herramientas de sonido que funcionan sin conexión y se paran al salir de la pantalla. La antorcha es opcional: si el móvil no tiene LED, el resto sigue funcionando.
+
+| Herramienta | Qué hace |
+| --- | --- |
+| **Tonos y ruido** | Tono de 20 Hz a 20 kHz, ruido blanco/rosa y barrido lineal o logarítmico |
+| **Silbato y sirena** | Tono de emergencia con volumen alto y antorcha intermitente opcional |
+| **Morse** | Texto a morse con tono, linterna o los dos, y reproducción de la secuencia |
+
+### Tonos y ruido
+
+- **Tono senoidal de 20 Hz a 20 kHz** con atajos, deslizador logarítmico y fase continua para que no haya clic al cambiar de frecuencia.
+- **Ruido blanco** y **ruido rosa** real (filtro de Paul Kellet).
+- **Barrido** de 1 a 60 s, lineal o logarítmico, ascendente o descendente, con bucle y parada.
+- `AudioTrack` en streaming: PCM 16 bits, mono, 48 kHz y atributos de música. Pide foco de audio; si otra app lo toma, pausa y avisa.
+- Volumen con deslizador y aviso de que un volumen alto durante mucho tiempo daña el oído y el altavoz. DataStore guarda frecuencia, volumen y barrido.
+
+### Silbato, sirena y morse
+
+- **Silbato y sirena** con tono continuo o modulado, volumen alto y **antorcha** intermitente opcional mediante `CameraManager.setTorchMode`.
+- **Morse** convierte texto a puntos y rayas con temporización estándar, reproduce con tono, con linterna o con los dos, y muestra la secuencia en pantalla.
+- La antorcha necesita `CAMERA` (ya declarado) y se apaga siempre al salir. Sin LED, la app lo dice y mantiene el sonido.
+
+---
+
+## 🔋 Batería y sistema
+
+Cuatro herramientas para comprobar la carga, la pantalla y el acceso rápido, más un historial global de toda la app.
+
+| Herramienta | Qué hace | Persistencia |
+| --- | --- | --- |
+| **Diagnóstico de carga** | Corriente, voltaje, potencia, temperatura y %/hora con comparación de cargadores | `tool_history` |
+| **Test de pantalla** | Seis colores planos, píxeles muertos, uniformidad y multitáctil | No |
+| **Atajos y widget** | Favoritas con estrella, hasta 4 atajos y widget de 2×2 | DataStore |
+| **Historial global** | Últimas acciones de todas las herramientas con búsqueda y filtros | Varias tablas |
+
+- **Diagnóstico de carga:** lee `BATTERY_PROPERTY_CURRENT_NOW` cada 2 s (µA → mA), voltaje y temperatura del intent de batería. El %/hora y el tiempo al 100 % salen de muestras reales y necesitan al menos un minuto. Algunos móviles dan corriente 0 o con signo invertido: se avisa y se corrige.
+- **Test de pantalla:** seis colores a pantalla completa, aviso de píxeles muertos y uniformidad, y multitáctil con el máximo de dedos que permite el panel. Sube el brillo al 100 % y lo restaura al salir.
+- **Atajos y widget:** favoritas en DataStore, hasta 4 atajos dinámicos y widget `RemoteViews` 2×2 que abre la herramienta elegida. Si el lanzador no admite atajos o widget, se avisa.
+- **Historial global:** junta escaneos, dispositivos, códigos leídos y generados, NFC, rutas, presiones, tests de velocidad, documentos y acciones de sistema. Búsqueda sin acentos, filtros por tipo y fecha, salto a la herramienta y borrado con confirmación.
+
+---
+
+## 📄 Documentos
+
+Escáner de papeles a PDF y biblioteca local, sin permisos de almacenamiento y sin nube.
+
+| Herramienta | Qué hace |
+| --- | --- |
+| **Escanear documento** | Cámara o galería, esquinas ajustables, recorte en perspectiva, gris/contraste y varias páginas |
+| **Documentos guardados** | Miniaturas, búsqueda, abrir, compartir, renombrar y borrar |
+
+- **Detección de esquinas:** local y sencilla, sobre una copia de 240 px en grises busca la zona clara más grande. Si la confianza es baja, ofrece las esquinas por defecto y el usuario las arrastra.
+- **Recorte:** `Matrix.setPolyToPoly` con las cuatro esquinas, proporción conservada y resolución de 1240, 1653 o 2480 px de ancho. Gris y contraste con matriz de color y vista previa antes/después.
+- **PDF:** `PdfDocument` en A4 (595 × 842 puntos), una página por hoja, imagen centrada sin deformar. Las páginas se guardan como JPEG temporales y se decodifican de una en una al escribir, así no se llena la memoria.
+- **Archivos:** todo vive en `files/documents` y se abre o comparte con FileProvider. Renombrar mueve el PDF; borrar elimina el PDF y su miniatura. **No hay OCR**: el PDF contiene imágenes, no texto buscable.
+- **Límites:** máximo 10 páginas por documento; abrir necesita un lector de PDF instalado; el escáner no corrige el giro del papel, solo la perspectiva.
+
+---
+
+## 🧪 Diagnóstico del dispositivo
+
+Seis herramientas para comprobar lo que el móvil publica de verdad. Si un dato no existe en esa versión de Android, la pantalla lo dice y no lo inventa.
+
+| Herramienta | Qué hace |
+| --- | --- |
+| **Sensores en vivo** | Lista completa y gráficas de acelerómetro, giroscopio, magnetómetro y luz |
+| **Batería real** | Salud, capacidad estimada, temperatura, voltaje, ciclos y gráficas |
+| **Almacenamiento y hardware** | Disco, RAM, núcleos, frecuencias, modelo, Android, kernel y pantalla |
+| **Altavoz y micrófono** | Barrido por canales y grabación con nivel en vivo |
+| **Benchmark ligero** | CPU y RAM con nota orientativa y comparación |
+| **Apps y permisos** | Apps instaladas, exportar APK y revisar permisos peligrosos |
+
+- **Sensores:** registra solo con la pantalla visible y suelta los sensores al pausar. Series de 200 puntos con escala automática; la luz tiene un eje.
+- **Batería:** la **capacidad de diseño no existe** en la API: se muestra una estimación con el contador de carga y se explica. Los **ciclos** solo se publican desde Android 14. El histórico de nivel y temperatura vive en memoria, no en Room.
+- **Hardware:** frecuencias por núcleo desde `/sys` cuando el fabricante las deja leer; si no, «No disponible». El reparto de disco por categorías exige acceso de uso especial y se explica.
+- **Altavoz y micrófono:** barrido de 200 a 4.000 Hz por izquierda, derecha y estéreo; grabación de hasta 8 s en la caché con `RECORD_AUDIO`, nivel en dBFS y reproducción.
+- **Benchmark:** cálculo, ordenación, SHA-256 y RAM. Una sola pasada, sin calentamiento: la nota es orientativa y no comparable entre móviles.
+- **Apps y permisos:** exporta el APK base con el selector del sistema (sin root ni permiso de almacenamiento) y avisa si la app no lo expone. Agrupa permisos peligrosos concedidos y salta a los ajustes de cada app. Declara `QUERY_ALL_PACKAGES` solo para listar todas las apps en Android 11+, con explicación en pantalla.
 
 > 🔒 **Privacidad:** el sonómetro no guarda audio, el medidor de luz no pide permisos y el generador no usa la red. Los ajustes se quedan en DataStore y no hay datos nuevos en Room.
 
@@ -785,6 +872,25 @@ El PNG guardado no se borra al borrar la entrada del historial. ZXing necesita c
 - El **afinador** es sensible al ruido y al micrófono del móvil; las notas muy graves del bajo pueden costar más. La detección es una ayuda para afinar de oído, no un instrumento de laboratorio.
 - El MGRS y el UTM usan WGS84. Cerca de los polos y en zonas especiales pueden aparecer avisos o límites.
 
+### Audio
+
+- La antorcha no existe en todos los móviles y algunos fabricantes limitan su encendido intermitente; el sonido sigue funcionando.
+- Un volumen alto durante mucho tiempo daña el oído y el altavoz. Las herramientas de emergencia no sustituyen a un aviso real a los servicios de emergencia.
+
+### Documentos
+
+- **Sin OCR**: el PDF guarda imágenes, no texto buscable. El nombre y la búsqueda son locales.
+- La detección de esquinas es sencilla: busca la zona clara más grande y no corrige el giro. El usuario mueve las esquinas si falla.
+- Máximo 10 páginas por documento y 2480 px de ancho; a más resolución, más peso. Abrir el PDF necesita un lector instalado.
+
+### Diagnóstico del dispositivo
+
+- La **capacidad de diseño** de la batería no está en la API: se estima con el contador de carga. Los **ciclos** solo existen desde Android 14 y la salud depende del fabricante.
+- Las **frecuencias por núcleo** se leen de `/sys`; si el fabricante las oculta, se dice «No disponible».
+- El **benchmark** es una sola pasada y no es científico: temperatura, ahorro de energía y apps en segundo plano cambian la nota.
+- **Exportar APK** copia el APK base; las apps con splits pueden no funcionar solas y algunas no exponen su APK. El APK exportado es solo para uso propio.
+- `QUERY_ALL_PACKAGES` solo sirve para listar todas las apps en Android 11+; sin él, la lista puede quedar incompleta.
+
 ### Brújula y ruta
 
 - La brújula depende del magnetómetro: cerca de imanes, altavoces, coches o estructuras metálicas el rumbo se desvía. Hay que calibrar en ocho si la precisión baja.
@@ -831,6 +937,7 @@ Si la escritura falla, la pantalla muestra «No se pudo exportar el CSV. Intént
 | `ACCESS_COARSE_LOCATION` | Apoyo a la ubicación aproximada |
 | `NEARBY_WIFI_DEVICES` | Escanear WiFi en Android 13+ sin ubicación (`neverForLocation`) |
 | `PACKAGE_USAGE_STATS` | Consumo de datos por app; es un permiso especial que se concede en «Acceso de uso» |
+| `QUERY_ALL_PACKAGES` | Listar todas las apps instaladas en Android 11+ para exportar su APK y revisar permisos; solo en la pantalla de diagnóstico, en local |
 | `BLUETOOTH` / `BLUETOOTH_ADMIN` | Escanear BLE en Android 6-11 (`maxSdkVersion="30"`) |
 | `BLUETOOTH_SCAN` / `BLUETOOTH_CONNECT` | Buscar y leer dispositivos BLE en Android 12+, sin `neverForLocation` |
 | `BLUETOOTH_ADVERTISE` | Emitir beacons en Android 12+ |
@@ -839,10 +946,10 @@ Si la escritura falla, la pantalla muestra «No se pudo exportar el CSV. Intént
 | `FOREGROUND_SERVICE_SPECIAL_USE` | Declarar el uso especial del servicio |
 | `FOREGROUND_SERVICE_LOCATION` | Mantener la grabación de la ruta con la pantalla apagada |
 | `NFC` | Leer, escribir y emular Type 4 (`uses-feature` opcional) |
-| `CAMERA` | Leer QR y barras (`uses-feature` opcional) |
+| `CAMERA` | Leer QR y barras, escanear documentos y usar la antorcha de audio (`uses-feature` opcional) |
 | `VIBRATE` | Vibración corta al detectar un código y al buscar por señal |
 | `WRITE_EXTERNAL_STORAGE` | Guardar PNG en `Pictures/AsvTools` y GPX/CSV en `Download/AsvTools` solo hasta Android 9 (`maxSdkVersion="28"`) |
-| `RECORD_AUDIO` | Medir el nivel de ruido con el sonómetro y afinar con el micrófono; solo se pide al abrir esas herramientas |
+| `RECORD_AUDIO` | Sonómetro, afinador y test de micrófono; solo se pide al abrir esas herramientas |
 
 - Los permisos se piden con un helper reutilizable (`core/permissions`) y siempre tras un diálogo que explica el motivo.
 - El analizador de red funciona aunque se denieguen: el SSID aparece como «WiFi» y la MAC/hostname pueden faltar.
@@ -1057,7 +1164,7 @@ Recursos: textos en `values/strings.xml`, temas en `values/` y `values-night/`, 
 
 ---
 
-## 🗄️ Esquema de Room (versión 20)
+## 🗄️ Esquema de Room (versión 22)
 
 <details>
 <summary>Tablas y migraciones</summary>
@@ -1090,8 +1197,10 @@ Recursos: textos en `values/strings.xml`, temas en `values/` y `values-night/`, 
 | `carrier_quality_samples` | `id`, `operator`, `roaming`, `networkType`, `latencyMs`, `jitterMs`, `lossPercent`, `downMbps`, `createdAt` |
 | `wifi_rooms` | `id`, `name`, `createdAt` |
 | `wifi_room_scans` | `id`, `roomId` (FK en cascada), `ssid`, `bssid`, `rssi`, `channel`, `band`, `createdAt` |
+| `tool_history` | `id`, `kind`, `title`, `subtitle`, `timestamp`, `toolId`, con índices por fecha y tipo |
+| `scanned_documents` | `id`, `name`, `filePath`, `pageCount`, `sizeBytes`, `createdAt`, con índice por fecha |
 
-**Migraciones**: 2→3, 3→4 y 4→5 añaden las tablas de Herramientas de Red; 5→6 crea `nfc_tags`; 6→7 añade `origin`; 7→8 crea `qr_scans`; 8→9 crea `qr_generated`; 9→10 crea `bt_devices` y `bt_sightings`; 10→11 crea `bt_ignored` y `bt_watch_sessions`; 11→12 crea `routes` y `route_points`; 12→13 añade a `routes` los agregados de estadísticas sin tocar los puntos; 13→14 crea `totp_accounts` con el secreto cifrado y su IV, nunca en claro; 14→15 crea `waypoints` con su índice; 15→16 crea `pressure_readings` para el historial del barómetro. Todas están escritas a mano y registradas en `DatabaseModule`. **No** se usa `fallbackToDestructiveMigration`: los datos se conservan. La **1.9.0** sube a **Room 16** y exporta `16.json`; la **1.10.0** encadena **16→17** (alertas de red), **17→18** (Wake-on-LAN), **18→19** (monitor de velocidad) y **19→20** (calidad por operador y cobertura WiFi), y exporta `17.json`, `18.json`, `19.json` y `20.json`. Ninguna migración toca tablas anteriores ni borra datos.
+**Migraciones**: 2→3, 3→4 y 4→5 añaden las tablas de Herramientas de Red; 5→6 crea `nfc_tags`; 6→7 añade `origin`; 7→8 crea `qr_scans`; 8→9 crea `qr_generated`; 9→10 crea `bt_devices` y `bt_sightings`; 10→11 crea `bt_ignored` y `bt_watch_sessions`; 11→12 crea `routes` y `route_points`; 12→13 añade a `routes` los agregados de estadísticas sin tocar los puntos; 13→14 crea `totp_accounts` con el secreto cifrado y su IV, nunca en claro; 14→15 crea `waypoints` con su índice; 15→16 crea `pressure_readings` para el historial del barómetro. Todas están escritas a mano y registradas en `DatabaseModule`. **No** se usa `fallbackToDestructiveMigration`: los datos se conservan. La **1.9.0** sube a **Room 16** y exporta `16.json`; la **1.10.0** encadena **16→17** (alertas de red), **17→18** (Wake-on-LAN), **18→19** (monitor de velocidad) y **19→20** (calidad por operador y cobertura WiFi); la **1.11.0** añade **20→21** (`tool_history` para el historial global) y **21→22** (`scanned_documents` para los PDF del escáner), y exporta `17.json` a `22.json`. Ninguna migración toca tablas anteriores ni borra datos.
 
 </details>
 
@@ -1101,7 +1210,8 @@ Recursos: textos en `values/strings.xml`, temas en `values/` y `values-night/`, 
 
 | Versión | Código | Fecha | Contenido |
 | --- | --- | --- | --- |
-| [**1.10.0**](https://github.com/Alexandersv010/AsvTools/releases/tag/v1.10.0) | 15 | 2026-12-10 | Red, todo en uno: WiFi y test de velocidad dentro de Herramientas de Red, alertas de red, consumo de datos, IP pública, whois, DNS con propagación, subred, traceroute con MTU, Wake-on-LAN, ping a juegos, monitor de velocidad programado, calidad por operador, cobertura por habitaciones y puertos del propio móvil; **Room 20** |
+| [**1.11.0**](https://github.com/Alexandersv010/AsvTools/releases/tag/v1.11.0) | 16 | 2026-12-11 | Audio (tonos, emergencia y morse), Batería y sistema (carga, pantalla, atajos/widget e historial global), Documentos (escáner a PDF y biblioteca) y Diagnóstico del dispositivo (sensores, batería, hardware, altavoz/micrófono, benchmark y apps); **Room 22** |
+| [1.10.0](https://github.com/Alexandersv010/AsvTools/releases/tag/v1.10.0) | 15 | 2026-12-10 | Red, todo en uno: WiFi y test de velocidad dentro de Herramientas de Red, alertas de red, consumo de datos, IP pública, whois, DNS con propagación, subred, traceroute con MTU, Wake-on-LAN, ping a juegos, monitor de velocidad programado, calidad por operador, cobertura por habitaciones y puertos del propio móvil; **Room 20** |
 | [1.9.0](https://github.com/Alexandersv010/AsvTools/releases/tag/v1.9.0) | 14 | 2026-12-10 | Sensores: nivel de burbuja con calibración y aviso al centrar, altímetro y barómetro con tendencia, gráfica e historial en Room 16, velocímetro HUD con km/h y mph, máximos, distancia y espejo, y afinador con detección de tono propia, cents, referencia A4, guitarra y bajo |
 | [1.8.0](https://github.com/Alexandersv010/AsvTools/releases/tag/v1.8.0) | 13 | 2026-12-09 | Mapas y GPS: conversor decimal/GMS/GDM/UTM/MGRS, waypoints con Room 15, mapa sin conexión con caché de teselas, flecha al waypoint con brújula y medidas de distancia y área |
 | [1.7.0](https://github.com/Alexandersv010/AsvTools/releases/tag/v1.7.0) | 12 | 2026-12-09 | Cálculo y medición: calculadora multiuso de 5 pestañas con tablas de tallas, sonómetro con calibración y gráfica de 30 s, medidor de luz con lux y descripción, generador de tonos 20 Hz–20 kHz, ruido blanco/rosa y barrido con foco de audio; **Room sigue en 14** |
