@@ -98,8 +98,8 @@ diagnóstico del dispositivo.
 | Dato | Valor |
 | --- | --- |
 | APK firmada | `AsvTools-1.11.0.apk` |
-| Tamaño | Ver el Release v1.11.0 |
-| SHA-256 | Ver el Release v1.11.0 |
+| Tamaño | 5.681.620 B (5,68 MB) |
+| SHA-256 | `762cd36560aa4e36bab1d49bd2c1806d4cd36a1a6dd3a141cb8e745d846fda5d` |
 | versionName / versionCode | 1.11.0 / 16 |
 | minSdk / targetSdk | 26 (Android 8.0) / 35 (Android 15) |
 | Firma | APK Signature Scheme v2, RSA 4096 |
