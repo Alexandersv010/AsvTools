@@ -145,30 +145,50 @@ object SpeedTestServerCatalog {
     )
 
     /**
-     * Servidor con las URLs manuales de Ajustes, o null si siguen siendo las
-     * de Cloudflare. Así el servidor personalizado solo aparece si el usuario
-     * cambió algo y, al seleccionarlo, tiene prioridad.
+     * Servidor con las URLs manuales de la hoja de ajustes.
+     *
+     * Siempre existe, para que «Personalizado» se pueda elegir aunque los
+     * valores coincidan con los de Cloudflare. Si la URL de subida no es
+     * válida, el servidor queda como solo descarga.
      */
-    fun customServer(targets: SpeedTestTargets): SpeedTestServer? {
-        val defaults = SpeedTestTargets()
-        val isDefault = targets.downloadUrl == defaults.downloadUrl &&
-            targets.uploadUrl == defaults.uploadUrl &&
-            targets.latencyHost == defaults.latencyHost &&
-            targets.latencyPort == defaults.latencyPort
-        if (isDefault) return null
+    fun customServer(targets: SpeedTestTargets): SpeedTestServer = SpeedTestServer(
+        id = CUSTOM_ID,
+        name = "Personalizado",
+        region = "Tus ajustes",
+        downloadUrl = targets.downloadUrl,
+        uploadUrl = targets.uploadUrl
+            .takeIf { url -> SpeedTestTargetsValidation.isValidUrl(url) },
+        pingUrl = targets.downloadUrl,
+        latencyHost = targets.latencyHost,
+        latencyPort = targets.latencyPort,
+        isCustom = true,
+    )
+}
 
-        return SpeedTestServer(
-            id = CUSTOM_ID,
-            name = "Personalizado",
-            region = "Ajustes",
-            downloadUrl = targets.downloadUrl,
-            uploadUrl = targets.uploadUrl
-                .takeIf { url -> SpeedTestTargetsValidation.isValidUrl(url) },
-            pingUrl = targets.downloadUrl,
-            latencyHost = targets.latencyHost,
-            latencyPort = targets.latencyPort,
-            isCustom = true,
-        )
+/**
+ * Resuelve qué servidor usa el test ahora mismo.
+ *
+ * Con un servidor fijado se respeta; con «Automático» se usa el de menor ping
+ * de los que respondieron y, si aún no hay pings, el de respaldo.
+ */
+object SpeedTestServerResolver {
+
+    fun resolve(
+        selectedServerId: String,
+        catalog: List<SpeedTestServer>,
+        pingByServerId: Map<String, Long?>,
+        fallback: SpeedTestServer,
+    ): SpeedTestServer {
+        if (selectedServerId != SpeedTestServerCatalog.AUTO_ID) {
+            val pinned = catalog.firstOrNull { server -> server.id == selectedServerId }
+            if (pinned != null) return pinned
+        }
+
+        val best = catalog
+            .filter { server -> pingByServerId[server.id] != null }
+            .minByOrNull { server -> pingByServerId[server.id] ?: Long.MAX_VALUE }
+
+        return best ?: fallback
     }
 }
 

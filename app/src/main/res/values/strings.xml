@@ -673,14 +673,20 @@
     <string name="settings_font_xlarge">Muy grande</string>
     <string name="settings_reset_order">Restablecer orden de secciones</string>
     <string name="settings_reset_order_hint">Vuelve al orden de fábrica del hub.</string>
+    <string name="settings_theme_hint">Claro, oscuro o como el sistema.</string>
+    <string name="settings_font_hint">Solo cambia el texto de la app, no el del móvil.</string>
     <string name="settings_group_usage">Uso</string>
     <string name="settings_open_history">Historial global</string>
+    <string name="settings_open_history_hint">Todas las acciones guardadas en este móvil.</string>
     <string name="settings_shortcuts">Favoritas y atajos</string>
+    <string name="settings_shortcuts_hint">Accesos directos del sistema a tus herramientas favoritas.</string>
     <string name="settings_clear_recent">Borrar recientes del hub</string>
     <string name="settings_clear_recent_hint">Solo borra las últimas acciones, no el historial completo.</string>
     <string name="settings_clear_history">Borrar todo el historial</string>
+    <string name="settings_clear_history_hint">Borra todas las acciones guardadas. No se puede deshacer.</string>
     <string name="settings_group_storage">Almacenamiento</string>
     <string name="settings_cache_size">Caché de la app</string>
+    <string name="settings_cache_hint">Ocupa %1$s. Toca para vaciarla.</string>
     <string name="settings_group_privacy">Privacidad</string>
     <string name="settings_privacy_body">Todo se guarda en este móvil. No hay cuentas ni nube.</string>
     <string name="settings_network_note">Solo usan red las herramientas que consultan Internet: test de velocidad, DNS, whois, IP pública, traceroute, ping, subred y calidad del operador. Nada sale sin que abras la herramienta.</string>
@@ -694,7 +700,11 @@
     <string name="settings_clear_history_confirm">Se borrará todo el historial global. No se puede deshacer.</string>
     <string name="settings_clear_cache_confirm">Se borrarán los archivos temporales. No afecta a documentos ni ajustes.</string>
     <string name="speed_test_settings_title">Ajustes del test de velocidad</string>
-    <string name="speed_test_settings_hint">Servidor propio para el test. Debe usar HTTPS; si cambias alguna URL, aparecerá en el desplegable.</string>
+    <string name="speed_test_settings_hint">Elige un servidor de la lista o escribe uno propio. La app solo admite HTTPS.</string>
+    <string name="speed_test_settings_servers_header">Servidores</string>
+    <string name="speed_test_settings_select_hint">Toca un servidor para usarlo en el siguiente test.</string>
+    <string name="speed_test_settings_custom_header">Personalizado</string>
+    <string name="speed_test_settings_custom_hint">Escribe las cuatro direcciones. Se validan antes de guardar.</string>
 
     <!-- Acciones comunes -->
     <string name="action_back">Volver</string>
@@ -847,8 +857,10 @@
     <string name="speed_test_transfer_value">%1$s Mbps (pico %2$s Mbps)</string>
     <string name="speed_test_date">Fecha</string>
     <string name="speed_test_error_no_network">No hay conexión de red. Conéctate para medir la velocidad.</string>
-    <string name="speed_test_error_timeout">El servidor tardó demasiado en responder.</string>
-    <string name="speed_test_error_server_unreachable">No se pudo conectar con el servidor. Elige otro en el desplegable.</string>
+    <string name="speed_test_error_timeout">El servidor no respondió a tiempo. Prueba otro o revisa el servidor.</string>
+    <string name="speed_test_error_server_unreachable">El servidor no respondió. Prueba otro o revisa el servidor.</string>
+    <string name="speed_test_error_settings_action">Revisar servidor</string>
+    <string name="speed_test_active_server">Servidor activo: %1$s</string>
     <string name="speed_test_error_unexpected">La medición falló por un error inesperado.</string>
     <string name="speed_test_cancelled">Test cancelado.</string>
     <string name="speed_test_cancelled_background">Test cancelado porque la app pasó a segundo plano.</string>
@@ -878,8 +890,10 @@
     <string name="settings_save_action">Guardar</string>
     <string name="settings_restore_defaults_action">Restaurar valores por defecto</string>
     <string name="settings_targets_saved">Servidores guardados.</string>
-    <string name="settings_invalid_url">Escribe una URL HTTPS válida.</string>
-    <string name="settings_invalid_host">Escribe un host sin espacios ni barras.</string>
+    <string name="settings_invalid_url">Escribe una URL completa con https:// y un host.</string>
+    <string name="settings_invalid_url_http">Android bloquea HTTP sin cifrar. Usa https://.</string>
+    <string name="settings_invalid_url_empty">Este campo no puede estar vacío.</string>
+    <string name="settings_invalid_host">Escribe solo el host, sin http://, barras ni puerto.</string>
     <string name="settings_invalid_port">Escribe un puerto entre 1 y 65535.</string>
 
     <!-- Comparación de escaneos -->

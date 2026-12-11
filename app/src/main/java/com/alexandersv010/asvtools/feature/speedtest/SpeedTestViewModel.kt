@@ -291,14 +291,12 @@ class SpeedTestViewModel @Inject constructor(
 
     private fun rebuildServers(targets: SpeedTestTargets) {
         val custom = SpeedTestServerCatalog.customServer(targets)
-        val customKey = custom?.let { server ->
-            listOf(
-                server.downloadUrl,
-                server.uploadUrl.orEmpty(),
-                server.latencyHost,
-                server.latencyPort.toString(),
-            ).joinToString(separator = "|")
-        }
+        val customKey = listOf(
+            custom.downloadUrl,
+            custom.uploadUrl.orEmpty(),
+            custom.latencyHost,
+            custom.latencyPort.toString(),
+        ).joinToString(separator = "|")
         if (customKey != lastCustomKey) {
             lastCustomKey = customKey
             pingCache.remove(SpeedTestServerCatalog.CUSTOM_ID)
@@ -306,11 +304,7 @@ class SpeedTestViewModel @Inject constructor(
             pingingIds.remove(SpeedTestServerCatalog.CUSTOM_ID)
         }
 
-        currentCatalog = if (custom != null) {
-            SpeedTestServerCatalog.servers + custom
-        } else {
-            SpeedTestServerCatalog.servers
-        }
+        currentCatalog = SpeedTestServerCatalog.servers + custom
 
         val knownIds = currentCatalog.map { server -> server.id }.toSet()
         pingCache.keys.retainAll(knownIds)
@@ -354,20 +348,17 @@ class SpeedTestViewModel @Inject constructor(
         val best = ordered.firstOrNull { item -> item.pingMs != null }?.server
         val hasSaved = savedServerId != SpeedTestServerCatalog.AUTO_ID &&
             ordered.any { item -> item.server.id == savedServerId }
-        val effective = if (hasSaved) {
-            ordered.first { item -> item.server.id == savedServerId }.server
-        } else {
-            // Sin pings aún, se usa Cloudflare para que el test siga disponible.
-            best ?: SpeedTestServerCatalog.servers.first()
-        }
+        val resolvedId = if (hasSaved) savedServerId else SpeedTestServerCatalog.AUTO_ID
+        val effective = SpeedTestServerResolver.resolve(
+            selectedServerId = resolvedId,
+            catalog = currentCatalog,
+            pingByServerId = pingCache,
+            fallback = SpeedTestServerCatalog.servers.first(),
+        )
 
         _serverSelection.value = SpeedTestServerSelectionUiState(
             servers = ordered,
-            selectedServerId = if (hasSaved) {
-                savedServerId
-            } else {
-                SpeedTestServerCatalog.AUTO_ID
-            },
+            selectedServerId = resolvedId,
             effectiveServer = effective,
             bestServer = best,
             isPinging = pingingIds.isNotEmpty(),

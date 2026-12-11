@@ -143,6 +143,18 @@ fun SpeedTestScreen(
                 onRefreshPings = onRefreshServerPings,
             )
 
+            serverSelection.effectiveServer?.let { active ->
+                Spacer(modifier = Modifier.height(4.dp))
+                Text(
+                    text = stringResource(
+                        id = R.string.speed_test_active_server,
+                        active.name,
+                    ),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+            }
+
             Spacer(modifier = Modifier.height(12.dp))
             SpeedGauge(
                 mbps = animatedMbps.toDouble(),
@@ -171,8 +183,15 @@ fun SpeedTestScreen(
             if (uiState.phase == SpeedTestPhase.FAILED && error != null) {
                 Spacer(modifier = Modifier.height(12.dp))
                 SpeedNoticeBanner(text = stringResource(id = error.messageRes()))
-                TextButton(onClick = onChangeServer) {
-                    Text(text = stringResource(id = R.string.speed_test_server_change_action))
+                if (error == SpeedTestError.TIMEOUT || error == SpeedTestError.SERVER_UNREACHABLE) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        TextButton(onClick = { showSettings = true }) {
+                            Text(text = stringResource(id = R.string.speed_test_error_settings_action))
+                        }
+                        TextButton(onClick = onChangeServer) {
+                            Text(text = stringResource(id = R.string.speed_test_server_change_action))
+                        }
+                    }
                 }
             }
 
@@ -252,6 +271,9 @@ fun SpeedTestScreen(
     if (showSettings) {
         SpeedTestSettingsSheet(
             targets = targets,
+            servers = serverSelection.servers,
+            selectedServerId = serverSelection.selectedServerId,
+            onSelectServer = onServerSelected,
             onSave = onSaveTargets,
             onDismiss = { showSettings = false },
         )

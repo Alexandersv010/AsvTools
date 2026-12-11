@@ -7,7 +7,7 @@ import java.net.URISyntaxException
  * Servidores que usa el test de velocidad.
  *
  * Los valores por defecto son los de Cloudflare (públicos y sin clave) y se
- * pueden cambiar desde Ajustes.
+ * pueden cambiar desde la hoja de ajustes de la herramienta.
  */
 data class SpeedTestTargets(
     /** Endpoint de descarga; admite `?bytes=<N>`. */
@@ -28,30 +28,87 @@ data class SpeedTestTargets(
     }
 }
 
+/** Campo del servidor propio que puede estar mal escrito. */
+enum class SpeedTestField {
+    DOWNLOAD_URL,
+    UPLOAD_URL,
+    LATENCY_HOST,
+    LATENCY_PORT,
+}
+
+/** Resultado de revisar una URL escrita a mano. */
+enum class SpeedTestUrlStatus {
+    /** URL completa con https:// y host. */
+    VALID,
+    /** Campo vacío. */
+    EMPTY,
+    /** Falta el esquema, el host o tiene caracteres raros. */
+    MALFORMED,
+    /** Usa http://, que Android bloquea en esta app. */
+    NOT_SECURE,
+}
+
 /**
- * Validación básica de los campos de Ajustes.
+ * Validación de los campos del servidor propio.
  *
- * Solo se admiten URLs HTTPS: la app ya no permite tráfico en claro global y
- * los servidores incluidos usan TLS. Un servidor personalizado HTTP no se
- * puede proteger por dominio porque el usuario puede escribir cualquiera.
+ * La app no permite tráfico sin cifrar, así que una URL `http://` es válida
+ * como texto pero no se guarda: el test fallaría siempre.
  */
 object SpeedTestTargetsValidation {
 
-    fun isValidUrl(value: String): Boolean = try {
-        val uri = URI(value.trim())
+    const val MIN_PORT = 1
+    const val MAX_PORT = 65535
+
+    fun checkUrl(value: String): SpeedTestUrlStatus {
+        val text = value.trim()
+        if (text.isEmpty()) return SpeedTestUrlStatus.EMPTY
+
+        val uri = try {
+            URI(text)
+        } catch (error: URISyntaxException) {
+            return SpeedTestUrlStatus.MALFORMED
+        }
+
         val scheme = uri.scheme?.lowercase()
-        scheme == "https" && !uri.host.isNullOrBlank()
-    } catch (error: URISyntaxException) {
-        false
+        if (scheme != "http" && scheme != "https") return SpeedTestUrlStatus.MALFORMED
+        if (uri.host.isNullOrBlank()) return SpeedTestUrlStatus.MALFORMED
+        if (text.any { character -> character.isWhitespace() }) return SpeedTestUrlStatus.MALFORMED
+        if (scheme == "http") return SpeedTestUrlStatus.NOT_SECURE
+
+        return SpeedTestUrlStatus.VALID
     }
 
+    /** Una URL sirve para el test solo si es HTTPS y tiene host. */
+    fun isValidUrl(value: String): Boolean = checkUrl(value) == SpeedTestUrlStatus.VALID
+
+    /** Host sin esquema, sin barras y sin puerto: el puerto va en su campo. */
     fun isValidHost(value: String): Boolean {
         val host = value.trim()
-        return host.isNotEmpty() && host.none { character ->
-            character.isWhitespace() || character == '/' || character == ':'
+        if (host.isEmpty()) return false
+        if (host.contains("://")) return false
+        return host.none { character ->
+            character.isWhitespace() ||
+                character == '/' ||
+                character == ':' ||
+                character == '?' ||
+                character == '#' ||
+                character == '@'
         }
     }
 
     fun parsePort(value: String): Int? =
-        value.trim().toIntOrNull()?.takeIf { port -> port in 1..65535 }
+        value.trim().toIntOrNull()?.takeIf { port -> port in MIN_PORT..MAX_PORT }
+
+    /** Campos mal escritos de un servidor propio, en el orden del formulario. */
+    fun invalidFields(
+        downloadUrl: String,
+        uploadUrl: String,
+        latencyHost: String,
+        latencyPort: String,
+    ): List<SpeedTestField> = buildList {
+        if (!isValidUrl(downloadUrl)) add(SpeedTestField.DOWNLOAD_URL)
+        if (!isValidUrl(uploadUrl)) add(SpeedTestField.UPLOAD_URL)
+        if (!isValidHost(latencyHost)) add(SpeedTestField.LATENCY_HOST)
+        if (parsePort(latencyPort) == null) add(SpeedTestField.LATENCY_PORT)
+    }
 }

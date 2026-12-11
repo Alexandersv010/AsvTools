@@ -99,7 +99,10 @@ fun SettingsScreen(
                 .padding(horizontal = Spacing.lg, vertical = Spacing.md),
         ) {
             GroupHeader(text = stringResource(id = R.string.settings_group_aspect))
-            SectionHeader(text = stringResource(id = R.string.settings_theme_header))
+            SectionHeader(
+                text = stringResource(id = R.string.settings_theme_header),
+                hint = stringResource(id = R.string.settings_theme_hint),
+            )
             ThemeMode.entries.forEach { mode ->
                 ThemeModeOption(
                     label = stringResource(id = mode.labelRes()),
@@ -109,7 +112,10 @@ fun SettingsScreen(
             }
 
             Spacer(modifier = Modifier.height(Spacing.sm))
-            SectionHeader(text = stringResource(id = R.string.settings_font_size_header))
+            SectionHeader(
+                text = stringResource(id = R.string.settings_font_size_header),
+                hint = stringResource(id = R.string.settings_font_hint),
+            )
             FontScaleOption.entries.forEach { option ->
                 ThemeModeOption(
                     label = stringResource(id = option.labelRes()),
@@ -130,10 +136,12 @@ fun SettingsScreen(
             GroupHeader(text = stringResource(id = R.string.settings_group_usage))
             SettingsActionRow(
                 title = stringResource(id = R.string.settings_open_history),
+                subtitle = stringResource(id = R.string.settings_open_history_hint),
                 onClick = onOpenHistory,
             )
             SettingsActionRow(
                 title = stringResource(id = R.string.settings_shortcuts),
+                subtitle = stringResource(id = R.string.settings_shortcuts_hint),
                 onClick = onOpenShortcuts,
             )
             SettingsActionRow(
@@ -143,6 +151,7 @@ fun SettingsScreen(
             )
             SettingsActionRow(
                 title = stringResource(id = R.string.settings_clear_history),
+                subtitle = stringResource(id = R.string.settings_clear_history_hint),
                 onClick = { confirm = ConfirmAction.HISTORY },
             )
 
@@ -151,7 +160,10 @@ fun SettingsScreen(
             GroupHeader(text = stringResource(id = R.string.settings_group_storage))
             SettingsActionRow(
                 title = stringResource(id = R.string.settings_cache_size),
-                subtitle = SettingsMath.formatBytes(cacheBytes),
+                subtitle = stringResource(
+                    id = R.string.settings_cache_hint,
+                    SettingsMath.formatBytes(cacheBytes),
+                ),
                 onClick = { confirm = ConfirmAction.CACHE },
             )
 
@@ -251,13 +263,21 @@ private fun GroupDivider() {
 }
 
 @Composable
-private fun SectionHeader(text: String) {
-    Text(
-        text = text,
-        style = MaterialTheme.typography.titleSmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-        modifier = Modifier.padding(top = Spacing.xs, bottom = Spacing.xs),
-    )
+private fun SectionHeader(text: String, hint: String? = null) {
+    Column(modifier = Modifier.padding(top = Spacing.xs, bottom = Spacing.xs)) {
+        Text(
+            text = text,
+            style = MaterialTheme.typography.titleSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        if (hint != null) {
+            Text(
+                text = hint,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+    }
 }
 
 /** Fila pulsable de ajuste, con título y detalle opcional. */
