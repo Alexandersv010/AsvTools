@@ -223,7 +223,7 @@ jobs:
 
       - name: Publicar GitHub Release en tags v*
         if: startsWith(github.ref, 'refs/tags/v') && steps.gradle.outcome == 'success' && steps.signed.outputs.apk != ''
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           files: ${{ steps.signed.outputs.apk }}
           body_path: ${{ steps.notes.outputs.path }}
