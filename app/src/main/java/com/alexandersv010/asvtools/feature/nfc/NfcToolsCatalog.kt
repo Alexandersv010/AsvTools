@@ -7,6 +7,7 @@ import androidx.compose.material.icons.outlined.Nfc
 import androidx.compose.material.icons.outlined.Smartphone
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.alexandersv010.asvtools.R
+import com.alexandersv010.asvtools.core.tools.CatalogTool
 import com.alexandersv010.asvtools.core.navigation.NfcEmulatorRoute
 import com.alexandersv010.asvtools.core.navigation.NfcReaderRoute
 import com.alexandersv010.asvtools.core.navigation.NfcWriterRoute
@@ -26,11 +27,11 @@ enum class NfcToolId {
  */
 data class NfcTool(
     val id: NfcToolId,
-    @StringRes val titleRes: Int,
-    @StringRes val descriptionRes: Int,
-    val icon: ImageVector,
-    val route: Any? = null,
-) {
+    @StringRes override val titleRes: Int,
+    @StringRes override val descriptionRes: Int,
+    override val icon: ImageVector,
+    override val route: Any? = null,
+) : CatalogTool {
     val isAvailable: Boolean get() = route != null
 }
 

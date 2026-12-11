@@ -12,6 +12,7 @@ import androidx.compose.material.icons.outlined.SwapVert
 import androidx.compose.material.icons.outlined.Tag
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.alexandersv010.asvtools.R
+import com.alexandersv010.asvtools.core.tools.CatalogTool
 import com.alexandersv010.asvtools.core.navigation.TextCodecRoute
 import com.alexandersv010.asvtools.core.navigation.TextCounterRoute
 import com.alexandersv010.asvtools.core.navigation.TextHashRoute
@@ -34,11 +35,11 @@ enum class TextToolId {
 
 data class TextTool(
     val id: TextToolId,
-    @StringRes val titleRes: Int,
-    @StringRes val descriptionRes: Int,
-    val icon: ImageVector,
-    val route: Any,
-)
+    @StringRes override val titleRes: Int,
+    @StringRes override val descriptionRes: Int,
+    override val icon: ImageVector,
+    override val route: Any,
+) : CatalogTool
 
 /** Catálogo de «Texto y datos»: ocho utilidades locales, sin permisos. */
 object TextToolsCatalog {

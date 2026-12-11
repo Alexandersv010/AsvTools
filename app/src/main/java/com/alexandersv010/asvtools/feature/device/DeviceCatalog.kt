@@ -10,6 +10,7 @@ import androidx.compose.material.icons.outlined.Speed
 import androidx.compose.material.icons.outlined.Storage
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.alexandersv010.asvtools.R
+import com.alexandersv010.asvtools.core.tools.CatalogTool
 import com.alexandersv010.asvtools.core.navigation.AvTestRoute
 import com.alexandersv010.asvtools.core.navigation.DeviceBatteryRoute
 import com.alexandersv010.asvtools.core.navigation.DeviceHardwareRoute
@@ -30,11 +31,11 @@ enum class DeviceToolId {
 /** Una herramienta de «Diagnóstico del dispositivo». */
 data class DeviceTool(
     val id: DeviceToolId,
-    @StringRes val titleRes: Int,
-    @StringRes val descriptionRes: Int,
-    val icon: ImageVector,
-    val route: Any,
-)
+    @StringRes override val titleRes: Int,
+    @StringRes override val descriptionRes: Int,
+    override val icon: ImageVector,
+    override val route: Any,
+) : CatalogTool
 
 /** Grupo con su título visible. */
 data class DeviceToolGroup(

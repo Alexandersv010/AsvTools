@@ -24,6 +24,7 @@ import androidx.compose.material.icons.outlined.Wifi
 import androidx.compose.material.icons.outlined.WifiFind
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.alexandersv010.asvtools.R
+import com.alexandersv010.asvtools.core.tools.CatalogTool
 import com.alexandersv010.asvtools.core.navigation.BufferbloatRoute
 import com.alexandersv010.asvtools.core.navigation.DiscoveryRoute
 import com.alexandersv010.asvtools.core.navigation.DataUsageRoute
@@ -79,11 +80,11 @@ enum class NetworkToolId {
  */
 data class NetworkTool(
     val id: NetworkToolId,
-    @StringRes val titleRes: Int,
-    @StringRes val descriptionRes: Int,
-    val icon: ImageVector,
-    val route: Any? = null,
-) {
+    @StringRes override val titleRes: Int,
+    @StringRes override val descriptionRes: Int,
+    override val icon: ImageVector,
+    override val route: Any? = null,
+) : CatalogTool {
     val isAvailable: Boolean get() = route != null
 }
 

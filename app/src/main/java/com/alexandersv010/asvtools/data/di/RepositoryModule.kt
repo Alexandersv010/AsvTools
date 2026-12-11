@@ -34,6 +34,8 @@ import com.alexandersv010.asvtools.feature.networktools.carrierquality.CarrierQu
 import com.alexandersv010.asvtools.feature.networktools.scheduledspeed.SpeedScheduleRepository
 import com.alexandersv010.asvtools.feature.networktools.wificoverage.WifiCoverageRepository
 import com.alexandersv010.asvtools.feature.networktools.wol.WolRepository
+import com.alexandersv010.asvtools.feature.hub.DataStoreHubPreferences
+import com.alexandersv010.asvtools.feature.hub.HubPreferencesRepository
 import com.alexandersv010.asvtools.feature.speedtest.data.DataStoreSpeedTestTargetsRepository
 import com.alexandersv010.asvtools.feature.speedtest.data.SpeedTestTargetsRepository
 import com.alexandersv010.asvtools.feature.system.shortcuts.DataStoreFavoritesRepository
@@ -168,6 +170,12 @@ abstract class RepositoryModule {
     abstract fun bindFavoritesRepository(
         implementation: DataStoreFavoritesRepository,
     ): FavoritesRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindHubPreferencesRepository(
+        implementation: DataStoreHubPreferences,
+    ): HubPreferencesRepository
 
     @Binds
     @Singleton

@@ -6,6 +6,7 @@ import androidx.compose.material.icons.outlined.Explore
 import androidx.compose.material.icons.outlined.Route
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.alexandersv010.asvtools.R
+import com.alexandersv010.asvtools.core.tools.CatalogTool
 import com.alexandersv010.asvtools.core.navigation.CompassRoute
 import com.alexandersv010.asvtools.core.navigation.RouteTrackerRoute
 
@@ -23,11 +24,11 @@ enum class CompassToolId {
  */
 data class CompassTool(
     val id: CompassToolId,
-    @StringRes val titleRes: Int,
-    @StringRes val descriptionRes: Int,
-    val icon: ImageVector,
-    val route: Any? = null,
-) {
+    @StringRes override val titleRes: Int,
+    @StringRes override val descriptionRes: Int,
+    override val icon: ImageVector,
+    override val route: Any? = null,
+) : CatalogTool {
     val isAvailable: Boolean get() = route != null
 }
 

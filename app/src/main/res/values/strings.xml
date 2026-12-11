@@ -10,6 +10,26 @@
     <string name="hub_status_no_data">Sin datos todavía</string>
     <string name="hub_status_last_scan">Último escaneo: %1$s · %2$d dispositivos</string>
     <string name="hub_empty_hint">Sin datos todavía. Abre una herramienta para empezar.</string>
+    <string name="hub_search_hint">Buscar en las 70 herramientas</string>
+    <string name="hub_search_clear">Borrar búsqueda</string>
+    <string name="hub_search_empty">Sin resultados. Prueba con otra palabra.</string>
+    <string name="hub_search_action">Buscar</string>
+    <string name="hub_section_count">%1$d herramientas</string>
+    <string name="hub_expand">Abrir</string>
+    <string name="hub_collapse">Cerrar</string>
+    <string name="hub_favorites_title">Favoritas</string>
+    <string name="hub_recent_title">Recientes</string>
+    <string name="hub_order_action">Ordenar</string>
+    <string name="hub_order_title">Ordenar secciones</string>
+    <string name="hub_order_done">Listo</string>
+    <string name="hub_order_reset">Restablecer orden</string>
+    <string name="hub_order_hint">Arrastra el asa o usa las flechas. Se guarda solo.</string>
+    <string name="hub_order_up">Subir sección</string>
+    <string name="hub_order_down">Bajar sección</string>
+    <string name="hub_order_handle">Arrastrar sección</string>
+    <string name="hub_favorite_added">Añadida a favoritas</string>
+    <string name="hub_favorite_removed">Quitada de favoritas</string>
+    <string name="hub_tools_count">%1$d herramientas en %2$d secciones</string>
 
     <!-- Tiempo relativo compartido -->
     <string name="relative_seconds">hace %1$d s</string>

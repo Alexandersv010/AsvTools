@@ -1,5 +1,8 @@
 package com.alexandersv010.asvtools.core.ui
 
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -333,6 +336,10 @@ fun AsvToolsApp(
     NavHost(
         navController = navController,
         startDestination = HubRoute,
+        enterTransition = { fadeIn(animationSpec = tween(150)) },
+        exitTransition = { fadeOut(animationSpec = tween(150)) },
+        popEnterTransition = { fadeIn(animationSpec = tween(150)) },
+        popExitTransition = { fadeOut(animationSpec = tween(150)) },
     ) {
         composable<HubRoute> {
             val viewModel: HubViewModel = hiltViewModel()
@@ -340,8 +347,15 @@ fun AsvToolsApp(
 
             HubScreen(
                 uiState = uiState,
-                onToolClick = { tool -> navController.navigate(tool.route) },
+                onToolClick = { tool -> tool.route?.let { route -> navController.navigate(route) } },
+                onSectionClick = { tool -> navController.navigate(tool.route) },
                 onToggleFavorite = viewModel::onToggleFavorite,
+                onRecentClick = { recent ->
+                    recent.route?.let { route -> navController.navigate(route) }
+                },
+                onExpandedChange = viewModel::setExpanded,
+                onMoveSection = viewModel::moveSection,
+                onResetOrder = viewModel::resetOrder,
                 onSettingsClick = { navController.navigate(SettingsRoute) },
             )
         }

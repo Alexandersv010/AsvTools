@@ -7,6 +7,7 @@ import androidx.compose.material.icons.outlined.MusicNote
 import androidx.compose.material.icons.outlined.NotificationsActive
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.alexandersv010.asvtools.R
+import com.alexandersv010.asvtools.core.tools.CatalogTool
 import com.alexandersv010.asvtools.core.navigation.AudioEmergencyRoute
 import com.alexandersv010.asvtools.core.navigation.MorseRoute
 import com.alexandersv010.asvtools.core.navigation.ToneGeneratorRoute
@@ -21,11 +22,11 @@ enum class AudioToolId {
 /** Una herramienta de «Audio»; [route] null la pinta como «Próximamente». */
 data class AudioTool(
     val id: AudioToolId,
-    @StringRes val titleRes: Int,
-    @StringRes val descriptionRes: Int,
-    val icon: ImageVector,
-    val route: Any? = null,
-) {
+    @StringRes override val titleRes: Int,
+    @StringRes override val descriptionRes: Int,
+    override val icon: ImageVector,
+    override val route: Any? = null,
+) : CatalogTool {
     val isAvailable: Boolean get() = route != null
 }
 
