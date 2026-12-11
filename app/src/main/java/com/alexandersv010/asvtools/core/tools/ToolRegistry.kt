@@ -8,6 +8,7 @@ import androidx.compose.material.icons.outlined.DocumentScanner
 import androidx.compose.material.icons.outlined.Troubleshoot
 import androidx.compose.material.icons.outlined.Explore
 import androidx.compose.material.icons.outlined.GraphicEq
+import androidx.compose.material.icons.outlined.ManageAccounts
 import androidx.compose.material.icons.outlined.Map
 import androidx.compose.material.icons.outlined.Nfc
 import androidx.compose.material.icons.outlined.PrivacyTip
@@ -19,6 +20,7 @@ import com.alexandersv010.asvtools.R
 import com.alexandersv010.asvtools.core.navigation.AudioRoute
 import com.alexandersv010.asvtools.core.navigation.BtToolsRoute
 import com.alexandersv010.asvtools.core.navigation.CalcMeasureRoute
+import com.alexandersv010.asvtools.core.navigation.ClientsRoute
 import com.alexandersv010.asvtools.core.navigation.CodesRoute
 import com.alexandersv010.asvtools.core.navigation.CompassToolsRoute
 import com.alexandersv010.asvtools.core.navigation.DeviceToolsRoute
@@ -138,6 +140,13 @@ object ToolRegistry {
             descriptionRes = R.string.tool_device_description,
             icon = Icons.Outlined.Troubleshoot,
             route = DeviceToolsRoute,
+        ),
+        Tool(
+            id = ToolId.CLIENTS,
+            titleRes = R.string.tool_clients_title,
+            descriptionRes = R.string.tool_clients_description,
+            icon = Icons.Outlined.ManageAccounts,
+            route = ClientsRoute,
         ),
     )
 }

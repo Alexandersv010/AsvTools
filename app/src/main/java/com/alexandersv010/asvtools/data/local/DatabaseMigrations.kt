@@ -738,4 +738,41 @@ object DatabaseMigrations {
             )
         }
     }
+
+    /**
+     * Versión 22 → 23: añade las cuentas de clientes de «Altas de clientes».
+     *
+     * Solo se crea `client_accounts` con sus dos índices; ninguna tabla
+     * anterior cambia. La contraseña viaja cifrada en `contrasenaCifrada` e
+     * `iv`. El SQL coincide con [ClientAccountEntity]; Room valida el esquema al
+     * abrir la base de datos.
+     */
+    val MIGRATION_22_23: Migration = object : Migration(22, 23) {
+        override fun migrate(database: SupportSQLiteDatabase) {
+            database.execSQL(
+                """
+                CREATE TABLE IF NOT EXISTS `client_accounts` (
+                    `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                    `cliente` TEXT NOT NULL,
+                    `correo` TEXT NOT NULL,
+                    `etiqueta` TEXT NOT NULL,
+                    `estado` TEXT NOT NULL,
+                    `notas` TEXT NOT NULL,
+                    `contrasenaCifrada` TEXT NOT NULL,
+                    `iv` TEXT NOT NULL,
+                    `creadoEn` INTEGER NOT NULL,
+                    `estadoCambiadoEn` INTEGER NOT NULL
+                )
+                """.trimIndent(),
+            )
+            database.execSQL(
+                "CREATE INDEX IF NOT EXISTS `index_client_accounts_estado` " +
+                    "ON `client_accounts` (`estado`)",
+            )
+            database.execSQL(
+                "CREATE INDEX IF NOT EXISTS `index_client_accounts_creadoEn` " +
+                    "ON `client_accounts` (`creadoEn`)",
+            )
+        }
+    }
 }

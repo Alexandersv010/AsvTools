@@ -8,6 +8,7 @@ import com.alexandersv010.asvtools.data.local.entity.BtSightingEntity
 import com.alexandersv010.asvtools.data.local.entity.BtWatchSessionEntity
 import com.alexandersv010.asvtools.data.local.entity.BufferbloatResultEntity
 import com.alexandersv010.asvtools.data.local.entity.CarrierQualitySampleEntity
+import com.alexandersv010.asvtools.data.local.entity.ClientAccountEntity
 import com.alexandersv010.asvtools.data.local.entity.DeviceEntity
 import com.alexandersv010.asvtools.data.local.entity.KnownNetworkDeviceEntity
 import com.alexandersv010.asvtools.data.local.entity.NetworkSightingEntity
@@ -33,6 +34,9 @@ import com.alexandersv010.asvtools.data.local.entity.WolDeviceEntity
 
 /**
  * Base de datos local de AsvTools.
+ *
+ * Versión 23: añade `client_accounts` para las cuentas de clientes; la
+ * contraseña se guarda cifrada con una clave del Android Keystore.
  *
  * Versión 22: añade `scanned_documents` para los PDF del escáner.
  *
@@ -83,8 +87,9 @@ import com.alexandersv010.asvtools.data.local.entity.WolDeviceEntity
         WifiRoomScanEntity::class,
         ToolHistoryEntity::class,
         ScannedDocumentEntity::class,
+        ClientAccountEntity::class,
     ],
-    version = 22,
+    version = 23,
     exportSchema = true,
 )
 abstract class AsvToolsDatabase : RoomDatabase() {
@@ -126,6 +131,8 @@ abstract class AsvToolsDatabase : RoomDatabase() {
     abstract fun toolHistoryDao(): ToolHistoryDao
 
     abstract fun scannedDocumentDao(): ScannedDocumentDao
+
+    abstract fun clientAccountDao(): ClientAccountDao
 
     companion object {
         const val DATABASE_NAME = "asvtools.db"

@@ -34,4 +34,5 @@ enum class ToolId {
     SYSTEM,
     DOCUMENTS,
     DEVICE,
+    CLIENTS,
 }

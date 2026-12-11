@@ -15,6 +15,9 @@ import androidx.navigation.compose.rememberNavController
 import com.alexandersv010.asvtools.BuildConfig
 import com.alexandersv010.asvtools.core.content.SharedFileInbox
 import com.alexandersv010.asvtools.core.navigation.AudioEmergencyRoute
+import com.alexandersv010.asvtools.core.navigation.ClientAccountDetailRoute
+import com.alexandersv010.asvtools.core.navigation.ClientAccountFormRoute
+import com.alexandersv010.asvtools.core.navigation.ClientsRoute
 import android.content.Intent
 import android.net.Uri
 import android.provider.Settings
@@ -294,6 +297,9 @@ import com.alexandersv010.asvtools.feature.speedtest.SpeedTestHistoryScreen
 import com.alexandersv010.asvtools.feature.speedtest.SpeedTestHistoryViewModel
 import com.alexandersv010.asvtools.feature.speedtest.SpeedTestScreen
 import com.alexandersv010.asvtools.feature.speedtest.SpeedTestViewModel
+import com.alexandersv010.asvtools.feature.clients.ClientAccountDetailScreen
+import com.alexandersv010.asvtools.feature.clients.ClientAccountFormScreen
+import com.alexandersv010.asvtools.feature.clients.ClientAccountsScreen
 import com.alexandersv010.asvtools.feature.wifi.WifiScreen
 import com.alexandersv010.asvtools.feature.wifi.WifiViewModel
 import com.alexandersv010.asvtools.settings.SettingsScreen
@@ -1733,6 +1739,33 @@ fun AsvToolsApp(
                     }
                 },
                 onNoticeShown = viewModel::onNoticeShown,
+            )
+        }
+
+        composable<ClientsRoute> {
+            ClientAccountsScreen(
+                onBack = { navController.popBackStack() },
+                onNew = { navController.navigate(ClientAccountFormRoute()) },
+                onOpen = { accountId ->
+                    navController.navigate(ClientAccountDetailRoute(accountId = accountId))
+                },
+            )
+        }
+
+        composable<ClientAccountFormRoute> {
+            ClientAccountFormScreen(
+                onBack = { navController.popBackStack() },
+                onSaved = { navController.popBackStack() },
+            )
+        }
+
+        composable<ClientAccountDetailRoute> {
+            ClientAccountDetailScreen(
+                onBack = { navController.popBackStack() },
+                onEdit = { accountId ->
+                    navController.navigate(ClientAccountFormRoute(accountId = accountId))
+                },
+                onDeleted = { navController.popBackStack() },
             )
         }
 

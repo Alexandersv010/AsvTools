@@ -430,6 +430,18 @@ data object BtGattRoute
 @Serializable
 data object BtBeaconRoute
 
+/** Clientes: altas de cuentas de Google y su Chromecast. */
+@Serializable
+data object ClientsRoute
+
+/** Alta o edición de una cuenta de cliente; -1 crea una nueva. */
+@Serializable
+data class ClientAccountFormRoute(val accountId: Long = -1L)
+
+/** Detalle de una cuenta de cliente guardada. */
+@Serializable
+data class ClientAccountDetailRoute(val accountId: Long)
+
 /** WiFi: redes cercanas e información de la red actual. */
 @Serializable
 data object WifiRoute
