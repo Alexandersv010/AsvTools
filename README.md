@@ -133,8 +133,8 @@ Los ajustes de una sola herramienta no están en Ajustes: se quedan con su herra
 | Dato | Valor |
 | --- | --- |
 | APK firmada | `AsvTools-1.12.0.apk` |
-| Tamaño | Ver el Release v1.12.0 |
-| SHA-256 | Ver el Release v1.12.0 |
+| Tamaño | 5.735.044 B (5,74 MB) |
+| SHA-256 | `cbaac2cf83267027b0be3ec6b67e6fe76d431e724ad2c170c9730560bb504f0a` |
 | versionName / versionCode | 1.12.0 / 17 |
 | minSdk / targetSdk | 26 (Android 8.0) / 35 (Android 15) |
 | Firma | APK Signature Scheme v2, RSA 4096 |
