@@ -200,10 +200,31 @@ jobs:
             fi
           } >> "$GITHUB_STEP_SUMMARY"
 
+      - name: Preparar notas cortas del Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        id: notes
+        shell: bash
+        run: |
+          VERSION="${{ steps.version.outputs.version_name }}"
+          NOTES="release-notes/$VERSION.md"
+          if [ ! -f "$NOTES" ]; then
+            NOTES="$RUNNER_TEMP/release-notes.md"
+            {
+              echo "## AsvTools $VERSION"
+              echo ""
+              echo "- Novedades de la versión $VERSION."
+              echo "- APK firmada adjunta a este Release."
+              echo "- Requiere Android 8 o superior. Gratis y sin cuenta."
+              echo ""
+              echo "Detalle completo en \`CHANGELOG.md\`."
+            } > "$NOTES"
+          fi
+          echo "path=$NOTES" >> "$GITHUB_OUTPUT"
+
       - name: Publicar GitHub Release en tags v*
         if: startsWith(github.ref, 'refs/tags/v') && steps.gradle.outcome == 'success' && steps.signed.outputs.apk != ''
         uses: softprops/action-gh-release@v2
         with:
           files: ${{ steps.signed.outputs.apk }}
-          body_path: CHANGELOG.md
+          body_path: ${{ steps.notes.outputs.path }}
           generate_release_notes: false

@@ -1,5 +1,35 @@
 # Registro de cambios de AsvTools
 
+## [1.13.0] — 2026-12-11
+
+**Ajustes finos y README simple.** El test de velocidad deja de pedir direcciones a
+mano, Ajustes explica cada opción y el README cabe en una pantalla. `versionCode`
+pasa a **18** y `versionName` a **1.13.0**; Room sigue en **22** y no hay permisos
+nuevos. **672 pruebas** en verde.
+
+### Test de velocidad
+
+- La hoja de ajustes lista los servidores con un toque: Cloudflare, Clouvider y
+  Sharktech, con región y ping. «Automático» usa el de menor ping.
+- «Personalizado» mantiene las cuatro direcciones a mano, con las mismas claves de
+  DataStore. Sin claves nuevas.
+- Validación por campo, con el aviso junto al campo: URL con `https://` y host,
+  host sin esquema, barras ni puerto, y puerto entre 1 y 65535. Nada se guarda mal.
+- Una línea en la pantalla del test muestra el servidor activo.
+- Si el servidor no responde, el aviso lo dice claro y ofrece «Revisar servidor»,
+  que abre la hoja de ajustes. Nada de errores genéricos.
+
+### Ajustes y documentación
+
+- Ajustes generales explica cada opción en una línea, incluida la caché con su
+  tamaño.
+- README corto y visual: una frase, la tabla de las 14 secciones con su número de
+  herramientas, la descarga y cómo compilar.
+- Los Releases de GitHub pasan a notas de 3 o 4 líneas, con el enlace a la APK. El
+  detalle se queda en este CHANGELOG.
+- 23 pruebas JVM nuevas para URL, host, puerto, servidor personalizado y resolución
+  del servidor activo.
+
 ## [1.12.0] — 2026-12-11
 
 **Más claro y a tu orden.** El hub se rediseña para buscar, plegar y reordenar,
