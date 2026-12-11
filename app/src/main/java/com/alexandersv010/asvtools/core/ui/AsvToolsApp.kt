@@ -12,7 +12,18 @@ import androidx.navigation.compose.rememberNavController
 import com.alexandersv010.asvtools.BuildConfig
 import com.alexandersv010.asvtools.core.content.SharedFileInbox
 import com.alexandersv010.asvtools.core.navigation.AudioEmergencyRoute
+import android.content.Intent
+import android.net.Uri
+import android.provider.Settings
+import androidx.compose.ui.platform.LocalContext
+import com.alexandersv010.asvtools.core.navigation.AvTestRoute
 import com.alexandersv010.asvtools.core.navigation.ChargingDiagnosticRoute
+import com.alexandersv010.asvtools.core.navigation.DeviceBenchmarkRoute
+import com.alexandersv010.asvtools.core.navigation.DeviceBatteryRoute
+import com.alexandersv010.asvtools.core.navigation.DeviceHardwareRoute
+import com.alexandersv010.asvtools.core.navigation.DeviceSensorsRoute
+import com.alexandersv010.asvtools.core.navigation.DeviceToolsRoute
+import com.alexandersv010.asvtools.core.navigation.PackagesRoute
 import com.alexandersv010.asvtools.core.navigation.DocumentLibraryRoute
 import com.alexandersv010.asvtools.core.navigation.DocumentScannerRoute
 import com.alexandersv010.asvtools.core.navigation.DocumentsRoute
@@ -147,6 +158,19 @@ import com.alexandersv010.asvtools.feature.docs.library.DocumentLibraryScreen
 import com.alexandersv010.asvtools.feature.docs.library.DocumentLibraryViewModel
 import com.alexandersv010.asvtools.feature.docs.scanner.DocumentScannerScreen
 import com.alexandersv010.asvtools.feature.docs.scanner.DocumentScannerViewModel
+import com.alexandersv010.asvtools.feature.device.DeviceScreen
+import com.alexandersv010.asvtools.feature.device.avtest.AvTestScreen
+import com.alexandersv010.asvtools.feature.device.avtest.AvTestViewModel
+import com.alexandersv010.asvtools.feature.device.battery.DeviceBatteryScreen
+import com.alexandersv010.asvtools.feature.device.battery.DeviceBatteryViewModel
+import com.alexandersv010.asvtools.feature.device.benchmark.BenchmarkScreen
+import com.alexandersv010.asvtools.feature.device.benchmark.BenchmarkViewModel
+import com.alexandersv010.asvtools.feature.device.hardware.HardwareScreen
+import com.alexandersv010.asvtools.feature.device.hardware.HardwareViewModel
+import com.alexandersv010.asvtools.feature.device.packages.PackagesScreen
+import com.alexandersv010.asvtools.feature.device.packages.PackagesViewModel
+import com.alexandersv010.asvtools.feature.device.sensors.DeviceSensorsScreen
+import com.alexandersv010.asvtools.feature.device.sensors.SensorsViewModel
 import com.alexandersv010.asvtools.feature.system.SystemScreen
 import com.alexandersv010.asvtools.feature.system.charging.ChargingScreen
 import com.alexandersv010.asvtools.feature.system.charging.ChargingViewModel
@@ -1591,6 +1615,106 @@ fun AsvToolsApp(
                 onRenameText = viewModel::updateRenameText,
                 onConfirmRename = viewModel::confirmRename,
                 onCancelRename = viewModel::cancelRename,
+                onNoticeShown = viewModel::onNoticeShown,
+            )
+        }
+
+        composable<DeviceToolsRoute> {
+            DeviceScreen(
+                onBack = { navController.popBackStack() },
+                onOpenTool = { route -> navController.navigate(route) },
+            )
+        }
+
+        composable<DeviceSensorsRoute> {
+            val viewModel: SensorsViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+            DeviceSensorsScreen(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onVisible = viewModel::onScreenVisible,
+                onHidden = viewModel::onScreenHidden,
+                onTogglePause = viewModel::togglePause,
+                onReset = viewModel::reset,
+            )
+        }
+
+        composable<DeviceBatteryRoute> {
+            val viewModel: DeviceBatteryViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+            DeviceBatteryScreen(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onVisible = viewModel::onScreenVisible,
+                onHidden = viewModel::onScreenHidden,
+            )
+        }
+
+        composable<DeviceHardwareRoute> {
+            val viewModel: HardwareViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+            HardwareScreen(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+            )
+        }
+
+        composable<AvTestRoute> {
+            val viewModel: AvTestViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+            AvTestScreen(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onChannel = viewModel::setChannel,
+                onToggleSpeaker = viewModel::toggleSpeaker,
+                onStartRecording = viewModel::startRecording,
+                onStopRecording = viewModel::stopRecording,
+                onToggleRecordingPlayback = viewModel::toggleRecordingPlayback,
+                onPermissionDenied = viewModel::onPermissionDenied,
+                onHidden = viewModel::onScreenHidden,
+            )
+        }
+
+        composable<DeviceBenchmarkRoute> {
+            val viewModel: BenchmarkViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+            BenchmarkScreen(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onRun = viewModel::run,
+            )
+        }
+
+        composable<PackagesRoute> {
+            val viewModel: PackagesViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+            val context = LocalContext.current
+
+            PackagesScreen(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onTab = viewModel::setTab,
+                onQuery = viewModel::setQuery,
+                onPermissionQuery = viewModel::setPermissionQuery,
+                onExport = viewModel::startExport,
+                onExportTo = viewModel::exportTo,
+                onCancelExport = viewModel::cancelExport,
+                onShareApk = viewModel::shareApk,
+                onOpenSettings = { packageName ->
+                    runCatching {
+                        context.startActivity(
+                            Intent(
+                                Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                                Uri.parse("package:$packageName"),
+                            ),
+                        )
+                    }
+                },
                 onNoticeShown = viewModel::onNoticeShown,
             )
         }

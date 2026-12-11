@@ -54,6 +54,14 @@
         android:name="android.hardware.bluetooth_le"
         android:required="false" />
 
+    <!-- Diagnóstico del dispositivo: la lista de apps instaladas necesita ver
+         todos los paquetes en Android 11+. Solo se usa para mostrarlos, revisar
+         sus permisos y exportar su APK a petición del usuario; no se envía nada.
+         Play exige justificar este permiso en la ficha de la tienda. -->
+    <uses-permission
+        android:name="android.permission.QUERY_ALL_PACKAGES"
+        tools:ignore="QueryAllPackagesPermission" />
+
     <!-- Cámara para leer códigos QR y de barras; el hardware es opcional. -->
     <uses-permission android:name="android.permission.CAMERA" />
     <!-- Vibración corta al detectar un código. -->

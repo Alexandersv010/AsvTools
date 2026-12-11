@@ -294,6 +294,34 @@ data object DocumentScannerRoute
 @Serializable
 data object DocumentLibraryRoute
 
+/** Diagnóstico del dispositivo: índice de sensores, hardware y apps. */
+@Serializable
+data object DeviceToolsRoute
+
+/** Sensores en vivo con gráficas y lista completa. */
+@Serializable
+data object DeviceSensorsRoute
+
+/** Batería real: salud, capacidad, temperatura y gráficas. */
+@Serializable
+data object DeviceBatteryRoute
+
+/** Almacenamiento, RAM, CPU y datos del sistema. */
+@Serializable
+data object DeviceHardwareRoute
+
+/** Test de altavoz y micrófono. */
+@Serializable
+data object AvTestRoute
+
+/** Benchmark ligero de CPU y RAM. */
+@Serializable
+data object DeviceBenchmarkRoute
+
+/** Apps instaladas, exportar APK y revisar permisos. */
+@Serializable
+data object PackagesRoute
+
 /** Audio: índice de tonos, emergencias y morse. */
 @Serializable
 data object AudioRoute

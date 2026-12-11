@@ -33,4 +33,5 @@ enum class ToolId {
     AUDIO,
     SYSTEM,
     DOCUMENTS,
+    DEVICE,
 }
