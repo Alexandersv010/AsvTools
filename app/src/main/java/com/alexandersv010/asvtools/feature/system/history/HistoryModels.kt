@@ -51,6 +51,9 @@ data class HistoryDayGroup(
 enum class ToolHistoryKind(val storageKey: String) {
     CHARGING("CHARGING"),
     SCREEN_TEST("SCREEN_TEST"),
+    DOCUMENT_SCAN("DOCUMENT_SCAN"),
+    DOCUMENT_SHARE("DOCUMENT_SHARE"),
+    DOCUMENT_DELETE("DOCUMENT_DELETE"),
 }
 
 /**

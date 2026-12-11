@@ -709,4 +709,33 @@ object DatabaseMigrations {
             )
         }
     }
+
+    /**
+     * Versión 21 → 22: añade los metadatos de los documentos escaneados.
+     *
+     * Solo se crea `scanned_documents` con su índice; los PDF viven en el
+     * almacenamiento propio y no pasan por la base. Ninguna tabla anterior
+     * cambia. El SQL coincide con [ScannedDocumentEntity]; Room valida el
+     * esquema al abrir la base de datos.
+     */
+    val MIGRATION_21_22: Migration = object : Migration(21, 22) {
+        override fun migrate(database: SupportSQLiteDatabase) {
+            database.execSQL(
+                """
+                CREATE TABLE IF NOT EXISTS `scanned_documents` (
+                    `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                    `name` TEXT NOT NULL,
+                    `filePath` TEXT NOT NULL,
+                    `pageCount` INTEGER NOT NULL,
+                    `sizeBytes` INTEGER NOT NULL,
+                    `createdAt` INTEGER NOT NULL
+                )
+                """.trimIndent(),
+            )
+            database.execSQL(
+                "CREATE INDEX IF NOT EXISTS `index_scanned_documents_createdAt` " +
+                    "ON `scanned_documents` (`createdAt`)",
+            )
+        }
+    }
 }

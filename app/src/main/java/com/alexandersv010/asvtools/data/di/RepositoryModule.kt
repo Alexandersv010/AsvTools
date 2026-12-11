@@ -1,6 +1,7 @@
 package com.alexandersv010.asvtools.data.di
 
 import com.alexandersv010.asvtools.data.repository.BtRepository
+import com.alexandersv010.asvtools.data.repository.DocumentRepository
 import com.alexandersv010.asvtools.data.repository.BufferbloatRepository
 import com.alexandersv010.asvtools.data.repository.GlobalHistoryRepository
 import com.alexandersv010.asvtools.data.repository.NetworkAlertsRepository
@@ -9,6 +10,7 @@ import com.alexandersv010.asvtools.data.repository.QrGeneratedRepository
 import com.alexandersv010.asvtools.data.repository.QrScanRepository
 import com.alexandersv010.asvtools.data.repository.RoomBtRepository
 import com.alexandersv010.asvtools.data.repository.RoomBufferbloatRepository
+import com.alexandersv010.asvtools.data.repository.RoomDocumentRepository
 import com.alexandersv010.asvtools.data.repository.RoomGlobalHistoryRepository
 import com.alexandersv010.asvtools.data.repository.RoomCarrierQualityRepository
 import com.alexandersv010.asvtools.data.repository.RoomNetworkAlertsRepository
@@ -166,4 +168,10 @@ abstract class RepositoryModule {
     abstract fun bindFavoritesRepository(
         implementation: DataStoreFavoritesRepository,
     ): FavoritesRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindDocumentRepository(
+        implementation: RoomDocumentRepository,
+    ): DocumentRepository
 }

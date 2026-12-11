@@ -17,6 +17,7 @@ import com.alexandersv010.asvtools.data.local.entity.QrGeneratedEntity
 import com.alexandersv010.asvtools.data.local.entity.QrScanEntity
 import com.alexandersv010.asvtools.data.local.entity.RouteEntity
 import com.alexandersv010.asvtools.data.local.entity.RoutePointEntity
+import com.alexandersv010.asvtools.data.local.entity.ScannedDocumentEntity
 import com.alexandersv010.asvtools.data.local.entity.ScanEntity
 import com.alexandersv010.asvtools.data.local.entity.SpeedScheduleEntity
 import com.alexandersv010.asvtools.data.local.entity.SpeedScheduleResultEntity
@@ -32,6 +33,8 @@ import com.alexandersv010.asvtools.data.local.entity.WolDeviceEntity
 
 /**
  * Base de datos local de AsvTools.
+ *
+ * Versión 22: añade `scanned_documents` para los PDF del escáner.
  *
  * Versión 21: añade `tool_history` para las acciones del historial global.
  *
@@ -79,8 +82,9 @@ import com.alexandersv010.asvtools.data.local.entity.WolDeviceEntity
         WifiRoomEntity::class,
         WifiRoomScanEntity::class,
         ToolHistoryEntity::class,
+        ScannedDocumentEntity::class,
     ],
-    version = 21,
+    version = 22,
     exportSchema = true,
 )
 abstract class AsvToolsDatabase : RoomDatabase() {
@@ -120,6 +124,8 @@ abstract class AsvToolsDatabase : RoomDatabase() {
     abstract fun wifiCoverageDao(): WifiCoverageDao
 
     abstract fun toolHistoryDao(): ToolHistoryDao
+
+    abstract fun scannedDocumentDao(): ScannedDocumentDao
 
     companion object {
         const val DATABASE_NAME = "asvtools.db"

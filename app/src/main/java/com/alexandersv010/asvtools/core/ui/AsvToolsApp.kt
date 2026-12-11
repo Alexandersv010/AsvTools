@@ -13,6 +13,9 @@ import com.alexandersv010.asvtools.BuildConfig
 import com.alexandersv010.asvtools.core.content.SharedFileInbox
 import com.alexandersv010.asvtools.core.navigation.AudioEmergencyRoute
 import com.alexandersv010.asvtools.core.navigation.ChargingDiagnosticRoute
+import com.alexandersv010.asvtools.core.navigation.DocumentLibraryRoute
+import com.alexandersv010.asvtools.core.navigation.DocumentScannerRoute
+import com.alexandersv010.asvtools.core.navigation.DocumentsRoute
 import com.alexandersv010.asvtools.core.navigation.GlobalHistoryRoute
 import com.alexandersv010.asvtools.core.navigation.ScreenTestRoute
 import com.alexandersv010.asvtools.core.navigation.ShortcutsWidgetRoute
@@ -139,6 +142,11 @@ import com.alexandersv010.asvtools.feature.audio.morse.MorseScreen
 import com.alexandersv010.asvtools.feature.audio.morse.MorseViewModel
 import com.alexandersv010.asvtools.feature.audio.tonegen.ToneScreen
 import com.alexandersv010.asvtools.feature.audio.tonegen.ToneViewModel
+import com.alexandersv010.asvtools.feature.docs.DocsScreen
+import com.alexandersv010.asvtools.feature.docs.library.DocumentLibraryScreen
+import com.alexandersv010.asvtools.feature.docs.library.DocumentLibraryViewModel
+import com.alexandersv010.asvtools.feature.docs.scanner.DocumentScannerScreen
+import com.alexandersv010.asvtools.feature.docs.scanner.DocumentScannerViewModel
 import com.alexandersv010.asvtools.feature.system.SystemScreen
 import com.alexandersv010.asvtools.feature.system.charging.ChargingScreen
 import com.alexandersv010.asvtools.feature.system.charging.ChargingViewModel
@@ -1522,6 +1530,68 @@ fun AsvToolsApp(
                         ?.let { id -> ToolRegistry.tools.firstOrNull { tool -> tool.id == id } }
                         ?.let { tool -> navController.navigate(tool.route) }
                 },
+            )
+        }
+
+        composable<DocumentsRoute> {
+            DocsScreen(
+                onBack = { navController.popBackStack() },
+                onScan = { navController.navigate(DocumentScannerRoute) },
+                onLibrary = { navController.navigate(DocumentLibraryRoute) },
+            )
+        }
+
+        composable<DocumentScannerRoute> {
+            val viewModel: DocumentScannerViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+            DocumentScannerScreen(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onOpenLibrary = {
+                    navController.navigate(DocumentLibraryRoute) {
+                        popUpTo<DocumentScannerRoute> { inclusive = true }
+                    }
+                },
+                onPhoto = viewModel::onImageCaptured,
+                onPicked = viewModel::onImagePicked,
+                onCameraError = viewModel::onCameraError,
+                onMoveCorner = viewModel::moveCorner,
+                onAutoDetect = viewModel::redetectCorners,
+                onResetCorners = viewModel::resetCorners,
+                onGrayscale = viewModel::setGrayscale,
+                onContrast = viewModel::setContrast,
+                onTogglePreview = viewModel::togglePreview,
+                onAddPage = viewModel::addPage,
+                onCaptureAnother = viewModel::captureAnother,
+                onRemovePage = viewModel::removePage,
+                onMovePage = viewModel::movePage,
+                onName = viewModel::setName,
+                onResolution = viewModel::setResolution,
+                onSave = viewModel::save,
+                onNoticeShown = viewModel::onNoticeShown,
+            )
+        }
+
+        composable<DocumentLibraryRoute> {
+            val viewModel: DocumentLibraryViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+            DocumentLibraryScreen(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onQuery = viewModel::setQuery,
+                fileUri = viewModel::fileUri,
+                onShareRecorded = viewModel::recordShare,
+                onNoViewer = viewModel::onNoViewer,
+                onAskDelete = viewModel::askDelete,
+                onConfirmDelete = viewModel::confirmDelete,
+                onCancelDelete = viewModel::cancelDelete,
+                onStartRename = viewModel::startRename,
+                onRenameText = viewModel::updateRenameText,
+                onConfirmRename = viewModel::confirmRename,
+                onCancelRename = viewModel::cancelRename,
+                onNoticeShown = viewModel::onNoticeShown,
             )
         }
 

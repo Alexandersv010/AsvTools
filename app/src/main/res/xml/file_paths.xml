@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Solo se comparte la carpeta de CSV: nunca el resto de la caché ni datos. -->
+<!-- Solo se comparte la carpeta de exportaciones y los PDF del escáner. -->
 <paths>
     <cache-path
         name="exports"
         path="exports/" />
+    <files-path
+        name="documents"
+        path="documents/" />
 </paths>

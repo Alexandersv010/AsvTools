@@ -32,4 +32,5 @@ enum class ToolId {
     SENSORS,
     AUDIO,
     SYSTEM,
+    DOCUMENTS,
 }

@@ -13,6 +13,7 @@ import com.alexandersv010.asvtools.data.local.PressureReadingDao
 import com.alexandersv010.asvtools.data.local.QrGeneratedDao
 import com.alexandersv010.asvtools.data.local.QrScanDao
 import com.alexandersv010.asvtools.data.local.RouteDao
+import com.alexandersv010.asvtools.data.local.ScannedDocumentDao
 import com.alexandersv010.asvtools.data.local.ScanDao
 import com.alexandersv010.asvtools.data.local.SpeedScheduleDao
 import com.alexandersv010.asvtools.data.local.SpeedTestDao
@@ -32,7 +33,7 @@ import javax.inject.Singleton
 /**
  * Módulo de Hilt que crea la base de datos Room y expone sus DAO.
  *
- * Las migraciones 1 → 2 … 20 → 21 son explícitas: no hay borrado destructivo
+ * Las migraciones 1 → 2 … 21 → 22 son explícitas: no hay borrado destructivo
  * de datos.
  */
 @Module
@@ -68,6 +69,7 @@ object DatabaseModule {
                 DatabaseMigrations.MIGRATION_18_19,
                 DatabaseMigrations.MIGRATION_19_20,
                 DatabaseMigrations.MIGRATION_20_21,
+                DatabaseMigrations.MIGRATION_21_22,
             )
             .build()
 
@@ -134,4 +136,8 @@ object DatabaseModule {
     @Provides
     fun provideToolHistoryDao(database: AsvToolsDatabase): ToolHistoryDao =
         database.toolHistoryDao()
+
+    @Provides
+    fun provideScannedDocumentDao(database: AsvToolsDatabase): ScannedDocumentDao =
+        database.scannedDocumentDao()
 }

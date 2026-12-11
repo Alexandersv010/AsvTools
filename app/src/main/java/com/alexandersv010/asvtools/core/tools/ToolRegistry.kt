@@ -4,6 +4,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.BatteryChargingFull
 import androidx.compose.material.icons.outlined.Bluetooth
 import androidx.compose.material.icons.outlined.Calculate
+import androidx.compose.material.icons.outlined.DocumentScanner
 import androidx.compose.material.icons.outlined.Explore
 import androidx.compose.material.icons.outlined.GraphicEq
 import androidx.compose.material.icons.outlined.Map
@@ -19,6 +20,7 @@ import com.alexandersv010.asvtools.core.navigation.BtToolsRoute
 import com.alexandersv010.asvtools.core.navigation.CalcMeasureRoute
 import com.alexandersv010.asvtools.core.navigation.CodesRoute
 import com.alexandersv010.asvtools.core.navigation.CompassToolsRoute
+import com.alexandersv010.asvtools.core.navigation.DocumentsRoute
 import com.alexandersv010.asvtools.core.navigation.ImagesToolsRoute
 import com.alexandersv010.asvtools.core.navigation.MapsGpsRoute
 import com.alexandersv010.asvtools.core.navigation.NfcToolsRoute
@@ -120,6 +122,13 @@ object ToolRegistry {
             descriptionRes = R.string.tool_system_description,
             icon = Icons.Outlined.BatteryChargingFull,
             route = SystemToolsRoute,
+        ),
+        Tool(
+            id = ToolId.DOCUMENTS,
+            titleRes = R.string.tool_documents_title,
+            descriptionRes = R.string.tool_documents_description,
+            icon = Icons.Outlined.DocumentScanner,
+            route = DocumentsRoute,
         ),
     )
 }

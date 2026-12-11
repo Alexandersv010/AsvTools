@@ -282,6 +282,18 @@ data object ShortcutsWidgetRoute
 @Serializable
 data object GlobalHistoryRoute
 
+/** Documentos: escáner de PDF y biblioteca local. */
+@Serializable
+data object DocumentsRoute
+
+/** Escáner: cámara, esquinas y varias páginas. */
+@Serializable
+data object DocumentScannerRoute
+
+/** Documentos guardados: lista, búsqueda y acciones. */
+@Serializable
+data object DocumentLibraryRoute
+
 /** Audio: índice de tonos, emergencias y morse. */
 @Serializable
 data object AudioRoute
