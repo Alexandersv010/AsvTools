@@ -5,7 +5,10 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -46,9 +49,18 @@ class MainActivity : ComponentActivity() {
             // El ViewModel vive en la Activity: el tema se decide antes que la navegación.
             val settingsViewModel: SettingsViewModel = hiltViewModel()
             val themeMode by settingsViewModel.themeMode.collectAsStateWithLifecycle()
+            val fontScale by settingsViewModel.fontScale.collectAsStateWithLifecycle()
 
-            AsvToolsTheme(themeMode = themeMode) {
-                AsvToolsApp()
+            val density = LocalDensity.current
+            CompositionLocalProvider(
+                LocalDensity provides Density(
+                    density = density.density,
+                    fontScale = density.fontScale * fontScale,
+                ),
+            ) {
+                AsvToolsTheme(themeMode = themeMode) {
+                    AsvToolsApp()
+                }
             }
         }
     }

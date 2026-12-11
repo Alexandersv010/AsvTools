@@ -22,6 +22,7 @@ import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.History
 import androidx.compose.material.icons.outlined.PlayArrow
 import androidx.compose.material.icons.outlined.Refresh
+import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -69,6 +70,8 @@ import com.alexandersv010.asvtools.core.ui.findActivity
 fun SpeedTestScreen(
     uiState: SpeedTestUiState,
     serverSelection: SpeedTestServerSelectionUiState,
+    targets: SpeedTestTargets,
+    onSaveTargets: (SpeedTestTargets) -> Unit,
     onBack: () -> Unit,
     onStartTest: () -> Unit,
     onCancelTest: () -> Unit,
@@ -80,6 +83,7 @@ fun SpeedTestScreen(
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
+    var showSettings by remember { mutableStateOf(false) }
 
     LifecycleEventEffect(event = Lifecycle.Event.ON_STOP) {
         val activity = context.findActivity()
@@ -108,6 +112,12 @@ fun SpeedTestScreen(
                     }
                 },
                 actions = {
+                    IconButton(onClick = { showSettings = true }) {
+                        Icon(
+                            imageVector = Icons.Outlined.Settings,
+                            contentDescription = stringResource(id = R.string.speed_test_settings_title),
+                        )
+                    }
                     IconButton(onClick = onOpenHistory) {
                         Icon(
                             imageVector = Icons.Outlined.History,
@@ -237,6 +247,14 @@ fun SpeedTestScreen(
                 SpeedResultCard(uiState = uiState)
             }
         }
+    }
+
+    if (showSettings) {
+        SpeedTestSettingsSheet(
+            targets = targets,
+            onSave = onSaveTargets,
+            onDismiss = { showSettings = false },
+        )
     }
 }
 

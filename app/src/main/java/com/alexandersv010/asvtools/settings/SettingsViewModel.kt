@@ -1,29 +1,40 @@
 package com.alexandersv010.asvtools.settings
 
+import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.alexandersv010.asvtools.core.theme.ThemeMode
-import com.alexandersv010.asvtools.feature.speedtest.SpeedTestTargets
-import com.alexandersv010.asvtools.feature.speedtest.data.SpeedTestTargetsRepository
+import com.alexandersv010.asvtools.data.local.ToolHistoryDao
+import com.alexandersv010.asvtools.data.repository.GlobalHistoryRepository
+import com.alexandersv010.asvtools.feature.hub.HubPreferencesRepository
 import com.alexandersv010.asvtools.settings.data.ThemeRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.io.File
 
 /**
- * ViewModel de Ajustes.
+ * ViewModel de Ajustes generales.
  *
- * Expone el modo de tema y los servidores del test de velocidad. El tema se
- * aplica en toda la app; los servidores los usa el analizador de velocidad al
- * empezar un test.
+ * Solo expone lo que afecta a toda la app: tema y tamaño de letra, orden del
+ * hub, borrado de recientes, tamaño de la caché e historial global. Los
+ * ajustes de una herramienta viven en su propia pantalla.
  */
 @HiltViewModel
 class SettingsViewModel @Inject constructor(
     private val themeRepository: ThemeRepository,
-    private val speedTestTargetsRepository: SpeedTestTargetsRepository,
+    private val hubPreferences: HubPreferencesRepository,
+    private val globalHistory: GlobalHistoryRepository,
+    private val toolHistoryDao: ToolHistoryDao,
+    @ApplicationContext private val context: Context,
 ) : ViewModel() {
 
     val themeMode: StateFlow<ThemeMode> = themeRepository.themeMode.stateIn(
@@ -32,24 +43,62 @@ class SettingsViewModel @Inject constructor(
         initialValue = ThemeMode.SYSTEM,
     )
 
-    val speedTestTargets: StateFlow<SpeedTestTargets> = speedTestTargetsRepository.targets
-        .stateIn(
-            scope = viewModelScope,
-            started = SharingStarted.WhileSubscribed(5_000),
-            initialValue = SpeedTestTargets(),
-        )
+    val fontScale: StateFlow<Float> = themeRepository.fontScale.stateIn(
+        scope = viewModelScope,
+        started = SharingStarted.WhileSubscribed(5_000),
+        initialValue = SettingsMath.MIN_FONT_SCALE,
+    )
 
-    /** Guarda el nuevo modo de tema; el tema se aplica al recibir el cambio. */
+    private val _cacheBytes = MutableStateFlow(0L)
+    val cacheBytes: StateFlow<Long> = _cacheBytes.asStateFlow()
+
+    init {
+        refreshCacheSize()
+    }
+
     fun onThemeModeSelected(mode: ThemeMode) {
+        viewModelScope.launch { themeRepository.setThemeMode(mode) }
+    }
+
+    fun onFontScaleSelected(scale: Float) {
+        viewModelScope.launch { themeRepository.setFontScale(scale) }
+    }
+
+    /** Devuelve el orden de las secciones del hub al de fábrica. */
+    fun resetSectionOrder() {
+        viewModelScope.launch { hubPreferences.resetOrder() }
+    }
+
+    /** Borra solo las acciones recientes del hub (`tool_history`). */
+    fun clearRecent() {
+        viewModelScope.launch { toolHistoryDao.deleteAll() }
+    }
+
+    /** Borra todo el historial global, con confirmación en la pantalla. */
+    fun clearHistory() {
+        viewModelScope.launch { globalHistory.clearAll() }
+    }
+
+    fun refreshCacheSize() {
         viewModelScope.launch {
-            themeRepository.setThemeMode(mode)
+            _cacheBytes.value = withContext(Dispatchers.IO) { cacheSize(context.cacheDir) }
         }
     }
 
-    /** Guarda los servidores del test de velocidad. */
-    fun onSpeedTestTargetsChanged(targets: SpeedTestTargets) {
+    /** Borra la caché y vuelve a medirla. */
+    fun clearCache() {
         viewModelScope.launch {
-            speedTestTargetsRepository.saveTargets(targets)
+            withContext(Dispatchers.IO) {
+                context.cacheDir?.listFiles()?.forEach { file -> file.deleteRecursively() }
+            }
+            refreshCacheSize()
         }
+    }
+
+    private fun cacheSize(dir: File?): Long {
+        if (dir == null || !dir.exists()) return 0L
+        return dir.walkTopDown()
+            .filter { file -> file.isFile }
+            .sumOf { file -> file.length() }
     }
 }

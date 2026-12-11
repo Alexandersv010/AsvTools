@@ -1,70 +1,80 @@
 package com.alexandersv010.asvtools.settings
 
 import androidx.annotation.StringRes
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
-import androidx.compose.material3.Button
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.alexandersv010.asvtools.R
 import com.alexandersv010.asvtools.core.permissions.PermissionRequestCard
 import com.alexandersv010.asvtools.core.permissions.PermissionsRequestState
+import com.alexandersv010.asvtools.core.theme.Spacing
 import com.alexandersv010.asvtools.core.theme.ThemeMode
-import com.alexandersv010.asvtools.feature.speedtest.SpeedTestTargets
-import com.alexandersv010.asvtools.feature.speedtest.SpeedTestTargetsValidation
+
+/** Acciones que piden confirmación antes de borrar. */
+private enum class ConfirmAction { RECENT, HISTORY, CACHE }
 
 /**
- * Pantalla de Ajustes de AsvTools.
+ * Ajustes generales, cortos.
  *
- * Tema (claro/oscuro/sistema), servidores del test de velocidad, estado de los
- * permisos y versión de la app.
+ * Solo lo que afecta a toda la app: aspecto (tema, letra y orden del hub),
+ * uso (historial, favoritas y recientes), almacenamiento, privacidad y acerca
+ * de. Los ajustes de una herramienta viven en su pantalla.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SettingsScreen(
     themeMode: ThemeMode,
-    speedTestTargets: SpeedTestTargets,
+    fontScale: Float,
+    cacheBytes: Long,
     appVersion: String,
     permissionsState: PermissionsRequestState,
     onThemeModeSelected: (ThemeMode) -> Unit,
-    onSpeedTestTargetsChanged: (SpeedTestTargets) -> Unit,
+    onFontScaleSelected: (Float) -> Unit,
+    onResetSectionOrder: () -> Unit,
+    onClearRecent: () -> Unit,
+    onClearHistory: () -> Unit,
+    onClearCache: () -> Unit,
+    onOpenHistory: () -> Unit,
+    onOpenShortcuts: () -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    var confirm by remember { mutableStateOf<ConfirmAction?>(null) }
+    val fontOption = SettingsMath.optionFor(fontScale)
+
     Scaffold(
         modifier = modifier,
         topBar = {
@@ -86,214 +96,158 @@ fun SettingsScreen(
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
                 .padding(innerPadding)
-                .padding(horizontal = 16.dp, vertical = 12.dp),
+                .padding(horizontal = Spacing.lg, vertical = Spacing.md),
         ) {
+            GroupHeader(text = stringResource(id = R.string.settings_group_aspect))
             SectionHeader(text = stringResource(id = R.string.settings_theme_header))
-
             ThemeMode.entries.forEach { mode ->
                 ThemeModeOption(
-                    mode = mode,
+                    label = stringResource(id = mode.labelRes()),
                     selected = mode == themeMode,
                     onSelect = { onThemeModeSelected(mode) },
                 )
             }
 
-            HorizontalDivider(modifier = Modifier.padding(vertical = 12.dp))
+            Spacer(modifier = Modifier.height(Spacing.sm))
+            SectionHeader(text = stringResource(id = R.string.settings_font_size_header))
+            FontScaleOption.entries.forEach { option ->
+                ThemeModeOption(
+                    label = stringResource(id = option.labelRes()),
+                    selected = option == fontOption,
+                    onSelect = { onFontScaleSelected(option.scale) },
+                )
+            }
 
-            SectionHeader(text = stringResource(id = R.string.settings_speedtest_header))
-            SpeedTestTargetsSection(
-                targets = speedTestTargets,
-                onSaveTargets = onSpeedTestTargetsChanged,
+            Spacer(modifier = Modifier.height(Spacing.sm))
+            SettingsActionRow(
+                title = stringResource(id = R.string.settings_reset_order),
+                subtitle = stringResource(id = R.string.settings_reset_order_hint),
+                onClick = onResetSectionOrder,
             )
 
-            HorizontalDivider(modifier = Modifier.padding(vertical = 12.dp))
+            GroupDivider()
 
-            SectionHeader(text = stringResource(id = R.string.settings_permissions_header))
-            PermissionRequestCard(state = permissionsState)
+            GroupHeader(text = stringResource(id = R.string.settings_group_usage))
+            SettingsActionRow(
+                title = stringResource(id = R.string.settings_open_history),
+                onClick = onOpenHistory,
+            )
+            SettingsActionRow(
+                title = stringResource(id = R.string.settings_shortcuts),
+                onClick = onOpenShortcuts,
+            )
+            SettingsActionRow(
+                title = stringResource(id = R.string.settings_clear_recent),
+                subtitle = stringResource(id = R.string.settings_clear_recent_hint),
+                onClick = { confirm = ConfirmAction.RECENT },
+            )
+            SettingsActionRow(
+                title = stringResource(id = R.string.settings_clear_history),
+                onClick = { confirm = ConfirmAction.HISTORY },
+            )
 
-            HorizontalDivider(modifier = Modifier.padding(vertical = 12.dp))
+            GroupDivider()
 
-            SectionHeader(text = stringResource(id = R.string.settings_about_header))
+            GroupHeader(text = stringResource(id = R.string.settings_group_storage))
+            SettingsActionRow(
+                title = stringResource(id = R.string.settings_cache_size),
+                subtitle = SettingsMath.formatBytes(cacheBytes),
+                onClick = { confirm = ConfirmAction.CACHE },
+            )
+
+            GroupDivider()
+
+            GroupHeader(text = stringResource(id = R.string.settings_group_privacy))
             Text(
-                text = stringResource(id = R.string.settings_version_label, appVersion),
+                text = stringResource(id = R.string.settings_privacy_body),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+            Spacer(modifier = Modifier.height(Spacing.sm))
+            Text(
+                text = stringResource(id = R.string.settings_network_note),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Spacer(modifier = Modifier.height(Spacing.md))
+            PermissionRequestCard(state = permissionsState)
 
-            Spacer(modifier = Modifier.height(24.dp))
+            GroupDivider()
+
+            GroupHeader(text = stringResource(id = R.string.settings_group_about))
+            Text(
+                text = stringResource(id = R.string.settings_version_label, appVersion),
+                style = MaterialTheme.typography.bodyMedium,
+            )
+            Spacer(modifier = Modifier.height(Spacing.xs))
+            Text(
+                text = stringResource(id = R.string.settings_signature_note),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Spacer(modifier = Modifier.height(Spacing.xs))
+            Text(
+                text = stringResource(id = R.string.settings_update_note),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Spacer(modifier = Modifier.height(Spacing.xs))
+            Text(
+                text = stringResource(id = R.string.settings_licenses_note),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+
+            Spacer(modifier = Modifier.height(Spacing.xl))
         }
+    }
+
+    confirm?.let { action ->
+        val textRes = when (action) {
+            ConfirmAction.RECENT -> R.string.settings_clear_recent_confirm
+            ConfirmAction.HISTORY -> R.string.settings_clear_history_confirm
+            ConfirmAction.CACHE -> R.string.settings_clear_cache_confirm
+        }
+        AlertDialog(
+            onDismissRequest = { confirm = null },
+            title = { Text(text = stringResource(id = R.string.settings_confirm_title)) },
+            text = { Text(text = stringResource(id = textRes)) },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        when (action) {
+                            ConfirmAction.RECENT -> onClearRecent()
+                            ConfirmAction.HISTORY -> onClearHistory()
+                            ConfirmAction.CACHE -> onClearCache()
+                        }
+                        confirm = null
+                    },
+                ) {
+                    Text(text = stringResource(id = R.string.settings_confirm_action))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { confirm = null }) {
+                    Text(text = stringResource(id = R.string.action_cancel))
+                }
+            },
+        )
     }
 }
 
-/**
- * Servidores del test de velocidad con validación básica.
- *
- * Los campos se rellenan una vez con lo guardado; después el usuario edita y
- * pulsa Guardar (o restaura los valores de Cloudflare).
- */
 @Composable
-private fun SpeedTestTargetsSection(
-    targets: SpeedTestTargets,
-    onSaveTargets: (SpeedTestTargets) -> Unit,
-) {
-    var downloadUrl by rememberSaveable { mutableStateOf("") }
-    var uploadUrl by rememberSaveable { mutableStateOf("") }
-    var latencyHost by rememberSaveable { mutableStateOf("") }
-    var latencyPort by rememberSaveable { mutableStateOf("") }
-    var initialized by rememberSaveable { mutableStateOf(false) }
-    var validationAttempted by rememberSaveable { mutableStateOf(false) }
-    var saved by rememberSaveable { mutableStateOf(false) }
+private fun GroupHeader(text: String) {
+    Text(
+        text = text,
+        style = MaterialTheme.typography.titleMedium,
+        color = MaterialTheme.colorScheme.primary,
+        modifier = Modifier.padding(top = Spacing.sm, bottom = Spacing.xs),
+    )
+}
 
-    LaunchedEffect(targets) {
-        if (!initialized) {
-            downloadUrl = targets.downloadUrl
-            uploadUrl = targets.uploadUrl
-            latencyHost = targets.latencyHost
-            latencyPort = targets.latencyPort.toString()
-            initialized = true
-        }
-    }
-
-    val downloadInvalid = validationAttempted &&
-        !SpeedTestTargetsValidation.isValidUrl(downloadUrl)
-    val uploadInvalid = validationAttempted &&
-        !SpeedTestTargetsValidation.isValidUrl(uploadUrl)
-    val hostInvalid = validationAttempted &&
-        !SpeedTestTargetsValidation.isValidHost(latencyHost)
-    val parsedPort = SpeedTestTargetsValidation.parsePort(latencyPort)
-    val portInvalid = validationAttempted && parsedPort == null
-
-    Column(modifier = Modifier.fillMaxWidth()) {
-        Text(
-            text = stringResource(id = R.string.settings_speedtest_hint),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        Spacer(modifier = Modifier.height(8.dp))
-
-        OutlinedTextField(
-            value = downloadUrl,
-            onValueChange = { value ->
-                downloadUrl = value
-                saved = false
-            },
-            label = { Text(text = stringResource(id = R.string.settings_download_url_label)) },
-            singleLine = true,
-            isError = downloadInvalid,
-            supportingText = if (downloadInvalid) {
-                { Text(text = stringResource(id = R.string.settings_invalid_url)) }
-            } else {
-                null
-            },
-            modifier = Modifier.fillMaxWidth(),
-        )
-        Spacer(modifier = Modifier.height(8.dp))
-
-        OutlinedTextField(
-            value = uploadUrl,
-            onValueChange = { value ->
-                uploadUrl = value
-                saved = false
-            },
-            label = { Text(text = stringResource(id = R.string.settings_upload_url_label)) },
-            singleLine = true,
-            isError = uploadInvalid,
-            supportingText = if (uploadInvalid) {
-                { Text(text = stringResource(id = R.string.settings_invalid_url)) }
-            } else {
-                null
-            },
-            modifier = Modifier.fillMaxWidth(),
-        )
-        Spacer(modifier = Modifier.height(8.dp))
-
-        OutlinedTextField(
-            value = latencyHost,
-            onValueChange = { value ->
-                latencyHost = value
-                saved = false
-            },
-            label = { Text(text = stringResource(id = R.string.settings_latency_host_label)) },
-            singleLine = true,
-            isError = hostInvalid,
-            supportingText = if (hostInvalid) {
-                { Text(text = stringResource(id = R.string.settings_invalid_host)) }
-            } else {
-                null
-            },
-            modifier = Modifier.fillMaxWidth(),
-        )
-        Spacer(modifier = Modifier.height(8.dp))
-
-        OutlinedTextField(
-            value = latencyPort,
-            onValueChange = { value ->
-                latencyPort = value.filter { character -> character.isDigit() }
-                saved = false
-            },
-            label = { Text(text = stringResource(id = R.string.settings_latency_port_label)) },
-            singleLine = true,
-            isError = portInvalid,
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-            supportingText = if (portInvalid) {
-                { Text(text = stringResource(id = R.string.settings_invalid_port)) }
-            } else {
-                null
-            },
-            modifier = Modifier.fillMaxWidth(),
-        )
-        Spacer(modifier = Modifier.height(12.dp))
-
-        Button(
-            onClick = {
-                validationAttempted = true
-                val port = SpeedTestTargetsValidation.parsePort(latencyPort)
-                val validFields = SpeedTestTargetsValidation.isValidUrl(downloadUrl.trim()) &&
-                    SpeedTestTargetsValidation.isValidUrl(uploadUrl.trim()) &&
-                    SpeedTestTargetsValidation.isValidHost(latencyHost.trim())
-                if (port != null && validFields) {
-                    onSaveTargets(
-                        SpeedTestTargets(
-                            downloadUrl = downloadUrl.trim(),
-                            uploadUrl = uploadUrl.trim(),
-                            latencyHost = latencyHost.trim(),
-                            latencyPort = port,
-                        ),
-                    )
-                    saved = true
-                }
-            },
-            modifier = Modifier.fillMaxWidth(),
-        ) {
-            Text(text = stringResource(id = R.string.settings_save_action))
-        }
-        Spacer(modifier = Modifier.height(8.dp))
-
-        OutlinedButton(
-            onClick = {
-                val defaults = SpeedTestTargets()
-                downloadUrl = defaults.downloadUrl
-                uploadUrl = defaults.uploadUrl
-                latencyHost = defaults.latencyHost
-                latencyPort = defaults.latencyPort.toString()
-                validationAttempted = false
-                saved = true
-                onSaveTargets(defaults)
-            },
-            modifier = Modifier.fillMaxWidth(),
-        ) {
-            Text(text = stringResource(id = R.string.settings_restore_defaults_action))
-        }
-
-        if (saved) {
-            Spacer(modifier = Modifier.height(8.dp))
-            Text(
-                text = stringResource(id = R.string.settings_targets_saved),
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.primary,
-            )
-        }
-    }
+@Composable
+private fun GroupDivider() {
+    HorizontalDivider(modifier = Modifier.padding(vertical = Spacing.md))
 }
 
 @Composable
@@ -301,15 +255,43 @@ private fun SectionHeader(text: String) {
     Text(
         text = text,
         style = MaterialTheme.typography.titleSmall,
-        color = MaterialTheme.colorScheme.primary,
-        modifier = Modifier.padding(bottom = 8.dp),
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = Modifier.padding(top = Spacing.xs, bottom = Spacing.xs),
     )
 }
 
-/** Opción de tema: toda la fila es seleccionable y accesible como un radio. */
+/** Fila pulsable de ajuste, con título y detalle opcional. */
+@Composable
+private fun SettingsActionRow(
+    title: String,
+    subtitle: String? = null,
+    onClick: () -> Unit,
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 48.dp)
+            .clickable(onClick = onClick)
+            .padding(vertical = Spacing.sm),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(modifier = Modifier.weight(1f)) {
+            Text(text = title, style = MaterialTheme.typography.bodyLarge)
+            if (subtitle != null) {
+                Text(
+                    text = subtitle,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+    }
+}
+
+/** Opción seleccionable con radio y toda la fila pulsable. */
 @Composable
 private fun ThemeModeOption(
-    mode: ThemeMode,
+    label: String,
     selected: Boolean,
     onSelect: () -> Unit,
 ) {
@@ -321,25 +303,25 @@ private fun ThemeModeOption(
                 onClick = onSelect,
                 role = Role.RadioButton,
             )
-            .padding(vertical = 6.dp),
+            .padding(vertical = Spacing.xs),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        RadioButton(
-            selected = selected,
-            onClick = null,
-        )
-        Spacer(modifier = Modifier.width(12.dp))
-        Text(
-            text = stringResource(id = mode.labelRes()),
-            style = MaterialTheme.typography.bodyLarge,
-        )
+        RadioButton(selected = selected, onClick = null)
+        Spacer(modifier = Modifier.width(Spacing.md))
+        Text(text = label, style = MaterialTheme.typography.bodyLarge)
     }
 }
 
-/** Nombre visible de cada modo de tema. */
 @StringRes
 private fun ThemeMode.labelRes(): Int = when (this) {
     ThemeMode.SYSTEM -> R.string.settings_theme_system
     ThemeMode.LIGHT -> R.string.settings_theme_light
     ThemeMode.DARK -> R.string.settings_theme_dark
+}
+
+@StringRes
+private fun FontScaleOption.labelRes(): Int = when (this) {
+    FontScaleOption.NORMAL -> R.string.settings_font_normal
+    FontScaleOption.LARGE -> R.string.settings_font_large
+    FontScaleOption.XLARGE -> R.string.settings_font_xlarge
 }

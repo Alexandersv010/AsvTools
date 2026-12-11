@@ -2,8 +2,10 @@ package com.alexandersv010.asvtools.settings.data
 
 import android.content.Context
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.floatPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import com.alexandersv010.asvtools.core.theme.ThemeMode
+import com.alexandersv010.asvtools.settings.SettingsMath
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -31,7 +33,18 @@ class DataStoreThemeRepository @Inject constructor(
         }
     }
 
+    override val fontScale: Flow<Float> = context.settingsDataStore.data.map { preferences ->
+        SettingsMath.clampFontScale(preferences[FONT_SCALE])
+    }
+
+    override suspend fun setFontScale(scale: Float) {
+        context.settingsDataStore.edit { preferences ->
+            preferences[FONT_SCALE] = SettingsMath.clampFontScale(scale)
+        }
+    }
+
     private companion object {
         val THEME_MODE_KEY = stringPreferencesKey("theme_mode")
+        val FONT_SCALE = floatPreferencesKey("app_font_scale")
     }
 }

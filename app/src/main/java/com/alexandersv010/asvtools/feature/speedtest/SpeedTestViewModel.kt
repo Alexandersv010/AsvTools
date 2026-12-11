@@ -79,6 +79,11 @@ class SpeedTestViewModel @Inject constructor(
         }
     }
 
+    /** Guarda los servidores propios desde la hoja de ajustes de la herramienta. */
+    fun saveTargets(targets: SpeedTestTargets) {
+        viewModelScope.launch { targetsRepository.saveTargets(targets) }
+    }
+
     /** El usuario elige «auto» o un servidor concreto del desplegable. */
     fun onServerSelected(serverId: String) {
         if (_uiState.value.isRunning) return

@@ -648,10 +648,13 @@ fun AsvToolsApp(
             val viewModel: SpeedTestViewModel = hiltViewModel()
             val uiState by viewModel.uiState.collectAsStateWithLifecycle()
             val serverSelection by viewModel.serverSelection.collectAsStateWithLifecycle()
+            val targets by viewModel.targets.collectAsStateWithLifecycle()
 
             SpeedTestScreen(
                 uiState = uiState,
                 serverSelection = serverSelection,
+                targets = targets,
+                onSaveTargets = viewModel::saveTargets,
                 onBack = { navController.popBackStack() },
                 onStartTest = viewModel::startTest,
                 onCancelTest = viewModel::cancelTest,
@@ -1736,16 +1739,24 @@ fun AsvToolsApp(
         composable<SettingsRoute> {
             val viewModel: SettingsViewModel = hiltViewModel()
             val themeMode by viewModel.themeMode.collectAsStateWithLifecycle()
-            val speedTestTargets by viewModel.speedTestTargets.collectAsStateWithLifecycle()
+            val fontScale by viewModel.fontScale.collectAsStateWithLifecycle()
+            val cacheBytes by viewModel.cacheBytes.collectAsStateWithLifecycle()
             val permissionsState = rememberPermissionsRequest()
 
             SettingsScreen(
                 themeMode = themeMode,
-                speedTestTargets = speedTestTargets,
+                fontScale = fontScale,
+                cacheBytes = cacheBytes,
                 appVersion = BuildConfig.VERSION_NAME,
                 permissionsState = permissionsState,
                 onThemeModeSelected = viewModel::onThemeModeSelected,
-                onSpeedTestTargetsChanged = viewModel::onSpeedTestTargetsChanged,
+                onFontScaleSelected = viewModel::onFontScaleSelected,
+                onResetSectionOrder = viewModel::resetSectionOrder,
+                onClearRecent = viewModel::clearRecent,
+                onClearHistory = viewModel::clearHistory,
+                onClearCache = viewModel::clearCache,
+                onOpenHistory = { navController.navigate(GlobalHistoryRoute) },
+                onOpenShortcuts = { navController.navigate(ShortcutsWidgetRoute) },
                 onBack = { navController.popBackStack() },
             )
         }

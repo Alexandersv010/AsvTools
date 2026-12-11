@@ -16,4 +16,10 @@ interface ThemeRepository {
 
     /** Guarda el modo de tema elegido por el usuario. */
     suspend fun setThemeMode(mode: ThemeMode)
+
+    /** Escala de letra de toda la app (1.0 a 1.3). */
+    val fontScale: Flow<Float>
+
+    /** Guarda la escala de letra. */
+    suspend fun setFontScale(scale: Float)
 }

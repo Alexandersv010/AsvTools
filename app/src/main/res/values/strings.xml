@@ -666,6 +666,35 @@
     <string name="settings_permissions_header">Permisos</string>
     <string name="settings_about_header">Acerca de</string>
     <string name="settings_version_label">Versión %1$s</string>
+    <string name="settings_group_aspect">Aspecto</string>
+    <string name="settings_font_size_header">Tamaño de letra</string>
+    <string name="settings_font_normal">Normal</string>
+    <string name="settings_font_large">Grande</string>
+    <string name="settings_font_xlarge">Muy grande</string>
+    <string name="settings_reset_order">Restablecer orden de secciones</string>
+    <string name="settings_reset_order_hint">Vuelve al orden de fábrica del hub.</string>
+    <string name="settings_group_usage">Uso</string>
+    <string name="settings_open_history">Historial global</string>
+    <string name="settings_shortcuts">Favoritas y atajos</string>
+    <string name="settings_clear_recent">Borrar recientes del hub</string>
+    <string name="settings_clear_recent_hint">Solo borra las últimas acciones, no el historial completo.</string>
+    <string name="settings_clear_history">Borrar todo el historial</string>
+    <string name="settings_group_storage">Almacenamiento</string>
+    <string name="settings_cache_size">Caché de la app</string>
+    <string name="settings_group_privacy">Privacidad</string>
+    <string name="settings_privacy_body">Todo se guarda en este móvil. No hay cuentas ni nube.</string>
+    <string name="settings_network_note">Solo usan red las herramientas que consultan Internet: test de velocidad, DNS, whois, IP pública, traceroute, ping, subred y calidad del operador. Nada sale sin que abras la herramienta.</string>
+    <string name="settings_group_about">Acerca de</string>
+    <string name="settings_signature_note">Firma: CN=AsvTools, O=Alexandersv010. Las actualizaciones se instalan a mano desde el Release.</string>
+    <string name="settings_update_note">Sin actualización automática ni telemetría.</string>
+    <string name="settings_licenses_note">Licencias: AndroidX, Compose, Hilt, Room, DataStore, ZXing y osmdroid, con licencias Apache 2.0 y BSD.</string>
+    <string name="settings_confirm_title">¿Borrar?</string>
+    <string name="settings_confirm_action">Borrar</string>
+    <string name="settings_clear_recent_confirm">Se borrarán las acciones recientes del hub. No se puede deshacer.</string>
+    <string name="settings_clear_history_confirm">Se borrará todo el historial global. No se puede deshacer.</string>
+    <string name="settings_clear_cache_confirm">Se borrarán los archivos temporales. No afecta a documentos ni ajustes.</string>
+    <string name="speed_test_settings_title">Ajustes del test de velocidad</string>
+    <string name="speed_test_settings_hint">Servidor propio para el test. Debe usar HTTPS; si cambias alguna URL, aparecerá en el desplegable.</string>
 
     <!-- Acciones comunes -->
     <string name="action_back">Volver</string>
