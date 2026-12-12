@@ -10,6 +10,14 @@ import com.alexandersv010.asvtools.data.local.entity.BufferbloatResultEntity
 import com.alexandersv010.asvtools.data.local.entity.CarrierQualitySampleEntity
 import com.alexandersv010.asvtools.data.local.entity.ClientAccountEntity
 import com.alexandersv010.asvtools.data.local.entity.DeviceEntity
+import com.alexandersv010.asvtools.data.local.entity.FastEntity
+import com.alexandersv010.asvtools.data.local.entity.FoodEntryEntity
+import com.alexandersv010.asvtools.data.local.entity.FoodProductEntity
+import com.alexandersv010.asvtools.data.local.entity.MealPlanEntity
+import com.alexandersv010.asvtools.data.local.entity.RecipeEntity
+import com.alexandersv010.asvtools.data.local.entity.RecipeItemEntity
+import com.alexandersv010.asvtools.data.local.entity.ShoppingItemEntity
+import com.alexandersv010.asvtools.data.local.entity.WaterLogEntity
 import com.alexandersv010.asvtools.data.local.entity.KnownNetworkDeviceEntity
 import com.alexandersv010.asvtools.data.local.entity.NetworkSightingEntity
 import com.alexandersv010.asvtools.data.local.entity.NfcTagEntity
@@ -36,6 +44,9 @@ import com.alexandersv010.asvtools.data.local.entity.WorkoutSetEntity
 
 /**
  * Base de datos local de AsvTools.
+ *
+ * Versión 25: añade las tablas de «Alimentación»: diario, productos, agua,
+ * plan, lista de la compra, recetas con ingredientes y ayunos.
  *
  * Versión 24: añade `workout_sessions` y `workout_sets` para el diario de
  * entrenamiento de «Salud».
@@ -95,8 +106,16 @@ import com.alexandersv010.asvtools.data.local.entity.WorkoutSetEntity
         ClientAccountEntity::class,
         WorkoutSessionEntity::class,
         WorkoutSetEntity::class,
+        FoodEntryEntity::class,
+        FoodProductEntity::class,
+        WaterLogEntity::class,
+        MealPlanEntity::class,
+        ShoppingItemEntity::class,
+        RecipeEntity::class,
+        RecipeItemEntity::class,
+        FastEntity::class,
     ],
-    version = 24,
+    version = 25,
     exportSchema = true,
 )
 abstract class AsvToolsDatabase : RoomDatabase() {
@@ -142,6 +161,8 @@ abstract class AsvToolsDatabase : RoomDatabase() {
     abstract fun clientAccountDao(): ClientAccountDao
 
     abstract fun workoutDao(): WorkoutDao
+
+    abstract fun foodDao(): FoodDao
 
     companion object {
         const val DATABASE_NAME = "asvtools.db"

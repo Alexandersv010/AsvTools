@@ -5,13 +5,26 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Calculate
 import androidx.compose.material.icons.outlined.DirectionsRun
 import androidx.compose.material.icons.outlined.FitnessCenter
+import androidx.compose.material.icons.outlined.CalendarMonth
 import androidx.compose.material.icons.outlined.GraphicEq
+import androidx.compose.material.icons.outlined.MenuBook
+import androidx.compose.material.icons.outlined.MonitorWeight
+import androidx.compose.material.icons.outlined.QrCodeScanner
+import androidx.compose.material.icons.outlined.Restaurant
 import androidx.compose.material.icons.outlined.SelfImprovement
 import androidx.compose.material.icons.outlined.Timer
+import androidx.compose.material.icons.outlined.WaterDrop
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.alexandersv010.asvtools.R
+import com.alexandersv010.asvtools.core.navigation.FastingRoute
 import com.alexandersv010.asvtools.core.navigation.FitnessTestRoute
+import com.alexandersv010.asvtools.core.navigation.FoodBarcodeRoute
+import com.alexandersv010.asvtools.core.navigation.FoodDiaryRoute
 import com.alexandersv010.asvtools.core.navigation.IntervalTimerRoute
+import com.alexandersv010.asvtools.core.navigation.MacrosRoute
+import com.alexandersv010.asvtools.core.navigation.MealPlanRoute
+import com.alexandersv010.asvtools.core.navigation.RecipesRoute
+import com.alexandersv010.asvtools.core.navigation.WaterRoute
 import com.alexandersv010.asvtools.core.navigation.MetronomeRoute
 import com.alexandersv010.asvtools.core.navigation.StrengthCalcRoute
 import com.alexandersv010.asvtools.core.navigation.StretchingRoute
@@ -79,6 +92,53 @@ object HealthCatalog {
                     descriptionRes = R.string.health_stretch_description,
                     icon = Icons.Outlined.SelfImprovement,
                     route = StretchingRoute,
+                ),
+            ),
+        ),
+        HealthGroup(
+            titleRes = R.string.health_group_food,
+            tools = listOf(
+                HealthTool(
+                    titleRes = R.string.food_diary_title,
+                    descriptionRes = R.string.food_diary_description,
+                    icon = Icons.Outlined.Restaurant,
+                    route = FoodDiaryRoute,
+                ),
+                HealthTool(
+                    titleRes = R.string.food_macros_title,
+                    descriptionRes = R.string.food_macros_description,
+                    icon = Icons.Outlined.MonitorWeight,
+                    route = MacrosRoute,
+                ),
+                HealthTool(
+                    titleRes = R.string.food_barcode_title,
+                    descriptionRes = R.string.food_barcode_description,
+                    icon = Icons.Outlined.QrCodeScanner,
+                    route = FoodBarcodeRoute,
+                ),
+                HealthTool(
+                    titleRes = R.string.food_water_title,
+                    descriptionRes = R.string.food_water_description,
+                    icon = Icons.Outlined.WaterDrop,
+                    route = WaterRoute,
+                ),
+                HealthTool(
+                    titleRes = R.string.food_plan_title,
+                    descriptionRes = R.string.food_plan_description,
+                    icon = Icons.Outlined.CalendarMonth,
+                    route = MealPlanRoute,
+                ),
+                HealthTool(
+                    titleRes = R.string.food_fasting_title,
+                    descriptionRes = R.string.food_fasting_description,
+                    icon = Icons.Outlined.Timer,
+                    route = FastingRoute,
+                ),
+                HealthTool(
+                    titleRes = R.string.food_recipes_title,
+                    descriptionRes = R.string.food_recipes_description,
+                    icon = Icons.Outlined.MenuBook,
+                    route = RecipesRoute,
                 ),
             ),
         ),

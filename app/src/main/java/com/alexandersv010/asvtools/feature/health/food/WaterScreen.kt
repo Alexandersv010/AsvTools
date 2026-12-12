@@ -1,0 +1,259 @@
+package com.alexandersv010.asvtools.feature.health.food
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.ArrowBack
+import androidx.compose.material3.AssistChip
+import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Switch
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.alexandersv010.asvtools.R
+import com.alexandersv010.asvtools.core.ui.components.Notice
+
+/** Recordatorio de agua con objetivo, historial y avisos. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun WaterScreen(
+    onBack: () -> Unit,
+    modifier: Modifier = Modifier,
+    viewModel: WaterViewModel = hiltViewModel(),
+) {
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val context = LocalContext.current
+
+    LaunchedEffect(uiState.reminders, uiState.interval) {
+        if (uiState.reminders) {
+            WaterReminders.schedule(context, uiState.interval)
+        } else {
+            WaterReminders.cancel(context)
+        }
+    }
+
+    Scaffold(
+        modifier = modifier,
+        topBar = {
+            TopAppBar(
+                title = { Text(text = stringResource(id = R.string.food_water_title)) },
+                navigationIcon = {
+                    IconButton(onClick = onBack) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
+                            contentDescription = stringResource(id = R.string.action_back),
+                        )
+                    }
+                },
+            )
+        },
+    ) { innerPadding ->
+        LazyColumn(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(innerPadding),
+            contentPadding = PaddingValues(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            item(key = "today") {
+                Card(modifier = Modifier.fillMaxWidth()) {
+                    Column(
+                        modifier = Modifier.padding(16.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        Text(
+                            text = stringResource(
+                                id = R.string.food_water_count,
+                                uiState.vasos,
+                                uiState.goal,
+                            ),
+                            style = MaterialTheme.typography.displaySmall,
+                        )
+                        Text(
+                            text = stringResource(
+                                id = R.string.food_water_ml,
+                                uiState.vasos * uiState.mlPorVaso,
+                                uiState.goal * uiState.mlPorVaso,
+                            ),
+                            style = MaterialTheme.typography.bodyMedium,
+                        )
+                        LinearProgressIndicator(
+                            progress = {
+                                if (uiState.goal <= 0) 0f
+                                else (uiState.vasos.toFloat() / uiState.goal).coerceIn(0f, 1f)
+                            },
+                            modifier = Modifier.fillMaxWidth(),
+                        )
+                        Button(
+                            onClick = viewModel::addCup,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(64.dp),
+                        ) {
+                            Text(
+                                text = stringResource(id = R.string.food_water_add_cup),
+                                style = MaterialTheme.typography.titleMedium,
+                            )
+                        }
+                        OutlinedButton(
+                            onClick = viewModel::removeCup,
+                            enabled = uiState.vasos > 0,
+                            modifier = Modifier.fillMaxWidth(),
+                        ) {
+                            Text(text = stringResource(id = R.string.food_water_remove_cup))
+                        }
+                    }
+                }
+            }
+            item(key = "goal") {
+                Card(modifier = Modifier.fillMaxWidth()) {
+                    Column(
+                        modifier = Modifier.padding(16.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        Text(
+                            text = stringResource(id = R.string.food_water_goal, uiState.goal),
+                            style = MaterialTheme.typography.titleMedium,
+                        )
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            listOf(6, 8, 10, 12).forEach { goal ->
+                                AssistChip(
+                                    onClick = { viewModel.setGoal(goal) },
+                                    label = { Text(text = "$goal") },
+                                    leadingIcon = if (uiState.goal == goal) {
+                                        { Text(text = "✓") }
+                                    } else {
+                                        null
+                                    },
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+            item(key = "week") {
+                WeekWaterChart(week = uiState.week, goal = uiState.goal)
+            }
+            item(key = "reminders") {
+                Card(modifier = Modifier.fillMaxWidth()) {
+                    Column(
+                        modifier = Modifier.padding(16.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Text(
+                                text = stringResource(id = R.string.food_water_reminders),
+                                style = MaterialTheme.typography.titleMedium,
+                                modifier = Modifier.weight(1f),
+                            )
+                            Switch(
+                                checked = uiState.reminders,
+                                onCheckedChange = viewModel::setReminders,
+                            )
+                        }
+                        if (uiState.reminders) {
+                            Text(
+                                text = stringResource(id = R.string.food_water_every),
+                                style = MaterialTheme.typography.bodyMedium,
+                            )
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                listOf(1, 2, 3).forEach { hours ->
+                                    AssistChip(
+                                        onClick = { viewModel.setInterval(hours) },
+                                        label = {
+                                            Text(
+                                                text = stringResource(
+                                                    id = R.string.food_water_hours,
+                                                    hours,
+                                                ),
+                                            )
+                                        },
+                                        leadingIcon = if (uiState.interval == hours) {
+                                            { Text(text = "✓") }
+                                        } else {
+                                            null
+                                        },
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            item(key = "notice") {
+                Notice(text = stringResource(id = R.string.food_water_notice))
+            }
+        }
+    }
+}
+
+@Composable
+private fun WeekWaterChart(week: List<Int>, goal: Int) {
+    val max = (week.maxOrNull() ?: 0).coerceAtLeast(goal).coerceAtLeast(1)
+    Card(modifier = Modifier.fillMaxWidth()) {
+        Column(
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Text(
+                text = stringResource(id = R.string.food_water_week),
+                style = MaterialTheme.typography.titleMedium,
+            )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                verticalAlignment = Alignment.Bottom,
+            ) {
+                week.forEach { vasos ->
+                    Column(
+                        modifier = Modifier.weight(1f),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(4.dp),
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .height(((vasos.toFloat() / max) * 60f).dp.coerceAtLeast(2.dp))
+                                .fillMaxWidth()
+                                .background(
+                                    color = MaterialTheme.colorScheme.primary.copy(alpha = 0.6f),
+                                    shape = RoundedCornerShape(4.dp),
+                                ),
+                        )
+                        Text(text = vasos.toString(), style = MaterialTheme.typography.labelSmall)
+                    }
+                }
+            }
+        }
+    }
+}

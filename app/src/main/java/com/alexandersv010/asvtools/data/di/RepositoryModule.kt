@@ -6,6 +6,7 @@ import com.alexandersv010.asvtools.data.repository.DocumentRepository
 import com.alexandersv010.asvtools.data.repository.BufferbloatRepository
 import com.alexandersv010.asvtools.data.repository.GlobalHistoryRepository
 import com.alexandersv010.asvtools.data.repository.NetworkAlertsRepository
+import com.alexandersv010.asvtools.data.repository.NutritionRepository
 import com.alexandersv010.asvtools.data.repository.NfcTagRepository
 import com.alexandersv010.asvtools.data.repository.QrGeneratedRepository
 import com.alexandersv010.asvtools.data.repository.QrScanRepository
@@ -16,6 +17,7 @@ import com.alexandersv010.asvtools.data.repository.RoomDocumentRepository
 import com.alexandersv010.asvtools.data.repository.RoomGlobalHistoryRepository
 import com.alexandersv010.asvtools.data.repository.RoomCarrierQualityRepository
 import com.alexandersv010.asvtools.data.repository.RoomNetworkAlertsRepository
+import com.alexandersv010.asvtools.data.repository.RoomNutritionRepository
 import com.alexandersv010.asvtools.data.repository.RoomNfcTagRepository
 import com.alexandersv010.asvtools.data.repository.RoomQrGeneratedRepository
 import com.alexandersv010.asvtools.data.repository.RoomRouteRepository
@@ -198,4 +200,10 @@ abstract class RepositoryModule {
     abstract fun bindWorkoutRepository(
         implementation: RoomWorkoutRepository,
     ): WorkoutRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindNutritionRepository(
+        implementation: RoomNutritionRepository,
+    ): NutritionRepository
 }

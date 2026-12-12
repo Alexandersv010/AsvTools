@@ -18,8 +18,16 @@ import com.alexandersv010.asvtools.core.navigation.AudioEmergencyRoute
 import com.alexandersv010.asvtools.core.navigation.ClientAccountDetailRoute
 import com.alexandersv010.asvtools.core.navigation.ClientAccountFormRoute
 import com.alexandersv010.asvtools.core.navigation.ClientsRoute
+import com.alexandersv010.asvtools.core.navigation.FastingRoute
 import com.alexandersv010.asvtools.core.navigation.FitnessTestRoute
+import com.alexandersv010.asvtools.core.navigation.FoodBarcodeRoute
+import com.alexandersv010.asvtools.core.navigation.FoodDiaryRoute
 import com.alexandersv010.asvtools.core.navigation.HealthRoute
+import com.alexandersv010.asvtools.core.navigation.MacrosRoute
+import com.alexandersv010.asvtools.core.navigation.MealPlanRoute
+import com.alexandersv010.asvtools.core.navigation.RecipeEditRoute
+import com.alexandersv010.asvtools.core.navigation.RecipesRoute
+import com.alexandersv010.asvtools.core.navigation.WaterRoute
 import com.alexandersv010.asvtools.core.navigation.IntervalTimerRoute
 import com.alexandersv010.asvtools.core.navigation.MetronomeRoute
 import com.alexandersv010.asvtools.core.navigation.StrengthCalcRoute
@@ -307,6 +315,14 @@ import com.alexandersv010.asvtools.feature.speedtest.SpeedTestScreen
 import com.alexandersv010.asvtools.feature.speedtest.SpeedTestViewModel
 import com.alexandersv010.asvtools.feature.health.FitnessTestScreen
 import com.alexandersv010.asvtools.feature.health.HealthScreen
+import com.alexandersv010.asvtools.feature.health.food.FastingScreen
+import com.alexandersv010.asvtools.feature.health.food.FoodBarcodeScreen
+import com.alexandersv010.asvtools.feature.health.food.FoodDiaryScreen
+import com.alexandersv010.asvtools.feature.health.food.MacrosScreen
+import com.alexandersv010.asvtools.feature.health.food.MealPlanScreen
+import com.alexandersv010.asvtools.feature.health.food.RecipeEditScreen
+import com.alexandersv010.asvtools.feature.health.food.RecipesScreen
+import com.alexandersv010.asvtools.feature.health.food.WaterScreen
 import com.alexandersv010.asvtools.feature.health.IntervalTimerScreen
 import com.alexandersv010.asvtools.feature.health.MetronomeScreen
 import com.alexandersv010.asvtools.feature.health.StrengthCalcScreen
@@ -1800,6 +1816,44 @@ fun AsvToolsApp(
 
         composable<StretchingRoute> {
             StretchingScreen(onBack = { navController.popBackStack() })
+        }
+
+        composable<FoodDiaryRoute> {
+            FoodDiaryScreen(onBack = { navController.popBackStack() })
+        }
+
+        composable<MacrosRoute> {
+            MacrosScreen(onBack = { navController.popBackStack() })
+        }
+
+        composable<FoodBarcodeRoute> {
+            FoodBarcodeScreen(onBack = { navController.popBackStack() })
+        }
+
+        composable<WaterRoute> {
+            WaterScreen(onBack = { navController.popBackStack() })
+        }
+
+        composable<MealPlanRoute> {
+            MealPlanScreen(onBack = { navController.popBackStack() })
+        }
+
+        composable<FastingRoute> {
+            FastingScreen(onBack = { navController.popBackStack() })
+        }
+
+        composable<RecipesRoute> {
+            RecipesScreen(
+                onBack = { navController.popBackStack() },
+                onAddRecipe = { navController.navigate(RecipeEditRoute()) },
+                onEditRecipe = { recipeId ->
+                    navController.navigate(RecipeEditRoute(recipeId = recipeId))
+                },
+            )
+        }
+
+        composable<RecipeEditRoute> {
+            RecipeEditScreen(onBack = { navController.popBackStack() })
         }
 
         composable<ClientsRoute> {

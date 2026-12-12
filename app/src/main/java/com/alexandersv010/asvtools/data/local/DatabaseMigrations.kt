@@ -825,4 +825,130 @@ object DatabaseMigrations {
             )
         }
     }
+
+    /**
+     * Versión 24 → 25: añade las tablas de «Alimentación».
+     *
+     * Diario, productos de código de barras, agua, plan, lista de la compra,
+     * recetas con sus ingredientes y ayunos. Ninguna tabla anterior cambia:
+     * el diario de entrenamiento y sus ejercicios se conservan. El SQL coincide
+     * con las entidades de `FoodEntities`; Room valida el esquema al abrir.
+     */
+    val MIGRATION_24_25: Migration = object : Migration(24, 25) {
+        override fun migrate(database: SupportSQLiteDatabase) {
+            database.execSQL(
+                """
+                CREATE TABLE IF NOT EXISTS `food_entries` (
+                    `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                    `fecha` INTEGER NOT NULL,
+                    `comida` TEXT NOT NULL,
+                    `nombre` TEXT NOT NULL,
+                    `cantidad` TEXT NOT NULL,
+                    `calorias` INTEGER NOT NULL,
+                    `proteinas` REAL NOT NULL,
+                    `grasas` REAL NOT NULL,
+                    `carbohidratos` REAL NOT NULL,
+                    `creadoEn` INTEGER NOT NULL
+                )
+                """.trimIndent(),
+            )
+            database.execSQL(
+                "CREATE INDEX IF NOT EXISTS `index_food_entries_fecha` " +
+                    "ON `food_entries` (`fecha`)",
+            )
+            database.execSQL(
+                """
+                CREATE TABLE IF NOT EXISTS `food_products` (
+                    `barcode` TEXT NOT NULL,
+                    `nombre` TEXT NOT NULL,
+                    `calorias` INTEGER NOT NULL,
+                    `proteinas` REAL NOT NULL,
+                    `grasas` REAL NOT NULL,
+                    `carbohidratos` REAL NOT NULL,
+                    `creadoEn` INTEGER NOT NULL,
+                    PRIMARY KEY(`barcode`)
+                )
+                """.trimIndent(),
+            )
+            database.execSQL(
+                """
+                CREATE TABLE IF NOT EXISTS `water_log` (
+                    `fecha` INTEGER NOT NULL,
+                    `vasos` INTEGER NOT NULL,
+                    `ml` INTEGER NOT NULL,
+                    PRIMARY KEY(`fecha`)
+                )
+                """.trimIndent(),
+            )
+            database.execSQL(
+                """
+                CREATE TABLE IF NOT EXISTS `meal_plan` (
+                    `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                    `fecha` INTEGER NOT NULL,
+                    `comida` TEXT NOT NULL,
+                    `nombre` TEXT NOT NULL,
+                    `calorias` INTEGER NOT NULL
+                )
+                """.trimIndent(),
+            )
+            database.execSQL(
+                "CREATE INDEX IF NOT EXISTS `index_meal_plan_fecha` " +
+                    "ON `meal_plan` (`fecha`)",
+            )
+            database.execSQL(
+                """
+                CREATE TABLE IF NOT EXISTS `shopping_items` (
+                    `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                    `nombre` TEXT NOT NULL,
+                    `marcado` INTEGER NOT NULL,
+                    `creadoEn` INTEGER NOT NULL
+                )
+                """.trimIndent(),
+            )
+            database.execSQL(
+                """
+                CREATE TABLE IF NOT EXISTS `recipes` (
+                    `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                    `nombre` TEXT NOT NULL,
+                    `pasos` TEXT NOT NULL,
+                    `favorita` INTEGER NOT NULL,
+                    `raciones` INTEGER NOT NULL,
+                    `creadoEn` INTEGER NOT NULL
+                )
+                """.trimIndent(),
+            )
+            database.execSQL(
+                """
+                CREATE TABLE IF NOT EXISTS `recipe_items` (
+                    `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                    `recipeId` INTEGER NOT NULL,
+                    `nombre` TEXT NOT NULL,
+                    `cantidad` TEXT NOT NULL,
+                    `calorias` INTEGER NOT NULL,
+                    `proteinas` REAL NOT NULL,
+                    `grasas` REAL NOT NULL,
+                    `carbohidratos` REAL NOT NULL,
+                    `orden` INTEGER NOT NULL,
+                    FOREIGN KEY(`recipeId`) REFERENCES `recipes`(`id`)
+                        ON UPDATE NO ACTION ON DELETE CASCADE
+                )
+                """.trimIndent(),
+            )
+            database.execSQL(
+                "CREATE INDEX IF NOT EXISTS `index_recipe_items_recipeId` " +
+                    "ON `recipe_items` (`recipeId`)",
+            )
+            database.execSQL(
+                """
+                CREATE TABLE IF NOT EXISTS `fasts` (
+                    `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                    `inicio` INTEGER NOT NULL,
+                    `fin` INTEGER,
+                    `horasObjetivo` INTEGER NOT NULL,
+                    `completado` INTEGER NOT NULL
+                )
+                """.trimIndent(),
+            )
+        }
+    }
 }

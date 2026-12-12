@@ -462,6 +462,38 @@ data object FitnessTestRoute
 @Serializable
 data object StretchingRoute
 
+/** Diario de comidas con totales y objetivo. */
+@Serializable
+data object FoodDiaryRoute
+
+/** Macros, IMC y gasto total. */
+@Serializable
+data object MacrosRoute
+
+/** Lector de códigos de barras de alimentos. */
+@Serializable
+data object FoodBarcodeRoute
+
+/** Recordatorio de agua. */
+@Serializable
+data object WaterRoute
+
+/** Planificador de comidas y lista de la compra. */
+@Serializable
+data object MealPlanRoute
+
+/** Temporizador de ayuno. */
+@Serializable
+data object FastingRoute
+
+/** Recetario con macros. */
+@Serializable
+data object RecipesRoute
+
+/** Alta o edición de una receta; -1 crea una nueva. */
+@Serializable
+data class RecipeEditRoute(val recipeId: Long = -1L)
+
 /** Clientes: altas de cuentas de Google y su Chromecast. */
 @Serializable
 data object ClientsRoute

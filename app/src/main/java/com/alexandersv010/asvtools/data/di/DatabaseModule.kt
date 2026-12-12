@@ -8,6 +8,7 @@ import com.alexandersv010.asvtools.data.local.BufferbloatDao
 import com.alexandersv010.asvtools.data.local.CarrierQualityDao
 import com.alexandersv010.asvtools.data.local.ClientAccountDao
 import com.alexandersv010.asvtools.data.local.DatabaseMigrations
+import com.alexandersv010.asvtools.data.local.FoodDao
 import com.alexandersv010.asvtools.data.local.NetworkAlertsDao
 import com.alexandersv010.asvtools.data.local.NfcTagDao
 import com.alexandersv010.asvtools.data.local.PressureReadingDao
@@ -35,7 +36,7 @@ import javax.inject.Singleton
 /**
  * Módulo de Hilt que crea la base de datos Room y expone sus DAO.
  *
- * Las migraciones 1 → 2 … 23 → 24 son explícitas: no hay borrado destructivo
+ * Las migraciones 1 → 2 … 24 → 25 son explícitas: no hay borrado destructivo
  * de datos.
  */
 @Module
@@ -74,6 +75,7 @@ object DatabaseModule {
                 DatabaseMigrations.MIGRATION_21_22,
                 DatabaseMigrations.MIGRATION_22_23,
                 DatabaseMigrations.MIGRATION_23_24,
+                DatabaseMigrations.MIGRATION_24_25,
             )
             .build()
 
@@ -151,4 +153,7 @@ object DatabaseModule {
 
     @Provides
     fun provideWorkoutDao(database: AsvToolsDatabase): WorkoutDao = database.workoutDao()
+
+    @Provides
+    fun provideFoodDao(database: AsvToolsDatabase): FoodDao = database.foodDao()
 }
