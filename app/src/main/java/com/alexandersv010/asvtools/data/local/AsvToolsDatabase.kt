@@ -13,10 +13,14 @@ import com.alexandersv010.asvtools.data.local.entity.DeviceEntity
 import com.alexandersv010.asvtools.data.local.entity.FastEntity
 import com.alexandersv010.asvtools.data.local.entity.FoodEntryEntity
 import com.alexandersv010.asvtools.data.local.entity.FoodProductEntity
+import com.alexandersv010.asvtools.data.local.entity.ActiveBreakEntity
 import com.alexandersv010.asvtools.data.local.entity.MealPlanEntity
+import com.alexandersv010.asvtools.data.local.entity.MeditationSessionEntity
+import com.alexandersv010.asvtools.data.local.entity.MoodEntryEntity
 import com.alexandersv010.asvtools.data.local.entity.RecipeEntity
 import com.alexandersv010.asvtools.data.local.entity.RecipeItemEntity
 import com.alexandersv010.asvtools.data.local.entity.ShoppingItemEntity
+import com.alexandersv010.asvtools.data.local.entity.SleepCheckEntity
 import com.alexandersv010.asvtools.data.local.entity.WaterLogEntity
 import com.alexandersv010.asvtools.data.local.entity.KnownNetworkDeviceEntity
 import com.alexandersv010.asvtools.data.local.entity.NetworkSightingEntity
@@ -44,6 +48,8 @@ import com.alexandersv010.asvtools.data.local.entity.WorkoutSetEntity
 
 /**
  * Base de datos local de AsvTools.
+ *
+ * Versión 26: añade las tablas de «Mente»: ánimo, meditación, sueño y pausas.
  *
  * Versión 25: añade las tablas de «Alimentación»: diario, productos, agua,
  * plan, lista de la compra, recetas con ingredientes y ayunos.
@@ -114,8 +120,12 @@ import com.alexandersv010.asvtools.data.local.entity.WorkoutSetEntity
         RecipeEntity::class,
         RecipeItemEntity::class,
         FastEntity::class,
+        MoodEntryEntity::class,
+        MeditationSessionEntity::class,
+        SleepCheckEntity::class,
+        ActiveBreakEntity::class,
     ],
-    version = 25,
+    version = 26,
     exportSchema = true,
 )
 abstract class AsvToolsDatabase : RoomDatabase() {
@@ -163,6 +173,8 @@ abstract class AsvToolsDatabase : RoomDatabase() {
     abstract fun workoutDao(): WorkoutDao
 
     abstract fun foodDao(): FoodDao
+
+    abstract fun mindDao(): MindDao
 
     companion object {
         const val DATABASE_NAME = "asvtools.db"

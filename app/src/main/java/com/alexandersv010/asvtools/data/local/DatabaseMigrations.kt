@@ -951,4 +951,59 @@ object DatabaseMigrations {
             )
         }
     }
+
+    /**
+     * Versión 25 → 26: añade las tablas del grupo «Mente».
+     *
+     * Ánimo, meditaciones, hábitos de sueño y pausas activas. Las tablas de
+     * Deporte y Alimentación no cambian.
+     */
+    val MIGRATION_25_26: Migration = object : Migration(25, 26) {
+        override fun migrate(database: SupportSQLiteDatabase) {
+            database.execSQL(
+                """
+                CREATE TABLE IF NOT EXISTS `mood_entries` (
+                    `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                    `fecha` INTEGER NOT NULL,
+                    `animo` INTEGER NOT NULL,
+                    `etiqueta` TEXT NOT NULL,
+                    `nota` TEXT NOT NULL,
+                    `creadoEn` INTEGER NOT NULL
+                )
+                """.trimIndent(),
+            )
+            database.execSQL(
+                "CREATE INDEX IF NOT EXISTS `index_mood_entries_fecha` " +
+                    "ON `mood_entries` (`fecha`)",
+            )
+            database.execSQL(
+                """
+                CREATE TABLE IF NOT EXISTS `meditation_sessions` (
+                    `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                    `inicio` INTEGER NOT NULL,
+                    `duracionMin` INTEGER NOT NULL,
+                    `completada` INTEGER NOT NULL
+                )
+                """.trimIndent(),
+            )
+            database.execSQL(
+                """
+                CREATE TABLE IF NOT EXISTS `sleep_check` (
+                    `fecha` INTEGER NOT NULL,
+                    `habitos` INTEGER NOT NULL,
+                    PRIMARY KEY(`fecha`)
+                )
+                """.trimIndent(),
+            )
+            database.execSQL(
+                """
+                CREATE TABLE IF NOT EXISTS `active_breaks` (
+                    `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                    `fecha` INTEGER NOT NULL,
+                    `creadoEn` INTEGER NOT NULL
+                )
+                """.trimIndent(),
+            )
+        }
+    }
 }

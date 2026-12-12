@@ -5,8 +5,13 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Calculate
 import androidx.compose.material.icons.outlined.DirectionsRun
 import androidx.compose.material.icons.outlined.FitnessCenter
+import androidx.compose.material.icons.outlined.AccessTime
+import androidx.compose.material.icons.outlined.Air
+import androidx.compose.material.icons.outlined.Bedtime
 import androidx.compose.material.icons.outlined.CalendarMonth
+import androidx.compose.material.icons.outlined.DirectionsWalk
 import androidx.compose.material.icons.outlined.GraphicEq
+import androidx.compose.material.icons.outlined.Mood
 import androidx.compose.material.icons.outlined.MenuBook
 import androidx.compose.material.icons.outlined.MonitorWeight
 import androidx.compose.material.icons.outlined.QrCodeScanner
@@ -16,7 +21,13 @@ import androidx.compose.material.icons.outlined.Timer
 import androidx.compose.material.icons.outlined.WaterDrop
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.alexandersv010.asvtools.R
+import com.alexandersv010.asvtools.core.navigation.ActiveBreaksRoute
+import com.alexandersv010.asvtools.core.navigation.BreathingRoute
 import com.alexandersv010.asvtools.core.navigation.FastingRoute
+import com.alexandersv010.asvtools.core.navigation.MeditationRoute
+import com.alexandersv010.asvtools.core.navigation.MoodRoute
+import com.alexandersv010.asvtools.core.navigation.SleepRoute
+import com.alexandersv010.asvtools.core.navigation.WhiteNoiseRoute
 import com.alexandersv010.asvtools.core.navigation.FitnessTestRoute
 import com.alexandersv010.asvtools.core.navigation.FoodBarcodeRoute
 import com.alexandersv010.asvtools.core.navigation.FoodDiaryRoute
@@ -139,6 +150,47 @@ object HealthCatalog {
                     descriptionRes = R.string.food_recipes_description,
                     icon = Icons.Outlined.MenuBook,
                     route = RecipesRoute,
+                ),
+            ),
+        ),
+        HealthGroup(
+            titleRes = R.string.health_group_mind,
+            tools = listOf(
+                HealthTool(
+                    titleRes = R.string.mind_breathing_title,
+                    descriptionRes = R.string.mind_breathing_description,
+                    icon = Icons.Outlined.Air,
+                    route = BreathingRoute,
+                ),
+                HealthTool(
+                    titleRes = R.string.mind_meditation_title,
+                    descriptionRes = R.string.mind_meditation_description,
+                    icon = Icons.Outlined.SelfImprovement,
+                    route = MeditationRoute,
+                ),
+                HealthTool(
+                    titleRes = R.string.mind_mood_title,
+                    descriptionRes = R.string.mind_mood_description,
+                    icon = Icons.Outlined.Mood,
+                    route = MoodRoute,
+                ),
+                HealthTool(
+                    titleRes = R.string.mind_noise_title,
+                    descriptionRes = R.string.mind_noise_description,
+                    icon = Icons.Outlined.GraphicEq,
+                    route = WhiteNoiseRoute,
+                ),
+                HealthTool(
+                    titleRes = R.string.mind_sleep_title,
+                    descriptionRes = R.string.mind_sleep_description,
+                    icon = Icons.Outlined.Bedtime,
+                    route = SleepRoute,
+                ),
+                HealthTool(
+                    titleRes = R.string.mind_break_title,
+                    descriptionRes = R.string.mind_break_description,
+                    icon = Icons.Outlined.DirectionsWalk,
+                    route = ActiveBreaksRoute,
                 ),
             ),
         ),

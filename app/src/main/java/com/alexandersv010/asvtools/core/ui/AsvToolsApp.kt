@@ -18,7 +18,13 @@ import com.alexandersv010.asvtools.core.navigation.AudioEmergencyRoute
 import com.alexandersv010.asvtools.core.navigation.ClientAccountDetailRoute
 import com.alexandersv010.asvtools.core.navigation.ClientAccountFormRoute
 import com.alexandersv010.asvtools.core.navigation.ClientsRoute
+import com.alexandersv010.asvtools.core.navigation.ActiveBreaksRoute
+import com.alexandersv010.asvtools.core.navigation.BreathingRoute
 import com.alexandersv010.asvtools.core.navigation.FastingRoute
+import com.alexandersv010.asvtools.core.navigation.MeditationRoute
+import com.alexandersv010.asvtools.core.navigation.MoodRoute
+import com.alexandersv010.asvtools.core.navigation.SleepRoute
+import com.alexandersv010.asvtools.core.navigation.WhiteNoiseRoute
 import com.alexandersv010.asvtools.core.navigation.FitnessTestRoute
 import com.alexandersv010.asvtools.core.navigation.FoodBarcodeRoute
 import com.alexandersv010.asvtools.core.navigation.FoodDiaryRoute
@@ -323,6 +329,12 @@ import com.alexandersv010.asvtools.feature.health.food.MealPlanScreen
 import com.alexandersv010.asvtools.feature.health.food.RecipeEditScreen
 import com.alexandersv010.asvtools.feature.health.food.RecipesScreen
 import com.alexandersv010.asvtools.feature.health.food.WaterScreen
+import com.alexandersv010.asvtools.feature.health.mind.ActiveBreaksScreen
+import com.alexandersv010.asvtools.feature.health.mind.BreathingScreen
+import com.alexandersv010.asvtools.feature.health.mind.MeditationScreen
+import com.alexandersv010.asvtools.feature.health.mind.MoodScreen
+import com.alexandersv010.asvtools.feature.health.mind.SleepScreen
+import com.alexandersv010.asvtools.feature.health.mind.WhiteNoiseScreen
 import com.alexandersv010.asvtools.feature.health.IntervalTimerScreen
 import com.alexandersv010.asvtools.feature.health.MetronomeScreen
 import com.alexandersv010.asvtools.feature.health.StrengthCalcScreen
@@ -1854,6 +1866,30 @@ fun AsvToolsApp(
 
         composable<RecipeEditRoute> {
             RecipeEditScreen(onBack = { navController.popBackStack() })
+        }
+
+        composable<BreathingRoute> {
+            BreathingScreen(onBack = { navController.popBackStack() })
+        }
+
+        composable<MeditationRoute> {
+            MeditationScreen(onBack = { navController.popBackStack() })
+        }
+
+        composable<MoodRoute> {
+            MoodScreen(onBack = { navController.popBackStack() })
+        }
+
+        composable<WhiteNoiseRoute> {
+            WhiteNoiseScreen(onBack = { navController.popBackStack() })
+        }
+
+        composable<SleepRoute> {
+            SleepScreen(onBack = { navController.popBackStack() })
+        }
+
+        composable<ActiveBreaksRoute> {
+            ActiveBreaksScreen(onBack = { navController.popBackStack() })
         }
 
         composable<ClientsRoute> {

@@ -9,6 +9,7 @@ import com.alexandersv010.asvtools.data.local.CarrierQualityDao
 import com.alexandersv010.asvtools.data.local.ClientAccountDao
 import com.alexandersv010.asvtools.data.local.DatabaseMigrations
 import com.alexandersv010.asvtools.data.local.FoodDao
+import com.alexandersv010.asvtools.data.local.MindDao
 import com.alexandersv010.asvtools.data.local.NetworkAlertsDao
 import com.alexandersv010.asvtools.data.local.NfcTagDao
 import com.alexandersv010.asvtools.data.local.PressureReadingDao
@@ -76,6 +77,7 @@ object DatabaseModule {
                 DatabaseMigrations.MIGRATION_22_23,
                 DatabaseMigrations.MIGRATION_23_24,
                 DatabaseMigrations.MIGRATION_24_25,
+                DatabaseMigrations.MIGRATION_25_26,
             )
             .build()
 
@@ -156,4 +158,7 @@ object DatabaseModule {
 
     @Provides
     fun provideFoodDao(database: AsvToolsDatabase): FoodDao = database.foodDao()
+
+    @Provides
+    fun provideMindDao(database: AsvToolsDatabase): MindDao = database.mindDao()
 }

@@ -494,6 +494,30 @@ data object RecipesRoute
 @Serializable
 data class RecipeEditRoute(val recipeId: Long = -1L)
 
+/** Respiración guiada. */
+@Serializable
+data object BreathingRoute
+
+/** Meditación con racha. */
+@Serializable
+data object MeditationRoute
+
+/** Diario de ánimo. */
+@Serializable
+data object MoodRoute
+
+/** Ruido blanco en segundo plano. */
+@Serializable
+data object WhiteNoiseRoute
+
+/** Higiene del sueño. */
+@Serializable
+data object SleepRoute
+
+/** Pausas activas. */
+@Serializable
+data object ActiveBreaksRoute
+
 /** Clientes: altas de cuentas de Google y su Chromecast. */
 @Serializable
 data object ClientsRoute

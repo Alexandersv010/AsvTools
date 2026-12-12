@@ -202,5 +202,14 @@
                     android:scheme="asvtools" />
             </intent-filter>
         </activity>
+
+        <service
+            android:name=".feature.health.mind.WhiteNoiseService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Generador de ruido en el propio móvil" />
+        </service>
     </application>
 </manifest>
