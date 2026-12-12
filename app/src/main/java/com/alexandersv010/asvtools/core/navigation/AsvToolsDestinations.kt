@@ -430,6 +430,38 @@ data object BtGattRoute
 @Serializable
 data object BtBeaconRoute
 
+/** Salud: deporte, alimentación y mente. */
+@Serializable
+data object HealthRoute
+
+/** Temporizador de intervalos con voz, pitido y vibración. */
+@Serializable
+data object IntervalTimerRoute
+
+/** Diario de entrenamiento: sesiones y ejercicios. */
+@Serializable
+data object WorkoutDiaryRoute
+
+/** Alta o edición de una sesión; -1 crea una nueva. */
+@Serializable
+data class WorkoutSessionRoute(val sessionId: Long = -1L)
+
+/** Calculadora de 1RM, porcentajes y discos. */
+@Serializable
+data object StrengthCalcRoute
+
+/** Metrónomo de cadencia para correr o pedalear. */
+@Serializable
+data object MetronomeRoute
+
+/** Prueba de forma física: marcha de 6 minutos y escalón de Harvard. */
+@Serializable
+data object FitnessTestRoute
+
+/** Estiramientos guiados con cuenta atrás y voz. */
+@Serializable
+data object StretchingRoute
+
 /** Clientes: altas de cuentas de Google y su Chromecast. */
 @Serializable
 data object ClientsRoute

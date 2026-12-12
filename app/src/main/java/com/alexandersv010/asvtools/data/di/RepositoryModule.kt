@@ -27,11 +27,13 @@ import com.alexandersv010.asvtools.data.repository.RoomStabilityRepository
 import com.alexandersv010.asvtools.data.repository.RoomTotpRepository
 import com.alexandersv010.asvtools.data.repository.RoomWifiCoverageRepository
 import com.alexandersv010.asvtools.data.repository.RoomWolRepository
+import com.alexandersv010.asvtools.data.repository.RoomWorkoutRepository
 import com.alexandersv010.asvtools.data.repository.RouteRepository
 import com.alexandersv010.asvtools.data.repository.ScanRepository
 import com.alexandersv010.asvtools.data.repository.SpeedTestResultRepository
 import com.alexandersv010.asvtools.data.repository.StabilityRepository
 import com.alexandersv010.asvtools.data.repository.TotpRepository
+import com.alexandersv010.asvtools.data.repository.WorkoutRepository
 import com.alexandersv010.asvtools.feature.networktools.carrierquality.CarrierQualityRepository
 import com.alexandersv010.asvtools.feature.networktools.scheduledspeed.SpeedScheduleRepository
 import com.alexandersv010.asvtools.feature.networktools.wificoverage.WifiCoverageRepository
@@ -190,4 +192,10 @@ abstract class RepositoryModule {
     abstract fun bindClientAccountRepository(
         implementation: RoomClientAccountRepository,
     ): ClientAccountRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindWorkoutRepository(
+        implementation: RoomWorkoutRepository,
+    ): WorkoutRepository
 }

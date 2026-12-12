@@ -775,4 +775,54 @@ object DatabaseMigrations {
             )
         }
     }
+
+    /**
+     * Versión 23 → 24: añade el diario de entrenamiento de «Salud».
+     *
+     * Solo se crean `workout_sessions` y `workout_sets` con sus índices y la
+     * clave foránea en cascada; ninguna tabla anterior cambia. El SQL coincide
+     * con [WorkoutSessionEntity] y [WorkoutSetEntity]; Room valida el esquema al
+     * abrir la base de datos.
+     */
+    val MIGRATION_23_24: Migration = object : Migration(23, 24) {
+        override fun migrate(database: SupportSQLiteDatabase) {
+            database.execSQL(
+                """
+                CREATE TABLE IF NOT EXISTS `workout_sessions` (
+                    `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                    `fecha` INTEGER NOT NULL,
+                    `tipo` TEXT NOT NULL,
+                    `duracionMin` INTEGER NOT NULL,
+                    `notas` TEXT NOT NULL,
+                    `creadoEn` INTEGER NOT NULL
+                )
+                """.trimIndent(),
+            )
+            database.execSQL(
+                "CREATE INDEX IF NOT EXISTS `index_workout_sessions_fecha` " +
+                    "ON `workout_sessions` (`fecha`)",
+            )
+            database.execSQL(
+                """
+                CREATE TABLE IF NOT EXISTS `workout_sets` (
+                    `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                    `sessionId` INTEGER NOT NULL,
+                    `ejercicio` TEXT NOT NULL,
+                    `series` INTEGER NOT NULL,
+                    `pesoKg` REAL NOT NULL,
+                    `repeticiones` INTEGER NOT NULL,
+                    `distanciaKm` REAL NOT NULL,
+                    `tiempoMin` INTEGER NOT NULL,
+                    `orden` INTEGER NOT NULL,
+                    FOREIGN KEY(`sessionId`) REFERENCES `workout_sessions`(`id`)
+                        ON UPDATE NO ACTION ON DELETE CASCADE
+                )
+                """.trimIndent(),
+            )
+            database.execSQL(
+                "CREATE INDEX IF NOT EXISTS `index_workout_sets_sessionId` " +
+                    "ON `workout_sets` (`sessionId`)",
+            )
+        }
+    }
 }

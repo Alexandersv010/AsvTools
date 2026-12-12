@@ -24,6 +24,7 @@ import com.alexandersv010.asvtools.data.local.TotpAccountDao
 import com.alexandersv010.asvtools.data.local.WaypointDao
 import com.alexandersv010.asvtools.data.local.WifiCoverageDao
 import com.alexandersv010.asvtools.data.local.WolDeviceDao
+import com.alexandersv010.asvtools.data.local.WorkoutDao
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -34,7 +35,7 @@ import javax.inject.Singleton
 /**
  * Módulo de Hilt que crea la base de datos Room y expone sus DAO.
  *
- * Las migraciones 1 → 2 … 22 → 23 son explícitas: no hay borrado destructivo
+ * Las migraciones 1 → 2 … 23 → 24 son explícitas: no hay borrado destructivo
  * de datos.
  */
 @Module
@@ -72,6 +73,7 @@ object DatabaseModule {
                 DatabaseMigrations.MIGRATION_20_21,
                 DatabaseMigrations.MIGRATION_21_22,
                 DatabaseMigrations.MIGRATION_22_23,
+                DatabaseMigrations.MIGRATION_23_24,
             )
             .build()
 
@@ -146,4 +148,7 @@ object DatabaseModule {
     @Provides
     fun provideClientAccountDao(database: AsvToolsDatabase): ClientAccountDao =
         database.clientAccountDao()
+
+    @Provides
+    fun provideWorkoutDao(database: AsvToolsDatabase): WorkoutDao = database.workoutDao()
 }

@@ -8,6 +8,7 @@ import androidx.compose.material.icons.outlined.DocumentScanner
 import androidx.compose.material.icons.outlined.Troubleshoot
 import androidx.compose.material.icons.outlined.Explore
 import androidx.compose.material.icons.outlined.GraphicEq
+import androidx.compose.material.icons.outlined.FavoriteBorder
 import androidx.compose.material.icons.outlined.ManageAccounts
 import androidx.compose.material.icons.outlined.Map
 import androidx.compose.material.icons.outlined.Nfc
@@ -24,6 +25,7 @@ import com.alexandersv010.asvtools.core.navigation.ClientsRoute
 import com.alexandersv010.asvtools.core.navigation.CodesRoute
 import com.alexandersv010.asvtools.core.navigation.CompassToolsRoute
 import com.alexandersv010.asvtools.core.navigation.DeviceToolsRoute
+import com.alexandersv010.asvtools.core.navigation.HealthRoute
 import com.alexandersv010.asvtools.core.navigation.DocumentsRoute
 import com.alexandersv010.asvtools.core.navigation.ImagesToolsRoute
 import com.alexandersv010.asvtools.core.navigation.MapsGpsRoute
@@ -147,6 +149,13 @@ object ToolRegistry {
             descriptionRes = R.string.tool_clients_description,
             icon = Icons.Outlined.ManageAccounts,
             route = ClientsRoute,
+        ),
+        Tool(
+            id = ToolId.HEALTH,
+            titleRes = R.string.tool_health_title,
+            descriptionRes = R.string.tool_health_description,
+            icon = Icons.Outlined.FavoriteBorder,
+            route = HealthRoute,
         ),
     )
 }

@@ -18,6 +18,14 @@ import com.alexandersv010.asvtools.core.navigation.AudioEmergencyRoute
 import com.alexandersv010.asvtools.core.navigation.ClientAccountDetailRoute
 import com.alexandersv010.asvtools.core.navigation.ClientAccountFormRoute
 import com.alexandersv010.asvtools.core.navigation.ClientsRoute
+import com.alexandersv010.asvtools.core.navigation.FitnessTestRoute
+import com.alexandersv010.asvtools.core.navigation.HealthRoute
+import com.alexandersv010.asvtools.core.navigation.IntervalTimerRoute
+import com.alexandersv010.asvtools.core.navigation.MetronomeRoute
+import com.alexandersv010.asvtools.core.navigation.StrengthCalcRoute
+import com.alexandersv010.asvtools.core.navigation.StretchingRoute
+import com.alexandersv010.asvtools.core.navigation.WorkoutDiaryRoute
+import com.alexandersv010.asvtools.core.navigation.WorkoutSessionRoute
 import android.content.Intent
 import android.net.Uri
 import android.provider.Settings
@@ -297,6 +305,14 @@ import com.alexandersv010.asvtools.feature.speedtest.SpeedTestHistoryScreen
 import com.alexandersv010.asvtools.feature.speedtest.SpeedTestHistoryViewModel
 import com.alexandersv010.asvtools.feature.speedtest.SpeedTestScreen
 import com.alexandersv010.asvtools.feature.speedtest.SpeedTestViewModel
+import com.alexandersv010.asvtools.feature.health.FitnessTestScreen
+import com.alexandersv010.asvtools.feature.health.HealthScreen
+import com.alexandersv010.asvtools.feature.health.IntervalTimerScreen
+import com.alexandersv010.asvtools.feature.health.MetronomeScreen
+import com.alexandersv010.asvtools.feature.health.StrengthCalcScreen
+import com.alexandersv010.asvtools.feature.health.StretchingScreen
+import com.alexandersv010.asvtools.feature.health.WorkoutDiaryScreen
+import com.alexandersv010.asvtools.feature.health.WorkoutSessionScreen
 import com.alexandersv010.asvtools.feature.clients.ClientAccountDetailScreen
 import com.alexandersv010.asvtools.feature.clients.ClientAccountFormScreen
 import com.alexandersv010.asvtools.feature.clients.ClientAccountsScreen
@@ -1740,6 +1756,50 @@ fun AsvToolsApp(
                 },
                 onNoticeShown = viewModel::onNoticeShown,
             )
+        }
+
+        composable<HealthRoute> {
+            HealthScreen(
+                onBack = { navController.popBackStack() },
+                onOpenTool = { route -> navController.navigate(route) },
+            )
+        }
+
+        composable<IntervalTimerRoute> {
+            IntervalTimerScreen(onBack = { navController.popBackStack() })
+        }
+
+        composable<WorkoutDiaryRoute> {
+            WorkoutDiaryScreen(
+                onBack = { navController.popBackStack() },
+                onNew = { navController.navigate(WorkoutSessionRoute()) },
+                onOpen = { sessionId ->
+                    navController.navigate(WorkoutSessionRoute(sessionId = sessionId))
+                },
+            )
+        }
+
+        composable<WorkoutSessionRoute> {
+            WorkoutSessionScreen(
+                onBack = { navController.popBackStack() },
+                onSaved = { navController.popBackStack() },
+            )
+        }
+
+        composable<StrengthCalcRoute> {
+            StrengthCalcScreen(onBack = { navController.popBackStack() })
+        }
+
+        composable<MetronomeRoute> {
+            MetronomeScreen(onBack = { navController.popBackStack() })
+        }
+
+        composable<FitnessTestRoute> {
+            FitnessTestScreen(onBack = { navController.popBackStack() })
+        }
+
+        composable<StretchingRoute> {
+            StretchingScreen(onBack = { navController.popBackStack() })
         }
 
         composable<ClientsRoute> {

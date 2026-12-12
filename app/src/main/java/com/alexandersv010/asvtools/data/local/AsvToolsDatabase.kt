@@ -31,9 +31,14 @@ import com.alexandersv010.asvtools.data.local.entity.WaypointEntity
 import com.alexandersv010.asvtools.data.local.entity.WifiRoomEntity
 import com.alexandersv010.asvtools.data.local.entity.WifiRoomScanEntity
 import com.alexandersv010.asvtools.data.local.entity.WolDeviceEntity
+import com.alexandersv010.asvtools.data.local.entity.WorkoutSessionEntity
+import com.alexandersv010.asvtools.data.local.entity.WorkoutSetEntity
 
 /**
  * Base de datos local de AsvTools.
+ *
+ * Versión 24: añade `workout_sessions` y `workout_sets` para el diario de
+ * entrenamiento de «Salud».
  *
  * Versión 23: añade `client_accounts` para las cuentas de clientes; la
  * contraseña se guarda cifrada con una clave del Android Keystore.
@@ -88,8 +93,10 @@ import com.alexandersv010.asvtools.data.local.entity.WolDeviceEntity
         ToolHistoryEntity::class,
         ScannedDocumentEntity::class,
         ClientAccountEntity::class,
+        WorkoutSessionEntity::class,
+        WorkoutSetEntity::class,
     ],
-    version = 23,
+    version = 24,
     exportSchema = true,
 )
 abstract class AsvToolsDatabase : RoomDatabase() {
@@ -133,6 +140,8 @@ abstract class AsvToolsDatabase : RoomDatabase() {
     abstract fun scannedDocumentDao(): ScannedDocumentDao
 
     abstract fun clientAccountDao(): ClientAccountDao
+
+    abstract fun workoutDao(): WorkoutDao
 
     companion object {
         const val DATABASE_NAME = "asvtools.db"
