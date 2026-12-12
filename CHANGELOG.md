@@ -1,5 +1,50 @@
 # Registro de cambios de AsvTools
 
+## [1.15.1] — 2026-12-12
+
+**Salud.** Sección nueva «Salud» con **19 herramientas** en tres grupos: Deporte,
+Alimentación y Mente. `versionCode` pasa a **20** y `versionName` a **1.15.1**;
+Room sube de **25 a 26** con su migración y no hay permisos nuevos. **771 pruebas**
+en verde. El hub ya tiene 16 secciones y 90 herramientas.
+
+Desde esta versión el segundo número es la versión de las herramientas y el
+tercero la de la parte gráfica.
+
+### Deporte
+
+- Temporizador de intervalos: HIIT 40/20, Tabata 20/10, 4x4 y personalizado con
+  series extra. Voz, pitido, vibración, pantalla encendida y aviso.
+- Diario de entrenamiento con sesiones, ejercicios, récords y gráfica.
+- Calculadora de fuerza: Epley, Brzycki, tabla del 50 al 100 % y discos.
+- Metrónomo de 30 a 220 BPM con clic generado y vibración.
+- Prueba de forma física: marcha de 6 minutos y escalón de Harvard.
+- Estiramientos guiados de 3 a 6 minutos con voz, pausa y saltar.
+
+### Alimentación
+
+- Diario de comidas por comida del día con totales y objetivo.
+- Macros e IMC: Mifflin-St Jeor, gasto total y reparto por objetivo.
+- Lector de códigos de barras con base local que se llena al escanear.
+- Recordatorio de agua con historial y avisos cada 1, 2 o 3 horas.
+- Planificador de comidas y lista de la compra que se comparte.
+- Temporizador de ayuno 14:10, 16:8, 18:6 y propio, con racha.
+- Recetario con macros por ración y alta al diario.
+
+### Mente
+
+- Respiración guiada 4-7-8, caja y 4-6, con círculo, voz y cuenta.
+- Meditación de 3 a 30 minutos con sesiones, racha y calendario.
+- Diario de ánimo del 1 al 5 con etiquetas, notas y medias.
+- Ruido blanco, rosa, marrón y lluvia generados en el móvil.
+- Higiene del sueño con ciclos de 90 minutos, aviso y hábitos.
+- Pausa activa con recordatorio y guía de 1 a 3 minutos.
+
+### Datos
+
+- Room **26** con ocho tablas de alimentación en la 25 y cuatro de mente en la
+  26. Migraciones explícitas 24 → 25 y 25 → 26, con claves foráneas en cascada.
+- Todo local: sin cuenta, sin nube y sin dependencias de pago.
+
 ## [1.14.0] — 2026-12-11
 
 **Altas de clientes.** Sección nueva «Clientes» para preparar la cuenta de Google

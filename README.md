@@ -1,6 +1,6 @@
 # 🧰 AsvTools
 
-Setenta y una herramientas de red, sensores, imágenes, texto, documentos y cuentas de clientes en una app Android. Para resolver cosas del móvil sin cuentas, sin anuncios y sin telemetría: todo se queda en el dispositivo.
+Noventa herramientas de red, sensores, imágenes, texto, documentos, cuentas de clientes y salud en una app Android. Sin cuentas, sin anuncios y sin telemetría: todo se queda en el dispositivo.
 
 [⬇️ Descargar la última APK](https://github.com/Alexandersv010/AsvTools/releases/latest) · [Cambios](CHANGELOG.md)
 
@@ -10,21 +10,52 @@ Setenta y una herramientas de red, sensores, imágenes, texto, documentos y cuen
 
 | Sección | Nº | Qué hace |
 | --- | --- | --- |
-| 📶 Red | 21 | WiFi, test de velocidad, DNS, whois, traceroute, subred, WoL, ping a juegos y más |
-| 📡 NFC | 3 | Lee, escribe y emula etiquetas |
-| ▦ Códigos | 2 | Lee QR y barras, y genera QR |
+| ❤️ Salud | 19 | Deporte, alimentación y mente |
+| 📶 Red | 21 | WiFi, velocidad, DNS, whois, traceroute, WoL y ping a juegos |
 | 🔤 Texto | 8 | Base64, hashes, JWT, JSON, contraseñas, UUID, lorem y contador |
+| 🔧 Diagnóstico | 6 | Sensores, batería, hardware, audio, benchmark y apps |
 | 🔵 Bluetooth | 5 | Escáner, detector, buscador, GATT y beacon |
-| 🧭 Brújula y ruta | 2 | Brújula y rastreador GPS con GPX |
 | 🖼️ Imágenes | 4 | Metadatos, compresión, hashes y 2FA |
+| 📈 Sensores | 4 | Burbuja, altímetro, velocímetro y afinador |
+| 🔋 Sistema | 4 | Carga, pantalla, atajos e historial |
+| 📡 NFC | 3 | Lee, escribe y emula etiquetas |
 | 🧮 Cálculo | 3 | Calculadora, sonómetro y luxómetro |
 | 🗺️ Mapas | 3 | Coordenadas, waypoints y mapa sin conexión |
-| 📈 Sensores | 4 | Burbuja, altímetro, velocímetro y afinador |
 | 🔊 Audio | 3 | Tonos, emergencia y morse |
-| 🔋 Sistema | 4 | Carga, pantalla, atajos e historial |
+| ▦ Códigos | 2 | Lee QR y barras, y genera QR |
+| 🧭 Brújula y ruta | 2 | Brújula y rastreador GPS con GPX |
 | 📄 Documentos | 2 | Escáner a PDF y biblioteca |
-| 🔧 Diagnóstico | 6 | Sensores, batería, hardware, audio, benchmark y apps |
-| 👥 Clientes | 1 | Altas de cuentas de Google: correo, contraseña y Chromecast |
+| 👥 Clientes | 1 | Altas de cuentas de Google con su Chromecast |
+
+## Salud
+
+### Deporte
+
+- Temporizador de intervalos: HIIT, Tabata y 4x4 con voz y aviso.
+- Diario de entrenamiento: sesiones, ejercicios y récords.
+- Calculadora de fuerza: 1RM y discos por lado.
+- Metrónomo de 30 a 220 BPM.
+- Prueba de forma física: marcha de 6 minutos y escalón.
+- Estiramientos guiados de 3 a 6 minutos.
+
+### Alimentación
+
+- Diario de comidas con totales y objetivo.
+- Macros e IMC con metabolismo basal y gasto total.
+- Lector de códigos de barras con base local.
+- Recordatorio de agua con historial.
+- Planificador de comidas y lista de la compra.
+- Temporizador de ayuno con racha.
+- Recetario con macros por ración.
+
+### Mente
+
+- Respiración guiada 4-7-8, caja y propia.
+- Meditación con racha y calendario.
+- Diario de ánimo con gráficas.
+- Ruido blanco, rosa, marrón y lluvia.
+- Higiene del sueño con ciclos de 90 minutos.
+- Pausa activa cada 45, 60 o 90 minutos.
 
 ## Compilar
 
@@ -35,3 +66,13 @@ Necesitas JDK 17 y el SDK de Android 35.
 ```
 
 La APK firmada la crea GitHub Actions al empujar un tag `v*`. Sin firma, la release local sale como `app-release-unsigned.apk`.
+
+## Versiones
+
+El segundo número es la versión de las herramientas y el tercero la de la parte gráfica: `1.15.1` es la 15 de herramientas y la 1 de gráficos.
+
+| Versión | Fecha | Novedad |
+| --- | --- | --- |
+| 1.15.1 | 2026-12-12 | Salud: deporte, alimentación y mente |
+| 1.14.0 | 2026-12-11 | Clientes y sus Chromecast |
+| 1.13.0 | 2026-12-06 | Documentos y biblioteca |
