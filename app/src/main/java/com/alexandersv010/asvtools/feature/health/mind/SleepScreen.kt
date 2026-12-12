@@ -34,6 +34,8 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.alexandersv010.asvtools.R
 import com.alexandersv010.asvtools.core.ui.components.Notice
+import com.alexandersv010.asvtools.core.ui.components.SettingsGroupCard
+import com.alexandersv010.asvtools.core.ui.components.SettingsSwitchRow
 
 /** Higiene del sueño: ciclos de 90 minutos, recordatorio y hábitos. */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -191,41 +193,37 @@ fun SleepScreen(
                 }
             }
             item(key = "reminder") {
-                Card(modifier = Modifier.fillMaxWidth()) {
-                    Column(
-                        modifier = Modifier.padding(16.dp),
-                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                SettingsGroupCard {
+                    SettingsSwitchRow(
+                        title = stringResource(id = R.string.mind_sleep_reminder),
+                        checked = uiState.reminder,
+                        onCheckedChange = viewModel::setReminder,
+                    )
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 16.dp, vertical = 4.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text(
-                                text = stringResource(id = R.string.mind_sleep_reminder),
-                                style = MaterialTheme.typography.titleMedium,
-                                modifier = Modifier.weight(1f),
-                            )
-                            Switch(
-                                checked = uiState.reminder,
-                                onCheckedChange = viewModel::setReminder,
-                            )
+                        Text(
+                            text = stringResource(
+                                id = R.string.mind_sleep_reminder_at,
+                                MindMath.formatMinute(uiState.bedtimeReminder),
+                            ),
+                            style = MaterialTheme.typography.bodyMedium,
+                            modifier = Modifier.weight(1f),
+                        )
+                        OutlinedButton(onClick = { viewModel.shiftBedtime(-15) }) {
+                            Text(text = "-15")
                         }
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            Text(
-                                text = stringResource(
-                                    id = R.string.mind_sleep_reminder_at,
-                                    MindMath.formatMinute(uiState.bedtimeReminder),
-                                ),
-                                modifier = Modifier.weight(1f),
-                            )
-                            OutlinedButton(onClick = { viewModel.shiftBedtime(-15) }) {
-                                Text(text = "-15")
-                            }
-                            OutlinedButton(onClick = { viewModel.shiftBedtime(15) }) {
-                                Text(text = "+15")
-                            }
+                        OutlinedButton(onClick = { viewModel.shiftBedtime(15) }) {
+                            Text(text = "+15")
                         }
                     }
+                    androidx.compose.foundation.layout.Spacer(
+                        modifier = Modifier.padding(bottom = 4.dp),
+                    )
                 }
             }
             item(key = "habits") {

@@ -69,10 +69,11 @@ La APK firmada la crea GitHub Actions al empujar un tag `v*`. Sin firma, la rele
 
 ## Versiones
 
-El segundo número es la versión de las herramientas y el tercero la de la parte gráfica: `1.15.1` es la 15 de herramientas y la 1 de gráficos.
+El segundo número es la versión de las herramientas y el tercero la de la parte gráfica: `1.15.2` es la 15 de herramientas y la 2 de gráficos.
 
 | Versión | Fecha | Novedad |
 | --- | --- | --- |
+| 1.15.2 | 2026-12-12 | Ajustes más suaves y coherentes |
 | 1.15.1 | 2026-12-12 | Salud: deporte, alimentación y mente |
 | 1.14.0 | 2026-12-11 | Clientes y sus Chromecast |
 | 1.13.0 | 2026-12-06 | Documentos y biblioteca |

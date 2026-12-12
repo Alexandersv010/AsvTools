@@ -1,5 +1,9 @@
 package com.alexandersv010.asvtools.feature.health.food
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -38,7 +42,10 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.alexandersv010.asvtools.R
+import com.alexandersv010.asvtools.core.theme.Motion
 import com.alexandersv010.asvtools.core.ui.components.Notice
+import com.alexandersv010.asvtools.core.ui.components.SettingsGroupCard
+import com.alexandersv010.asvtools.core.ui.components.SettingsSwitchRow
 
 /** Recordatorio de agua con objetivo, historial y avisos. */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -134,9 +141,9 @@ fun WaterScreen(
                 }
             }
             item(key = "goal") {
-                Card(modifier = Modifier.fillMaxWidth()) {
+                SettingsGroupCard {
                     Column(
-                        modifier = Modifier.padding(16.dp),
+                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
                         verticalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
                         Text(
@@ -163,29 +170,25 @@ fun WaterScreen(
                 WeekWaterChart(week = uiState.week, goal = uiState.goal)
             }
             item(key = "reminders") {
-                Card(modifier = Modifier.fillMaxWidth()) {
-                    Column(
-                        modifier = Modifier.padding(16.dp),
-                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                SettingsGroupCard {
+                    SettingsSwitchRow(
+                        title = stringResource(id = R.string.food_water_reminders),
+                        checked = uiState.reminders,
+                        onCheckedChange = viewModel::setReminders,
+                    )
+                    AnimatedVisibility(
+                        visible = uiState.reminders,
+                        enter = expandVertically(animationSpec = tween(Motion.SLOW)),
+                        exit = shrinkVertically(animationSpec = tween(Motion.FAST)),
                     ) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            verticalAlignment = Alignment.CenterVertically,
+                        Column(
+                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp),
                         ) {
                             Text(
-                                text = stringResource(id = R.string.food_water_reminders),
-                                style = MaterialTheme.typography.titleMedium,
-                                modifier = Modifier.weight(1f),
-                            )
-                            Switch(
-                                checked = uiState.reminders,
-                                onCheckedChange = viewModel::setReminders,
-                            )
-                        }
-                        if (uiState.reminders) {
-                            Text(
                                 text = stringResource(id = R.string.food_water_every),
-                                style = MaterialTheme.typography.bodyMedium,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 listOf(1, 2, 3).forEach { hours ->
@@ -207,6 +210,9 @@ fun WaterScreen(
                                     )
                                 }
                             }
+                            androidx.compose.foundation.layout.Spacer(
+                                modifier = Modifier.height(4.dp),
+                            )
                         }
                     }
                 }

@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
@@ -31,6 +32,9 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.alexandersv010.asvtools.R
 import com.alexandersv010.asvtools.core.ui.components.Notice
+import com.alexandersv010.asvtools.core.ui.components.SettingsGroupCard
+import com.alexandersv010.asvtools.core.ui.components.SettingsHint
+import com.alexandersv010.asvtools.core.ui.components.SettingsSwitchRow
 
 /** Metrónomo de cadencia: clic generado en el móvil y vibración opcional. */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -115,21 +119,15 @@ fun MetronomeScreen(
             }
 
             item(key = "metronome-vibration") {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        text = stringResource(id = R.string.health_metronome_vibration),
-                        style = MaterialTheme.typography.bodyMedium,
-                        modifier = Modifier.weight(1f),
-                    )
-                    Switch(
+                SettingsGroupCard {
+                    SettingsSwitchRow(
+                        title = stringResource(id = R.string.health_metronome_vibration),
                         checked = uiState.vibration,
                         onCheckedChange = viewModel::setVibration,
                     )
+                    SettingsHint(text = stringResource(id = R.string.health_metronome_hint))
+                    androidx.compose.foundation.layout.Spacer(modifier = Modifier.height(4.dp))
                 }
-            }
-
-            item(key = "metronome-hint") {
-                Notice(text = stringResource(id = R.string.health_metronome_hint))
             }
         }
     }

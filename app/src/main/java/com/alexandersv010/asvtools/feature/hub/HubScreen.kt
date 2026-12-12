@@ -377,15 +377,11 @@ private fun SectionCard(
     onToolLongPress: () -> Unit,
 ) {
     Card(
-        shape = RoundedCornerShape(Radius.medium),
+        shape = RoundedCornerShape(Radius.group),
         colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surface,
+            containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
         ),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
-        border = androidx.compose.foundation.BorderStroke(
-            width = 1.dp,
-            color = MaterialTheme.colorScheme.outlineVariant,
-        ),
         modifier = Modifier.fillMaxWidth(),
     ) {
         Column(modifier = Modifier.padding(horizontal = Spacing.md, vertical = Spacing.sm)) {
@@ -433,7 +429,6 @@ private fun SectionCard(
                 exit = shrinkVertically(animationSpec = tween(Motion.FAST)),
             ) {
                 Column {
-                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                     sectionUi.section.tools.forEach { tool ->
                         ToolRow(
                             title = stringResource(id = tool.titleRes),
@@ -542,11 +537,11 @@ private fun OrderList(
             val id = sectionUi.section.id
             val isDragging = draggingId == id
             Surface(
-                shape = RoundedCornerShape(Radius.small),
+                shape = RoundedCornerShape(Radius.group),
                 color = if (isDragging) {
                     MaterialTheme.colorScheme.surfaceVariant
                 } else {
-                    MaterialTheme.colorScheme.surface
+                    MaterialTheme.colorScheme.surfaceContainerLow
                 },
                 modifier = Modifier
                     .fillMaxWidth()
@@ -558,7 +553,7 @@ private fun OrderList(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(vertical = Spacing.xs, horizontal = Spacing.sm),
+                        .padding(vertical = Spacing.xs, horizontal = Spacing.md),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Icon(

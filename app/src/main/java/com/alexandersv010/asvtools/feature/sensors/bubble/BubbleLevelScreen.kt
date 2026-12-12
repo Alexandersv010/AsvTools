@@ -43,6 +43,10 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import com.alexandersv010.asvtools.R
+import com.alexandersv010.asvtools.core.ui.components.SettingsGroupCard
+import com.alexandersv010.asvtools.core.ui.components.SettingsHint
+import com.alexandersv010.asvtools.core.ui.components.SettingsSliderRow
+import com.alexandersv010.asvtools.core.ui.components.SettingsSwitchRow
 import kotlin.math.roundToInt
 
 /**
@@ -341,61 +345,26 @@ private fun BubbleSettingsCard(
     onFeedbackChanged: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Card(modifier = modifier.fillMaxWidth()) {
-        Column(modifier = Modifier.padding(16.dp)) {
-            Text(
-                text = stringResource(id = R.string.bubble_settings_title),
-                style = MaterialTheme.typography.titleMedium,
-            )
-            Spacer(modifier = Modifier.height(12.dp))
-
-            Text(
-                text = stringResource(id = R.string.bubble_sensitivity),
-                style = MaterialTheme.typography.bodyMedium,
-            )
-            Text(
-                text = stringResource(
-                    id = R.string.bubble_sensitivity_value,
-                    uiState.sensitivity,
-                ),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            Slider(
-                value = uiState.sensitivity.toFloat(),
-                onValueChange = { value -> onSensitivityChanged(value.roundToInt()) },
-                valueRange = BubbleMath.MIN_SENSITIVITY.toFloat()..BubbleMath.MAX_SENSITIVITY.toFloat(),
-                steps = BubbleMath.MAX_SENSITIVITY - BubbleMath.MIN_SENSITIVITY - 1,
-            )
-            Text(
-                text = stringResource(id = R.string.bubble_sensitivity_help),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-
-            Spacer(modifier = Modifier.height(12.dp))
-
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = stringResource(id = R.string.bubble_feedback),
-                        style = MaterialTheme.typography.bodyMedium,
-                    )
-                    Text(
-                        text = stringResource(id = R.string.bubble_feedback_help),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-                Switch(
-                    checked = uiState.feedbackEnabled,
-                    onCheckedChange = onFeedbackChanged,
-                )
-            }
-        }
+    SettingsGroupCard(modifier = modifier) {
+        SettingsSliderRow(
+            title = stringResource(id = R.string.bubble_sensitivity),
+            subtitle = stringResource(id = R.string.bubble_sensitivity_help),
+            value = uiState.sensitivity.toFloat(),
+            valueRange = BubbleMath.MIN_SENSITIVITY.toFloat()..BubbleMath.MAX_SENSITIVITY.toFloat(),
+            steps = BubbleMath.MAX_SENSITIVITY - BubbleMath.MIN_SENSITIVITY - 1,
+            valueLabel = stringResource(
+                id = R.string.bubble_sensitivity_value,
+                uiState.sensitivity,
+            ),
+            onValueChange = { value -> onSensitivityChanged(value.roundToInt()) },
+        )
+        SettingsSwitchRow(
+            title = stringResource(id = R.string.bubble_feedback),
+            subtitle = stringResource(id = R.string.bubble_feedback_help),
+            checked = uiState.feedbackEnabled,
+            onCheckedChange = onFeedbackChanged,
+        )
+        SettingsHint(text = stringResource(id = R.string.bubble_settings_title))
     }
 }
 

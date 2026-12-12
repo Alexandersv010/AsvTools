@@ -19,6 +19,7 @@ object Spacing {
 object Radius {
     val small = 12.dp
     val medium = 16.dp
+    val group = 20.dp
     val large = 24.dp
 }
 

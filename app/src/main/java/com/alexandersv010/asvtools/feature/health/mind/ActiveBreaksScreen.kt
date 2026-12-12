@@ -35,6 +35,9 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.alexandersv010.asvtools.R
 import com.alexandersv010.asvtools.core.ui.components.Notice
+import com.alexandersv010.asvtools.core.ui.components.SettingsGroupCard
+import com.alexandersv010.asvtools.core.ui.components.SettingsHint
+import com.alexandersv010.asvtools.core.ui.components.SettingsSwitchRow
 
 /** Pausas activas con recordatorio, guía corta y cuenta del día. */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -163,25 +166,20 @@ fun ActiveBreaksScreen(
                 }
             }
             item(key = "settings") {
-                Card(modifier = Modifier.fillMaxWidth()) {
+                SettingsGroupCard {
+                    SettingsSwitchRow(
+                        title = stringResource(id = R.string.mind_break_reminder),
+                        checked = uiState.enabled,
+                        onCheckedChange = viewModel::setEnabled,
+                    )
                     Column(
-                        modifier = Modifier.padding(16.dp),
+                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
                         verticalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text(
-                                text = stringResource(id = R.string.mind_break_reminder),
-                                style = MaterialTheme.typography.titleMedium,
-                                modifier = Modifier.weight(1f),
-                            )
-                            Switch(
-                                checked = uiState.enabled,
-                                onCheckedChange = viewModel::setEnabled,
-                            )
-                        }
                         Text(
                             text = stringResource(id = R.string.mind_break_every),
-                            style = MaterialTheme.typography.bodyMedium,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             listOf(45, 60, 90).forEach { minutes ->
@@ -196,15 +194,17 @@ fun ActiveBreaksScreen(
                                 )
                             }
                         }
-                        Text(
-                            text = stringResource(
-                                id = R.string.mind_break_window,
-                                uiState.windowStart,
-                                uiState.windowEnd,
-                            ),
-                            style = MaterialTheme.typography.bodySmall,
-                        )
                     }
+                    SettingsHint(
+                        text = stringResource(
+                            id = R.string.mind_break_window,
+                            uiState.windowStart,
+                            uiState.windowEnd,
+                        ),
+                    )
+                    androidx.compose.foundation.layout.Spacer(
+                        modifier = Modifier.padding(bottom = 4.dp),
+                    )
                 }
             }
             item(key = "notice") {

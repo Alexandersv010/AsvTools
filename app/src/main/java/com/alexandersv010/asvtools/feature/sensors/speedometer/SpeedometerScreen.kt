@@ -51,6 +51,8 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import com.alexandersv010.asvtools.R
 import com.alexandersv010.asvtools.core.permissions.rememberPermissionsRequest
+import com.alexandersv010.asvtools.core.ui.components.SettingsGroupCard
+import com.alexandersv010.asvtools.core.ui.components.SettingsSwitchRow
 
 /**
  * Velocímetro HUD.
@@ -344,8 +346,8 @@ private fun SettingsCard(
     onMirrorChanged: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Card(modifier = modifier.fillMaxWidth()) {
-        Column(modifier = Modifier.padding(16.dp)) {
+    SettingsGroupCard(modifier = modifier) {
+        Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
             Text(
                 text = stringResource(id = R.string.speedometer_settings_title),
                 style = MaterialTheme.typography.titleMedium,
@@ -354,7 +356,8 @@ private fun SettingsCard(
 
             Text(
                 text = stringResource(id = R.string.speedometer_unit_label),
-                style = MaterialTheme.typography.bodyMedium,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 FilterChip(
@@ -369,52 +372,26 @@ private fun SettingsCard(
                 )
             }
 
-            Spacer(modifier = Modifier.height(8.dp))
-            OptionRow(
-                title = stringResource(id = R.string.speedometer_keep_screen_on),
-                description = stringResource(id = R.string.speedometer_keep_screen_on_help),
-                checked = uiState.keepScreenOn,
-                onCheckedChange = onKeepScreenOnChanged,
-            )
-            OptionRow(
-                title = stringResource(id = R.string.speedometer_landscape),
-                description = stringResource(id = R.string.speedometer_landscape_help),
-                checked = uiState.landscape,
-                onCheckedChange = onLandscapeChanged,
-            )
-            OptionRow(
-                title = stringResource(id = R.string.speedometer_mirror),
-                description = stringResource(id = R.string.speedometer_mirror_help),
-                checked = uiState.mirror,
-                onCheckedChange = onMirrorChanged,
-            )
         }
-    }
-}
-
-@Composable
-private fun OptionRow(
-    title: String,
-    description: String,
-    checked: Boolean,
-    onCheckedChange: (Boolean) -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .padding(vertical = 6.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Column(modifier = Modifier.weight(1f)) {
-            Text(text = title, style = MaterialTheme.typography.bodyMedium)
-            Text(
-                text = description,
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-        Switch(checked = checked, onCheckedChange = onCheckedChange)
+        SettingsSwitchRow(
+            title = stringResource(id = R.string.speedometer_keep_screen_on),
+            subtitle = stringResource(id = R.string.speedometer_keep_screen_on_help),
+            checked = uiState.keepScreenOn,
+            onCheckedChange = onKeepScreenOnChanged,
+        )
+        SettingsSwitchRow(
+            title = stringResource(id = R.string.speedometer_landscape),
+            subtitle = stringResource(id = R.string.speedometer_landscape_help),
+            checked = uiState.landscape,
+            onCheckedChange = onLandscapeChanged,
+        )
+        SettingsSwitchRow(
+            title = stringResource(id = R.string.speedometer_mirror),
+            subtitle = stringResource(id = R.string.speedometer_mirror_help),
+            checked = uiState.mirror,
+            onCheckedChange = onMirrorChanged,
+        )
+        Spacer(modifier = Modifier.height(4.dp))
     }
 }
 

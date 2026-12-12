@@ -1,24 +1,21 @@
 package com.alexandersv010.asvtools.feature.speedtest
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
@@ -27,24 +24,26 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.unit.dp
 import com.alexandersv010.asvtools.R
+import com.alexandersv010.asvtools.core.theme.Radius
 import com.alexandersv010.asvtools.core.theme.Spacing
+import com.alexandersv010.asvtools.core.ui.components.CollapsibleSettingsGroup
+import com.alexandersv010.asvtools.core.ui.components.SettingsChoiceRow
+import com.alexandersv010.asvtools.core.ui.components.SettingsEmpty
+import com.alexandersv010.asvtools.core.ui.components.SettingsHint
 
 /**
  * Hoja de ajustes del test de velocidad.
  *
- * Arriba, la lista de servidores predefinidos: se eligen con un toque y se
- * recuerdan en DataStore. Abajo, «Personalizado» con las cuatro direcciones a
- * mano, validadas antes de guardar. Usa las mismas claves de DataStore que
- * antes (`speed_test_download_url`, `speed_test_upload_url`,
+ * Arriba, los servidores predefinidos: se eligen con un toque y se recuerdan
+ * en DataStore. Abajo, «Personalizado» con las cuatro direcciones a mano,
+ * validadas antes de guardar. Usa las mismas claves de DataStore que antes
+ * (`speed_test_download_url`, `speed_test_upload_url`,
  * `speed_test_latency_host` y `speed_test_latency_port`), así que no se pierde
- * nada.
+ * nada. Cada bloque es una tarjeta suave que se pliega sin líneas duras.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -58,6 +57,8 @@ fun SpeedTestSettingsSheet(
     modifier: Modifier = Modifier,
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    var serversExpanded by rememberSaveable { mutableStateOf(true) }
+    var customExpanded by rememberSaveable { mutableStateOf(true) }
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -70,15 +71,17 @@ fun SpeedTestSettingsSheet(
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = Spacing.lg)
                 .padding(bottom = Spacing.xl),
+            verticalArrangement = Arrangement.spacedBy(Spacing.sm),
         ) {
-            Text(text = stringResource(id = R.string.speed_test_settings_title))
-            Spacer(modifier = Modifier.height(Spacing.xs))
+            Text(
+                text = stringResource(id = R.string.speed_test_settings_title),
+                style = MaterialTheme.typography.titleLarge,
+            )
             Text(
                 text = stringResource(id = R.string.speed_test_settings_hint),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            Spacer(modifier = Modifier.height(Spacing.sm))
             Text(
                 text = stringResource(
                     id = R.string.speed_test_active_server,
@@ -88,16 +91,27 @@ fun SpeedTestSettingsSheet(
                 color = MaterialTheme.colorScheme.primary,
             )
 
-            Spacer(modifier = Modifier.height(Spacing.md))
-            ServerList(
-                servers = servers,
-                selectedServerId = selectedServerId,
-                onSelectServer = onSelectServer,
-            )
+            CollapsibleSettingsGroup(
+                title = stringResource(id = R.string.speed_test_settings_servers_header),
+                hint = stringResource(id = R.string.speed_test_settings_select_hint),
+                expanded = serversExpanded,
+                onExpandedChange = { serversExpanded = it },
+            ) {
+                ServerList(
+                    servers = servers,
+                    selectedServerId = selectedServerId,
+                    onSelectServer = onSelectServer,
+                )
+            }
 
-            HorizontalDivider(modifier = Modifier.padding(vertical = Spacing.md))
-
-            CustomTargetsForm(targets = targets, onSave = onSave)
+            CollapsibleSettingsGroup(
+                title = stringResource(id = R.string.speed_test_settings_custom_header),
+                hint = stringResource(id = R.string.speed_test_settings_custom_hint),
+                expanded = customExpanded,
+                onExpandedChange = { customExpanded = it },
+            ) {
+                CustomTargetsForm(targets = targets, onSave = onSave)
+            }
         }
     }
 }
@@ -123,20 +137,7 @@ private fun ServerList(
     selectedServerId: String,
     onSelectServer: (String) -> Unit,
 ) {
-    Text(
-        text = stringResource(id = R.string.speed_test_settings_servers_header),
-        style = MaterialTheme.typography.titleSmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-    )
-    Spacer(modifier = Modifier.height(Spacing.xs))
-    Text(
-        text = stringResource(id = R.string.speed_test_settings_select_hint),
-        style = MaterialTheme.typography.bodySmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-    )
-    Spacer(modifier = Modifier.height(Spacing.xs))
-
-    ServerOption(
+    SettingsChoiceRow(
         title = stringResource(id = R.string.speed_test_server_auto),
         subtitle = stringResource(id = R.string.speed_test_server_auto_hint),
         selected = selectedServerId == SpeedTestServerCatalog.AUTO_ID,
@@ -144,54 +145,19 @@ private fun ServerList(
     )
 
     if (servers.isEmpty()) {
-        Text(
-            text = stringResource(id = R.string.speed_test_server_ping_loading),
-            style = MaterialTheme.typography.bodySmall,
-            modifier = Modifier.padding(vertical = Spacing.sm),
-        )
+        SettingsEmpty(text = stringResource(id = R.string.speed_test_server_ping_loading))
     }
 
     servers.forEach { item ->
         val ping = item.pingMs?.let { value ->
             stringResource(id = R.string.speed_test_server_ping_value, value)
         } ?: stringResource(id = R.string.speed_test_server_ping_unknown)
-        ServerOption(
+        SettingsChoiceRow(
             title = item.server.name,
             subtitle = "${item.server.region} · $ping",
             selected = item.server.id == selectedServerId,
             onClick = { onSelectServer(item.server.id) },
         )
-    }
-}
-
-@Composable
-private fun ServerOption(
-    title: String,
-    subtitle: String,
-    selected: Boolean,
-    onClick: () -> Unit,
-) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .selectable(
-                selected = selected,
-                onClick = onClick,
-                role = Role.RadioButton,
-            )
-            .padding(vertical = Spacing.xs),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        RadioButton(selected = selected, onClick = null)
-        Spacer(modifier = Modifier.width(Spacing.md))
-        Column {
-            Text(text = title, style = MaterialTheme.typography.bodyLarge)
-            Text(
-                text = subtitle,
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
     }
 }
 
@@ -228,128 +194,121 @@ private fun CustomTargetsForm(
         !hostValid ||
         !portValid
 
-    Text(
-        text = stringResource(id = R.string.speed_test_settings_custom_header),
-        style = MaterialTheme.typography.titleSmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-    )
-    Spacer(modifier = Modifier.height(Spacing.xs))
-    Text(
-        text = stringResource(id = R.string.speed_test_settings_custom_hint),
-        style = MaterialTheme.typography.bodySmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-    )
-    Spacer(modifier = Modifier.height(Spacing.sm))
-
-    OutlinedTextField(
-        value = downloadUrl,
-        onValueChange = { value ->
-            downloadUrl = value
-            saved = false
-        },
-        label = { Text(text = stringResource(id = R.string.settings_download_url_label)) },
-        singleLine = true,
-        isError = validationAttempted && downloadStatus != SpeedTestUrlStatus.VALID,
-        supportingText = urlErrorText(status = downloadStatus, visible = validationAttempted),
-        modifier = Modifier.fillMaxWidth(),
-    )
-    Spacer(modifier = Modifier.height(Spacing.sm))
-
-    OutlinedTextField(
-        value = uploadUrl,
-        onValueChange = { value ->
-            uploadUrl = value
-            saved = false
-        },
-        label = { Text(text = stringResource(id = R.string.settings_upload_url_label)) },
-        singleLine = true,
-        isError = validationAttempted && uploadStatus != SpeedTestUrlStatus.VALID,
-        supportingText = urlErrorText(status = uploadStatus, visible = validationAttempted),
-        modifier = Modifier.fillMaxWidth(),
-    )
-    Spacer(modifier = Modifier.height(Spacing.sm))
-
-    OutlinedTextField(
-        value = latencyHost,
-        onValueChange = { value ->
-            latencyHost = value
-            saved = false
-        },
-        label = { Text(text = stringResource(id = R.string.settings_latency_host_label)) },
-        singleLine = true,
-        isError = validationAttempted && !hostValid,
-        supportingText = if (validationAttempted && !hostValid) {
-            { Text(text = stringResource(id = R.string.settings_invalid_host)) }
-        } else {
-            null
-        },
-        modifier = Modifier.fillMaxWidth(),
-    )
-    Spacer(modifier = Modifier.height(Spacing.sm))
-
-    OutlinedTextField(
-        value = latencyPort,
-        onValueChange = { value ->
-            latencyPort = value.filter { character -> character.isDigit() }
-            saved = false
-        },
-        label = { Text(text = stringResource(id = R.string.settings_latency_port_label)) },
-        singleLine = true,
-        isError = validationAttempted && !portValid,
-        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-        supportingText = if (validationAttempted && !portValid) {
-            { Text(text = stringResource(id = R.string.settings_invalid_port)) }
-        } else {
-            null
-        },
-        modifier = Modifier.fillMaxWidth(),
-    )
-    Spacer(modifier = Modifier.height(Spacing.md))
-
-    Button(
-        onClick = {
-            validationAttempted = true
-            val port = SpeedTestTargetsValidation.parsePort(latencyPort)
-            if (port != null && !hasErrors) {
-                onSave(
-                    SpeedTestTargets(
-                        downloadUrl = downloadUrl.trim(),
-                        uploadUrl = uploadUrl.trim(),
-                        latencyHost = latencyHost.trim(),
-                        latencyPort = port,
-                    ),
-                )
-                saved = true
-            }
-        },
-        modifier = Modifier.fillMaxWidth(),
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = Spacing.lg),
+        verticalArrangement = Arrangement.spacedBy(Spacing.sm),
     ) {
-        Text(text = stringResource(id = R.string.settings_save_action))
-    }
-
-    Spacer(modifier = Modifier.height(Spacing.sm))
-    OutlinedButton(
-        onClick = {
-            val defaults = SpeedTestTargets()
-            downloadUrl = defaults.downloadUrl
-            uploadUrl = defaults.uploadUrl
-            latencyHost = defaults.latencyHost
-            latencyPort = defaults.latencyPort.toString()
-            validationAttempted = false
-            saved = false
-        },
-        modifier = Modifier.fillMaxWidth(),
-    ) {
-        Text(text = stringResource(id = R.string.settings_restore_defaults_action))
-    }
-
-    if (saved) {
-        Spacer(modifier = Modifier.height(Spacing.sm))
-        Text(
-            text = stringResource(id = R.string.settings_targets_saved),
-            style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.primary,
+        OutlinedTextField(
+            value = downloadUrl,
+            onValueChange = { value ->
+                downloadUrl = value
+                saved = false
+            },
+            label = { Text(text = stringResource(id = R.string.settings_download_url_label)) },
+            singleLine = true,
+            shape = RoundedCornerShape(Radius.medium),
+            isError = validationAttempted && downloadStatus != SpeedTestUrlStatus.VALID,
+            supportingText = urlErrorText(status = downloadStatus, visible = validationAttempted),
+            modifier = Modifier.fillMaxWidth(),
         )
+
+        OutlinedTextField(
+            value = uploadUrl,
+            onValueChange = { value ->
+                uploadUrl = value
+                saved = false
+            },
+            label = { Text(text = stringResource(id = R.string.settings_upload_url_label)) },
+            singleLine = true,
+            shape = RoundedCornerShape(Radius.medium),
+            isError = validationAttempted && uploadStatus != SpeedTestUrlStatus.VALID,
+            supportingText = urlErrorText(status = uploadStatus, visible = validationAttempted),
+            modifier = Modifier.fillMaxWidth(),
+        )
+
+        OutlinedTextField(
+            value = latencyHost,
+            onValueChange = { value ->
+                latencyHost = value
+                saved = false
+            },
+            label = { Text(text = stringResource(id = R.string.settings_latency_host_label)) },
+            singleLine = true,
+            shape = RoundedCornerShape(Radius.medium),
+            isError = validationAttempted && !hostValid,
+            supportingText = if (validationAttempted && !hostValid) {
+                { Text(text = stringResource(id = R.string.settings_invalid_host)) }
+            } else {
+                null
+            },
+            modifier = Modifier.fillMaxWidth(),
+        )
+
+        OutlinedTextField(
+            value = latencyPort,
+            onValueChange = { value ->
+                latencyPort = value.filter { character -> character.isDigit() }
+                saved = false
+            },
+            label = { Text(text = stringResource(id = R.string.settings_latency_port_label)) },
+            singleLine = true,
+            shape = RoundedCornerShape(Radius.medium),
+            isError = validationAttempted && !portValid,
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+            supportingText = if (validationAttempted && !portValid) {
+                { Text(text = stringResource(id = R.string.settings_invalid_port)) }
+            } else {
+                null
+            },
+            modifier = Modifier.fillMaxWidth(),
+        )
+
+        Button(
+            onClick = {
+                validationAttempted = true
+                val port = SpeedTestTargetsValidation.parsePort(latencyPort)
+                if (port != null && !hasErrors) {
+                    onSave(
+                        SpeedTestTargets(
+                            downloadUrl = downloadUrl.trim(),
+                            uploadUrl = uploadUrl.trim(),
+                            latencyHost = latencyHost.trim(),
+                            latencyPort = port,
+                        ),
+                    )
+                    saved = true
+                }
+            },
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Text(text = stringResource(id = R.string.settings_save_action))
+        }
+
+        OutlinedButton(
+            onClick = {
+                val defaults = SpeedTestTargets()
+                downloadUrl = defaults.downloadUrl
+                uploadUrl = defaults.uploadUrl
+                latencyHost = defaults.latencyHost
+                latencyPort = defaults.latencyPort.toString()
+                validationAttempted = false
+                saved = false
+            },
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Text(text = stringResource(id = R.string.settings_restore_defaults_action))
+        }
+
+        if (saved) {
+            Text(
+                text = stringResource(id = R.string.settings_targets_saved),
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.primary,
+            )
+        }
+        Spacer(modifier = Modifier.height(Spacing.xs))
     }
 }
 

@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -53,8 +54,12 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.alexandersv010.asvtools.R
 import com.alexandersv010.asvtools.core.export.CsvExportEffects
+import com.alexandersv010.asvtools.core.theme.Radius
+import com.alexandersv010.asvtools.core.theme.Spacing
 import com.alexandersv010.asvtools.core.ui.components.EmptyState
 import com.alexandersv010.asvtools.core.ui.components.Notice
+import com.alexandersv010.asvtools.core.ui.components.SettingsGroupCard
+import com.alexandersv010.asvtools.core.ui.components.SettingsSwitchRow
 
 /**
  * Lista de altas de clientes.
@@ -305,58 +310,65 @@ private fun ClientAccountsSettingsSheet(
                 .fillMaxWidth()
                 .heightIn(max = 560.dp)
                 .verticalScroll(rememberScrollState())
-                .padding(start = 24.dp, end = 24.dp, bottom = 24.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
+                .padding(horizontal = Spacing.lg)
+                .padding(bottom = Spacing.xl),
+            verticalArrangement = Arrangement.spacedBy(Spacing.sm),
         ) {
             Text(
                 text = stringResource(id = R.string.clients_settings),
                 style = MaterialTheme.typography.titleLarge,
             )
 
-            OutlinedTextField(
-                value = settings.prefix,
-                onValueChange = onPrefix,
-                label = { Text(text = stringResource(id = R.string.clients_settings_prefix)) },
-                supportingText = {
-                    Text(text = stringResource(id = R.string.clients_settings_prefix_hint))
-                },
-                singleLine = true,
-                modifier = Modifier.fillMaxWidth(),
-            )
-
-            OutlinedTextField(
-                value = settings.domain,
-                onValueChange = onDomain,
-                label = { Text(text = stringResource(id = R.string.clients_settings_domain)) },
-                singleLine = true,
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri),
-                modifier = Modifier.fillMaxWidth(),
-            )
-
-            Text(
-                text = stringResource(id = R.string.clients_settings_words),
-                style = MaterialTheme.typography.titleSmall,
-            )
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                listOf(2, 3, 4).forEach { count ->
-                    FilterChip(
-                        selected = settings.words == count,
-                        onClick = { onWords(count) },
-                        label = { Text(text = count.toString()) },
+            SettingsGroupCard {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = Spacing.lg, vertical = Spacing.sm),
+                    verticalArrangement = Arrangement.spacedBy(Spacing.sm),
+                ) {
+                    OutlinedTextField(
+                        value = settings.prefix,
+                        onValueChange = onPrefix,
+                        label = { Text(text = stringResource(id = R.string.clients_settings_prefix)) },
+                        supportingText = {
+                            Text(text = stringResource(id = R.string.clients_settings_prefix_hint))
+                        },
+                        singleLine = true,
+                        shape = RoundedCornerShape(Radius.medium),
+                        modifier = Modifier.fillMaxWidth(),
                     )
-                }
-            }
 
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    text = stringResource(id = R.string.clients_settings_digits),
-                    style = MaterialTheme.typography.bodyMedium,
-                    modifier = Modifier.weight(1f),
+                    OutlinedTextField(
+                        value = settings.domain,
+                        onValueChange = onDomain,
+                        label = { Text(text = stringResource(id = R.string.clients_settings_domain)) },
+                        singleLine = true,
+                        shape = RoundedCornerShape(Radius.medium),
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri),
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+
+                    Text(
+                        text = stringResource(id = R.string.clients_settings_words),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                        listOf(2, 3, 4).forEach { count ->
+                            FilterChip(
+                                selected = settings.words == count,
+                                onClick = { onWords(count) },
+                                label = { Text(text = count.toString()) },
+                            )
+                        }
+                    }
+                }
+
+                SettingsSwitchRow(
+                    title = stringResource(id = R.string.clients_settings_digits),
+                    checked = settings.digits,
+                    onCheckedChange = onDigits,
                 )
-                Switch(checked = settings.digits, onCheckedChange = onDigits)
             }
 
             OutlinedButton(

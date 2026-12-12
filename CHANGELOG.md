@@ -1,5 +1,11 @@
 # Registro de cambios de AsvTools
 
+## [1.15.2] — 2026-12-12
+
+**Ajustes más suaves y coherentes.** `versionCode` pasa a **21** y `versionName` a
+**1.15.2**. Solo cambia la parte gráfica: mismas herramientas, mismas claves y
+mismos valores por defecto. **771 pruebas** en verde.
+
 ## [1.15.1] — 2026-12-12
 
 **Salud.** Sección nueva «Salud» con **19 herramientas** en tres grupos: Deporte,

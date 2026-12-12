@@ -39,6 +39,8 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.alexandersv010.asvtools.R
 import com.alexandersv010.asvtools.core.ui.components.Notice
+import com.alexandersv010.asvtools.core.ui.components.SettingsGroupCard
+import com.alexandersv010.asvtools.core.ui.components.SettingsSwitchRow
 
 /** Respiración guiada con círculo, voz opcional y cuenta de respiraciones. */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -109,9 +111,9 @@ fun BreathingScreen(
                 }
             }
             item(key = "patterns") {
-                Card(modifier = Modifier.fillMaxWidth()) {
+                SettingsGroupCard {
                     Column(
-                        modifier = Modifier.padding(16.dp),
+                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
                         verticalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
                         Text(
@@ -152,29 +154,16 @@ fun BreathingScreen(
                                 )
                             }
                         }
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            Text(
-                                text = stringResource(id = R.string.mind_breathing_sound),
-                                modifier = Modifier.weight(1f),
-                            )
-                            Switch(checked = uiState.sound, onCheckedChange = { viewModel.toggleSound() })
-                        }
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            Text(
-                                text = stringResource(id = R.string.mind_breathing_eyes),
-                                modifier = Modifier.weight(1f),
-                            )
-                            Switch(
-                                checked = uiState.eyesClosed,
-                                onCheckedChange = { viewModel.toggleEyesClosed() },
-                            )
-                        }
+                        SettingsSwitchRow(
+                            title = stringResource(id = R.string.mind_breathing_sound),
+                            checked = uiState.sound,
+                            onCheckedChange = { viewModel.toggleSound() },
+                        )
+                        SettingsSwitchRow(
+                            title = stringResource(id = R.string.mind_breathing_eyes),
+                            checked = uiState.eyesClosed,
+                            onCheckedChange = { viewModel.toggleEyesClosed() },
+                        )
                     }
                 }
             }

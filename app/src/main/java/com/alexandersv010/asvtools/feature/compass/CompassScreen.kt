@@ -50,6 +50,10 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import com.alexandersv010.asvtools.R
+import com.alexandersv010.asvtools.core.ui.components.SettingsBody
+import com.alexandersv010.asvtools.core.ui.components.SettingsGroupCard
+import com.alexandersv010.asvtools.core.ui.components.SettingsHint
+import com.alexandersv010.asvtools.core.ui.components.SettingsSwitchRow
 import com.alexandersv010.asvtools.core.ui.relativeTimeText
 import java.util.Locale
 import kotlin.math.abs
@@ -364,77 +368,51 @@ private fun CompassNorthCard(
     onTrueNorthChanged: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Card(modifier = modifier.fillMaxWidth()) {
-        Column(modifier = Modifier.padding(16.dp)) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = stringResource(id = R.string.compass_true_north_switch),
-                        style = MaterialTheme.typography.titleSmall,
-                    )
-                    Text(
-                        text = stringResource(
-                            id = if (uiState.effectiveTrueNorth) {
-                                R.string.compass_true_north_on
-                            } else {
-                                R.string.compass_true_north_off
-                            },
-                        ),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-                Spacer(modifier = Modifier.width(12.dp))
-                Switch(
-                    checked = uiState.useTrueNorth,
-                    onCheckedChange = onTrueNorthChanged,
-                    enabled = uiState.hasLocation,
-                )
-            }
-
-            Spacer(modifier = Modifier.height(12.dp))
-            HorizontalDivider()
-            Spacer(modifier = Modifier.height(12.dp))
-
-            Text(
-                text = if (uiState.hasLocation) {
-                    stringResource(
-                        id = R.string.compass_declination_value,
-                        formatDeclination(uiState.declinationDegrees),
-                    )
+    SettingsGroupCard(modifier = modifier) {
+        SettingsSwitchRow(
+            title = stringResource(id = R.string.compass_true_north_switch),
+            subtitle = stringResource(
+                id = if (uiState.effectiveTrueNorth) {
+                    R.string.compass_true_north_on
                 } else {
-                    stringResource(id = R.string.compass_declination_no_location)
+                    R.string.compass_true_north_off
                 },
-                style = MaterialTheme.typography.bodyMedium,
-            )
+            ),
+            checked = uiState.useTrueNorth,
+            onCheckedChange = onTrueNorthChanged,
+            enabled = uiState.hasLocation,
+        )
 
-            if (uiState.hasLocation && uiState.locationTimestamp != null) {
-                Text(
-                    text = stringResource(
-                        id = R.string.compass_location_age,
-                        relativeTimeText(uiState.locationTimestamp),
-                    ),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+        SettingsBody(
+            text = if (uiState.hasLocation) {
+                stringResource(
+                    id = R.string.compass_declination_value,
+                    formatDeclination(uiState.declinationDegrees),
                 )
             } else {
-                Spacer(modifier = Modifier.height(4.dp))
-                Text(
-                    text = stringResource(
-                        id = if (uiState.hasLocationPermission) {
-                            R.string.compass_location_missing
-                        } else {
-                            R.string.compass_location_permission_missing
-                        },
-                    ),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
+                stringResource(id = R.string.compass_declination_no_location)
+            },
+        )
+
+        if (uiState.hasLocation && uiState.locationTimestamp != null) {
+            SettingsHint(
+                text = stringResource(
+                    id = R.string.compass_location_age,
+                    relativeTimeText(uiState.locationTimestamp),
+                ),
+            )
+        } else {
+            SettingsHint(
+                text = stringResource(
+                    id = if (uiState.hasLocationPermission) {
+                        R.string.compass_location_missing
+                    } else {
+                        R.string.compass_location_permission_missing
+                    },
+                ),
+            )
         }
+        Spacer(modifier = Modifier.height(4.dp))
     }
 }
 
@@ -444,30 +422,14 @@ private fun KeepScreenOnCard(
     onKeepScreenOnChanged: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Card(modifier = modifier.fillMaxWidth()) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(16.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = stringResource(id = R.string.compass_keep_screen_on),
-                    style = MaterialTheme.typography.titleSmall,
-                )
-                Text(
-                    text = stringResource(id = R.string.compass_keep_screen_on_description),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-            Spacer(modifier = Modifier.width(12.dp))
-            Switch(
-                checked = keepScreenOn,
-                onCheckedChange = onKeepScreenOnChanged,
-            )
-        }
+    SettingsGroupCard(modifier = modifier) {
+        SettingsSwitchRow(
+            title = stringResource(id = R.string.compass_keep_screen_on),
+            subtitle = stringResource(id = R.string.compass_keep_screen_on_description),
+            checked = keepScreenOn,
+            onCheckedChange = onKeepScreenOnChanged,
+        )
+        Spacer(modifier = Modifier.height(4.dp))
     }
 }
 

@@ -74,6 +74,9 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import com.alexandersv010.asvtools.R
+import com.alexandersv010.asvtools.core.ui.components.SettingsGroupCard
+import com.alexandersv010.asvtools.core.ui.components.SettingsHint
+import com.alexandersv010.asvtools.core.ui.components.SettingsSwitchRow
 import com.alexandersv010.asvtools.core.permissions.PermissionsExplanationDialog
 import com.alexandersv010.asvtools.core.permissions.rememberPermissionsRequest
 import com.alexandersv010.asvtools.feature.compass.route.ui.RouteMap
@@ -590,73 +593,34 @@ private fun RouteSettingsCard(
         apiKeyDraft = settings.valhallaApiKey
     }
 
-    Card(modifier = Modifier.fillMaxWidth()) {
-        Column(modifier = Modifier.padding(16.dp)) {
-            Text(
-                text = stringResource(id = R.string.route_settings_title),
-                style = MaterialTheme.typography.titleMedium,
-            )
-            Spacer(modifier = Modifier.height(8.dp))
+    SettingsGroupCard {
+        SettingsHint(text = stringResource(id = R.string.route_settings_title))
+        SettingsSwitchRow(
+            title = stringResource(id = R.string.route_settings_filter_title),
+            subtitle = stringResource(id = R.string.route_settings_filter_body),
+            checked = settings.filterEnabled,
+            onCheckedChange = onFilterChanged,
+        )
 
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
+        SettingsSwitchRow(
+            title = stringResource(id = R.string.route_settings_snap_title),
+            subtitle = stringResource(id = R.string.route_settings_snap_body),
+            checked = settings.snapToRoadsEnabled,
+            onCheckedChange = onSnapChanged,
+        )
+
+        SettingsHint(
+            text = if (settings.snapToRoadsEnabled) {
+                stringResource(id = R.string.route_settings_snap_enabled_warning)
+            } else {
+                stringResource(id = R.string.route_settings_snap_disabled_note)
+            },
+        )
+
+        if (settings.snapToRoadsEnabled) {
+            Column(
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
             ) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = stringResource(id = R.string.route_settings_filter_title),
-                        style = MaterialTheme.typography.titleSmall,
-                    )
-                    Text(
-                        text = stringResource(id = R.string.route_settings_filter_body),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-                Switch(
-                    checked = settings.filterEnabled,
-                    onCheckedChange = onFilterChanged,
-                )
-            }
-
-            Spacer(modifier = Modifier.height(10.dp))
-            HorizontalDivider()
-            Spacer(modifier = Modifier.height(10.dp))
-
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = stringResource(id = R.string.route_settings_snap_title),
-                        style = MaterialTheme.typography.titleSmall,
-                    )
-                    Text(
-                        text = stringResource(id = R.string.route_settings_snap_body),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-                Switch(
-                    checked = settings.snapToRoadsEnabled,
-                    onCheckedChange = onSnapChanged,
-                )
-            }
-
-            Spacer(modifier = Modifier.height(8.dp))
-            Text(
-                text = if (settings.snapToRoadsEnabled) {
-                    stringResource(id = R.string.route_settings_snap_enabled_warning)
-                } else {
-                    stringResource(id = R.string.route_settings_snap_disabled_note)
-                },
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-
-            if (settings.snapToRoadsEnabled) {
-                Spacer(modifier = Modifier.height(12.dp))
                 OutlinedTextField(
                     value = endpointDraft,
                     onValueChange = { value -> endpointDraft = value.take(300) },
