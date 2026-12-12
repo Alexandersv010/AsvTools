@@ -1,12 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Metadatos del widget de favoritas: 2x2 celdas y sin actualización periódica. -->
+<!-- Widget flexible: una celda como mínimo, libre en ancho y alto.
+     Se puede volver a configurar con una pulsación larga. -->
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:configure="com.alexandersv010.asvtools.feature.system.widget.WidgetConfigActivity"
     android:description="@string/widget_description"
     android:initialLayout="@layout/widget_favorites"
-    android:minWidth="110dp"
-    android:minHeight="110dp"
+    android:minHeight="40dp"
+    android:minResizeHeight="40dp"
+    android:minResizeWidth="40dp"
+    android:minWidth="40dp"
     android:resizeMode="horizontal|vertical"
-    android:targetCellWidth="2"
     android:targetCellHeight="2"
+    android:targetCellWidth="2"
     android:updatePeriodMillis="0"
-    android:widgetCategory="home_screen" />
+    android:widgetCategory="home_screen"
+    android:widgetFeatures="reconfigurable|configuration_optional" />

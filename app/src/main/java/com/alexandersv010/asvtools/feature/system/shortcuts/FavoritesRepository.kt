@@ -58,7 +58,7 @@ class DataStoreFavoritesRepository @Inject constructor(
 
     private fun publish(favorites: List<ToolId>) {
         updateToolShortcuts(context, favorites)
-        FavoritesWidgetProvider.updateWidgets(context, favorites)
+        FavoritesWidgetProvider.refreshAll(context)
     }
 
     private companion object {

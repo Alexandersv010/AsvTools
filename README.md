@@ -17,7 +17,7 @@ Noventa herramientas de red, sensores, imágenes, texto, documentos, cuentas de 
 | 🔵 Bluetooth | 5 | Escáner, detector, buscador, GATT y beacon |
 | 🖼️ Imágenes | 4 | Metadatos, compresión, hashes y 2FA |
 | 📈 Sensores | 4 | Burbuja, altímetro, velocímetro y afinador |
-| 🔋 Sistema | 4 | Carga, pantalla, atajos e historial |
+| 🔋 Sistema | 4 | Carga, pantalla, atajos, widget e historial |
 | 📡 NFC | 3 | Lee, escribe y emula etiquetas |
 | 🧮 Cálculo | 3 | Calculadora, sonómetro y luxómetro |
 | 🗺️ Mapas | 3 | Coordenadas, waypoints y mapa sin conexión |
@@ -26,6 +26,8 @@ Noventa herramientas de red, sensores, imágenes, texto, documentos, cuentas de 
 | 🧭 Brújula y ruta | 2 | Brújula y rastreador GPS con GPX |
 | 📄 Documentos | 2 | Escáner a PDF y biblioteca |
 | 👥 Clientes | 1 | Altas de cuentas de Google con su Chromecast |
+
+Widget del escritorio flexible: el tamaño que quieras, con una herramienta grande o una lista de hasta 8 accesos que abren su herramienta aunque la app esté abierta.
 
 ## Salud
 
@@ -69,10 +71,11 @@ La APK firmada la crea GitHub Actions al empujar un tag `v*`. Sin firma, la rele
 
 ## Versiones
 
-El segundo número es la versión de las herramientas y el tercero la de la parte gráfica: `1.15.2` es la 15 de herramientas y la 2 de gráficos.
+El segundo número es la versión de las herramientas y el tercero la de la parte gráfica: `1.16.0` es la 16 de herramientas y la 0 de gráficos.
 
 | Versión | Fecha | Novedad |
 | --- | --- | --- |
+| 1.16.0 | 2026-12-12 | Widget flexible y accesos directos |
 | 1.15.2 | 2026-12-12 | Ajustes más suaves y coherentes |
 | 1.15.1 | 2026-12-12 | Salud: deporte, alimentación y mente |
 | 1.14.0 | 2026-12-11 | Clientes y sus Chromecast |

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Widget en modo oscuro: los tonos de DarkColors. -->
+<resources>
+    <color name="widget_surface">#101417</color>
+    <color name="widget_on_surface">#E1E2E6</color>
+    <color name="widget_on_surface_variant">#C2C7CF</color>
+    <color name="widget_accent">#97CBFF</color>
+</resources>

@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Colores de recursos: fondo del icono adaptativo y color del splash. -->
+<!-- Colores de recursos: fondo del icono adaptativo, splash y widget. -->
 <resources>
     <color name="ic_launcher_background">#0B7EC8</color>
     <color name="splash_background">#0B7EC8</color>
+
+    <!-- Widget: mismos tonos que el tema claro (LightColors). -->
+    <color name="widget_surface">#F7F9FE</color>
+    <color name="widget_on_surface">#181C20</color>
+    <color name="widget_on_surface_variant">#42474E</color>
+    <color name="widget_accent">#00629E</color>
 </resources>

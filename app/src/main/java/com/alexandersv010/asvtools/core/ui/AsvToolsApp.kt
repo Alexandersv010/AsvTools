@@ -14,6 +14,8 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navDeepLink
+import androidx.navigation.toRoute
 import com.alexandersv010.asvtools.BuildConfig
 import com.alexandersv010.asvtools.core.content.SharedFileInbox
 import com.alexandersv010.asvtools.core.navigation.AudioEmergencyRoute
@@ -62,6 +64,7 @@ import com.alexandersv010.asvtools.core.navigation.ScreenTestRoute
 import com.alexandersv010.asvtools.core.navigation.ShortcutsWidgetRoute
 import com.alexandersv010.asvtools.core.navigation.SystemToolsRoute
 import com.alexandersv010.asvtools.core.navigation.ToolLaunch
+import com.alexandersv010.asvtools.core.navigation.WidgetToolRoute
 import com.alexandersv010.asvtools.core.tools.ToolRegistry
 import com.alexandersv010.asvtools.core.navigation.AudioRoute
 import com.alexandersv010.asvtools.core.navigation.MorseRoute
@@ -375,14 +378,26 @@ fun AsvToolsApp(
         }
     }
 
-    // Un atajo dinámico o el widget piden una herramienta concreta.
+    // Un atajo dinámico o el widget piden una herramienta concreta: se abre
+    // aunque la app ya estuviera en otra pantalla, y atrás vuelve al hub.
     val pendingTool by ToolLaunch.pending.collectAsStateWithLifecycle()
     LaunchedEffect(pendingTool) {
         val toolId = pendingTool ?: return@LaunchedEffect
         ToolLaunch.consume()
         ToolRegistry.tools.firstOrNull { tool -> tool.id == toolId }?.let { tool ->
-            navController.navigate(tool.route)
-        }
+            navController.navigate(tool.route) {
+                popUpTo<HubRoute> { inclusive = false }
+                launchSingleTop = true
+            }
+        } ?: navController.navigate(HubRoute) { popUpTo<HubRoute> { inclusive = true } }
+    }
+
+    // Un toque con una herramienta que ya no existe vuelve al hub.
+    val pendingHome by ToolLaunch.pendingHome.collectAsStateWithLifecycle()
+    LaunchedEffect(pendingHome) {
+        if (!pendingHome) return@LaunchedEffect
+        ToolLaunch.consumeHome()
+        navController.navigate(HubRoute) { popUpTo<HubRoute> { inclusive = true } }
     }
 
     NavHost(
@@ -1925,6 +1940,25 @@ fun AsvToolsApp(
                 },
                 onDeleted = { navController.popBackStack() },
             )
+        }
+
+        composable<WidgetToolRoute>(
+            deepLinks = listOf(navDeepLink<WidgetToolRoute>(basePath = "asvtools://tool")),
+        ) { entry ->
+            val request = entry.toRoute<WidgetToolRoute>()
+            LaunchedEffect(request.toolId) {
+                val tool = ToolRegistry.tools.firstOrNull { item ->
+                    item.id.name == request.toolId
+                }
+                if (tool != null) {
+                    navController.navigate(tool.route) {
+                        popUpTo<WidgetToolRoute> { inclusive = true }
+                        launchSingleTop = true
+                    }
+                } else {
+                    navController.popBackStack()
+                }
+            }
         }
 
         composable<SettingsRoute> {

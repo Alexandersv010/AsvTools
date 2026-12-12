@@ -2,6 +2,7 @@ package com.alexandersv010.asvtools
 
 import android.content.Intent
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -42,7 +43,7 @@ class MainActivity : ComponentActivity() {
         if (savedInstanceState == null) {
             SharedFileInbox.publish(intent)
             // Un atajo o el widget pueden pedir una herramienta concreta.
-            ToolLaunch.publishFromIntent(intent)
+            notifyUnknownTool(intent)
         }
 
         setContent {
@@ -77,6 +78,13 @@ class MainActivity : ComponentActivity() {
         setIntent(intent)
         NfcWriteDispatcher.publish(intent)
         SharedFileInbox.publish(intent)
-        ToolLaunch.publishFromIntent(intent)
+        notifyUnknownTool(intent)
+    }
+
+    /** Publica la herramienta pedida y avisa si el id ya no existe. */
+    private fun notifyUnknownTool(intent: Intent?) {
+        if (ToolLaunch.publishFromIntent(intent)) {
+            Toast.makeText(this, R.string.widget_tool_unknown, Toast.LENGTH_SHORT).show()
+        }
     }
 }

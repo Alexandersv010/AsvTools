@@ -1,5 +1,9 @@
 package com.alexandersv010.asvtools.settings
 
+import android.appwidget.AppWidgetManager
+import android.content.ComponentName
+import android.content.Context
+import android.widget.Toast
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -26,6 +30,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.alexandersv010.asvtools.R
@@ -33,6 +38,7 @@ import com.alexandersv010.asvtools.core.permissions.PermissionRequestCard
 import com.alexandersv010.asvtools.core.permissions.PermissionsRequestState
 import com.alexandersv010.asvtools.core.theme.Spacing
 import com.alexandersv010.asvtools.core.theme.ThemeMode
+import com.alexandersv010.asvtools.feature.system.shortcuts.FavoritesWidgetProvider
 import com.alexandersv010.asvtools.core.ui.components.CollapsibleSettingsGroup
 import com.alexandersv010.asvtools.core.ui.components.SettingsActionRow
 import com.alexandersv010.asvtools.core.ui.components.SettingsBody
@@ -73,6 +79,7 @@ fun SettingsScreen(
 ) {
     var confirm by remember { mutableStateOf<ConfirmAction?>(null) }
     val fontOption = SettingsMath.optionFor(fontScale)
+    val context = LocalContext.current
     var aspectExpanded by rememberSaveable { mutableStateOf(true) }
     var usageExpanded by rememberSaveable { mutableStateOf(true) }
     var storageExpanded by rememberSaveable { mutableStateOf(true) }
@@ -154,6 +161,11 @@ fun SettingsScreen(
                         title = stringResource(id = R.string.settings_shortcuts),
                         subtitle = stringResource(id = R.string.settings_shortcuts_hint),
                         onClick = onOpenShortcuts,
+                    )
+                    SettingsActionRow(
+                        title = stringResource(id = R.string.settings_widget_add),
+                        subtitle = stringResource(id = R.string.settings_widget_hint),
+                        onClick = { addWidget(context) },
                     )
                     SettingsActionRow(
                         title = stringResource(id = R.string.settings_clear_recent),
@@ -255,6 +267,30 @@ fun SettingsScreen(
             },
         )
     }
+}
+
+/** Pide al lanzador colocar el widget; si no puede, lo explica. */
+private fun addWidget(context: Context) {
+    val manager = AppWidgetManager.getInstance(context)
+    val supported = runCatching {
+        manager?.isRequestPinAppWidgetSupported == true
+    }.getOrDefault(false)
+    val requested = supported && runCatching {
+        manager?.requestPinAppWidget(
+            ComponentName(context, FavoritesWidgetProvider::class.java),
+            null,
+            null,
+        )
+    }.getOrNull() == true
+    Toast.makeText(
+        context,
+        if (requested) {
+            R.string.shortcuts_widget_requested
+        } else {
+            R.string.shortcuts_widget_unsupported
+        },
+        Toast.LENGTH_SHORT,
+    ).show()
 }
 
 @StringRes

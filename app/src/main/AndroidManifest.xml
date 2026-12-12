@@ -173,12 +173,24 @@
                 android:resource="@xml/favorites_widget_info" />
         </receiver>
 
-        <!-- singleTop: el PendingIntent del escritor reutiliza esta actividad
-             y entrega la etiqueta en onNewIntent, sin abrir otra instancia. -->
+        <!-- Configuración del widget: el lanzador la abre al colocarlo y con
+             una pulsación larga. Guarda el modo y las herramientas del widget. -->
+        <activity
+            android:name=".feature.system.widget.WidgetConfigActivity"
+            android:exported="true"
+            android:theme="@style/Theme.AsvTools">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+            </intent-filter>
+        </activity>
+
+        <!-- singleTask: el PendingIntent del widget y del escritor reutilizan
+             esta actividad y entregan el destino en onNewIntent, también si
+             la app ya estaba abierta en otra pantalla. -->
         <activity
             android:name=".MainActivity"
             android:exported="true"
-            android:launchMode="singleTop"
+            android:launchMode="singleTask"
             android:theme="@style/Theme.AsvTools.Splash">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -199,6 +211,15 @@
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data
                     android:host="open"
+                    android:scheme="asvtools" />
+            </intent-filter>
+            <!-- Enlace directo a una herramienta: asvtools://tool/<toolId>. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data
+                    android:host="tool"
                     android:scheme="asvtools" />
             </intent-filter>
         </activity>

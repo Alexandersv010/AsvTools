@@ -3124,14 +3124,28 @@
     <string name="shortcuts_widget_requested">El lanzador pedirá confirmación para colocar el widget.</string>
     <string name="shortcuts_widget_unsupported">Este lanzador no permite colocar el widget desde aquí. Añádelo desde la lista de widgets del escritorio.</string>
     <string name="shortcuts_not_supported">Este lanzador no admite atajos dinámicos. Las favoritas y el historial siguen funcionando.</string>
-    <string name="shortcuts_widget_note">El widget muestra hasta cuatro favoritas y abre AsvTools en la herramienta elegida.</string>
+    <string name="shortcuts_widget_note">El widget se adapta al tamaño, enseña una herramienta o una lista y abre la elegida aunque la app esté abierta.</string>
     <string name="shortcuts_limits">Los atajos y el widget dependen del lanzador. Si cambias de favoritas, se actualizan al momento.</string>
     <string name="shortcuts_remove">Quitar de favoritas</string>
     <string name="hub_favorite_add">Añadir a favoritas</string>
     <string name="hub_favorite_remove">Quitar de favoritas</string>
-    <string name="widget_title">AsvTools · Favoritas</string>
-    <string name="widget_empty">Abre AsvTools y marca favoritas</string>
-    <string name="widget_description">Abre tus herramientas favoritas de AsvTools con un toque.</string>
+    <string name="widget_title">AsvTools</string>
+    <string name="widget_empty">Abre AsvTools y elige tus accesos</string>
+    <string name="widget_description">Una herramienta o una lista de accesos de AsvTools, del tamaño que quieras.</string>
+
+    <!-- Widget flexible -->
+    <string name="widget_config_title">Widget</string>
+    <string name="widget_config_mode">Modo</string>
+    <string name="widget_config_mode_single">Una herramienta</string>
+    <string name="widget_config_mode_list">Lista de accesos</string>
+    <string name="widget_config_hint_single">Toca una herramienta: se abrirá con un toque desde el widget.</string>
+    <string name="widget_config_hint_list">Elige entre 2 y 8 herramientas. El tamaño decide cuántas se ven.</string>
+    <string name="widget_config_count">%1$d de %2$d elegidas</string>
+    <string name="widget_config_save">Guardar widget</string>
+    <string name="widget_config_empty">No hay herramientas con ese nombre.</string>
+    <string name="widget_tool_unknown">Esa herramienta ya no existe. Se abre el inicio.</string>
+    <string name="settings_widget_add">Añadir widget al escritorio</string>
+    <string name="settings_widget_hint">Elige una herramienta o una lista de accesos, del tamaño que quieras.</string>
 
     <!-- Historial global -->
     <string name="global_history_title">Historial global</string>

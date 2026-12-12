@@ -1,5 +1,18 @@
 # Registro de cambios de AsvTools
 
+## [1.16.0] — 2026-12-12
+
+**Widget flexible y accesos directos.** `versionCode` pasa a **22** y `versionName`
+a **1.16.0**. Room sigue en **26** y no hay herramientas nuevas: las 90 siguen
+igual. **784 pruebas** en verde.
+
+- El widget se redimensiona libremente: 1x1 con una herramienta grande, 2x2 con
+  cuatro accesos y 4x4 con los ocho del límite. Sin scroll: manda el tamaño.
+- Modo herramienta única o lista de 2 a 8, con buscador en su configuración.
+- Cada toque abre su herramienta aunque la app ya esté abierta (`singleTask` y
+  `onNewIntent`), y atrás vuelve al hub. Enlace `asvtools://tool/<toolId>`.
+- Acceso «Añadir widget al escritorio» en Ajustes > Uso.
+
 ## [1.15.2] — 2026-12-12
 
 **Ajustes más suaves y coherentes.** `versionCode` pasa a **21** y `versionName` a

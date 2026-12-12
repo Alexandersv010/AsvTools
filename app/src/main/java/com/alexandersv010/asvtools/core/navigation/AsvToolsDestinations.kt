@@ -9,6 +9,15 @@ import kotlinx.serialization.Serializable
 @Serializable
 data object HubRoute
 
+/**
+ * Enlace directo del widget y de otras apps: `asvtools://tool/<toolId>`.
+ *
+ * No pinta nada: resuelve la herramienta y abre su ruta normal. Un id
+ * desconocido vuelve al hub.
+ */
+@Serializable
+data class WidgetToolRoute(val toolId: String)
+
 /** Herramientas de Red: índice agrupado por tipos. */
 @Serializable
 data object NetworkToolsRoute
