@@ -92,6 +92,15 @@ class NetworkInfoProvider @Inject constructor(
         )
     }
 
+    /** True si la conexión activa son datos móviles (no WiFi ni Ethernet). */
+    fun isMobileNetwork(): Boolean {
+        val connectivityManager = context.getSystemService(ConnectivityManager::class.java)
+            ?: return false
+        val network = connectivityManager.activeNetwork ?: return false
+        val capabilities = connectivityManager.getNetworkCapabilities(network) ?: return false
+        return capabilities.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR)
+    }
+
     /**
      * SSID actual. Puede devolver null si la app no tiene permiso de ubicación o
      * si la ROM oculta el nombre; el analizador funciona igual sin él.

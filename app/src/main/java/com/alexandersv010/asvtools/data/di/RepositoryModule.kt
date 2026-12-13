@@ -25,6 +25,7 @@ import com.alexandersv010.asvtools.data.repository.RoomQrGeneratedRepository
 import com.alexandersv010.asvtools.data.repository.RoomRouteRepository
 import com.alexandersv010.asvtools.data.repository.RoomQrScanRepository
 import com.alexandersv010.asvtools.data.repository.RoomScanRepository
+import com.alexandersv010.asvtools.data.repository.RoomSpeedHistoryRepository
 import com.alexandersv010.asvtools.data.repository.RoomSpeedScheduleRepository
 import com.alexandersv010.asvtools.data.repository.RoomSpeedTestResultRepository
 import com.alexandersv010.asvtools.data.repository.RoomStabilityRepository
@@ -34,6 +35,7 @@ import com.alexandersv010.asvtools.data.repository.RoomWolRepository
 import com.alexandersv010.asvtools.data.repository.RoomWorkoutRepository
 import com.alexandersv010.asvtools.data.repository.RouteRepository
 import com.alexandersv010.asvtools.data.repository.ScanRepository
+import com.alexandersv010.asvtools.data.repository.SpeedHistoryRepository
 import com.alexandersv010.asvtools.data.repository.SpeedTestResultRepository
 import com.alexandersv010.asvtools.data.repository.StabilityRepository
 import com.alexandersv010.asvtools.data.repository.TotpRepository
@@ -88,6 +90,12 @@ abstract class RepositoryModule {
     abstract fun bindSpeedTestResultRepository(
         implementation: RoomSpeedTestResultRepository,
     ): SpeedTestResultRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindSpeedHistoryRepository(
+        implementation: RoomSpeedHistoryRepository,
+    ): SpeedHistoryRepository
 
     @Binds
     @Singleton

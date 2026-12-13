@@ -22,6 +22,7 @@ import com.alexandersv010.asvtools.data.local.ScanDao
 import com.alexandersv010.asvtools.data.local.SecurityQueryDao
 import com.alexandersv010.asvtools.data.local.SpeedScheduleDao
 import com.alexandersv010.asvtools.data.local.SpeedTestDao
+import com.alexandersv010.asvtools.data.local.SpeedTestRecordDao
 import com.alexandersv010.asvtools.data.local.StabilityDao
 import com.alexandersv010.asvtools.data.local.ToolHistoryDao
 import com.alexandersv010.asvtools.data.local.TotpAccountDao
@@ -82,6 +83,7 @@ object DatabaseModule {
                 DatabaseMigrations.MIGRATION_25_26,
                 DatabaseMigrations.MIGRATION_26_27,
                 DatabaseMigrations.MIGRATION_27_28,
+                DatabaseMigrations.MIGRATION_28_29,
             )
             .build()
 
@@ -98,6 +100,10 @@ object DatabaseModule {
 
     @Provides
     fun provideSpeedTestDao(database: AsvToolsDatabase): SpeedTestDao = database.speedTestDao()
+
+    @Provides
+    fun provideSpeedTestRecordDao(database: AsvToolsDatabase): SpeedTestRecordDao =
+        database.speedTestRecordDao()
 
     @Provides
     fun provideStabilityDao(database: AsvToolsDatabase): StabilityDao = database.stabilityDao()

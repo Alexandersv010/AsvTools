@@ -116,6 +116,7 @@ import com.alexandersv010.asvtools.core.navigation.MapsGpsRoute
 import com.alexandersv010.asvtools.core.navigation.SoundMeterRoute
 import com.alexandersv010.asvtools.core.navigation.ToneGeneratorRoute
 import com.alexandersv010.asvtools.core.navigation.TotpRoute
+import com.alexandersv010.asvtools.core.navigation.NetworkReportRoute
 import com.alexandersv010.asvtools.core.navigation.NetworkScanRoute
 import com.alexandersv010.asvtools.core.navigation.NetworkToolsRoute
 import com.alexandersv010.asvtools.core.navigation.NfcDetailRoute
@@ -126,6 +127,7 @@ import com.alexandersv010.asvtools.core.navigation.NfcToolsRoute
 import com.alexandersv010.asvtools.core.navigation.NfcWriterRoute
 import com.alexandersv010.asvtools.core.navigation.PortScanRoute
 import com.alexandersv010.asvtools.core.navigation.RouteDetailRoute
+import com.alexandersv010.asvtools.core.navigation.RouterDiagnosisRoute
 import com.alexandersv010.asvtools.core.navigation.RouteHistoryRoute
 import com.alexandersv010.asvtools.core.navigation.RouteTrackerRoute
 import com.alexandersv010.asvtools.core.navigation.ScanComparisonRoute
@@ -343,8 +345,11 @@ import com.alexandersv010.asvtools.feature.sensors.speedometer.SpeedometerScreen
 import com.alexandersv010.asvtools.feature.sensors.speedometer.SpeedometerViewModel
 import com.alexandersv010.asvtools.feature.sensors.tuner.TunerScreen
 import com.alexandersv010.asvtools.feature.sensors.tuner.TunerViewModel
-import com.alexandersv010.asvtools.feature.speedtest.SpeedTestHistoryScreen
-import com.alexandersv010.asvtools.feature.speedtest.SpeedTestHistoryViewModel
+import com.alexandersv010.asvtools.feature.networktools.report.NetworkReportRouteScreen
+import com.alexandersv010.asvtools.feature.networktools.routerdiagnosis.RouterDiagnosisScreen
+import com.alexandersv010.asvtools.feature.networktools.routerdiagnosis.RouterDiagnosisViewModel
+import com.alexandersv010.asvtools.feature.networktools.speedhistory.SpeedHistoryScreen
+import com.alexandersv010.asvtools.feature.networktools.speedhistory.SpeedHistoryViewModel
 import com.alexandersv010.asvtools.feature.speedtest.SpeedTestScreen
 import com.alexandersv010.asvtools.feature.speedtest.SpeedTestViewModel
 import com.alexandersv010.asvtools.feature.health.FitnessTestScreen
@@ -766,16 +771,38 @@ fun AsvToolsApp(
         }
 
         composable<SpeedTestHistoryRoute> {
-            val viewModel: SpeedTestHistoryViewModel = hiltViewModel()
+            val viewModel: SpeedHistoryViewModel = hiltViewModel()
             val uiState by viewModel.uiState.collectAsStateWithLifecycle()
             val exportState by viewModel.exportState.collectAsStateWithLifecycle()
 
-            SpeedTestHistoryScreen(
+            SpeedHistoryScreen(
                 uiState = uiState,
                 exportState = exportState,
                 onBack = { navController.popBackStack() },
+                onNetworkSelected = viewModel::onNetworkSelected,
+                onDeleteTest = viewModel::deleteTest,
+                onDeleteAll = viewModel::deleteAll,
                 onExportCsv = viewModel::exportCsv,
                 onExportHandled = viewModel::onExportHandled,
+            )
+        }
+
+        composable<NetworkReportRoute> {
+            NetworkReportRouteScreen(
+                onBack = { navController.popBackStack() },
+            )
+        }
+
+        composable<RouterDiagnosisRoute> {
+            val viewModel: RouterDiagnosisViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+            RouterDiagnosisScreen(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onPortChanged = viewModel::onPortChanged,
+                onStart = viewModel::startDiagnosis,
+                onNoticeShown = viewModel::onNoticeShown,
             )
         }
 

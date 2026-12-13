@@ -133,9 +133,17 @@ data class ScanComparisonRoute(
 @Serializable
 data object SpeedTestRoute
 
-/** Historial de resultados del test de velocidad. */
+/** Historial de los tests de velocidad, con su red y sus medias. */
 @Serializable
 data object SpeedTestHistoryRoute
+
+/** Informe de red en PDF, con vista previa. */
+@Serializable
+data object NetworkReportRoute
+
+/** Diagnóstico del router: doble NAT, UPnP y prueba de puerto. */
+@Serializable
+data object RouterDiagnosisRoute
 
 /** Sección NFC: lector, escritor y emulador. */
 @Serializable

@@ -1,5 +1,24 @@
 # Registro de cambios de AsvTools
 
+## [1.19.0] — 2026-12-13
+
+**Red a fondo.** Tres herramientas nuevas de Red: el **historial de velocidad**
+(con la red de cada test, medias de 7 y 30 días, gráfica, filtro, borrado y
+CSV), el **informe de red en PDF** (vista previa con casillas, encabezado con
+nombre y compartir con el selector de Android) y el **diagnóstico del router**
+(doble NAT, redirecciones UPnP y prueba de un puerto, con semáforo y pasos).
+`versionCode` pasa a **25** y `versionName` a **1.19.0**; Room sube de **28 a
+29** con la tabla `speed_tests`. Pasan a **99 herramientas** y hay **pruebas
+nuevas** del historial, las medias, el filtro por red, el texto del PDF, el
+doble NAT y el semáforo.
+
+- El historial guarda cada test al terminar; los anteriores a esta versión no
+  estaban en la tabla y la lista empieza vacía, sin datos inventados.
+- El informe dice qué falta (sin test de velocidad, sin dispositivos, router sin
+  respuesta) en vez de dejar el hueco vacío.
+- El diagnóstico no cambia nada del router: explica lo que ve y cómo abrir un
+  puerto desde su página de configuración. Sin permisos nuevos.
+
 ## [1.18.0] — 2026-12-13
 
 **Analizador de red.** Ahora intenta leer la MAC, reúne pistas sin root (DNS

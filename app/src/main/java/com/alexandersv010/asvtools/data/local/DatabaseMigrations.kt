@@ -1068,4 +1068,41 @@ object DatabaseMigrations {
             )
         }
     }
+
+    /**
+     * Versión 28 → 29: añade `speed_tests`, el historial de velocidad con la
+     * red (SSID), las cifras y si fue por datos móviles.
+     *
+     * No toca `speed_test_results` (historial antiguo): los tests anteriores a
+     * la 1.19.0 no existen en la tabla nueva y la lista empieza vacía, sin
+     * inventar filas. El SQL coincide con [SpeedTestRecordEntity].
+     */
+    val MIGRATION_28_29: Migration = object : Migration(28, 29) {
+        override fun migrate(database: SupportSQLiteDatabase) {
+            database.execSQL(
+                """
+                CREATE TABLE IF NOT EXISTS `speed_tests` (
+                    `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                    `timestamp` INTEGER NOT NULL,
+                    `network` TEXT NOT NULL,
+                    `downloadMbps` REAL NOT NULL,
+                    `uploadMbps` REAL NOT NULL,
+                    `pingMs` INTEGER NOT NULL,
+                    `jitterMs` INTEGER NOT NULL,
+                    `serverName` TEXT NOT NULL,
+                    `serverHost` TEXT NOT NULL,
+                    `isMobile` INTEGER NOT NULL
+                )
+                """.trimIndent(),
+            )
+            database.execSQL(
+                "CREATE INDEX IF NOT EXISTS `index_speed_tests_timestamp` " +
+                    "ON `speed_tests` (`timestamp`)",
+            )
+            database.execSQL(
+                "CREATE INDEX IF NOT EXISTS `index_speed_tests_network` " +
+                    "ON `speed_tests` (`network`)",
+            )
+        }
+    }
 }

@@ -36,6 +36,7 @@ import com.alexandersv010.asvtools.data.local.entity.ScanEntity
 import com.alexandersv010.asvtools.data.local.entity.SpeedScheduleEntity
 import com.alexandersv010.asvtools.data.local.entity.SpeedScheduleResultEntity
 import com.alexandersv010.asvtools.data.local.entity.SpeedTestResultEntity
+import com.alexandersv010.asvtools.data.local.entity.SpeedTestRecordEntity
 import com.alexandersv010.asvtools.data.local.entity.StabilitySampleEntity
 import com.alexandersv010.asvtools.data.local.entity.StabilitySessionEntity
 import com.alexandersv010.asvtools.data.local.entity.ToolHistoryEntity
@@ -50,6 +51,9 @@ import com.alexandersv010.asvtools.data.local.entity.WorkoutSetEntity
 
 /**
  * Base de datos local de AsvTools.
+ *
+ * Versión 29: añade `speed_tests`, el historial de velocidad con la red
+ * (SSID), las cifras y si el test fue por datos móviles.
  *
  * Versión 28: añade `network_devices`, la memoria por red del analizador de
  * red (IP, MAC si existe, nombre puesto a mano, tipo y motivo).
@@ -134,8 +138,9 @@ import com.alexandersv010.asvtools.data.local.entity.WorkoutSetEntity
         ActiveBreakEntity::class,
         SecurityQueryEntity::class,
         NetworkDeviceEntity::class,
+        SpeedTestRecordEntity::class,
     ],
-    version = 28,
+    version = 29,
     exportSchema = true,
 )
 abstract class AsvToolsDatabase : RoomDatabase() {
@@ -143,6 +148,8 @@ abstract class AsvToolsDatabase : RoomDatabase() {
     abstract fun scanDao(): ScanDao
 
     abstract fun speedTestDao(): SpeedTestDao
+
+    abstract fun speedTestRecordDao(): SpeedTestRecordDao
 
     abstract fun stabilityDao(): StabilityDao
 

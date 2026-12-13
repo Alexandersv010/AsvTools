@@ -8,12 +8,14 @@ import androidx.compose.material.icons.outlined.DataUsage
 import androidx.compose.material.icons.outlined.Dns
 import androidx.compose.material.icons.outlined.Power
 import androidx.compose.material.icons.outlined.Public
+import androidx.compose.material.icons.outlined.NetworkCheck
 import androidx.compose.material.icons.outlined.PhoneAndroid
+import androidx.compose.material.icons.outlined.PictureAsPdf
 import androidx.compose.material.icons.outlined.Route
-import androidx.compose.material.icons.outlined.PhoneAndroid
 import androidx.compose.material.icons.outlined.Router
 import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material.icons.outlined.SignalCellularAlt
+import androidx.compose.material.icons.outlined.History
 import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.SportsEsports
 import androidx.compose.material.icons.outlined.TravelExplore
@@ -33,9 +35,12 @@ import com.alexandersv010.asvtools.core.navigation.DnsLookupRoute
 import com.alexandersv010.asvtools.core.navigation.DnsTestRoute
 import com.alexandersv010.asvtools.core.navigation.GamePingRoute
 import com.alexandersv010.asvtools.core.navigation.NetworkAlertsRoute
+import com.alexandersv010.asvtools.core.navigation.NetworkReportRoute
 import com.alexandersv010.asvtools.core.navigation.NetworkScanRoute
 import com.alexandersv010.asvtools.core.navigation.PortScanRoute
 import com.alexandersv010.asvtools.core.navigation.PublicIpRoute
+import com.alexandersv010.asvtools.core.navigation.RouterDiagnosisRoute
+import com.alexandersv010.asvtools.core.navigation.SpeedTestHistoryRoute
 import com.alexandersv010.asvtools.core.navigation.SpeedTestRoute
 import com.alexandersv010.asvtools.core.navigation.StabilityRoute
 import com.alexandersv010.asvtools.core.navigation.SpeedMonitorRoute
@@ -52,9 +57,11 @@ enum class NetworkToolId {
     WIFI,
     NETWORK_ALERTS,
     SPEED_TEST,
+    SPEED_HISTORY,
     STABILITY,
     BUFFERBLOAT,
     NETWORK_SCAN,
+    NETWORK_REPORT,
     DATA_USAGE,
     MDNS_SSDP,
     DNS,
@@ -70,6 +77,7 @@ enum class NetworkToolId {
     CARRIER_QUALITY,
     WIFI_COVERAGE,
     SELF_PORTS,
+    ROUTER_DIAGNOSIS,
 }
 
 /**
@@ -135,6 +143,13 @@ object NetworkToolsCatalog {
                     route = SpeedTestRoute,
                 ),
                 NetworkTool(
+                    id = NetworkToolId.SPEED_HISTORY,
+                    titleRes = R.string.network_tool_speed_history_title,
+                    descriptionRes = R.string.network_tool_speed_history_description,
+                    icon = Icons.Outlined.History,
+                    route = SpeedTestHistoryRoute,
+                ),
+                NetworkTool(
                     id = NetworkToolId.STABILITY,
                     titleRes = R.string.network_tool_stability_title,
                     descriptionRes = R.string.network_tool_stability_description,
@@ -173,6 +188,13 @@ object NetworkToolsCatalog {
                     descriptionRes = R.string.tool_network_scan_description,
                     icon = Icons.Outlined.Router,
                     route = NetworkScanRoute,
+                ),
+                NetworkTool(
+                    id = NetworkToolId.NETWORK_REPORT,
+                    titleRes = R.string.network_tool_report_title,
+                    descriptionRes = R.string.network_tool_report_description,
+                    icon = Icons.Outlined.PictureAsPdf,
+                    route = NetworkReportRoute,
                 ),
                 NetworkTool(
                     id = NetworkToolId.NETWORK_ALERTS,
@@ -267,6 +289,13 @@ object NetworkToolsCatalog {
                     descriptionRes = R.string.network_tool_subnet_description,
                     icon = Icons.Outlined.AccountTree,
                     route = SubnetRoute,
+                ),
+                NetworkTool(
+                    id = NetworkToolId.ROUTER_DIAGNOSIS,
+                    titleRes = R.string.network_tool_router_diagnosis_title,
+                    descriptionRes = R.string.network_tool_router_diagnosis_description,
+                    icon = Icons.Outlined.NetworkCheck,
+                    route = RouterDiagnosisRoute,
                 ),
                 NetworkTool(
                     id = NetworkToolId.TRACEROUTE,

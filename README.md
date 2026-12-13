@@ -1,6 +1,6 @@
 # 🧰 AsvTools
 
-Noventa y seis herramientas de red, sensores, imágenes, texto, documentos, cuentas de clientes, salud y seguridad en una app Android. Sin cuentas, sin anuncios y sin telemetría: todo se queda en el dispositivo.
+Noventa y nueve herramientas de red, sensores, imágenes, texto, documentos, cuentas de clientes, salud y seguridad en una app Android. Sin cuentas, sin anuncios y sin telemetría: todo se queda en el dispositivo.
 
 [⬇️ Descargar la última APK](https://github.com/Alexandersv010/AsvTools/releases/latest) · [Cambios](CHANGELOG.md)
 
@@ -11,7 +11,7 @@ Noventa y seis herramientas de red, sensores, imágenes, texto, documentos, cuen
 | Sección | Nº | Qué hace |
 | --- | --- | --- |
 | ❤️ Salud | 19 | Deporte, alimentación y mente |
-| 📶 Red | 21 | WiFi, velocidad, DNS, whois, traceroute, WoL y ping a juegos |
+| 📶 Red | 24 | WiFi, velocidad, DNS, whois, traceroute, WoL, informe y diagnóstico |
 | 🔤 Texto | 8 | Base64, hashes, JWT, JSON, contraseñas, UUID, lorem y contador |
 | 🔧 Diagnóstico | 6 | Sensores, batería, hardware, audio, benchmark y apps |
 | 🛡️ Seguridad | 6 | Auditoría de apps, firmas, enlaces, huellas e historial |
@@ -68,6 +68,12 @@ Widget del escritorio flexible: el tamaño que quieras, con una herramienta gran
 - Android no deja leer la MAC de otros equipos en muchas versiones: cuando falta, se dice en pantalla y se identifica por otras pistas.
 - Memoria por red: marca los dispositivos nuevos frente al escaneo anterior y conserva el nombre puesto a mano, con buscador y filtro por tipo.
 
+## Red a fondo
+
+- Historial de velocidad: cada test con su red y sus cifras, media de los últimos 7 y 30 días, gráfica de bajada y subida, filtro por red, borrar y CSV.
+- Informe de red en PDF: vista previa con casillas para quitar secciones, nombre para el encabezado y compartir con el selector de Android. Nada se sube.
+- Diagnóstico del router: doble NAT, redirecciones UPnP si el router las ofrece y prueba de un puerto hacia fuera, con semáforo y pasos en lenguaje llano.
+
 ## Seguridad práctica
 
 - Auditoría de apps: riesgo de 0 a 100, permisos de riesgo e instalación fuera de tienda.
@@ -93,6 +99,7 @@ El segundo número es la versión de las herramientas y el tercero la de la part
 
 | Versión | Fecha | Novedad |
 | --- | --- | --- |
+| 1.19.0 | 2026-12-13 | Red a fondo: historial de velocidad, informe PDF y diagnóstico del router |
 | 1.18.0 | 2026-12-13 | Analizador de red: MAC si se puede, tipo probable y dispositivos nuevos |
 | 1.17.0 | 2026-12-12 | Seguridad práctica: auditoría, firmas, enlaces y huellas |
 | 1.16.0 | 2026-12-12 | Widget flexible y accesos directos |

@@ -3948,4 +3948,77 @@
     <string name="settings_privacy_urls">Solo la URL o la huella SHA-256 que consultas.</string>
     <string name="settings_privacy_files">Nunca se suben archivos.</string>
     <string name="settings_privacy_apps">Nunca se envía la lista de apps ni la clave.</string>
+
+    <!-- Red 1.19.0: historial de velocidad, informe y diagnóstico -->
+    <string name="network_tool_speed_history_title">Historial de velocidad</string>
+    <string name="network_tool_speed_history_description">Cada test con su red, medias de la semana y del mes, gráfica y CSV.</string>
+    <string name="network_tool_report_title">Informe de red (PDF)</string>
+    <string name="network_tool_report_description">Reúne la red, los dispositivos, el router y el último test en un PDF.</string>
+    <string name="network_tool_router_diagnosis_title">Diagnóstico del router</string>
+    <string name="network_tool_router_diagnosis_description">Doble NAT, redirecciones UPnP y prueba de un puerto hacia fuera.</string>
+
+    <string name="speed_history_averages_title">Medias</string>
+    <string name="speed_history_week_title">Últimos 7 días</string>
+    <string name="speed_history_month_title">Últimos 30 días</string>
+    <string name="speed_history_average_line">↓ %1$s · ↑ %2$s · %3$s ms</string>
+    <string name="speed_history_no_data">Sin tests</string>
+    <string name="speed_history_filter_all">Todas</string>
+    <string name="speed_history_chart_title">Descarga y subida</string>
+    <string name="speed_history_chart_download">Descarga</string>
+    <string name="speed_history_chart_upload">Subida</string>
+    <string name="speed_history_chart_peak">Máx. %1$s Mbps</string>
+    <string name="speed_history_comparison_title">Mejor y peor de esta red</string>
+    <string name="speed_history_comparison_best">Mejor: %1$s Mbps (%2$s)</string>
+    <string name="speed_history_comparison_worst">Peor: %1$s Mbps (%2$s)</string>
+    <string name="speed_history_day_header">%1$s · %2$d tests</string>
+    <string name="speed_history_delete_one">Borrar este test</string>
+    <string name="speed_history_delete_all">Borrar todo el historial</string>
+    <string name="speed_history_delete_all_title">¿Borrar todo el historial?</string>
+    <string name="speed_history_delete_all_body">Se borrarán los %1$d tests guardados. No se puede deshacer.</string>
+    <string name="speed_history_delete_confirm">Borrar</string>
+    <string name="speed_history_cancel">Cancelar</string>
+    <string name="speed_history_mobile">Datos móviles</string>
+    <string name="speed_history_note">Cada test se guarda solo con la red en la que se hizo. Los tests anteriores a la 1.19.0 no están en esta lista.</string>
+
+    <string name="network_report_title">Informe de red</string>
+    <string name="network_report_name_label">Nombre para el encabezado</string>
+    <string name="network_report_name_hint">Por ejemplo, el cliente</string>
+    <string name="network_report_sections_title">Lo que entra en el PDF</string>
+    <string name="network_report_section_devices">Dispositivos detectados</string>
+    <string name="network_report_section_ports">Puertos del router</string>
+    <string name="network_report_section_dns">DNS</string>
+    <string name="network_report_section_speed">Último test de velocidad</string>
+    <string name="network_report_preview_title">Vista previa</string>
+    <string name="network_report_footer_hint">Pie con la marca de AsvTools</string>
+    <string name="network_report_create">Crear PDF y compartir</string>
+    <string name="network_report_creating">Creando el PDF…</string>
+    <string name="network_report_delete">Borrar el PDF guardado</string>
+    <string name="network_report_note">El PDF se guarda en la caché del móvil y solo sale si lo compartes. Nada se sube a ningún sitio.</string>
+    <string name="network_report_share">Compartir informe</string>
+    <string name="network_report_no_network">Sin red local para el informe</string>
+    <string name="network_report_no_network_hint">Conéctate a la WiFi o a un cable y vuelve a abrir el informe.</string>
+    <string name="network_report_error_generate">No se pudo crear el PDF. Vuelve a intentarlo.</string>
+
+    <string name="router_diagnosis_title">Diagnóstico del router</string>
+    <string name="router_diagnosis_intro">Comprueba el doble NAT, las redirecciones UPnP y si un puerto está abierto. Solo mira: no cambia nada del router.</string>
+    <string name="router_diagnosis_network_title">Red actual</string>
+    <string name="router_diagnosis_network_name">Red: %1$s</string>
+    <string name="router_diagnosis_local_ip">IP del móvil: %1$s</string>
+    <string name="router_diagnosis_gateway">Puerta de enlace: %1$s</string>
+    <string name="router_diagnosis_network_missing">Sin red local. Conéctate a la WiFi o a un cable.</string>
+    <string name="router_diagnosis_port_label">Puerto que quieres probar</string>
+    <string name="router_diagnosis_port_error">Escribe un puerto entre 1 y 65535.</string>
+    <string name="router_diagnosis_start">Analizar</string>
+    <string name="router_diagnosis_running">Analizando la red…</string>
+    <string name="router_diagnosis_summary_title">Resumen</string>
+    <string name="router_diagnosis_nat_title">Doble NAT</string>
+    <string name="router_diagnosis_upnp_title">Redirecciones UPnP</string>
+    <string name="router_diagnosis_upnp_external">IP que declara el router: %1$s</string>
+    <string name="router_diagnosis_upnp_mapping">%1$d/%2$s → %3$s:%4$d %5$s</string>
+    <string name="router_diagnosis_port_title">Puerto %1$d hacia fuera</string>
+    <string name="router_diagnosis_steps_title">Qué hacer en el router</string>
+    <string name="router_diagnosis_note">AsvTools no puede cambiar la configuración del router. Si el puerto no responde desde dentro, pruébalo desde otra red.</string>
+    <string name="router_diagnosis_notice_no_network">Conéctate a la WiFi o a un cable para diagnosticar la red local.</string>
+    <string name="router_diagnosis_notice_no_public_ip">Se revisó la red local, pero no se pudo consultar la IP pública.</string>
+    <string name="router_diagnosis_notice_failed">El diagnóstico no terminó. Vuelve a intentarlo.</string>
 </resources>

@@ -2,8 +2,12 @@ package com.alexandersv010.asvtools.feature.speedtest
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.alexandersv010.asvtools.data.local.entity.SpeedTestRecordEntity
 import com.alexandersv010.asvtools.data.local.entity.SpeedTestResultEntity
+import com.alexandersv010.asvtools.data.repository.SpeedHistoryRepository
 import com.alexandersv010.asvtools.data.repository.SpeedTestResultRepository
+import com.alexandersv010.asvtools.feature.networkscan.NetworkInfoProvider
+import com.alexandersv010.asvtools.feature.networkscan.NetworkLookupResult
 import com.alexandersv010.asvtools.feature.speedtest.data.SpeedTestTargetsRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
@@ -35,6 +39,8 @@ class SpeedTestViewModel @Inject constructor(
     private val engine: SpeedTestEngine,
     private val targetsRepository: SpeedTestTargetsRepository,
     private val resultRepository: SpeedTestResultRepository,
+    private val historyRepository: SpeedHistoryRepository,
+    private val networkInfoProvider: NetworkInfoProvider,
     private val pingMeasurer: SpeedTestPingMeasurer,
 ) : ViewModel() {
 
@@ -228,6 +234,34 @@ class SpeedTestViewModel @Inject constructor(
 
                 val savedId = withContext(Dispatchers.IO) {
                     resultRepository.saveResult(result)
+                }
+
+                // Historial nuevo con la red del test; si falla, el test sigue bien.
+                withContext(Dispatchers.IO) {
+                    runCatching {
+                        val snapshot = (networkInfoProvider.lookup() as?
+                            NetworkLookupResult.Available)?.snapshot
+                        val isMobile = networkInfoProvider.isMobileNetwork()
+                        val networkName = when {
+                            snapshot?.networkName != null -> snapshot.networkName
+                            snapshot != null -> "Ethernet"
+                            isMobile -> "Datos móviles"
+                            else -> "Red sin nombre"
+                        }
+                        historyRepository.save(
+                            SpeedTestRecordEntity(
+                                timestamp = startedAt,
+                                network = networkName,
+                                downloadMbps = download.averageMbps,
+                                uploadMbps = uploadMbps,
+                                pingMs = latency.pingMs,
+                                jitterMs = latency.jitterMs,
+                                serverName = server.name,
+                                serverHost = server.hostLabel,
+                                isMobile = isMobile,
+                            ),
+                        )
+                    }
                 }
 
                 _uiState.update { state ->
