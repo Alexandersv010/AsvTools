@@ -1,5 +1,33 @@
 # Registro de cambios de AsvTools
 
+## [1.17.0] — 2026-12-12
+
+**Seguridad práctica.** Sección nueva con **6 herramientas**: auditoría de apps,
+ficha, firmas parecidas, enlaces, huellas e historial. `versionCode` pasa a
+**23** y `versionName` a **1.17.0**; Room sube de **26 a 27** con la tabla
+`security_queries`. El hub pasa a **17 secciones** y **96 herramientas**.
+**843 pruebas** en verde.
+
+- Auditoría de apps: todas las instaladas, con buscador y filtros, ordenadas por
+  riesgo de 0 a 100 y con el motivo principal al lado de la barra. Resumen en la
+  cabecera y exportar CSV.
+- Ficha de una app: versión, instalador, fechas, tamaño, target y min SDK,
+  firma SHA-256 con copia, avisos de fuera de tienda y accesibilidad, y permisos
+  en dos grupos explicados.
+- Firmas y nombres parecidos: apps con el mismo certificado y pares con nombre
+  muy parecido y firma distinta, marcados para revisar.
+- Analizar enlace: reglas locales (esquema, credenciales, IP, punycode,
+  subdominios, acortadores, palabras de engaño, puerto y ejecutables) y
+  reputación opcional con URLhaus sin clave o VirusTotal con clave.
+- Huella de un archivo: SHA-256 en streaming con progreso, comparación con un
+  hash pegado y consulta opcional de la huella. El archivo nunca se sube.
+- Historial de análisis: las últimas 100 consultas, con borrar una o todas.
+- Ajustes de la sección: clave de VirusTotal guardada en el móvil, interruptor de
+  reputación apagado por defecto y consumo de la hora y del día.
+- Widget: en 1x1 solo el icono, franjas de 1 de alto o de ancho con un mínimo de
+  cuatro iconos de las favoritas, y bloques con icono y nombre sin recortar.
+- Sin permisos nuevos: se usa `QUERY_ALL_PACKAGES`, que la app ya tenía.
+
 ## [1.16.0] — 2026-12-12
 
 **Widget flexible y accesos directos.** `versionCode` pasa a **22** y `versionName`

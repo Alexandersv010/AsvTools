@@ -56,6 +56,14 @@ import com.alexandersv010.asvtools.core.navigation.DeviceHardwareRoute
 import com.alexandersv010.asvtools.core.navigation.DeviceSensorsRoute
 import com.alexandersv010.asvtools.core.navigation.DeviceToolsRoute
 import com.alexandersv010.asvtools.core.navigation.PackagesRoute
+import com.alexandersv010.asvtools.core.navigation.AppDetailRoute
+import com.alexandersv010.asvtools.core.navigation.SecurityAuditRoute
+import com.alexandersv010.asvtools.core.navigation.SecurityRoute
+import com.alexandersv010.asvtools.core.navigation.SecuritySignaturesRoute
+import com.alexandersv010.asvtools.core.navigation.FileHashRoute
+import com.alexandersv010.asvtools.core.navigation.LinkAnalysisRoute
+import com.alexandersv010.asvtools.core.navigation.SecurityHistoryRoute
+import com.alexandersv010.asvtools.core.navigation.SecuritySettingsRoute
 import com.alexandersv010.asvtools.core.navigation.DocumentLibraryRoute
 import com.alexandersv010.asvtools.core.navigation.DocumentScannerRoute
 import com.alexandersv010.asvtools.core.navigation.DocumentsRoute
@@ -204,6 +212,21 @@ import com.alexandersv010.asvtools.feature.device.packages.PackagesScreen
 import com.alexandersv010.asvtools.feature.device.packages.PackagesViewModel
 import com.alexandersv010.asvtools.feature.device.sensors.DeviceSensorsScreen
 import com.alexandersv010.asvtools.feature.device.sensors.SensorsViewModel
+import com.alexandersv010.asvtools.feature.security.AppDetailScreen
+import com.alexandersv010.asvtools.feature.security.AppDetailViewModel
+import com.alexandersv010.asvtools.feature.security.SecurityAuditScreen
+import com.alexandersv010.asvtools.feature.security.SecurityAuditViewModel
+import com.alexandersv010.asvtools.feature.security.SecurityScreen
+import com.alexandersv010.asvtools.feature.security.SignaturesScreen
+import com.alexandersv010.asvtools.feature.security.SignaturesViewModel
+import com.alexandersv010.asvtools.feature.security.FileHashScreen
+import com.alexandersv010.asvtools.feature.security.FileHashViewModel
+import com.alexandersv010.asvtools.feature.security.LinkScreen
+import com.alexandersv010.asvtools.feature.security.LinkViewModel
+import com.alexandersv010.asvtools.feature.security.SecurityHistoryScreen
+import com.alexandersv010.asvtools.feature.security.SecurityHistoryViewModel
+import com.alexandersv010.asvtools.feature.security.SecuritySettingsScreen
+import com.alexandersv010.asvtools.feature.security.SecuritySettingsViewModel
 import com.alexandersv010.asvtools.feature.system.SystemScreen
 import com.alexandersv010.asvtools.feature.system.charging.ChargingScreen
 import com.alexandersv010.asvtools.feature.system.charging.ChargingViewModel
@@ -1806,6 +1829,112 @@ fun AsvToolsApp(
                     }
                 },
                 onNoticeShown = viewModel::onNoticeShown,
+            )
+        }
+
+        composable<SecurityRoute> {
+            SecurityScreen(
+                onBack = { navController.popBackStack() },
+                onOpenTool = { route -> navController.navigate(route) },
+                onOpenSettings = { navController.navigate(SecuritySettingsRoute) },
+            )
+        }
+
+        composable<SecurityAuditRoute> {
+            val viewModel: SecurityAuditViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+            val exportState by viewModel.exportState.collectAsStateWithLifecycle()
+
+            SecurityAuditScreen(
+                uiState = uiState,
+                exportState = exportState,
+                onBack = { navController.popBackStack() },
+                onQuery = viewModel::setQuery,
+                onFilter = viewModel::setFilter,
+                onRefresh = { viewModel.load(force = true) },
+                onOpenApp = { packageName ->
+                    navController.navigate(AppDetailRoute(packageName = packageName))
+                },
+                onExportCsv = viewModel::exportCsv,
+                onExportHandled = viewModel::onExportHandled,
+            )
+        }
+
+        composable<AppDetailRoute> {
+            val viewModel: AppDetailViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+            AppDetailScreen(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onQuery = viewModel::setQuery,
+                onOpenApp = { packageName ->
+                    navController.navigate(AppDetailRoute(packageName = packageName))
+                },
+            )
+        }
+
+        composable<SecuritySignaturesRoute> {
+            val viewModel: SignaturesViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+            SignaturesScreen(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onRefresh = { viewModel.load(force = true) },
+            )
+        }
+
+        composable<LinkAnalysisRoute> {
+            val viewModel: LinkViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+            LinkScreen(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onUrlChange = viewModel::setUrl,
+                onAnalyze = viewModel::analyze,
+                onCheckReputation = viewModel::checkReputation,
+            )
+        }
+
+        composable<FileHashRoute> {
+            val viewModel: FileHashViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+            FileHashScreen(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onFilePicked = viewModel::onFilePicked,
+                onPastedHashChange = viewModel::setPastedHash,
+                onCompare = viewModel::compare,
+                onCheckReputation = viewModel::checkReputation,
+            )
+        }
+
+        composable<SecurityHistoryRoute> {
+            val viewModel: SecurityHistoryViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+            SecurityHistoryScreen(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onDelete = viewModel::delete,
+                onClearAll = viewModel::clearAll,
+            )
+        }
+
+        composable<SecuritySettingsRoute> {
+            val viewModel: SecuritySettingsViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+            SecuritySettingsScreen(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onKeyDraftChange = viewModel::setKeyDraft,
+                onSaveKey = viewModel::saveKey,
+                onClearKey = viewModel::clearKey,
+                onReputationChange = viewModel::setReputationEnabled,
             )
         }
 

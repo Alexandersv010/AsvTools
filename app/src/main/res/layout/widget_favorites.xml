@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Widget flexible: una herramienta grande o una lista de hasta ocho accesos.
-     El proveedor decide qué partes se ven según el tamaño. -->
+<!-- Widget flexible: una herramienta grande, un icono solo, una franja de
+     iconos o una lista de hasta ocho accesos. El proveedor decide qué partes
+     se ven según el ancho y el alto reales de las opciones. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/widget_root"
     android:layout_width="match_parent"
@@ -45,12 +46,193 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
-            android:ellipsize="end"
             android:gravity="center"
             android:maxLines="2"
             android:textColor="@color/widget_on_surface"
-            android:textSize="14sp"
+            android:textSize="13sp"
             android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- Un solo icono: 1x1 y huecos pequeños. Sin ninguna línea de texto. -->
+    <FrameLayout
+        android:id="@+id/widget_icon_only"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:visibility="gone">
+
+        <ImageView
+            android:id="@+id/widget_icon_only_image"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:layout_gravity="center"
+            android:contentDescription="@null"
+            android:scaleType="fitCenter" />
+    </FrameLayout>
+
+    <!-- Franja horizontal: iconos en fila, sin nombres. -->
+    <LinearLayout
+        android:id="@+id/widget_strip_row"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:baselineAligned="false"
+        android:orientation="horizontal"
+        android:visibility="gone">
+
+        <ImageView
+            android:id="@+id/widget_strip_row_0"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:contentDescription="@null"
+            android:padding="2dp"
+            android:scaleType="center" />
+
+        <ImageView
+            android:id="@+id/widget_strip_row_1"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:contentDescription="@null"
+            android:padding="2dp"
+            android:scaleType="center" />
+
+        <ImageView
+            android:id="@+id/widget_strip_row_2"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:contentDescription="@null"
+            android:padding="2dp"
+            android:scaleType="center" />
+
+        <ImageView
+            android:id="@+id/widget_strip_row_3"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:contentDescription="@null"
+            android:padding="2dp"
+            android:scaleType="center" />
+
+        <ImageView
+            android:id="@+id/widget_strip_row_4"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:contentDescription="@null"
+            android:padding="2dp"
+            android:scaleType="center" />
+
+        <ImageView
+            android:id="@+id/widget_strip_row_5"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:contentDescription="@null"
+            android:padding="2dp"
+            android:scaleType="center" />
+
+        <ImageView
+            android:id="@+id/widget_strip_row_6"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:contentDescription="@null"
+            android:padding="2dp"
+            android:scaleType="center" />
+
+        <ImageView
+            android:id="@+id/widget_strip_row_7"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:contentDescription="@null"
+            android:padding="2dp"
+            android:scaleType="center" />
+    </LinearLayout>
+
+    <!-- Franja vertical: iconos en columna, sin nombres. -->
+    <LinearLayout
+        android:id="@+id/widget_strip_column"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <ImageView
+            android:id="@+id/widget_strip_column_0"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:contentDescription="@null"
+            android:padding="2dp"
+            android:scaleType="center" />
+
+        <ImageView
+            android:id="@+id/widget_strip_column_1"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:contentDescription="@null"
+            android:padding="2dp"
+            android:scaleType="center" />
+
+        <ImageView
+            android:id="@+id/widget_strip_column_2"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:contentDescription="@null"
+            android:padding="2dp"
+            android:scaleType="center" />
+
+        <ImageView
+            android:id="@+id/widget_strip_column_3"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:contentDescription="@null"
+            android:padding="2dp"
+            android:scaleType="center" />
+
+        <ImageView
+            android:id="@+id/widget_strip_column_4"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:contentDescription="@null"
+            android:padding="2dp"
+            android:scaleType="center" />
+
+        <ImageView
+            android:id="@+id/widget_strip_column_5"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:contentDescription="@null"
+            android:padding="2dp"
+            android:scaleType="center" />
+
+        <ImageView
+            android:id="@+id/widget_strip_column_6"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:contentDescription="@null"
+            android:padding="2dp"
+            android:scaleType="center" />
+
+        <ImageView
+            android:id="@+id/widget_strip_column_7"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:contentDescription="@null"
+            android:padding="2dp"
+            android:scaleType="center" />
     </LinearLayout>
 
     <!-- Modo lista: dos columnas de filas con icono y nombre. -->
@@ -89,12 +271,11 @@
                     android:id="@+id/widget_slot_0"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
+                    android:layout_marginStart="6dp"
                     android:layout_weight="1"
-                    android:ellipsize="end"
-                    android:maxLines="1"
+                    android:maxLines="2"
                     android:textColor="@color/widget_on_surface"
-                    android:textSize="12sp" />
+                    android:textSize="11sp" />
             </LinearLayout>
 
             <LinearLayout
@@ -117,12 +298,11 @@
                     android:id="@+id/widget_slot_1"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
+                    android:layout_marginStart="6dp"
                     android:layout_weight="1"
-                    android:ellipsize="end"
-                    android:maxLines="1"
+                    android:maxLines="2"
                     android:textColor="@color/widget_on_surface"
-                    android:textSize="12sp" />
+                    android:textSize="11sp" />
             </LinearLayout>
 
             <LinearLayout
@@ -145,12 +325,11 @@
                     android:id="@+id/widget_slot_2"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
+                    android:layout_marginStart="6dp"
                     android:layout_weight="1"
-                    android:ellipsize="end"
-                    android:maxLines="1"
+                    android:maxLines="2"
                     android:textColor="@color/widget_on_surface"
-                    android:textSize="12sp" />
+                    android:textSize="11sp" />
             </LinearLayout>
 
             <LinearLayout
@@ -173,12 +352,11 @@
                     android:id="@+id/widget_slot_3"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
+                    android:layout_marginStart="6dp"
                     android:layout_weight="1"
-                    android:ellipsize="end"
-                    android:maxLines="1"
+                    android:maxLines="2"
                     android:textColor="@color/widget_on_surface"
-                    android:textSize="12sp" />
+                    android:textSize="11sp" />
             </LinearLayout>
         </LinearLayout>
 
@@ -209,12 +387,11 @@
                     android:id="@+id/widget_slot_4"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
+                    android:layout_marginStart="6dp"
                     android:layout_weight="1"
-                    android:ellipsize="end"
-                    android:maxLines="1"
+                    android:maxLines="2"
                     android:textColor="@color/widget_on_surface"
-                    android:textSize="12sp" />
+                    android:textSize="11sp" />
             </LinearLayout>
 
             <LinearLayout
@@ -237,12 +414,11 @@
                     android:id="@+id/widget_slot_5"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
+                    android:layout_marginStart="6dp"
                     android:layout_weight="1"
-                    android:ellipsize="end"
-                    android:maxLines="1"
+                    android:maxLines="2"
                     android:textColor="@color/widget_on_surface"
-                    android:textSize="12sp" />
+                    android:textSize="11sp" />
             </LinearLayout>
 
             <LinearLayout
@@ -265,12 +441,11 @@
                     android:id="@+id/widget_slot_6"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
+                    android:layout_marginStart="6dp"
                     android:layout_weight="1"
-                    android:ellipsize="end"
-                    android:maxLines="1"
+                    android:maxLines="2"
                     android:textColor="@color/widget_on_surface"
-                    android:textSize="12sp" />
+                    android:textSize="11sp" />
             </LinearLayout>
 
             <LinearLayout
@@ -293,12 +468,11 @@
                     android:id="@+id/widget_slot_7"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
+                    android:layout_marginStart="6dp"
                     android:layout_weight="1"
-                    android:ellipsize="end"
-                    android:maxLines="1"
+                    android:maxLines="2"
                     android:textColor="@color/widget_on_surface"
-                    android:textSize="12sp" />
+                    android:textSize="11sp" />
             </LinearLayout>
         </LinearLayout>
     </LinearLayout>

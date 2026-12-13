@@ -331,6 +331,38 @@ data object DeviceBenchmarkRoute
 @Serializable
 data object PackagesRoute
 
+/** Seguridad práctica: índice de auditoría, ficha y firmas. */
+@Serializable
+data object SecurityRoute
+
+/** Auditoría de apps instaladas, con riesgo, filtros y CSV. */
+@Serializable
+data object SecurityAuditRoute
+
+/** Ficha de una app; un paquete vacío abre el buscador. */
+@Serializable
+data class AppDetailRoute(val packageName: String = "")
+
+/** Firmas repetidas y nombres parecidos. */
+@Serializable
+data object SecuritySignaturesRoute
+
+/** Analizar un enlace sin abrirlo. */
+@Serializable
+data object LinkAnalysisRoute
+
+/** Huella SHA-256 de un archivo elegido. */
+@Serializable
+data object FileHashRoute
+
+/** Historial de análisis de seguridad guardados. */
+@Serializable
+data object SecurityHistoryRoute
+
+/** Ajustes de la sección: clave opcional, reputación y consumo. */
+@Serializable
+data object SecuritySettingsRoute
+
 /** Audio: índice de tonos, emergencias y morse. */
 @Serializable
 data object AudioRoute

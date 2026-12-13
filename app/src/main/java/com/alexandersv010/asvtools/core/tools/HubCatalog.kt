@@ -20,6 +20,7 @@ import com.alexandersv010.asvtools.feature.networktools.NetworkToolsCatalog
 import com.alexandersv010.asvtools.feature.clients.ClientAccountsCatalog
 import com.alexandersv010.asvtools.feature.health.HealthCatalog
 import com.alexandersv010.asvtools.feature.nfc.NfcToolsCatalog
+import com.alexandersv010.asvtools.feature.security.SecurityCatalog
 import com.alexandersv010.asvtools.feature.sensors.SensorsCatalog
 import com.alexandersv010.asvtools.feature.system.SystemCatalog
 import com.alexandersv010.asvtools.feature.texttools.TextToolsCatalog
@@ -43,7 +44,7 @@ data class HubSection(
 }
 
 /**
-      * Índice completo del hub: las 16 secciones y sus 77 herramientas.
+ * Índice completo del hub: las 17 secciones y sus herramientas.
  *
  * Se construye desde los catálogos de cada sección, que son la única fuente de
  * verdad de títulos, descripciones, iconos y rutas. Así el buscador y los
@@ -84,6 +85,7 @@ object HubCatalog {
         section(ToolId.DEVICE, DeviceCatalog.groups.flatMap { group -> group.tools }),
         section(ToolId.CLIENTS, ClientAccountsCatalog.tools),
         section(ToolId.HEALTH, HealthCatalog.tools),
+        section(ToolId.SECURITY, SecurityCatalog.tools),
     )
 
     /** Número real de herramientas del hub. */

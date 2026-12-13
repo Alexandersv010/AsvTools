@@ -99,6 +99,52 @@ class WidgetMathTest {
     }
 
     @Test
+    fun `one by one cell shows only the icon`() {
+        assertEquals(WidgetLayout.ICON, widgetLayout(40, 40))
+        assertEquals(WidgetLayout.ICON, widgetLayout(58, 58))
+        assertEquals(1, widgetStripSlots(40, 40, WidgetLayout.ICON))
+    }
+
+    @Test
+    fun `short strip is a row of at least four icons`() {
+        assertEquals(WidgetLayout.STRIP_ROW, widgetLayout(250, 40))
+        assertEquals(4, widgetStripSlots(250, 40, WidgetLayout.STRIP_ROW))
+        assertEquals(4, widgetStripSlots(110, 40, WidgetLayout.STRIP_ROW))
+        assertEquals(4, widgetStripSlots(180, 40, WidgetLayout.STRIP_ROW))
+        assertEquals(8, widgetStripSlots(900, 40, WidgetLayout.STRIP_ROW))
+    }
+
+    @Test
+    fun `narrow strip is a column of at least four icons`() {
+        assertEquals(WidgetLayout.STRIP_COLUMN, widgetLayout(40, 250))
+        assertEquals(4, widgetStripSlots(40, 250, WidgetLayout.STRIP_COLUMN))
+        assertEquals(4, widgetStripSlots(40, 110, WidgetLayout.STRIP_COLUMN))
+        assertEquals(8, widgetStripSlots(40, 900, WidgetLayout.STRIP_COLUMN))
+    }
+
+    @Test
+    fun `square blocks keep the icon and the name`() {
+        assertEquals(WidgetLayout.GRID, widgetLayout(110, 110))
+        assertEquals(WidgetLayout.GRID, widgetLayout(250, 250))
+        assertEquals(WidgetLayout.GRID, widgetLayout(250, 110))
+        assertEquals(4, widgetStripSlots(110, 110, WidgetLayout.GRID))
+        assertEquals(8, widgetStripSlots(250, 250, WidgetLayout.GRID))
+    }
+
+    @Test
+    fun `strip fills configured tools then favorites then hub`() {
+        val configured = listOf(ToolId.NFC)
+        val favorites = listOf(ToolId.CODES, ToolId.NFC, ToolId.AUDIO)
+        val filled = fillWidgetTools(configured, favorites, 4)
+        assertEquals(listOf(ToolId.NFC, ToolId.CODES, ToolId.AUDIO), filled.take(3))
+        assertEquals(4, filled.size)
+        assertEquals(4, filled.distinct().size)
+        assertEquals(4, fillWidgetTools(emptyList(), emptyList(), 4).size)
+        assertEquals(MAX_WIDGET_TOOLS, fillWidgetTools(ToolId.entries, ToolId.entries, 8).size)
+        assertEquals(listOf(ToolId.NFC), fillWidgetTools(listOf(ToolId.NFC), favorites, 1))
+    }
+
+    @Test
     fun `config is ready only with enough tools`() {
         assertEquals(false, WidgetConfig().isReady)
         assertEquals(true, WidgetConfig(WidgetMode.SINGLE, listOf(ToolId.NFC)).isReady)

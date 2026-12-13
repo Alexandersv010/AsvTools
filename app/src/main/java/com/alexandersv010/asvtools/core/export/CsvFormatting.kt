@@ -11,3 +11,16 @@ internal fun csvDate(millis: Long): String =
 /** Número del CSV con punto decimal, para que cualquier hoja lo lea igual. */
 internal fun csvNumber(value: Double): String =
     String.format(Locale.US, "%.2f", value)
+
+/** Entrecomilla un campo si lleva coma, comillas o saltos de línea. */
+internal fun csvField(value: String): String {
+    val needsQuotes = value.any { character ->
+        character == ',' || character == '"' || character == '\n' || character == '\r'
+    }
+    if (!needsQuotes) return value
+    return "\"" + value.replace("\"", "\"\"") + "\""
+}
+
+/** Una línea del CSV con todos sus campos escapados. */
+internal fun csvLine(values: List<String>): String =
+    values.joinToString(separator = ",") { value -> csvField(value) }

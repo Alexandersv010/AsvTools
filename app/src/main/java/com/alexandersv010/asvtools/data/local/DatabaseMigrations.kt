@@ -1006,4 +1006,30 @@ object DatabaseMigrations {
             )
         }
     }
+
+    /**
+     * Versión 26 → 27: añade el historial de «Seguridad práctica».
+     *
+     * Una fila por consulta de app, enlace o archivo, con su objetivo, un
+     * resumen corto, la puntuación y la fecha. No guarda la clave de
+     * VirusTotal, ni archivos, ni la lista de apps. No toca ninguna tabla
+     * anterior. El SQL coincide con
+     * [com.alexandersv010.asvtools.data.local.entity.SecurityQueryEntity].
+     */
+    val MIGRATION_26_27: Migration = object : Migration(26, 27) {
+        override fun migrate(database: SupportSQLiteDatabase) {
+            database.execSQL(
+                """
+                CREATE TABLE IF NOT EXISTS `security_queries` (
+                    `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                    `tipo` TEXT NOT NULL,
+                    `objetivo` TEXT NOT NULL,
+                    `resumen` TEXT NOT NULL,
+                    `puntuacion` INTEGER NOT NULL,
+                    `creadoEn` INTEGER NOT NULL
+                )
+                """.trimIndent(),
+            )
+        }
+    }
 }

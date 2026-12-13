@@ -14,6 +14,7 @@ import androidx.compose.material.icons.outlined.Map
 import androidx.compose.material.icons.outlined.Nfc
 import androidx.compose.material.icons.outlined.PrivacyTip
 import androidx.compose.material.icons.outlined.QrCodeScanner
+import androidx.compose.material.icons.outlined.Security
 import androidx.compose.material.icons.outlined.Sensors
 import androidx.compose.material.icons.outlined.SettingsEthernet
 import androidx.compose.material.icons.outlined.TextFields
@@ -31,6 +32,7 @@ import com.alexandersv010.asvtools.core.navigation.ImagesToolsRoute
 import com.alexandersv010.asvtools.core.navigation.MapsGpsRoute
 import com.alexandersv010.asvtools.core.navigation.NfcToolsRoute
 import com.alexandersv010.asvtools.core.navigation.NetworkToolsRoute
+import com.alexandersv010.asvtools.core.navigation.SecurityRoute
 import com.alexandersv010.asvtools.core.navigation.SensorsRoute
 import com.alexandersv010.asvtools.core.navigation.SystemToolsRoute
 import com.alexandersv010.asvtools.core.navigation.TextToolsRoute
@@ -156,6 +158,13 @@ object ToolRegistry {
             descriptionRes = R.string.tool_health_description,
             icon = Icons.Outlined.FavoriteBorder,
             route = HealthRoute,
+        ),
+        Tool(
+            id = ToolId.SECURITY,
+            titleRes = R.string.tool_security_title,
+            descriptionRes = R.string.tool_security_description,
+            icon = Icons.Outlined.Security,
+            route = SecurityRoute,
         ),
     )
 }

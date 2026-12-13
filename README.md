@@ -1,6 +1,6 @@
 # 🧰 AsvTools
 
-Noventa herramientas de red, sensores, imágenes, texto, documentos, cuentas de clientes y salud en una app Android. Sin cuentas, sin anuncios y sin telemetría: todo se queda en el dispositivo.
+Noventa y seis herramientas de red, sensores, imágenes, texto, documentos, cuentas de clientes, salud y seguridad en una app Android. Sin cuentas, sin anuncios y sin telemetría: todo se queda en el dispositivo.
 
 [⬇️ Descargar la última APK](https://github.com/Alexandersv010/AsvTools/releases/latest) · [Cambios](CHANGELOG.md)
 
@@ -14,6 +14,7 @@ Noventa herramientas de red, sensores, imágenes, texto, documentos, cuentas de 
 | 📶 Red | 21 | WiFi, velocidad, DNS, whois, traceroute, WoL y ping a juegos |
 | 🔤 Texto | 8 | Base64, hashes, JWT, JSON, contraseñas, UUID, lorem y contador |
 | 🔧 Diagnóstico | 6 | Sensores, batería, hardware, audio, benchmark y apps |
+| 🛡️ Seguridad | 6 | Auditoría de apps, firmas, enlaces, huellas e historial |
 | 🔵 Bluetooth | 5 | Escáner, detector, buscador, GATT y beacon |
 | 🖼️ Imágenes | 4 | Metadatos, compresión, hashes y 2FA |
 | 📈 Sensores | 4 | Burbuja, altímetro, velocímetro y afinador |
@@ -59,6 +60,15 @@ Widget del escritorio flexible: el tamaño que quieras, con una herramienta gran
 - Higiene del sueño con ciclos de 90 minutos.
 - Pausa activa cada 45, 60 o 90 minutos.
 
+## Seguridad práctica
+
+- Auditoría de apps: riesgo de 0 a 100, permisos de riesgo e instalación fuera de tienda.
+- Ficha de una app: firma SHA-256, firmante, fechas, tamaño y permisos explicados.
+- Firmas repetidas y nombres parecidos, marcados para revisar.
+- Analizar enlaces sin abrirlos, con avisos locales y reputación opcional.
+- Huella SHA-256 de un archivo, sin subirlo, y comparación con un hash pegado.
+- Historial de análisis y ajustes con la clave opcional de VirusTotal.
+
 ## Compilar
 
 Necesitas JDK 17 y el SDK de Android 35.
@@ -75,6 +85,7 @@ El segundo número es la versión de las herramientas y el tercero la de la part
 
 | Versión | Fecha | Novedad |
 | --- | --- | --- |
+| 1.17.0 | 2026-12-12 | Seguridad práctica: auditoría, firmas, enlaces y huellas |
 | 1.16.0 | 2026-12-12 | Widget flexible y accesos directos |
 | 1.15.2 | 2026-12-12 | Ajustes más suaves y coherentes |
 | 1.15.1 | 2026-12-12 | Salud: deporte, alimentación y mente |

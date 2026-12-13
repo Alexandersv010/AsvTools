@@ -18,6 +18,7 @@ import com.alexandersv010.asvtools.data.local.QrScanDao
 import com.alexandersv010.asvtools.data.local.RouteDao
 import com.alexandersv010.asvtools.data.local.ScannedDocumentDao
 import com.alexandersv010.asvtools.data.local.ScanDao
+import com.alexandersv010.asvtools.data.local.SecurityQueryDao
 import com.alexandersv010.asvtools.data.local.SpeedScheduleDao
 import com.alexandersv010.asvtools.data.local.SpeedTestDao
 import com.alexandersv010.asvtools.data.local.StabilityDao
@@ -78,11 +79,16 @@ object DatabaseModule {
                 DatabaseMigrations.MIGRATION_23_24,
                 DatabaseMigrations.MIGRATION_24_25,
                 DatabaseMigrations.MIGRATION_25_26,
+                DatabaseMigrations.MIGRATION_26_27,
             )
             .build()
 
     @Provides
     fun provideScanDao(database: AsvToolsDatabase): ScanDao = database.scanDao()
+
+    @Provides
+    fun provideSecurityQueryDao(database: AsvToolsDatabase): SecurityQueryDao =
+        database.securityQueryDao()
 
     @Provides
     fun provideSpeedTestDao(database: AsvToolsDatabase): SpeedTestDao = database.speedTestDao()

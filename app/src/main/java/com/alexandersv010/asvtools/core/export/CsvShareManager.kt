@@ -44,10 +44,8 @@ class CsvShareManager @Inject constructor(
 
             val file = File(directory, "${prefix}_${fileTimestamp()}.csv")
             file.bufferedWriter().use { writer ->
-                writer.appendLine(header.joinToString(separator = ",") { escape(it) })
-                rows.forEach { row ->
-                    writer.appendLine(row.joinToString(separator = ",") { escape(it) })
-                }
+                writer.appendLine(csvLine(header))
+                rows.forEach { row -> writer.appendLine(csvLine(row)) }
             }
 
             FileProvider.getUriForFile(
@@ -58,15 +56,6 @@ class CsvShareManager @Inject constructor(
         } catch (error: Exception) {
             null
         }
-    }
-
-    /** Entrecomilla un campo si contiene coma, comillas o saltos de línea. */
-    private fun escape(value: String): String {
-        val needsQuotes = value.any { character ->
-            character == ',' || character == '"' || character == '\n' || character == '\r'
-        }
-        if (!needsQuotes) return value
-        return "\"" + value.replace("\"", "\"\"") + "\""
     }
 
     private fun fileTimestamp(): String =

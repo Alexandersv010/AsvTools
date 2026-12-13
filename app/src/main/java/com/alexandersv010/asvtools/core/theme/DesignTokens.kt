@@ -56,5 +56,6 @@ fun sectionAccent(id: ToolId): Color {
         ToolId.DEVICE -> if (dark) Color(0xFF9FC5C0) else Color(0xFF2D5B55)
         ToolId.CLIENTS -> if (dark) Color(0xFFD8BCA8) else Color(0xFF6B4A33)
         ToolId.HEALTH -> if (dark) Color(0xFFA8D5B5) else Color(0xFF2F5D3F)
+        ToolId.SECURITY -> if (dark) Color(0xFFE6A9A9) else Color(0xFF7A2E2E)
     }
 }

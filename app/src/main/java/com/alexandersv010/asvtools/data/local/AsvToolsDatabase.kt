@@ -43,11 +43,15 @@ import com.alexandersv010.asvtools.data.local.entity.WaypointEntity
 import com.alexandersv010.asvtools.data.local.entity.WifiRoomEntity
 import com.alexandersv010.asvtools.data.local.entity.WifiRoomScanEntity
 import com.alexandersv010.asvtools.data.local.entity.WolDeviceEntity
+import com.alexandersv010.asvtools.data.local.entity.SecurityQueryEntity
 import com.alexandersv010.asvtools.data.local.entity.WorkoutSessionEntity
 import com.alexandersv010.asvtools.data.local.entity.WorkoutSetEntity
 
 /**
  * Base de datos local de AsvTools.
+ *
+ * Versión 27: añade `security_queries`, el resumen de las consultas de
+ * «Seguridad práctica». No guarda la lista de apps.
  *
  * Versión 26: añade las tablas de «Mente»: ánimo, meditación, sueño y pausas.
  *
@@ -124,8 +128,9 @@ import com.alexandersv010.asvtools.data.local.entity.WorkoutSetEntity
         MeditationSessionEntity::class,
         SleepCheckEntity::class,
         ActiveBreakEntity::class,
+        SecurityQueryEntity::class,
     ],
-    version = 26,
+    version = 27,
     exportSchema = true,
 )
 abstract class AsvToolsDatabase : RoomDatabase() {
@@ -175,6 +180,8 @@ abstract class AsvToolsDatabase : RoomDatabase() {
     abstract fun foodDao(): FoodDao
 
     abstract fun mindDao(): MindDao
+
+    abstract fun securityQueryDao(): SecurityQueryDao
 
     companion object {
         const val DATABASE_NAME = "asvtools.db"
