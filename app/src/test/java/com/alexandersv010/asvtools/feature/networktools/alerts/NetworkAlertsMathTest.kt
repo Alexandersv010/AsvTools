@@ -2,6 +2,7 @@ package com.alexandersv010.asvtools.feature.networktools.alerts
 
 import com.alexandersv010.asvtools.feature.networkscan.DeviceType
 import com.alexandersv010.asvtools.feature.networkscan.ScannedDevice
+import com.alexandersv010.asvtools.feature.networkscan.identify.DeviceKind
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -20,9 +21,22 @@ class NetworkAlertsMathTest {
         mac = mac,
         hostname = hostname,
         vendor = vendor,
-        deviceType = deviceType,
+        kind = deviceType.toDeviceKind(),
+        reason = "",
+        name = hostname,
         responseTimeMs = 12L,
     )
+
+    /** El escaneo pasó a [DeviceKind]; el aviso de red sigue usando [DeviceType]. */
+    private fun DeviceType.toDeviceKind(): DeviceKind = when (this) {
+        DeviceType.GATEWAY -> DeviceKind.ROUTER
+        DeviceType.MOBILE -> DeviceKind.MOBILE
+        DeviceType.COMPUTER -> DeviceKind.COMPUTER
+        DeviceType.TV -> DeviceKind.TV
+        DeviceType.PRINTER -> DeviceKind.PRINTER
+        DeviceType.IOT -> DeviceKind.IOT
+        DeviceType.UNKNOWN -> DeviceKind.UNKNOWN
+    }
 
     private fun known(
         key: String,

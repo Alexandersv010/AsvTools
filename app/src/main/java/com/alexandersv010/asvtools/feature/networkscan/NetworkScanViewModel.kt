@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.alexandersv010.asvtools.data.local.entity.DeviceEntity
 import com.alexandersv010.asvtools.data.local.entity.ScanEntity
 import com.alexandersv010.asvtools.data.repository.ScanRepository
+import com.alexandersv010.asvtools.feature.networkscan.identify.DeviceKind
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.CancellationException
@@ -13,6 +14,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -30,12 +32,14 @@ class NetworkScanViewModel @Inject constructor(
     private val networkInfoProvider: NetworkInfoProvider,
     private val networkScanner: NetworkScanner,
     private val scanRepository: ScanRepository,
+    private val deviceMemoryRepository: DeviceMemoryRepository,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(NetworkScanUiState())
     val uiState: StateFlow<NetworkScanUiState> = _uiState.asStateFlow()
 
     private var scanJob: Job? = null
+    private var storedDevicesJob: Job? = null
     private var cancelNotice: ScanNotice? = null
 
     init {
@@ -79,6 +83,26 @@ class NetworkScanViewModel @Inject constructor(
                     )
                 }
             }
+
+            val snapshot = (_uiState.value.network) ?: return@launch
+            observeStoredDevices(networkKey(snapshot))
+        }
+    }
+
+    /** Sigue la lista guardada de la red actual (se actualiza al renombrar). */
+    private fun observeStoredDevices(network: String) {
+        storedDevicesJob?.cancel()
+        storedDevicesJob = viewModelScope.launch {
+            deviceMemoryRepository.observe(network).collect { rows ->
+                val fresh = _uiState.value.freshDevices
+                _uiState.update { state ->
+                    if (state.isScanning) {
+                        state
+                    } else {
+                        state.copy(devices = rows.map { row -> row.toCardModel(fresh[row.ip]) })
+                    }
+                }
+            }
         }
     }
 
@@ -102,10 +126,11 @@ class NetworkScanViewModel @Inject constructor(
         _uiState.update { state ->
             state.copy(
                 phase = ScanPhase.SCANNING,
+                stage = ScanStage.SWEEP,
                 totalHosts = plan.totalHosts,
                 scannedHosts = 0,
                 foundIps = emptyList(),
-                devices = emptyList(),
+                freshDevices = emptyMap(),
                 savedScanId = null,
                 notice = when {
                     plan.isLimitedToLocal24 -> ScanNotice.SUBNET_LIMITED
@@ -120,6 +145,7 @@ class NetworkScanViewModel @Inject constructor(
                 networkScanner.scan(plan) { progress ->
                     _uiState.update { state ->
                         state.copy(
+                            stage = progress.stage,
                             scannedHosts = progress.scanned,
                             totalHosts = progress.total,
                             foundIps = progress.foundIps,
@@ -154,13 +180,36 @@ class NetworkScanViewModel @Inject constructor(
                 return@launch
             }
 
+            val freshByIp = result.devices.associateBy { device -> device.ip }
+            val rows = try {
+                withContext(Dispatchers.IO) {
+                    deviceMemoryRepository.remember(
+                        network = networkKey(snapshot),
+                        devices = result.devices,
+                        now = System.currentTimeMillis(),
+                    )
+                }
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (error: Exception) {
+                emptyList()
+            }
+
             _uiState.update { state ->
                 state.copy(
                     phase = ScanPhase.FINISHED,
+                    stage = ScanStage.PORTS,
                     scannedHosts = plan.totalHosts,
+                    totalHosts = plan.totalHosts,
                     foundIps = result.devices.map { device -> device.ip },
-                    devices = result.devices,
+                    freshDevices = freshByIp,
+                    devices = if (rows.isNotEmpty()) {
+                        rows.map { row -> row.toCardModel(freshByIp[row.ip]) }
+                    } else {
+                        result.devices.map { device -> device.toCardModel() }
+                    },
                     savedScanId = savedScanId,
+                    macAvailable = result.macAvailable,
                     notice = if (savedScanId != null) ScanNotice.SAVED else ScanNotice.SAVE_FAILED,
                 )
             }
@@ -192,6 +241,24 @@ class NetworkScanViewModel @Inject constructor(
     fun onSavedNoticeShown() {
         _uiState.update { state ->
             if (state.notice == ScanNotice.SAVED) state.copy(notice = null) else state
+        }
+    }
+
+    /** Buscador de la lista. */
+    fun onQueryChange(query: String) {
+        _uiState.update { state -> state.copy(query = query) }
+    }
+
+    /** Filtro por tipo; null quita el filtro. */
+    fun onKindFilterChange(kind: DeviceKind?) {
+        _uiState.update { state -> state.copy(kindFilter = kind) }
+    }
+
+    /** Nombre puesto a mano por el usuario; vacío lo borra. */
+    fun renameDevice(storedId: Long?, name: String?) {
+        val id = storedId ?: return
+        viewModelScope.launch {
+            deviceMemoryRepository.rename(id, name)
         }
     }
 
@@ -240,5 +307,13 @@ class NetworkScanViewModel @Inject constructor(
         throw cancelled
     } catch (error: Exception) {
         null
+    }
+
+    /** SSID o «Ethernet» como clave de la memoria de dispositivos. */
+    private fun networkKey(snapshot: NetworkSnapshot): String =
+        snapshot.networkName ?: ETHERNET_KEY
+
+    private companion object {
+        const val ETHERNET_KEY = "Ethernet"
     }
 }

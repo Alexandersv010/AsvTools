@@ -1,5 +1,7 @@
 package com.alexandersv010.asvtools.feature.networkscan
 
+import com.alexandersv010.asvtools.feature.networkscan.identify.DeviceKind
+
 /** Fase del escaneo. */
 enum class ScanPhase { IDLE, SCANNING, FINISHED, CANCELLED, FAILED }
 
@@ -40,15 +42,23 @@ data class NetworkScanUiState(
     val isLoadingNetwork: Boolean = true,
     val network: NetworkSnapshot? = null,
     val phase: ScanPhase = ScanPhase.IDLE,
+    val stage: ScanStage = ScanStage.SWEEP,
     val totalHosts: Int = 0,
     val scannedHosts: Int = 0,
     val foundIps: List<String> = emptyList(),
-    val devices: List<ScannedDevice> = emptyList(),
+    /** Lista guardada de la red, ya con las pistas del escaneo si lo hay. */
+    val devices: List<DeviceCardModel> = emptyList(),
+    /** Dispositivos del último escaneo, para la ficha con pistas. */
+    val freshDevices: Map<String, ScannedDevice> = emptyMap(),
+    val query: String = "",
+    val kindFilter: DeviceKind? = null,
     val notice: ScanNotice? = null,
     val savedScanId: Long? = null,
+    /** null mientras no se sabe; false si Android no dejó leer ninguna MAC. */
+    val macAvailable: Boolean? = null,
 ) {
 
-    /** Progreso entre 0 y 1 para la barra de la UI. */
+    /** Progreso entre 0 y 1 de la fase actual, para la barra de la UI. */
     val progress: Float
         get() = if (totalHosts <= 0) 0f else (scannedHosts.toFloat() / totalHosts).coerceIn(0f, 1f)
 
@@ -56,4 +66,15 @@ data class NetworkScanUiState(
 
     /** Se puede escanear si hay red y no hay un escaneo en marcha. */
     val canScan: Boolean get() = network != null && !isScanning
+
+    /** Lista después del buscador y del filtro de tipo. */
+    val visibleDevices: List<DeviceCardModel>
+        get() = filterDevices(devices = devices, query = query, kind = kindFilter)
+
+    /** Cuántos dispositivos de la red son nuevos. */
+    val newDeviceCount: Int get() = devices.count { device -> device.isNew }
+
+    /** Tipos presentes en la lista, para el filtro. */
+    val availableKinds: List<DeviceKind>
+        get() = devices.map { device -> device.kind }.distinct().sorted()
 }

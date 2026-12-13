@@ -1,6 +1,8 @@
 package com.alexandersv010.asvtools.feature.networkscan
 
 import androidx.annotation.StringRes
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -12,22 +14,37 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.automirrored.outlined.CompareArrows
+import androidx.compose.material.icons.outlined.Cast
+import androidx.compose.material.icons.outlined.Computer
+import androidx.compose.material.icons.outlined.DeviceUnknown
 import androidx.compose.material.icons.outlined.History
+import androidx.compose.material.icons.outlined.Print
+import androidx.compose.material.icons.outlined.Router
 import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material.icons.outlined.Sensors
+import androidx.compose.material.icons.outlined.Smartphone
+import androidx.compose.material.icons.outlined.Storage
+import androidx.compose.material.icons.outlined.Tv
+import androidx.compose.material.icons.outlined.Videocam
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -44,9 +61,11 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
@@ -55,6 +74,7 @@ import com.alexandersv010.asvtools.core.permissions.AsvToolsPermissions
 import com.alexandersv010.asvtools.core.permissions.PermissionsExplanationDialog
 import com.alexandersv010.asvtools.core.permissions.rememberPermissionsRequest
 import com.alexandersv010.asvtools.core.ui.findActivity
+import com.alexandersv010.asvtools.feature.networkscan.identify.DeviceKind
 
 /** Máximo de IPs que se listan en vivo mientras dura el escaneo. */
 private const val LIVE_IP_LIMIT = 25
@@ -62,10 +82,11 @@ private const val LIVE_IP_LIMIT = 25
 /**
  * Pantalla del analizador de red.
  *
- * Muestra la red actual, lanza el escaneo, sigue el progreso en vivo, deja
- * cancelarlo y al terminar enseña los dispositivos y avisa de que se guardó en
- * el historial. Todo el estado vive en el ViewModel, así que la pantalla puede
- * girar sin perder el escaneo.
+ * Muestra la red actual, lanza el escaneo por fases, sigue el progreso en vivo,
+ * deja cancelarlo y al terminar enseña los dispositivos con su tipo probable.
+ * La lista se guarda por red, se puede buscar, filtrar y renombrar. Todo el
+ * estado vive en el ViewModel, así que la pantalla puede girar sin perder el
+ * escaneo.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -80,6 +101,9 @@ fun NetworkScanScreen(
     onResumed: () -> Unit,
     onAppMovedToBackground: () -> Unit,
     onSavedNoticeShown: () -> Unit,
+    onQueryChange: (String) -> Unit,
+    onKindFilterChange: (DeviceKind?) -> Unit,
+    onRenameDevice: (Long?, String?) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
@@ -87,7 +111,7 @@ fun NetworkScanScreen(
     val permissions = rememberPermissionsRequest(permissions = AsvToolsPermissions.wifi)
 
     var showPermissionExplanation by rememberSaveable { mutableStateOf(false) }
-    var selectedDevice by remember { mutableStateOf<ScannedDevice?>(null) }
+    var selectedDevice by remember { mutableStateOf<DeviceCardModel?>(null) }
 
     val savedMessage = stringResource(id = R.string.network_scan_saved_message)
     val savedAction = stringResource(id = R.string.network_scan_saved_action)
@@ -182,11 +206,8 @@ fun NetworkScanScreen(
                 item {
                     NetworkSummaryCard(
                         network = network,
-                        deviceCount = if (uiState.devices.isNotEmpty()) {
-                            uiState.devices.size
-                        } else {
-                            uiState.foundIps.size
-                        },
+                        deviceCount = uiState.devices.size.takeIf { count -> count > 0 }
+                            ?: uiState.foundIps.size,
                     )
                 }
 
@@ -203,7 +224,7 @@ fun NetworkScanScreen(
                 if (uiState.isScanning) {
                     item { ScanProgressCard(uiState = uiState, onCancel = onCancelScan) }
 
-                    if (uiState.foundIps.isNotEmpty()) {
+                    if (uiState.stage == ScanStage.SWEEP && uiState.foundIps.isNotEmpty()) {
                         item { ResultsHeader(count = uiState.foundIps.size) }
                         items(
                             items = uiState.foundIps.take(LIVE_IP_LIMIT),
@@ -234,33 +255,81 @@ fun NetworkScanScreen(
                         )
                     }
 
-                    when (uiState.phase) {
-                        ScanPhase.FINISHED -> {
+                    if (uiState.phase == ScanPhase.IDLE && uiState.devices.isEmpty()) {
+                        item { ScanHintCard() }
+                    } else {
+                        if (uiState.phase == ScanPhase.FINISHED) {
                             item { ResultsHeader(count = uiState.devices.size) }
-                            if (uiState.devices.isEmpty()) {
-                                item {
-                                    Text(
-                                        text = stringResource(id = R.string.network_scan_results_empty),
-                                        style = MaterialTheme.typography.bodyMedium,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    )
-                                }
-                            } else {
-                                items(
-                                    items = uiState.devices,
-                                    key = { device -> device.ip },
-                                ) { device ->
-                                    ScannedDeviceRow(
-                                        device = device,
-                                        onClick = { selectedDevice = device },
-                                    )
-                                }
+                        } else if (uiState.devices.isNotEmpty()) {
+                            item {
+                                Text(
+                                    text = stringResource(id = R.string.network_scan_saved_hint),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
                             }
                         }
 
-                        ScanPhase.IDLE -> item { ScanHintCard() }
+                        if (uiState.newDeviceCount > 0) {
+                            item {
+                                Text(
+                                    text = stringResource(
+                                        id = R.string.network_scan_new_count,
+                                        uiState.newDeviceCount,
+                                    ),
+                                    style = MaterialTheme.typography.labelLarge,
+                                    color = MaterialTheme.colorScheme.primary,
+                                )
+                            }
+                        }
 
-                        else -> Unit
+                        if (uiState.devices.isNotEmpty()) {
+                            item {
+                                SearchAndFilterBar(
+                                    query = uiState.query,
+                                    onQueryChange = onQueryChange,
+                                    kinds = uiState.availableKinds,
+                                    selectedKind = uiState.kindFilter,
+                                    onKindChange = onKindFilterChange,
+                                )
+                            }
+                        }
+
+                        val visible = uiState.visibleDevices
+                        if (uiState.devices.isEmpty()) {
+                            item {
+                                Text(
+                                    text = stringResource(id = R.string.network_scan_results_empty),
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
+                        } else if (visible.isEmpty()) {
+                            item {
+                                Text(
+                                    text = stringResource(id = R.string.network_scan_no_results),
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
+                        } else {
+                            items(items = visible, key = { device -> device.ip }) { device ->
+                                DeviceCard(
+                                    device = device,
+                                    onClick = { selectedDevice = device },
+                                )
+                            }
+                        }
+
+                        if (uiState.phase != ScanPhase.IDLE) {
+                            item {
+                                Text(
+                                    text = stringResource(id = R.string.network_scan_mac_note),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
+                        }
                     }
                 }
             }
@@ -269,11 +338,13 @@ fun NetworkScanScreen(
 
     val device = selectedDevice
     if (device != null) {
-        DeviceDetailDialog(
-            title = stringResource(id = R.string.device_detail_title),
-            rows = scannedDeviceDetailRows(device = device),
-            note = stringResource(id = R.string.device_detail_estimate_note),
+        DeviceDetailSheet(
+            device = device,
             onDismiss = { selectedDevice = null },
+            onRename = { name ->
+                onRenameDevice(device.storedId, name)
+                selectedDevice = null
+            },
         )
     }
 
@@ -292,6 +363,250 @@ fun NetworkScanScreen(
             },
         )
     }
+}
+
+/** Icono de cada tipo probable. */
+internal fun DeviceKind.icon(): ImageVector = when (this) {
+    DeviceKind.ROUTER -> Icons.Outlined.Router
+    DeviceKind.CHROMECAST -> Icons.Outlined.Cast
+    DeviceKind.APPLE_TV, DeviceKind.TV -> Icons.Outlined.Tv
+    DeviceKind.PRINTER -> Icons.Outlined.Print
+    DeviceKind.NAS -> Icons.Outlined.Storage
+    DeviceKind.CAMERA -> Icons.Outlined.Videocam
+    DeviceKind.MOBILE -> Icons.Outlined.Smartphone
+    DeviceKind.COMPUTER -> Icons.Outlined.Computer
+    DeviceKind.IOT -> Icons.Outlined.Sensors
+    DeviceKind.UNKNOWN -> Icons.Outlined.DeviceUnknown
+}
+
+/** Nombre visible de cada tipo probable. */
+@StringRes
+internal fun DeviceKind.labelRes(): Int = when (this) {
+    DeviceKind.ROUTER -> R.string.device_kind_router
+    DeviceKind.CHROMECAST -> R.string.device_kind_chromecast
+    DeviceKind.APPLE_TV -> R.string.device_kind_apple_tv
+    DeviceKind.TV -> R.string.device_kind_tv
+    DeviceKind.PRINTER -> R.string.device_kind_printer
+    DeviceKind.NAS -> R.string.device_kind_nas
+    DeviceKind.CAMERA -> R.string.device_kind_camera
+    DeviceKind.MOBILE -> R.string.device_kind_mobile
+    DeviceKind.COMPUTER -> R.string.device_kind_computer
+    DeviceKind.IOT -> R.string.device_kind_iot
+    DeviceKind.UNKNOWN -> R.string.device_kind_unknown
+}
+
+@Composable
+private fun DeviceCard(device: DeviceCardModel, onClick: () -> Unit) {
+    val unknownMac = stringResource(id = R.string.device_mac_unavailable)
+    val nameless = stringResource(id = R.string.network_scan_nameless)
+    val typeLabel = stringResource(id = device.kind.labelRes())
+
+    Card(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onClick),
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(
+                imageVector = device.kind.icon(),
+                contentDescription = typeLabel,
+                tint = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.size(28.dp),
+            )
+            Spacer(modifier = Modifier.width(12.dp))
+            Column(modifier = Modifier.weight(1f)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        text = device.displayName ?: nameless,
+                        style = MaterialTheme.typography.titleSmall,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f, fill = false),
+                    )
+                    if (device.isNew) {
+                        Spacer(modifier = Modifier.width(6.dp))
+                        Text(
+                            text = stringResource(id = R.string.network_scan_new_badge),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.primary,
+                        )
+                    }
+                }
+                Spacer(modifier = Modifier.height(2.dp))
+                Text(
+                    text = listOfNotNull(
+                        device.ip,
+                        device.mac ?: unknownMac,
+                        device.vendor,
+                    ).joinToString(separator = " · "),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Spacer(modifier = Modifier.height(2.dp))
+                Text(
+                    text = typeLabel,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun SearchAndFilterBar(
+    query: String,
+    onQueryChange: (String) -> Unit,
+    kinds: List<DeviceKind>,
+    selectedKind: DeviceKind?,
+    onKindChange: (DeviceKind?) -> Unit,
+) {
+    Column(modifier = Modifier.fillMaxWidth()) {
+        OutlinedTextField(
+            value = query,
+            onValueChange = onQueryChange,
+            modifier = Modifier.fillMaxWidth(),
+            singleLine = true,
+            placeholder = { Text(text = stringResource(id = R.string.network_scan_search_hint)) },
+            leadingIcon = {
+                Icon(
+                    imageVector = Icons.Outlined.Search,
+                    contentDescription = null,
+                )
+            },
+        )
+        Spacer(modifier = Modifier.height(8.dp))
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .horizontalScroll(rememberScrollState()),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            FilterChip(
+                selected = selectedKind == null,
+                onClick = { onKindChange(null) },
+                label = { Text(text = stringResource(id = R.string.network_scan_filter_all)) },
+            )
+            kinds.forEach { kind ->
+                FilterChip(
+                    selected = selectedKind == kind,
+                    onClick = { onKindChange(if (selectedKind == kind) null else kind) },
+                    label = { Text(text = stringResource(id = kind.labelRes())) },
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun DeviceDetailSheet(
+    device: DeviceCardModel,
+    onDismiss: () -> Unit,
+    onRename: (String?) -> Unit,
+) {
+    val unknownValue = stringResource(id = R.string.device_unknown_value)
+    var name by remember(device.ip) { mutableStateOf(device.customName.orEmpty()) }
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(text = device.displayName ?: stringResource(id = R.string.device_detail_title)) },
+        text = {
+            Column {
+                DetailLine(
+                    label = stringResource(id = R.string.device_detail_ip),
+                    value = device.ip,
+                )
+                DetailLine(
+                    label = stringResource(id = R.string.device_detail_mac),
+                    value = device.mac ?: stringResource(id = R.string.device_mac_unavailable),
+                )
+                DetailLine(
+                    label = stringResource(id = R.string.device_detail_type),
+                    value = stringResource(id = device.kind.labelRes()),
+                )
+                if (device.vendor != null) {
+                    DetailLine(
+                        label = stringResource(id = R.string.device_detail_vendor),
+                        value = device.vendor,
+                    )
+                }
+                if (device.reason != null) {
+                    DetailLine(
+                        label = stringResource(id = R.string.device_detail_reason),
+                        value = device.reason,
+                    )
+                }
+                if (device.mdnsServices.isNotEmpty()) {
+                    DetailLine(
+                        label = stringResource(id = R.string.device_detail_services),
+                        value = device.mdnsServices.joinToString(separator = ", "),
+                    )
+                }
+                if (device.openPorts.isNotEmpty()) {
+                    DetailLine(
+                        label = stringResource(id = R.string.device_detail_ports),
+                        value = device.openPorts.joinToString(separator = ", "),
+                    )
+                }
+                if (device.serverHeader != null) {
+                    DetailLine(
+                        label = stringResource(id = R.string.device_detail_server),
+                        value = device.serverHeader,
+                    )
+                }
+                if (device.responseTimeMs != null) {
+                    DetailLine(
+                        label = stringResource(id = R.string.device_detail_response_time),
+                        value = stringResource(
+                            id = R.string.device_response_time,
+                            device.responseTimeMs,
+                        ),
+                    )
+                }
+                Spacer(modifier = Modifier.height(12.dp))
+                OutlinedTextField(
+                    value = name,
+                    onValueChange = { value -> name = value },
+                    modifier = Modifier.fillMaxWidth(),
+                    singleLine = true,
+                    label = { Text(text = stringResource(id = R.string.network_scan_rename_label)) },
+                )
+                Spacer(modifier = Modifier.height(4.dp))
+                TextButton(onClick = { onRename(null) }) {
+                    Text(text = stringResource(id = R.string.network_scan_rename_clear))
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = { onRename(name) }) {
+                Text(text = stringResource(id = R.string.network_scan_rename_save))
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) {
+                Text(text = stringResource(id = R.string.action_close))
+            }
+        },
+    )
+}
+
+@Composable
+private fun DetailLine(label: String, value: String) {
+    Text(
+        text = label,
+        style = MaterialTheme.typography.labelMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+    Text(
+        text = value,
+        style = MaterialTheme.typography.bodyMedium,
+    )
+    Spacer(modifier = Modifier.height(8.dp))
 }
 
 @Composable
@@ -423,6 +738,12 @@ private fun ScanProgressCard(
                 text = stringResource(id = R.string.network_scan_scanning_title),
                 style = MaterialTheme.typography.titleMedium,
             )
+            Spacer(modifier = Modifier.height(4.dp))
+            Text(
+                text = stringResource(id = uiState.stage.labelRes()),
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.primary,
+            )
             Spacer(modifier = Modifier.height(12.dp))
 
             LinearProgressIndicator(
@@ -461,6 +782,14 @@ private fun ScanProgressCard(
             }
         }
     }
+}
+
+@StringRes
+private fun ScanStage.labelRes(): Int = when (this) {
+    ScanStage.SWEEP -> R.string.network_scan_stage_sweep
+    ScanStage.NAMES -> R.string.network_scan_stage_names
+    ScanStage.SERVICES -> R.string.network_scan_stage_services
+    ScanStage.PORTS -> R.string.network_scan_stage_ports
 }
 
 @Composable
@@ -508,25 +837,6 @@ private fun networkDisplayName(network: NetworkSnapshot): String =
             R.string.network_scan_transport_wifi
         },
     )
-
-@Composable
-private fun scannedDeviceDetailRows(device: ScannedDevice): List<Pair<String, String>> {
-    val unknownValue = stringResource(id = R.string.device_unknown_value)
-
-    return listOf(
-        stringResource(id = R.string.device_detail_ip) to device.ip,
-        stringResource(id = R.string.device_detail_mac) to
-            (device.mac ?: stringResource(id = R.string.device_mac_unknown)),
-        stringResource(id = R.string.device_detail_hostname) to (device.hostname ?: unknownValue),
-        stringResource(id = R.string.device_detail_vendor) to (device.vendor ?: unknownValue),
-        stringResource(id = R.string.device_detail_type) to
-            stringResource(id = device.deviceType.labelRes()),
-        stringResource(id = R.string.device_detail_response_time) to
-            stringResource(id = R.string.device_response_time, device.responseTimeMs),
-        stringResource(id = R.string.device_detail_status) to
-            stringResource(id = R.string.device_detail_online),
-    )
-}
 
 @StringRes
 private fun ScanNotice.messageRes(): Int = when (this) {

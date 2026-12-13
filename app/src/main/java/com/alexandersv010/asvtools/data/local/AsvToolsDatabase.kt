@@ -23,6 +23,7 @@ import com.alexandersv010.asvtools.data.local.entity.ShoppingItemEntity
 import com.alexandersv010.asvtools.data.local.entity.SleepCheckEntity
 import com.alexandersv010.asvtools.data.local.entity.WaterLogEntity
 import com.alexandersv010.asvtools.data.local.entity.KnownNetworkDeviceEntity
+import com.alexandersv010.asvtools.data.local.entity.NetworkDeviceEntity
 import com.alexandersv010.asvtools.data.local.entity.NetworkSightingEntity
 import com.alexandersv010.asvtools.data.local.entity.NfcTagEntity
 import com.alexandersv010.asvtools.data.local.entity.PressureReadingEntity
@@ -49,6 +50,9 @@ import com.alexandersv010.asvtools.data.local.entity.WorkoutSetEntity
 
 /**
  * Base de datos local de AsvTools.
+ *
+ * Versión 28: añade `network_devices`, la memoria por red del analizador de
+ * red (IP, MAC si existe, nombre puesto a mano, tipo y motivo).
  *
  * Versión 27: añade `security_queries`, el resumen de las consultas de
  * «Seguridad práctica». No guarda la lista de apps.
@@ -129,8 +133,9 @@ import com.alexandersv010.asvtools.data.local.entity.WorkoutSetEntity
         SleepCheckEntity::class,
         ActiveBreakEntity::class,
         SecurityQueryEntity::class,
+        NetworkDeviceEntity::class,
     ],
-    version = 27,
+    version = 28,
     exportSchema = true,
 )
 abstract class AsvToolsDatabase : RoomDatabase() {
@@ -182,6 +187,8 @@ abstract class AsvToolsDatabase : RoomDatabase() {
     abstract fun mindDao(): MindDao
 
     abstract fun securityQueryDao(): SecurityQueryDao
+
+    abstract fun networkDeviceDao(): NetworkDeviceDao
 
     companion object {
         const val DATABASE_NAME = "asvtools.db"

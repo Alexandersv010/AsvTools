@@ -60,6 +60,14 @@ Widget del escritorio flexible: el tamaño que quieras, con una herramienta gran
 - Higiene del sueño con ciclos de 90 minutos.
 - Pausa activa cada 45, 60 o 90 minutos.
 
+## Analizador de red
+
+- Escaneo por fases (IP, nombres, servicios y puertos) con progreso y botón de cancelar.
+- Identifica el tipo probable de cada aparato con su motivo: router, Chromecast, Apple TV, impresora, NAS, cámara IP, móvil u ordenador.
+- Pistas sin root: DNS inverso, mDNS/Bonjour, SSDP/UPnP, puertos habituales, cabecera `Server` y fabricante por prefijo OUI local.
+- Android no deja leer la MAC de otros equipos en muchas versiones: cuando falta, se dice en pantalla y se identifica por otras pistas.
+- Memoria por red: marca los dispositivos nuevos frente al escaneo anterior y conserva el nombre puesto a mano, con buscador y filtro por tipo.
+
 ## Seguridad práctica
 
 - Auditoría de apps: riesgo de 0 a 100, permisos de riesgo e instalación fuera de tienda.
@@ -85,6 +93,7 @@ El segundo número es la versión de las herramientas y el tercero la de la part
 
 | Versión | Fecha | Novedad |
 | --- | --- | --- |
+| 1.18.0 | 2026-12-13 | Analizador de red: MAC si se puede, tipo probable y dispositivos nuevos |
 | 1.17.0 | 2026-12-12 | Seguridad práctica: auditoría, firmas, enlaces y huellas |
 | 1.16.0 | 2026-12-12 | Widget flexible y accesos directos |
 | 1.15.2 | 2026-12-12 | Ajustes más suaves y coherentes |

@@ -1,5 +1,21 @@
 # Registro de cambios de AsvTools
 
+## [1.18.0] — 2026-12-13
+
+**Analizador de red.** Ahora intenta leer la MAC, reúne pistas sin root (DNS
+inverso, mDNS, SSDP/UPnP, puertos y cabecera `Server`) y da un **tipo probable
+con su motivo**. Android 10+ bloquea la tabla ARP: cuando no hay MAC, se dice en
+pantalla y no se inventa ninguna. La lista se guarda **por red**, marca los
+dispositivos **nuevos**, conserva el nombre puesto a mano y añade buscador y
+filtro por tipo. `versionCode` pasa a **24** y `versionName` a **1.18.0**; Room
+sube de **27 a 28** con la tabla `network_devices`. Siguen **96 herramientas** y
+hay **868 pruebas** en verde.
+
+- Escaneo por fases, con progreso por fase y botón de cancelar.
+- Fabricante por prefijo OUI con la tabla local; sin descargar nada.
+- Ficha con IP, MAC o «no disponible», tipo, motivo, fabricante, servicios,
+  puertos y servidor; el nombre a mano manda sobre el detectado.
+
 ## [1.17.0] — 2026-12-12
 
 **Seguridad práctica.** Sección nueva con **6 herramientas**: auditoría de apps,

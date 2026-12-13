@@ -11,6 +11,7 @@ import com.alexandersv010.asvtools.data.local.DatabaseMigrations
 import com.alexandersv010.asvtools.data.local.FoodDao
 import com.alexandersv010.asvtools.data.local.MindDao
 import com.alexandersv010.asvtools.data.local.NetworkAlertsDao
+import com.alexandersv010.asvtools.data.local.NetworkDeviceDao
 import com.alexandersv010.asvtools.data.local.NfcTagDao
 import com.alexandersv010.asvtools.data.local.PressureReadingDao
 import com.alexandersv010.asvtools.data.local.QrGeneratedDao
@@ -80,6 +81,7 @@ object DatabaseModule {
                 DatabaseMigrations.MIGRATION_24_25,
                 DatabaseMigrations.MIGRATION_25_26,
                 DatabaseMigrations.MIGRATION_26_27,
+                DatabaseMigrations.MIGRATION_27_28,
             )
             .build()
 
@@ -89,6 +91,10 @@ object DatabaseModule {
     @Provides
     fun provideSecurityQueryDao(database: AsvToolsDatabase): SecurityQueryDao =
         database.securityQueryDao()
+
+    @Provides
+    fun provideNetworkDeviceDao(database: AsvToolsDatabase): NetworkDeviceDao =
+        database.networkDeviceDao()
 
     @Provides
     fun provideSpeedTestDao(database: AsvToolsDatabase): SpeedTestDao = database.speedTestDao()

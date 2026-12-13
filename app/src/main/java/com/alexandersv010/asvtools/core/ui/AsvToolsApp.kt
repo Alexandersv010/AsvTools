@@ -563,6 +563,9 @@ fun AsvToolsApp(
                 onResumed = viewModel::onScreenResumed,
                 onAppMovedToBackground = viewModel::onAppMovedToBackground,
                 onSavedNoticeShown = viewModel::onSavedNoticeShown,
+                onQueryChange = viewModel::onQueryChange,
+                onKindFilterChange = viewModel::onKindFilterChange,
+                onRenameDevice = viewModel::renameDevice,
             )
         }
 

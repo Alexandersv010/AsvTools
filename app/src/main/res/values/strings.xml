@@ -790,6 +790,39 @@
     <string name="device_unknown_value">Desconocido</string>
     <string name="device_unknown_short">—</string>
     <string name="device_mac_unknown">MAC desconocida</string>
+
+    <!-- Analizador de red 1.18.0: fases, lista, filtros y tipos -->
+    <string name="network_scan_stage_sweep">Barriendo direcciones</string>
+    <string name="network_scan_stage_names">Buscando nombres</string>
+    <string name="network_scan_stage_services">Buscando servicios</string>
+    <string name="network_scan_stage_ports">Probando puertos</string>
+    <string name="network_scan_search_hint">Buscar por nombre, IP o MAC</string>
+    <string name="network_scan_filter_all">Todos</string>
+    <string name="network_scan_new_badge">Nuevo</string>
+    <string name="network_scan_new_count">%1$d nuevos en esta red</string>
+    <string name="network_scan_nameless">Dispositivo sin nombre</string>
+    <string name="network_scan_saved_hint">Últimos dispositivos vistos en esta red.</string>
+    <string name="network_scan_no_results">Ningún dispositivo con este filtro.</string>
+    <string name="network_scan_rename_label">Nombre del dispositivo</string>
+    <string name="network_scan_rename_save">Guardar nombre</string>
+    <string name="network_scan_rename_clear">Quitar nombre</string>
+    <string name="network_scan_mac_note">Android no deja leer la MAC de otros equipos en muchas versiones. Cuando falta, el aparato se identifica por sus nombres, servicios y puertos.</string>
+    <string name="device_mac_unavailable">MAC no disponible por Android</string>
+    <string name="device_detail_reason">Motivo</string>
+    <string name="device_detail_services">Servicios mDNS</string>
+    <string name="device_detail_ports">Puertos abiertos</string>
+    <string name="device_detail_server">Servidor</string>
+    <string name="device_kind_router">Router</string>
+    <string name="device_kind_chromecast">Chromecast o Google Home</string>
+    <string name="device_kind_apple_tv">Apple TV o HomePod</string>
+    <string name="device_kind_tv">Televisor</string>
+    <string name="device_kind_printer">Impresora</string>
+    <string name="device_kind_nas">NAS</string>
+    <string name="device_kind_camera">Cámara IP</string>
+    <string name="device_kind_mobile">Móvil o tablet</string>
+    <string name="device_kind_computer">Ordenador</string>
+    <string name="device_kind_iot">Domótico</string>
+    <string name="device_kind_unknown">Sin identificar</string>
     <string name="device_response_time">%1$d ms</string>
 
     <!-- Historial de escaneos -->

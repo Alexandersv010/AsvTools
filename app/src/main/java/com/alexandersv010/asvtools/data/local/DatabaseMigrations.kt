@@ -1032,4 +1032,40 @@ object DatabaseMigrations {
             )
         }
     }
+
+    /**
+     * Versión 27 → 28: añade `network_devices`, la memoria de dispositivos del
+     * analizador de red por SSID.
+     *
+     * Una fila por red e IP, con la MAC si Android la deja leer, el nombre
+     * puesto a mano, el tipo probable, su motivo y la marca de «nuevo». No toca
+     * ninguna tabla anterior. El SQL coincide con
+     * [com.alexandersv010.asvtools.data.local.entity.NetworkDeviceEntity].
+     */
+    val MIGRATION_27_28: Migration = object : Migration(27, 28) {
+        override fun migrate(database: SupportSQLiteDatabase) {
+            database.execSQL(
+                """
+                CREATE TABLE IF NOT EXISTS `network_devices` (
+                    `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                    `network` TEXT NOT NULL,
+                    `ip` TEXT NOT NULL,
+                    `mac` TEXT,
+                    `name` TEXT,
+                    `customName` TEXT,
+                    `kind` TEXT NOT NULL,
+                    `vendor` TEXT,
+                    `reason` TEXT NOT NULL,
+                    `firstSeen` INTEGER NOT NULL,
+                    `lastSeen` INTEGER NOT NULL,
+                    `isNew` INTEGER NOT NULL
+                )
+                """.trimIndent(),
+            )
+            database.execSQL(
+                "CREATE INDEX IF NOT EXISTS `index_network_devices_network` " +
+                    "ON `network_devices` (`network`)",
+            )
+        }
+    }
 }
