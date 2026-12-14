@@ -29,6 +29,7 @@ import com.alexandersv010.asvtools.data.local.entity.NetworkSightingEntity
 import com.alexandersv010.asvtools.data.local.entity.NfcTagEntity
 import com.alexandersv010.asvtools.data.local.entity.PressureReadingEntity
 import com.alexandersv010.asvtools.data.local.entity.QrGeneratedEntity
+import com.alexandersv010.asvtools.data.local.entity.QuickNoteEntity
 import com.alexandersv010.asvtools.data.local.entity.ReminderEntity
 import com.alexandersv010.asvtools.data.local.entity.QrScanEntity
 import com.alexandersv010.asvtools.data.local.entity.RouteEntity
@@ -44,6 +45,7 @@ import com.alexandersv010.asvtools.data.local.entity.StabilitySessionEntity
 import com.alexandersv010.asvtools.data.local.entity.ToolHistoryEntity
 import com.alexandersv010.asvtools.data.local.entity.TotpAccountEntity
 import com.alexandersv010.asvtools.data.local.entity.WaypointEntity
+import com.alexandersv010.asvtools.data.local.entity.WifiHeatPointEntity
 import com.alexandersv010.asvtools.data.local.entity.WifiRoomEntity
 import com.alexandersv010.asvtools.data.local.entity.WifiRoomScanEntity
 import com.alexandersv010.asvtools.data.local.entity.WolDeviceEntity
@@ -53,6 +55,9 @@ import com.alexandersv010.asvtools.data.local.entity.WorkoutSetEntity
 
 /**
  * Base de datos local de AsvTools.
+ *
+ * Versión 31: añade `quick_notes` (notas rápidas con etiquetas y fijadas) y
+ * `wifi_heat_points` (puntos medidos del mapa de calor WiFi).
  *
  * Versión 30: añade `client_visits` (historial de visitas de cada cliente) y
  * `reminders` (avisos sueltos con fecha y nota).
@@ -146,8 +151,10 @@ import com.alexandersv010.asvtools.data.local.entity.WorkoutSetEntity
         SpeedTestRecordEntity::class,
         ClientVisitEntity::class,
         ReminderEntity::class,
+        QuickNoteEntity::class,
+        WifiHeatPointEntity::class,
     ],
-    version = 30,
+    version = 31,
     exportSchema = true,
 )
 abstract class AsvToolsDatabase : RoomDatabase() {
@@ -208,7 +215,16 @@ abstract class AsvToolsDatabase : RoomDatabase() {
 
     abstract fun reminderDao(): ReminderDao
 
+    abstract fun quickNoteDao(): QuickNoteDao
+
+    abstract fun wifiHeatPointDao(): WifiHeatPointDao
+
+    abstract fun dashboardDao(): DashboardDao
+
     companion object {
         const val DATABASE_NAME = "asvtools.db"
+
+        /** Versión actual; la copia de seguridad la usa para validar el archivo. */
+        const val VERSION = 31
     }
 }

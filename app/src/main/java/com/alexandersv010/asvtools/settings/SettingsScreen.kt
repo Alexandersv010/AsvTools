@@ -46,6 +46,7 @@ import com.alexandersv010.asvtools.core.ui.components.SettingsChoiceRow
 import com.alexandersv010.asvtools.core.ui.components.SettingsGroupCard
 import com.alexandersv010.asvtools.core.ui.components.SettingsGroupTitle
 import com.alexandersv010.asvtools.core.ui.components.SettingsHint
+import com.alexandersv010.asvtools.core.ui.components.SettingsSwitchRow
 
 /** Acciones que piden confirmación antes de borrar. */
 private enum class ConfirmAction { RECENT, HISTORY, CACHE }
@@ -66,8 +67,10 @@ fun SettingsScreen(
     cacheBytes: Long,
     appVersion: String,
     permissionsState: PermissionsRequestState,
+    dashboardEnabled: Boolean,
     onThemeModeSelected: (ThemeMode) -> Unit,
     onFontScaleSelected: (Float) -> Unit,
+    onDashboardEnabledChange: (Boolean) -> Unit,
     onResetSectionOrder: () -> Unit,
     onClearRecent: () -> Unit,
     onClearHistory: () -> Unit,
@@ -166,6 +169,12 @@ fun SettingsScreen(
                         title = stringResource(id = R.string.settings_widget_add),
                         subtitle = stringResource(id = R.string.settings_widget_hint),
                         onClick = { addWidget(context) },
+                    )
+                    SettingsSwitchRow(
+                        title = stringResource(id = R.string.settings_dashboard_title),
+                        subtitle = stringResource(id = R.string.settings_dashboard_hint),
+                        checked = dashboardEnabled,
+                        onCheckedChange = onDashboardEnabledChange,
                     )
                     SettingsActionRow(
                         title = stringResource(id = R.string.settings_clear_recent),

@@ -37,4 +37,5 @@ enum class ToolId {
     CLIENTS,
     HEALTH,
     SECURITY,
+    UTILITIES,
 }

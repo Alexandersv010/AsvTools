@@ -11,6 +11,8 @@ import com.alexandersv010.asvtools.data.repository.MindRepository
 import com.alexandersv010.asvtools.data.repository.NutritionRepository
 import com.alexandersv010.asvtools.data.repository.NfcTagRepository
 import com.alexandersv010.asvtools.data.repository.QrGeneratedRepository
+import com.alexandersv010.asvtools.data.repository.QuickNoteRepository
+import com.alexandersv010.asvtools.data.repository.WifiHeatmapRepository
 import com.alexandersv010.asvtools.data.repository.QrScanRepository
 import com.alexandersv010.asvtools.data.repository.RoomBtRepository
 import com.alexandersv010.asvtools.data.repository.RoomBufferbloatRepository
@@ -24,6 +26,8 @@ import com.alexandersv010.asvtools.data.repository.RoomMindRepository
 import com.alexandersv010.asvtools.data.repository.RoomNutritionRepository
 import com.alexandersv010.asvtools.data.repository.RoomNfcTagRepository
 import com.alexandersv010.asvtools.data.repository.RoomQrGeneratedRepository
+import com.alexandersv010.asvtools.data.repository.RoomQuickNoteRepository
+import com.alexandersv010.asvtools.data.repository.RoomWifiHeatmapRepository
 import com.alexandersv010.asvtools.data.repository.RoomReminderRepository
 import com.alexandersv010.asvtools.data.repository.RoomRouteRepository
 import com.alexandersv010.asvtools.data.repository.RoomQrScanRepository
@@ -48,6 +52,8 @@ import com.alexandersv010.asvtools.feature.networktools.carrierquality.CarrierQu
 import com.alexandersv010.asvtools.feature.networktools.scheduledspeed.SpeedScheduleRepository
 import com.alexandersv010.asvtools.feature.networktools.wificoverage.WifiCoverageRepository
 import com.alexandersv010.asvtools.feature.networktools.wol.WolRepository
+import com.alexandersv010.asvtools.feature.dashboard.DataStoreDashboardPreferences
+import com.alexandersv010.asvtools.feature.dashboard.DashboardPreferencesRepository
 import com.alexandersv010.asvtools.feature.hub.DataStoreHubPreferences
 import com.alexandersv010.asvtools.feature.hub.HubPreferencesRepository
 import com.alexandersv010.asvtools.feature.speedtest.data.DataStoreSpeedTestTargetsRepository
@@ -238,4 +244,22 @@ abstract class RepositoryModule {
     abstract fun bindMindRepository(
         implementation: RoomMindRepository,
     ): MindRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindQuickNoteRepository(
+        implementation: RoomQuickNoteRepository,
+    ): QuickNoteRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindWifiHeatmapRepository(
+        implementation: RoomWifiHeatmapRepository,
+    ): WifiHeatmapRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindDashboardPreferencesRepository(
+        implementation: DataStoreDashboardPreferences,
+    ): DashboardPreferencesRepository
 }

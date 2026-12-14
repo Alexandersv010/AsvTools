@@ -1,6 +1,6 @@
 # 🧰 AsvTools
 
-Ciento dos herramientas de red, sensores, imágenes, texto, documentos, clientes, salud y seguridad en una app Android. Sin cuentas, sin anuncios y sin telemetría: todo se queda en el dispositivo.
+Ciento seis herramientas de red, sensores, imágenes, texto, documentos, clientes, salud, utilidades y seguridad en una app Android. Sin cuentas, sin anuncios y sin telemetría: todo se queda en el dispositivo.
 
 [⬇️ Descargar la última APK](https://github.com/Alexandersv010/AsvTools/releases/latest) · [Cambios](CHANGELOG.md)
 
@@ -27,6 +27,7 @@ Ciento dos herramientas de red, sensores, imágenes, texto, documentos, clientes
 | 🧭 Brújula y ruta | 2 | Brújula y rastreador GPS con GPX |
 | 📄 Documentos | 2 | Escáner a PDF y biblioteca |
 | 👥 Clientes | 4 | Altas, modo entrega, visitas y recordatorios |
+| 🧰 Utilidades | 4 | Cuadro de mando, copia de seguridad, notas y mapa de calor WiFi |
 
 Widget del escritorio flexible: el tamaño que quieras, con una herramienta grande o una lista de hasta 8 accesos que abren su herramienta aunque la app esté abierta.
 
@@ -80,6 +81,13 @@ Widget del escritorio flexible: el tamaño que quieras, con una herramienta gran
 - Fichas con visitas: cada ficha guarda su historial con fecha, qué se hizo y qué aparato se dejó; la lista de visitas reúne todas y se pueden borrar.
 - Recordatorios sueltos: una fecha y una nota, con aviso local a las 9:00. Se editan y se borran, y el permiso de notificaciones se pide solo al guardar el primero.
 
+## Utilidades
+
+- Cuadro de mando de inicio: accesos rápidos con tus favoritas y lo más usado, estado de la red (SSID y conexión), última velocidad medida y rachas de salud. Se puede apagar en Ajustes para abrir en la parrilla del hub.
+- Copia de seguridad completa: todas las tablas y los ajustes en un archivo cifrado con contraseña, con el selector de archivos de Android y sin nube. Al importar avisa antes de reemplazar los datos; una contraseña incorrecta o un archivo dañado no cambian nada.
+- Notas rápidas: título, texto, etiquetas, buscador y fijadas arriba, sin sincronización.
+- Mapa de calor WiFi: elige una celda de una cuadrícula simple, mide la señal ahí y pinta el punto con su color; con leyenda, media y resumen de zonas flojas.
+
 ## Seguridad práctica
 
 - Auditoría de apps: riesgo de 0 a 100, permisos de riesgo e instalación fuera de tienda.
@@ -105,6 +113,7 @@ El segundo número es la versión de las herramientas y el tercero la de la part
 
 | Versión | Fecha | Novedad |
 | --- | --- | --- |
+| 1.21.0 | 2026-12-14 | Utilidades: cuadro de mando, copia de seguridad, notas y mapa de calor |
 | 1.20.0 | 2026-12-14 | Clientes: modo entrega, visitas en la ficha y recordatorios |
 | 1.19.0 | 2026-12-13 | Red a fondo: historial de velocidad, informe PDF y diagnóstico del router |
 | 1.18.0 | 2026-12-13 | Analizador de red: MAC si se puede, tipo probable y dispositivos nuevos |

@@ -168,6 +168,11 @@ import com.alexandersv010.asvtools.core.navigation.WaypointDetailRoute
 import com.alexandersv010.asvtools.core.navigation.WaypointEditRoute
 import com.alexandersv010.asvtools.core.navigation.WaypointsRoute
 import com.alexandersv010.asvtools.core.navigation.WifiRoute
+import com.alexandersv010.asvtools.core.navigation.UtilitiesRoute
+import com.alexandersv010.asvtools.core.navigation.DashboardRoute
+import com.alexandersv010.asvtools.core.navigation.BackupRoute
+import com.alexandersv010.asvtools.core.navigation.QuickNotesRoute
+import com.alexandersv010.asvtools.core.navigation.WifiHeatmapRoute
 import com.alexandersv010.asvtools.core.permissions.rememberPermissionsRequest
 import com.alexandersv010.asvtools.feature.bluetooth.BtToolsScreen
 import com.alexandersv010.asvtools.feature.bluetooth.beacon.BeaconEmulatorScreen
@@ -256,6 +261,11 @@ import com.alexandersv010.asvtools.feature.codes.CodesToolsScreen
 import com.alexandersv010.asvtools.feature.codes.generator.QrGeneratorScreen
 import com.alexandersv010.asvtools.feature.codes.generator.QrGeneratorViewModel
 import com.alexandersv010.asvtools.feature.texttools.TextToolsScreen
+import com.alexandersv010.asvtools.feature.utilities.UtilitiesScreen
+import com.alexandersv010.asvtools.feature.dashboard.DashboardRouteScreen
+import com.alexandersv010.asvtools.feature.backup.BackupRouteScreen
+import com.alexandersv010.asvtools.feature.utilities.notes.QuickNotesRouteScreen
+import com.alexandersv010.asvtools.feature.utilities.heatmap.WifiHeatmapRouteScreen
 import com.alexandersv010.asvtools.feature.texttools.codec.TextCodecScreen
 import com.alexandersv010.asvtools.feature.texttools.counter.TextCounterScreen
 import com.alexandersv010.asvtools.feature.texttools.hash.HashScreen
@@ -398,6 +408,7 @@ import com.alexandersv010.asvtools.settings.SettingsViewModel
  */
 @Composable
 fun AsvToolsApp(
+    startAtDashboard: Boolean = false,
     navController: NavHostController = rememberNavController(),
 ) {
     // Un archivo compartido desde otra app abre su herramienta una sola vez:
@@ -438,7 +449,7 @@ fun AsvToolsApp(
 
     NavHost(
         navController = navController,
-        startDestination = HubRoute,
+        startDestination = if (startAtDashboard) DashboardRoute else HubRoute,
         enterTransition = {
             fadeIn(animationSpec = tween(220)) +
                 slideInHorizontally(animationSpec = tween(220)) { width -> width / 12 }
@@ -2158,11 +2169,47 @@ fun AsvToolsApp(
             }
         }
 
+        composable<UtilitiesRoute> {
+            UtilitiesScreen(
+                onBack = { navController.popBackStack() },
+                onOpenTool = { route -> navController.navigate(route) },
+            )
+        }
+
+        composable<DashboardRoute> {
+            DashboardRouteScreen(
+                onOpenTool = { tool -> navController.navigate(tool.route) },
+                onOpenSpeedTest = { navController.navigate(SpeedTestRoute) },
+                onOpenSpeedHistory = { navController.navigate(SpeedTestHistoryRoute) },
+                onOpenHealth = { navController.navigate(HealthRoute) },
+                onOpenSettings = { navController.navigate(SettingsRoute) },
+                onSkip = {
+                    navController.navigate(HubRoute) {
+                        popUpTo<DashboardRoute> { inclusive = true }
+                        launchSingleTop = true
+                    }
+                },
+            )
+        }
+
+        composable<BackupRoute> {
+            BackupRouteScreen(onBack = { navController.popBackStack() })
+        }
+
+        composable<QuickNotesRoute> {
+            QuickNotesRouteScreen(onBack = { navController.popBackStack() })
+        }
+
+        composable<WifiHeatmapRoute> {
+            WifiHeatmapRouteScreen(onBack = { navController.popBackStack() })
+        }
+
         composable<SettingsRoute> {
             val viewModel: SettingsViewModel = hiltViewModel()
             val themeMode by viewModel.themeMode.collectAsStateWithLifecycle()
             val fontScale by viewModel.fontScale.collectAsStateWithLifecycle()
             val cacheBytes by viewModel.cacheBytes.collectAsStateWithLifecycle()
+            val dashboardEnabled by viewModel.dashboardEnabled.collectAsStateWithLifecycle()
             val permissionsState = rememberPermissionsRequest()
 
             SettingsScreen(
@@ -2171,8 +2218,10 @@ fun AsvToolsApp(
                 cacheBytes = cacheBytes,
                 appVersion = BuildConfig.VERSION_NAME,
                 permissionsState = permissionsState,
+                dashboardEnabled = dashboardEnabled != false,
                 onThemeModeSelected = viewModel::onThemeModeSelected,
                 onFontScaleSelected = viewModel::onFontScaleSelected,
+                onDashboardEnabledChange = viewModel::setDashboardEnabled,
                 onResetSectionOrder = viewModel::resetSectionOrder,
                 onClearRecent = viewModel::clearRecent,
                 onClearHistory = viewModel::clearHistory,

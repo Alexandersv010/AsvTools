@@ -18,6 +18,7 @@ import androidx.compose.material.icons.outlined.Security
 import androidx.compose.material.icons.outlined.Sensors
 import androidx.compose.material.icons.outlined.SettingsEthernet
 import androidx.compose.material.icons.outlined.TextFields
+import androidx.compose.material.icons.outlined.Widgets
 import com.alexandersv010.asvtools.R
 import com.alexandersv010.asvtools.core.navigation.AudioRoute
 import com.alexandersv010.asvtools.core.navigation.BtToolsRoute
@@ -36,6 +37,7 @@ import com.alexandersv010.asvtools.core.navigation.SecurityRoute
 import com.alexandersv010.asvtools.core.navigation.SensorsRoute
 import com.alexandersv010.asvtools.core.navigation.SystemToolsRoute
 import com.alexandersv010.asvtools.core.navigation.TextToolsRoute
+import com.alexandersv010.asvtools.core.navigation.UtilitiesRoute
 
 /**
  * Registro central de herramientas del hub.
@@ -165,6 +167,13 @@ object ToolRegistry {
             descriptionRes = R.string.tool_security_description,
             icon = Icons.Outlined.Security,
             route = SecurityRoute,
+        ),
+        Tool(
+            id = ToolId.UTILITIES,
+            titleRes = R.string.tool_utilities_title,
+            descriptionRes = R.string.tool_utilities_description,
+            icon = Icons.Outlined.Widgets,
+            route = UtilitiesRoute,
         ),
     )
 }

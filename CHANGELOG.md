@@ -1,5 +1,29 @@
 # Registro de cambios de AsvTools
 
+## [1.21.0] — 2026-12-14
+
+**Utilidades.** Cuatro herramientas nuevas que cierran el documento de ideas: el
+**cuadro de mando de inicio** (accesos rápidos con favoritas y lo más usado,
+estado de la red, última velocidad y rachas de salud, con la parrilla del hub
+como respaldo mientras carga), la **copia de seguridad completa** (todas las
+tablas y los ajustes en un archivo cifrado con contraseña, exportado e
+importado con el selector de Android, sin nube), las **notas rápidas** (título,
+texto, etiquetas, buscador y fijadas) y el **mapa de calor WiFi** (señal medida
+en una cuadrícula simple, con leyenda y zonas flojas). `versionCode` pasa a
+**27** y `versionName` a **1.21.0**; Room sube de **30 a 31** con las tablas
+`quick_notes` y `wifi_heat_points`. Pasan a **106 herramientas** y hay **pruebas
+nuevas** de las rachas, el cifrado de la copia, las etiquetas de las notas, los
+cortes de señal y la migración.
+
+- Todo funciona sin conexión y sin cuentas. La copia usa el selector de archivos
+  de Android y se escribe y lee por bloques: no bloquea la interfaz aunque ocupe
+  mucho.
+- El cuadro de mando se puede apagar en Ajustes para quien prefiera la parrilla
+  del hub. Respeta el orden de secciones y las favoritas que ya guarda la app.
+- Si la contraseña de la copia no es correcta o el archivo no es válido, se dice
+  claro y no se toca ningún dato. El historial de velocidad, el PDF, el
+diagnóstico del router, el modo entrega y los recordatorios siguen igual.
+
 ## [1.20.0] — 2026-12-14
 
 **Clientes.** Tres herramientas nuevas para el trabajo puerta a puerta: el

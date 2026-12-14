@@ -22,4 +22,23 @@ interface ToolHistoryDao {
 
     @Query("DELETE FROM tool_history")
     suspend fun deleteAll()
+
+    /** Secciones del hub más usadas, para los accesos rápidos del cuadro de mando. */
+    @Query(
+        """
+        SELECT toolId AS toolId, COUNT(*) AS uses
+        FROM tool_history
+        WHERE toolId IS NOT NULL
+        GROUP BY toolId
+        ORDER BY uses DESC, MAX(timestamp) DESC
+        LIMIT :limit
+        """,
+    )
+    suspend fun mostUsedSections(limit: Int = 4): List<ToolUsage>
 }
+
+/** Cuántas veces se usó una sección del hub. */
+data class ToolUsage(
+    val toolId: String?,
+    val uses: Int,
+)

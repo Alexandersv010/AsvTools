@@ -1155,4 +1155,55 @@ object DatabaseMigrations {
             )
         }
     }
+
+    /**
+     * Versión 30 → 31: añade las notas rápidas y los puntos del mapa de calor
+     * WiFi.
+     *
+     * `quick_notes` guarda título, texto, etiquetas y la marca de fijada;
+     * `wifi_heat_points` guarda la celda de la cuadrícula y la señal medida.
+     * Ninguna tabla anterior cambia. El SQL coincide con [QuickNoteEntity] y
+     * [WifiHeatPointEntity]; Room valida el esquema al abrir la base de datos.
+     */
+    val MIGRATION_30_31: Migration = object : Migration(30, 31) {
+        override fun migrate(database: SupportSQLiteDatabase) {
+            database.execSQL(
+                """
+                CREATE TABLE IF NOT EXISTS `quick_notes` (
+                    `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                    `title` TEXT NOT NULL,
+                    `body` TEXT NOT NULL,
+                    `tags` TEXT NOT NULL,
+                    `pinned` INTEGER NOT NULL,
+                    `createdAt` INTEGER NOT NULL,
+                    `updatedAt` INTEGER NOT NULL
+                )
+                """.trimIndent(),
+            )
+            database.execSQL(
+                "CREATE INDEX IF NOT EXISTS `index_quick_notes_pinned` " +
+                    "ON `quick_notes` (`pinned`)",
+            )
+            database.execSQL(
+                "CREATE INDEX IF NOT EXISTS `index_quick_notes_updatedAt` " +
+                    "ON `quick_notes` (`updatedAt`)",
+            )
+            database.execSQL(
+                """
+                CREATE TABLE IF NOT EXISTS `wifi_heat_points` (
+                    `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                    `label` TEXT NOT NULL,
+                    `cellX` INTEGER NOT NULL,
+                    `cellY` INTEGER NOT NULL,
+                    `rssiDbm` INTEGER NOT NULL,
+                    `measuredAt` INTEGER NOT NULL
+                )
+                """.trimIndent(),
+            )
+            database.execSQL(
+                "CREATE INDEX IF NOT EXISTS `index_wifi_heat_points_measuredAt` " +
+                    "ON `wifi_heat_points` (`measuredAt`)",
+            )
+        }
+    }
 }

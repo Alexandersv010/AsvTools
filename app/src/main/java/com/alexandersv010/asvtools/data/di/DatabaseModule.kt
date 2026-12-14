@@ -8,8 +8,11 @@ import com.alexandersv010.asvtools.data.local.BufferbloatDao
 import com.alexandersv010.asvtools.data.local.CarrierQualityDao
 import com.alexandersv010.asvtools.data.local.ClientAccountDao
 import com.alexandersv010.asvtools.data.local.ClientVisitDao
+import com.alexandersv010.asvtools.data.local.DashboardDao
 import com.alexandersv010.asvtools.data.local.DatabaseMigrations
 import com.alexandersv010.asvtools.data.local.FoodDao
+import com.alexandersv010.asvtools.data.local.QuickNoteDao
+import com.alexandersv010.asvtools.data.local.WifiHeatPointDao
 import com.alexandersv010.asvtools.data.local.MindDao
 import com.alexandersv010.asvtools.data.local.NetworkAlertsDao
 import com.alexandersv010.asvtools.data.local.NetworkDeviceDao
@@ -87,6 +90,7 @@ object DatabaseModule {
                 DatabaseMigrations.MIGRATION_27_28,
                 DatabaseMigrations.MIGRATION_28_29,
                 DatabaseMigrations.MIGRATION_29_30,
+                DatabaseMigrations.MIGRATION_30_31,
             )
             .build()
 
@@ -189,4 +193,14 @@ object DatabaseModule {
 
     @Provides
     fun provideMindDao(database: AsvToolsDatabase): MindDao = database.mindDao()
+
+    @Provides
+    fun provideQuickNoteDao(database: AsvToolsDatabase): QuickNoteDao = database.quickNoteDao()
+
+    @Provides
+    fun provideWifiHeatPointDao(database: AsvToolsDatabase): WifiHeatPointDao =
+        database.wifiHeatPointDao()
+
+    @Provides
+    fun provideDashboardDao(database: AsvToolsDatabase): DashboardDao = database.dashboardDao()
 }

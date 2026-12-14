@@ -595,6 +595,26 @@ data object RemindersRoute
 @Serializable
 data class ReminderFormRoute(val reminderId: Long = -1L)
 
+/** Utilidades: cuadro de mando, copia de seguridad, notas y mapa de calor. */
+@Serializable
+data object UtilitiesRoute
+
+/** Cuadro de mando de inicio: accesos rápidos, red, velocidad y rachas. */
+@Serializable
+data object DashboardRoute
+
+/** Copia de seguridad completa, cifrada con contraseña. */
+@Serializable
+data object BackupRoute
+
+/** Notas rápidas con etiquetas, buscador y fijadas. */
+@Serializable
+data object QuickNotesRoute
+
+/** Mapa de calor WiFi sobre una cuadrícula simple. */
+@Serializable
+data object WifiHeatmapRoute
+
 /** WiFi: redes cercanas e información de la red actual. */
 @Serializable
 data object WifiRoute

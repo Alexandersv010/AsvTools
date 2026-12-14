@@ -10,7 +10,7 @@
     <string name="hub_status_no_data">Sin datos todavía</string>
     <string name="hub_status_last_scan">Último escaneo: %1$s · %2$d dispositivos</string>
     <string name="hub_empty_hint">Sin datos todavía. Abre una herramienta para empezar.</string>
-    <string name="hub_search_hint">Buscar en las 90 herramientas</string>
+    <string name="hub_search_hint">Buscar en las 106 herramientas</string>
     <string name="hub_search_clear">Borrar búsqueda</string>
     <string name="hub_search_empty">Sin resultados. Prueba con otra palabra.</string>
     <string name="hub_search_action">Buscar</string>
@@ -4087,4 +4087,124 @@
     <string name="reminders_channel">Recordatorios de clientes</string>
     <string name="reminders_channel_description">Avisos con fecha y nota.</string>
     <string name="reminders_notification_title">Recordatorio</string>
+
+    <!-- Utilidades 1.21.0 -->
+    <string name="tool_utilities_title">Utilidades</string>
+    <string name="tool_utilities_description">Cuadro de mando, copia de seguridad, notas rápidas y mapa de calor WiFi.</string>
+    <string name="tool_dashboard_title">Cuadro de mando</string>
+    <string name="tool_dashboard_description">Accesos rápidos, última velocidad, estado de la red y rachas de salud al abrir.</string>
+    <string name="tool_backup_title">Copia de seguridad</string>
+    <string name="tool_backup_description">Exporta e importa toda la app en un archivo cifrado con contraseña.</string>
+    <string name="tool_notes_title">Notas rápidas</string>
+    <string name="tool_notes_description">Notas con título, texto, etiquetas, buscador y fijadas arriba.</string>
+    <string name="tool_heatmap_title">Mapa de calor WiFi</string>
+    <string name="tool_heatmap_description">Mide la señal en varios puntos y pinta una cuadrícula con zonas flojas.</string>
+    <string name="utilities_intro">Cuatro herramientas nuevas para el día a día. Todo funciona sin conexión y se queda en el móvil.</string>
+
+    <!-- Cuadro de mando -->
+    <string name="dashboard_title">Cuadro de mando</string>
+    <string name="dashboard_skip">Saltar</string>
+    <string name="dashboard_loading">Cargando datos… Mientras tanto, la parrilla de siempre.</string>
+    <string name="dashboard_sections_hint">Secciones</string>
+    <string name="dashboard_quick_title">Accesos rápidos</string>
+    <string name="dashboard_quick_empty">Marca secciones con la estrella o usa la app: aquí saldrán tus accesos.</string>
+    <string name="dashboard_network_title">Red</string>
+    <string name="dashboard_network_checking">Comprobando la conexión…</string>
+    <string name="dashboard_network_state">Conexión</string>
+    <string name="dashboard_network_connected">Conectado</string>
+    <string name="dashboard_network_disconnected">Sin conexión</string>
+    <string name="dashboard_network_ssid">SSID</string>
+    <string name="dashboard_network_signal">Señal</string>
+    <string name="dashboard_speed_title">Última velocidad</string>
+    <string name="dashboard_speed_empty">Aún no hay ningún test guardado.</string>
+    <string name="dashboard_speed_download">Descarga</string>
+    <string name="dashboard_speed_upload">Subida</string>
+    <string name="dashboard_speed_ping">Ping</string>
+    <string name="dashboard_speed_when">%1$s · %2$s</string>
+    <string name="dashboard_speed_measure">Medir ahora</string>
+    <string name="dashboard_speed_history">Historial</string>
+    <string name="dashboard_health_title">Rachas de salud</string>
+    <string name="dashboard_health_current">Racha actual</string>
+    <string name="dashboard_health_best">Mejor racha</string>
+    <string name="dashboard_health_days">%1$d días</string>
+    <string name="dashboard_health_empty">Anota un entrenamiento, una meditación, el ánimo o una pausa para empezar la racha.</string>
+    <string name="dashboard_health_open">Abrir Salud</string>
+    <string name="settings_dashboard_title">Cuadro de mando al abrir</string>
+    <string name="settings_dashboard_hint">Apagado, la app abre en la parrilla del hub como siempre.</string>
+
+    <!-- Notas rápidas -->
+    <string name="notes_title">Notas rápidas</string>
+    <string name="notes_add">Nueva nota</string>
+    <string name="notes_intro">Notas con etiquetas y buscador. Las fijadas se quedan arriba. Sin cuentas ni sincronización.</string>
+    <string name="notes_search_hint">Buscar en las notas</string>
+    <string name="notes_all_tags">Todas</string>
+    <string name="notes_empty">Aún no hay notas. Pulsa + para escribir la primera.</string>
+    <string name="notes_no_results">Ninguna nota coincide con la búsqueda.</string>
+    <string name="notes_delete_title">¿Borrar esta nota?</string>
+    <string name="notes_delete_body">Se borra «%1$s» y no se puede recuperar.</string>
+    <string name="notes_pin">Fijar arriba</string>
+    <string name="notes_unpin">Quitar de fijadas</string>
+    <string name="notes_pin_action">Fijar arriba</string>
+    <string name="notes_new">Nueva nota</string>
+    <string name="notes_edit">Editar nota</string>
+    <string name="notes_field_title">Título</string>
+    <string name="notes_field_body">Texto</string>
+    <string name="notes_field_tags">Etiquetas</string>
+    <string name="notes_field_tags_hint">Separadas por comas: casa, trabajo</string>
+
+    <!-- Mapa de calor WiFi -->
+    <string name="heatmap_title">Mapa de calor WiFi</string>
+    <string name="heatmap_intro">Elige una celda de la cuadrícula, ponle nombre y mide la señal donde estés. La cuadrícula es orientativa: no es un plano de la casa.</string>
+    <string name="heatmap_clear">Borrar todos los puntos</string>
+    <string name="heatmap_clear_title">¿Borrar el mapa?</string>
+    <string name="heatmap_clear_body">Se borran todos los puntos medidos. No se puede deshacer.</string>
+    <string name="heatmap_selected">Punto elegido: columna %1$d, fila %2$d</string>
+    <string name="heatmap_pick_cell">Toca una celda de la cuadrícula para elegir el punto.</string>
+    <string name="heatmap_label">Nombre del punto</string>
+    <string name="heatmap_label_hint">Salón, cocina, dormitorio…</string>
+    <string name="heatmap_measure">Medir y guardar</string>
+    <string name="heatmap_legend">Leyenda de la señal</string>
+    <string name="heatmap_level_good">Buena (‑60 dBm o mejor)</string>
+    <string name="heatmap_level_fair">Regular (‑70 a ‑61)</string>
+    <string name="heatmap_level_poor">Mala (‑80 a ‑71)</string>
+    <string name="heatmap_level_very_poor">Muy mala (peor de ‑80)</string>
+    <string name="heatmap_summary">Resumen</string>
+    <string name="heatmap_empty">Aún no hay puntos medidos.</string>
+    <string name="heatmap_average">Media: %1$d dBm</string>
+    <string name="heatmap_spread">Diferencia entre el mejor y el peor punto: %1$d dB</string>
+    <string name="heatmap_no_weak">Ninguna zona floja: todas las medidas pasan de ‑70 dBm.</string>
+    <string name="heatmap_weak_title">Zonas flojas</string>
+    <string name="heatmap_weak_line">%1$s · %2$d dBm</string>
+    <string name="heatmap_points">Puntos medidos</string>
+    <string name="heatmap_saved">Punto guardado.</string>
+    <string name="heatmap_deleted">Punto borrado.</string>
+    <string name="heatmap_error_no_wifi">No se pudo leer la señal. Conéctate a una WiFi y vuelve a medir.</string>
+    <string name="heatmap_error_cell">Elige una celda de la cuadrícula.</string>
+
+    <!-- Copia de seguridad -->
+    <string name="backup_title">Copia de seguridad</string>
+    <string name="backup_intro">Toda la app en un archivo cifrado con tu contraseña: clientes y sus visitas, salud, ajustes, historial de velocidad, notas y dispositivos guardados. Sin nube: usa el selector de archivos de Android.</string>
+    <string name="backup_exporting">Creando la copia…</string>
+    <string name="backup_importing">Restaurando la copia…</string>
+    <string name="backup_export_done">Copia creada: %1$d tablas y %2$d registros. Guarda la contraseña: sin ella no se abre.</string>
+    <string name="backup_import_done">Datos restaurados: %1$d tablas y %2$d registros. Abre otra vez las pantallas para verlos.</string>
+    <string name="backup_export_title">Crear una copia</string>
+    <string name="backup_export_body">Elige una contraseña de 6 caracteres o más. El archivo se guarda donde tú digas.</string>
+    <string name="backup_password">Contraseña</string>
+    <string name="backup_password_repeat">Repite la contraseña</string>
+    <string name="backup_password_hint">La contraseña no se guarda en la app. Sin ella, el archivo no se puede abrir.</string>
+    <string name="backup_export_action">Crear copia cifrada</string>
+    <string name="backup_import_title">Restaurar una copia</string>
+    <string name="backup_import_body">Elige el archivo .asvtb y escribe su contraseña. Antes de reemplazar los datos se te avisará.</string>
+    <string name="backup_import_action">Elegir archivo</string>
+    <string name="backup_replace_title">¿Reemplazar los datos actuales?</string>
+    <string name="backup_replace_body">La copia sustituye todos los datos de la app en este móvil. Lo que haya ahora se pierde. Si el archivo o la contraseña fallan, no se cambia nada.</string>
+    <string name="backup_replace_action">Reemplazar</string>
+    <string name="backup_show">Mostrar contraseña</string>
+    <string name="backup_hide">Ocultar contraseña</string>
+    <string name="backup_error_password">La contraseña no es correcta o el archivo está dañado. No se ha cambiado nada.</string>
+    <string name="backup_error_invalid">El archivo no es una copia válida de AsvTools. No se ha cambiado nada.</string>
+    <string name="backup_error_newer">La copia es de una versión más nueva de la app. Actualiza AsvTools antes de restaurarla.</string>
+    <string name="backup_error_io">No se pudo leer o escribir el archivo. Comprueba el espacio libre y vuelve a intentarlo.</string>
+    <string name="backup_keystore_note">Las contraseñas de clientes y los códigos 2FA se cifran con una clave del propio móvil: en otro móvil no se pueden leer aunque la copia se restaure bien.</string>
 </resources>
