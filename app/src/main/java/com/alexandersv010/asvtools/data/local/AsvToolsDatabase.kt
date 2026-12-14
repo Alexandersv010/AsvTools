@@ -9,6 +9,7 @@ import com.alexandersv010.asvtools.data.local.entity.BtWatchSessionEntity
 import com.alexandersv010.asvtools.data.local.entity.BufferbloatResultEntity
 import com.alexandersv010.asvtools.data.local.entity.CarrierQualitySampleEntity
 import com.alexandersv010.asvtools.data.local.entity.ClientAccountEntity
+import com.alexandersv010.asvtools.data.local.entity.ClientVisitEntity
 import com.alexandersv010.asvtools.data.local.entity.DeviceEntity
 import com.alexandersv010.asvtools.data.local.entity.FastEntity
 import com.alexandersv010.asvtools.data.local.entity.FoodEntryEntity
@@ -28,6 +29,7 @@ import com.alexandersv010.asvtools.data.local.entity.NetworkSightingEntity
 import com.alexandersv010.asvtools.data.local.entity.NfcTagEntity
 import com.alexandersv010.asvtools.data.local.entity.PressureReadingEntity
 import com.alexandersv010.asvtools.data.local.entity.QrGeneratedEntity
+import com.alexandersv010.asvtools.data.local.entity.ReminderEntity
 import com.alexandersv010.asvtools.data.local.entity.QrScanEntity
 import com.alexandersv010.asvtools.data.local.entity.RouteEntity
 import com.alexandersv010.asvtools.data.local.entity.RoutePointEntity
@@ -51,6 +53,9 @@ import com.alexandersv010.asvtools.data.local.entity.WorkoutSetEntity
 
 /**
  * Base de datos local de AsvTools.
+ *
+ * Versión 30: añade `client_visits` (historial de visitas de cada cliente) y
+ * `reminders` (avisos sueltos con fecha y nota).
  *
  * Versión 29: añade `speed_tests`, el historial de velocidad con la red
  * (SSID), las cifras y si el test fue por datos móviles.
@@ -139,8 +144,10 @@ import com.alexandersv010.asvtools.data.local.entity.WorkoutSetEntity
         SecurityQueryEntity::class,
         NetworkDeviceEntity::class,
         SpeedTestRecordEntity::class,
+        ClientVisitEntity::class,
+        ReminderEntity::class,
     ],
-    version = 29,
+    version = 30,
     exportSchema = true,
 )
 abstract class AsvToolsDatabase : RoomDatabase() {
@@ -196,6 +203,10 @@ abstract class AsvToolsDatabase : RoomDatabase() {
     abstract fun securityQueryDao(): SecurityQueryDao
 
     abstract fun networkDeviceDao(): NetworkDeviceDao
+
+    abstract fun clientVisitDao(): ClientVisitDao
+
+    abstract fun reminderDao(): ReminderDao
 
     companion object {
         const val DATABASE_NAME = "asvtools.db"

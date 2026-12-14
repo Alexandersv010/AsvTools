@@ -1,13 +1,19 @@
 package com.alexandersv010.asvtools.feature.clients
 
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.EventNote
+import androidx.compose.material.icons.outlined.Cast
 import androidx.compose.material.icons.outlined.ManageAccounts
+import androidx.compose.material.icons.outlined.NotificationsActive
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.alexandersv010.asvtools.R
+import com.alexandersv010.asvtools.core.navigation.ClientVisitsRoute
 import com.alexandersv010.asvtools.core.navigation.ClientsRoute
+import com.alexandersv010.asvtools.core.navigation.DeliveryModeRoute
+import com.alexandersv010.asvtools.core.navigation.RemindersRoute
 import com.alexandersv010.asvtools.core.tools.CatalogTool
 
-/** La herramienta de la sección «Clientes». */
+/** Una herramienta de la sección «Clientes». */
 data class ClientAccountsTool(
     override val titleRes: Int,
     override val descriptionRes: Int,
@@ -18,9 +24,10 @@ data class ClientAccountsTool(
 /**
  * Catálogo de la sección «Clientes».
  *
- * Una sola herramienta: prepara el alta (correo y contraseña), abre la pantalla
- * del sistema y guarda cada cuenta con su Chromecast. La cuenta de Google la
- * crea Alex en esa pantalla; la app no puede ni debe hacerlo.
+ * Cuatro herramientas para el trabajo puerta a puerta: preparar el alta de la
+ * cuenta, el asistente de entrega del Chromecast, las visitas de cada ficha y
+ * los recordatorios sueltos. La cuenta de Google la crea Alex en la pantalla
+ * del sistema; la app no puede ni debe hacerlo.
  */
 object ClientAccountsCatalog {
 
@@ -30,6 +37,24 @@ object ClientAccountsCatalog {
             descriptionRes = R.string.tool_clients_description,
             icon = Icons.Outlined.ManageAccounts,
             route = ClientsRoute,
+        ),
+        ClientAccountsTool(
+            titleRes = R.string.tool_delivery_title,
+            descriptionRes = R.string.tool_delivery_description,
+            icon = Icons.Outlined.Cast,
+            route = DeliveryModeRoute,
+        ),
+        ClientAccountsTool(
+            titleRes = R.string.tool_client_visits_title,
+            descriptionRes = R.string.tool_client_visits_description,
+            icon = Icons.AutoMirrored.Outlined.EventNote,
+            route = ClientVisitsRoute,
+        ),
+        ClientAccountsTool(
+            titleRes = R.string.tool_reminders_title,
+            descriptionRes = R.string.tool_reminders_description,
+            icon = Icons.Outlined.NotificationsActive,
+            route = RemindersRoute,
         ),
     )
 }

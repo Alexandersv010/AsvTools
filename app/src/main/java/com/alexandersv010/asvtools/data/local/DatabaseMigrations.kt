@@ -1105,4 +1105,54 @@ object DatabaseMigrations {
             )
         }
     }
+
+    /**
+     * Versión 29 → 30: añade las visitas de los clientes y los recordatorios
+     * sueltos.
+     *
+     * `client_visits` cuelga de `client_accounts` con borrado en cascada: las
+     * cuentas, sus contraseñas y todo lo anterior se conservan. Ninguna tabla
+     * existente cambia. El SQL coincide con [ClientVisitEntity] y
+     * [ReminderEntity]; Room valida el esquema al abrir la base de datos.
+     */
+    val MIGRATION_29_30: Migration = object : Migration(29, 30) {
+        override fun migrate(database: SupportSQLiteDatabase) {
+            database.execSQL(
+                """
+                CREATE TABLE IF NOT EXISTS `client_visits` (
+                    `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                    `clientId` INTEGER NOT NULL,
+                    `visitAt` INTEGER NOT NULL,
+                    `work` TEXT NOT NULL,
+                    `device` TEXT NOT NULL,
+                    `createdAt` INTEGER NOT NULL,
+                    FOREIGN KEY(`clientId`) REFERENCES `client_accounts`(`id`)
+                        ON UPDATE NO ACTION ON DELETE CASCADE
+                )
+                """.trimIndent(),
+            )
+            database.execSQL(
+                "CREATE INDEX IF NOT EXISTS `index_client_visits_clientId` " +
+                    "ON `client_visits` (`clientId`)",
+            )
+            database.execSQL(
+                "CREATE INDEX IF NOT EXISTS `index_client_visits_visitAt` " +
+                    "ON `client_visits` (`visitAt`)",
+            )
+            database.execSQL(
+                """
+                CREATE TABLE IF NOT EXISTS `reminders` (
+                    `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                    `note` TEXT NOT NULL,
+                    `dueAt` INTEGER NOT NULL,
+                    `createdAt` INTEGER NOT NULL
+                )
+                """.trimIndent(),
+            )
+            database.execSQL(
+                "CREATE INDEX IF NOT EXISTS `index_reminders_dueAt` " +
+                    "ON `reminders` (`dueAt`)",
+            )
+        }
+    }
 }

@@ -7,6 +7,7 @@ import com.alexandersv010.asvtools.data.local.BtDao
 import com.alexandersv010.asvtools.data.local.BufferbloatDao
 import com.alexandersv010.asvtools.data.local.CarrierQualityDao
 import com.alexandersv010.asvtools.data.local.ClientAccountDao
+import com.alexandersv010.asvtools.data.local.ClientVisitDao
 import com.alexandersv010.asvtools.data.local.DatabaseMigrations
 import com.alexandersv010.asvtools.data.local.FoodDao
 import com.alexandersv010.asvtools.data.local.MindDao
@@ -16,6 +17,7 @@ import com.alexandersv010.asvtools.data.local.NfcTagDao
 import com.alexandersv010.asvtools.data.local.PressureReadingDao
 import com.alexandersv010.asvtools.data.local.QrGeneratedDao
 import com.alexandersv010.asvtools.data.local.QrScanDao
+import com.alexandersv010.asvtools.data.local.ReminderDao
 import com.alexandersv010.asvtools.data.local.RouteDao
 import com.alexandersv010.asvtools.data.local.ScannedDocumentDao
 import com.alexandersv010.asvtools.data.local.ScanDao
@@ -84,6 +86,7 @@ object DatabaseModule {
                 DatabaseMigrations.MIGRATION_26_27,
                 DatabaseMigrations.MIGRATION_27_28,
                 DatabaseMigrations.MIGRATION_28_29,
+                DatabaseMigrations.MIGRATION_29_30,
             )
             .build()
 
@@ -170,6 +173,13 @@ object DatabaseModule {
     @Provides
     fun provideClientAccountDao(database: AsvToolsDatabase): ClientAccountDao =
         database.clientAccountDao()
+
+    @Provides
+    fun provideClientVisitDao(database: AsvToolsDatabase): ClientVisitDao =
+        database.clientVisitDao()
+
+    @Provides
+    fun provideReminderDao(database: AsvToolsDatabase): ReminderDao = database.reminderDao()
 
     @Provides
     fun provideWorkoutDao(database: AsvToolsDatabase): WorkoutDao = database.workoutDao()

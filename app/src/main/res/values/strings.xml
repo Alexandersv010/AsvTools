@@ -4021,4 +4021,70 @@
     <string name="router_diagnosis_notice_no_network">Conéctate a la WiFi o a un cable para diagnosticar la red local.</string>
     <string name="router_diagnosis_notice_no_public_ip">Se revisó la red local, pero no se pudo consultar la IP pública.</string>
     <string name="router_diagnosis_notice_failed">El diagnóstico no terminó. Vuelve a intentarlo.</string>
+
+    <!-- Clientes 1.20.0: modo entrega, visitas y recordatorios -->
+    <string name="tool_delivery_title">Modo entrega</string>
+    <string name="tool_delivery_description">Asistente para dejar un Chromecast listo en casa del cliente, con resumen para compartir.</string>
+    <string name="tool_client_visits_title">Fichas y visitas</string>
+    <string name="tool_client_visits_description">Historial de visitas de cada cliente: fecha, qué se hizo y qué aparato se dejó.</string>
+    <string name="tool_reminders_title">Recordatorios</string>
+    <string name="tool_reminders_description">Avisos con fecha y nota para volver a un cliente o renovar algo.</string>
+
+    <string name="delivery_title">Modo entrega</string>
+    <string name="delivery_intro">Marca los pasos al hacerlos. Al final puedes compartir el resumen, enseñarlo en un QR o apuntar la visita en la ficha del cliente.</string>
+    <string name="delivery_client">Cliente</string>
+    <string name="delivery_network">Red WiFi</string>
+    <string name="delivery_device">Dispositivo (Chromecast)</string>
+    <string name="delivery_account">Cuenta de Google</string>
+    <string name="delivery_notes">Notas</string>
+    <string name="delivery_checklist">Lista de comprobación</string>
+    <string name="delivery_checklist_hint">La lista se guarda mientras la pantalla está abierta.</string>
+    <string name="delivery_summary">Resumen final</string>
+    <string name="delivery_qr">Ver QR</string>
+    <string name="delivery_qr_title">Resumen en QR</string>
+    <string name="delivery_qr_too_long">El resumen no cabe en un QR. Compártelo como texto.</string>
+    <string name="delivery_share">Compartir</string>
+    <string name="delivery_share_chooser">Compartir resumen</string>
+    <string name="delivery_save_visit">Guardar en la ficha</string>
+    <string name="delivery_save_hint_found">Se apuntará en la ficha de %1$s.</string>
+    <string name="delivery_save_hint_missing">Escribe el nombre igual que en la ficha para apuntar la visita.</string>
+    <string name="delivery_saved">Visita apuntada en la ficha.</string>
+    <string name="delivery_no_match">No hay ninguna ficha con ese nombre. Revísalo en Altas de clientes.</string>
+
+    <string name="visits_title">Visitas de clientes</string>
+    <string name="visits_intro">Todas las visitas apuntadas desde la ficha de cada cliente.</string>
+    <string name="visits_empty">Sin visitas todavía. Abre una ficha y añade la primera.</string>
+    <string name="visits_open_clients">Ir a las fichas</string>
+    <string name="visits_delete">Borrar visita</string>
+    <string name="visits_delete_title">¿Borrar esta visita?</string>
+    <string name="visits_delete_body">Se borra la visita de «%1$s» del %2$s.</string>
+    <string name="visits_add">Añadir visita</string>
+    <string name="visits_date_value">Fecha: %1$s</string>
+    <string name="visits_date_ok">Aceptar</string>
+    <string name="visits_work">Qué se hizo</string>
+    <string name="visits_work_hint">Cambiar el Chromecast de sitio.</string>
+    <string name="visits_device">Qué aparato se dejó</string>
+    <string name="visits_device_hint">Chromecast del salón.</string>
+    <string name="visits_saved">Visita guardada.</string>
+    <string name="visits_section">Visitas</string>
+    <string name="visits_none">Sin visitas apuntadas.</string>
+
+    <string name="reminders_title">Recordatorios</string>
+    <string name="reminders_intro">Una fecha y una nota. El aviso suena en el móvil a las 9:00 de ese día; si esa hora ya pasó, avisa al minuto.</string>
+    <string name="reminders_new">Nuevo recordatorio</string>
+    <string name="reminders_empty">Sin recordatorios. Añade uno para volver a un cliente o renovar algo.</string>
+    <string name="reminders_past">Ya pasó · %1$s</string>
+    <string name="reminders_delete_title">¿Borrar este recordatorio?</string>
+    <string name="reminders_delete_body">Se borra «%1$s» y su aviso.</string>
+    <string name="reminders_form_new">Nuevo recordatorio</string>
+    <string name="reminders_form_edit">Editar recordatorio</string>
+    <string name="reminders_note">Nota</string>
+    <string name="reminders_note_hint">Por ejemplo: volver a casa de Ana con el mando.</string>
+    <string name="reminders_note_error">Escribe la nota.</string>
+    <string name="reminders_date_hint">Avisa a las 9:00 de ese día.</string>
+    <string name="reminders_date_ok">Aceptar</string>
+    <string name="reminders_permission_hint">Sin permiso de notificaciones el recordatorio se guarda, pero no suena. El permiso se pide solo al guardar el primer aviso.</string>
+    <string name="reminders_channel">Recordatorios de clientes</string>
+    <string name="reminders_channel_description">Avisos con fecha y nota.</string>
+    <string name="reminders_notification_title">Recordatorio</string>
 </resources>

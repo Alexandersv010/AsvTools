@@ -579,6 +579,22 @@ data class ClientAccountFormRoute(val accountId: Long = -1L)
 @Serializable
 data class ClientAccountDetailRoute(val accountId: Long)
 
+/** Modo entrega: asistente para dejar un Chromecast listo en casa del cliente. */
+@Serializable
+data object DeliveryModeRoute
+
+/** Visitas de todos los clientes, de la más reciente a la más antigua. */
+@Serializable
+data object ClientVisitsRoute
+
+/** Recordatorios sueltos con fecha y nota. */
+@Serializable
+data object RemindersRoute
+
+/** Alta o edición de un recordatorio; -1 crea uno nuevo. */
+@Serializable
+data class ReminderFormRoute(val reminderId: Long = -1L)
+
 /** WiFi: redes cercanas e información de la red actual. */
 @Serializable
 data object WifiRoute

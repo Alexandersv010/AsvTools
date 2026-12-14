@@ -8,12 +8,14 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.AssistChip
+import androidx.compose.material3.Card
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -43,6 +45,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.alexandersv010.asvtools.R
+import com.alexandersv010.asvtools.core.theme.Spacing
 import com.alexandersv010.asvtools.core.ui.components.DataRow
 import com.alexandersv010.asvtools.core.ui.components.EmptyState
 import java.text.SimpleDateFormat
@@ -66,6 +69,7 @@ fun ClientAccountDetailScreen(
     viewModel: ClientAccountDetailViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val visitList by viewModel.visitList.collectAsStateWithLifecycle()
     val clipboard = LocalClipboardManager.current
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
@@ -74,6 +78,7 @@ fun ClientAccountDetailScreen(
 
     var confirmDelete by remember { mutableStateOf(false) }
     var copyPasswordWhenReady by remember { mutableStateOf(false) }
+    var showAddVisit by remember { mutableStateOf(false) }
 
     LaunchedEffect(uiState.isDeleted) {
         if (uiState.isDeleted) onDeleted()
@@ -85,6 +90,14 @@ fun ClientAccountDetailScreen(
 
     LaunchedEffect(uiState.passwordError) {
         if (uiState.passwordError) snackbarHostState.showSnackbar(passwordError)
+    }
+
+    val visitSavedText = stringResource(id = R.string.visits_saved)
+    LaunchedEffect(uiState.visitSaved) {
+        if (uiState.visitSaved) {
+            snackbarHostState.showSnackbar(visitSavedText)
+            viewModel.onVisitSavedShown()
+        }
     }
 
     LaunchedEffect(uiState.password, copyPasswordWhenReady) {
@@ -252,7 +265,59 @@ fun ClientAccountDetailScreen(
                     )
                 }
             }
+
+            item(key = "detail-visits-header") {
+                Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                    Text(
+                        text = stringResource(id = R.string.visits_section),
+                        style = MaterialTheme.typography.titleMedium,
+                        modifier = Modifier.weight(1f),
+                    )
+                    TextButton(onClick = { showAddVisit = true }) {
+                        Text(text = stringResource(id = R.string.visits_add))
+                    }
+                }
+            }
+
+            if (visitList.isEmpty()) {
+                item(key = "detail-visits-empty") {
+                    Text(
+                        text = stringResource(id = R.string.visits_none),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+
+            items(
+                items = visitList,
+                key = { visit -> visit.id },
+            ) { visit ->
+                Card(modifier = Modifier.fillMaxWidth()) {
+                    Column(modifier = Modifier.padding(Spacing.md)) {
+                        Text(
+                            text = ClientVisitMath.dayLabel(visit.visitAt),
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                        Text(
+                            text = ClientVisitMath.visitDetail(visit.work, visit.device),
+                            style = MaterialTheme.typography.bodyMedium,
+                        )
+                    }
+                }
+            }
         }
+    }
+
+    if (showAddVisit) {
+        AddVisitDialog(
+            onSave = { visitAt, work, device ->
+                viewModel.addVisit(visitAt, work, device)
+                showAddVisit = false
+            },
+            onDismiss = { showAddVisit = false },
+        )
     }
 
     if (confirmDelete) {

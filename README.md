@@ -1,6 +1,6 @@
 # 🧰 AsvTools
 
-Noventa y nueve herramientas de red, sensores, imágenes, texto, documentos, cuentas de clientes, salud y seguridad en una app Android. Sin cuentas, sin anuncios y sin telemetría: todo se queda en el dispositivo.
+Ciento dos herramientas de red, sensores, imágenes, texto, documentos, clientes, salud y seguridad en una app Android. Sin cuentas, sin anuncios y sin telemetría: todo se queda en el dispositivo.
 
 [⬇️ Descargar la última APK](https://github.com/Alexandersv010/AsvTools/releases/latest) · [Cambios](CHANGELOG.md)
 
@@ -26,7 +26,7 @@ Noventa y nueve herramientas de red, sensores, imágenes, texto, documentos, cue
 | ▦ Códigos | 2 | Lee QR y barras, y genera QR |
 | 🧭 Brújula y ruta | 2 | Brújula y rastreador GPS con GPX |
 | 📄 Documentos | 2 | Escáner a PDF y biblioteca |
-| 👥 Clientes | 1 | Altas de cuentas de Google con su Chromecast |
+| 👥 Clientes | 4 | Altas, modo entrega, visitas y recordatorios |
 
 Widget del escritorio flexible: el tamaño que quieras, con una herramienta grande o una lista de hasta 8 accesos que abren su herramienta aunque la app esté abierta.
 
@@ -74,6 +74,12 @@ Widget del escritorio flexible: el tamaño que quieras, con una herramienta gran
 - Informe de red en PDF: vista previa con casillas para quitar secciones, nombre para el encabezado y compartir con el selector de Android. Nada se sube.
 - Diagnóstico del router: doble NAT, redirecciones UPnP si el router las ofrece y prueba de un puerto hacia fuera, con semáforo y pasos en lenguaje llano.
 
+## Clientes puerta a puerta
+
+- Modo entrega: asistente de cuatro pasos para dejar un Chromecast listo en casa del cliente (red, cuenta de Google, comprobación y explicación), con datos del cliente y resumen final para compartir como texto o QR.
+- Fichas con visitas: cada ficha guarda su historial con fecha, qué se hizo y qué aparato se dejó; la lista de visitas reúne todas y se pueden borrar.
+- Recordatorios sueltos: una fecha y una nota, con aviso local a las 9:00. Se editan y se borran, y el permiso de notificaciones se pide solo al guardar el primero.
+
 ## Seguridad práctica
 
 - Auditoría de apps: riesgo de 0 a 100, permisos de riesgo e instalación fuera de tienda.
@@ -99,6 +105,7 @@ El segundo número es la versión de las herramientas y el tercero la de la part
 
 | Versión | Fecha | Novedad |
 | --- | --- | --- |
+| 1.20.0 | 2026-12-14 | Clientes: modo entrega, visitas en la ficha y recordatorios |
 | 1.19.0 | 2026-12-13 | Red a fondo: historial de velocidad, informe PDF y diagnóstico del router |
 | 1.18.0 | 2026-12-13 | Analizador de red: MAC si se puede, tipo probable y dispositivos nuevos |
 | 1.17.0 | 2026-12-12 | Seguridad práctica: auditoría, firmas, enlaces y huellas |

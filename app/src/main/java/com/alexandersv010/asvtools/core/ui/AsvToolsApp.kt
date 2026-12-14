@@ -21,7 +21,11 @@ import com.alexandersv010.asvtools.core.content.SharedFileInbox
 import com.alexandersv010.asvtools.core.navigation.AudioEmergencyRoute
 import com.alexandersv010.asvtools.core.navigation.ClientAccountDetailRoute
 import com.alexandersv010.asvtools.core.navigation.ClientAccountFormRoute
+import com.alexandersv010.asvtools.core.navigation.ClientVisitsRoute
 import com.alexandersv010.asvtools.core.navigation.ClientsRoute
+import com.alexandersv010.asvtools.core.navigation.DeliveryModeRoute
+import com.alexandersv010.asvtools.core.navigation.ReminderFormRoute
+import com.alexandersv010.asvtools.core.navigation.RemindersRoute
 import com.alexandersv010.asvtools.core.navigation.ActiveBreaksRoute
 import com.alexandersv010.asvtools.core.navigation.BreathingRoute
 import com.alexandersv010.asvtools.core.navigation.FastingRoute
@@ -377,6 +381,10 @@ import com.alexandersv010.asvtools.feature.health.WorkoutSessionScreen
 import com.alexandersv010.asvtools.feature.clients.ClientAccountDetailScreen
 import com.alexandersv010.asvtools.feature.clients.ClientAccountFormScreen
 import com.alexandersv010.asvtools.feature.clients.ClientAccountsScreen
+import com.alexandersv010.asvtools.feature.clients.ClientVisitsRouteScreen
+import com.alexandersv010.asvtools.feature.clients.delivery.DeliveryModeRouteScreen
+import com.alexandersv010.asvtools.feature.clients.reminders.ReminderFormRouteScreen
+import com.alexandersv010.asvtools.feature.clients.reminders.RemindersRouteScreen
 import com.alexandersv010.asvtools.feature.wifi.WifiScreen
 import com.alexandersv010.asvtools.feature.wifi.WifiViewModel
 import com.alexandersv010.asvtools.settings.SettingsScreen
@@ -2098,6 +2106,36 @@ fun AsvToolsApp(
                     navController.navigate(ClientAccountFormRoute(accountId = accountId))
                 },
                 onDeleted = { navController.popBackStack() },
+            )
+        }
+
+        composable<DeliveryModeRoute> {
+            DeliveryModeRouteScreen(onBack = { navController.popBackStack() })
+        }
+
+        composable<ClientVisitsRoute> {
+            ClientVisitsRouteScreen(
+                onBack = { navController.popBackStack() },
+                onOpenClients = {
+                    navController.navigate(ClientsRoute) { launchSingleTop = true }
+                },
+            )
+        }
+
+        composable<RemindersRoute> {
+            RemindersRouteScreen(
+                onBack = { navController.popBackStack() },
+                onNew = { navController.navigate(ReminderFormRoute()) },
+                onOpen = { reminderId ->
+                    navController.navigate(ReminderFormRoute(reminderId = reminderId))
+                },
+            )
+        }
+
+        composable<ReminderFormRoute> {
+            ReminderFormRouteScreen(
+                onBack = { navController.popBackStack() },
+                onSaved = { navController.popBackStack() },
             )
         }
 

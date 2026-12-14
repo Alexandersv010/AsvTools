@@ -2,6 +2,7 @@ package com.alexandersv010.asvtools.data.di
 
 import com.alexandersv010.asvtools.data.repository.BtRepository
 import com.alexandersv010.asvtools.data.repository.ClientAccountRepository
+import com.alexandersv010.asvtools.data.repository.ClientVisitRepository
 import com.alexandersv010.asvtools.data.repository.DocumentRepository
 import com.alexandersv010.asvtools.data.repository.BufferbloatRepository
 import com.alexandersv010.asvtools.data.repository.GlobalHistoryRepository
@@ -14,6 +15,7 @@ import com.alexandersv010.asvtools.data.repository.QrScanRepository
 import com.alexandersv010.asvtools.data.repository.RoomBtRepository
 import com.alexandersv010.asvtools.data.repository.RoomBufferbloatRepository
 import com.alexandersv010.asvtools.data.repository.RoomClientAccountRepository
+import com.alexandersv010.asvtools.data.repository.RoomClientVisitRepository
 import com.alexandersv010.asvtools.data.repository.RoomDocumentRepository
 import com.alexandersv010.asvtools.data.repository.RoomGlobalHistoryRepository
 import com.alexandersv010.asvtools.data.repository.RoomCarrierQualityRepository
@@ -22,6 +24,7 @@ import com.alexandersv010.asvtools.data.repository.RoomMindRepository
 import com.alexandersv010.asvtools.data.repository.RoomNutritionRepository
 import com.alexandersv010.asvtools.data.repository.RoomNfcTagRepository
 import com.alexandersv010.asvtools.data.repository.RoomQrGeneratedRepository
+import com.alexandersv010.asvtools.data.repository.RoomReminderRepository
 import com.alexandersv010.asvtools.data.repository.RoomRouteRepository
 import com.alexandersv010.asvtools.data.repository.RoomQrScanRepository
 import com.alexandersv010.asvtools.data.repository.RoomScanRepository
@@ -33,6 +36,7 @@ import com.alexandersv010.asvtools.data.repository.RoomTotpRepository
 import com.alexandersv010.asvtools.data.repository.RoomWifiCoverageRepository
 import com.alexandersv010.asvtools.data.repository.RoomWolRepository
 import com.alexandersv010.asvtools.data.repository.RoomWorkoutRepository
+import com.alexandersv010.asvtools.data.repository.ReminderRepository
 import com.alexandersv010.asvtools.data.repository.RouteRepository
 import com.alexandersv010.asvtools.data.repository.ScanRepository
 import com.alexandersv010.asvtools.data.repository.SpeedHistoryRepository
@@ -204,6 +208,18 @@ abstract class RepositoryModule {
     abstract fun bindClientAccountRepository(
         implementation: RoomClientAccountRepository,
     ): ClientAccountRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindClientVisitRepository(
+        implementation: RoomClientVisitRepository,
+    ): ClientVisitRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindReminderRepository(
+        implementation: RoomReminderRepository,
+    ): ReminderRepository
 
     @Binds
     @Singleton

@@ -1,5 +1,26 @@
 # Registro de cambios de AsvTools
 
+## [1.20.0] — 2026-12-14
+
+**Clientes.** Tres herramientas nuevas para el trabajo puerta a puerta: el
+**modo entrega** (asistente de cuatro pasos para dejar un Chromecast listo,
+con datos del cliente y resumen para compartir en texto o QR), las **visitas
+en la ficha** (fecha, qué se hizo y qué aparato se dejó, con una lista global
+de todas las visitas) y los **recordatorios sueltos** (una fecha y una nota,
+con aviso local, edición y borrado). `versionCode` pasa a **26** y
+`versionName` a **1.20.0**; Room sube de **29 a 30** con las tablas
+`client_visits` y `reminders`. Pasan a **102 herramientas** y hay **pruebas
+nuevas** de las fechas de visita, el resumen de entrega, el tamaño del QR y la
+hora del recordatorio.
+
+- Todo funciona sin conexión: el QR se genera en el móvil con ZXing y nada se
+  sube a ningún sitio. Si el resumen no cabe en un QR, se comparte como texto.
+- El permiso de notificaciones se pide solo al guardar el primer recordatorio,
+  no al abrir la app. Sin permiso, el recordatorio se guarda pero no suena.
+- Las visitas cuelgan de su cliente con borrado en cascada; el historial de
+  velocidad, el informe PDF y el diagnóstico del router de la 1.19.0 siguen
+  igual.
+
 ## [1.19.0] — 2026-12-13
 
 **Red a fondo.** Tres herramientas nuevas de Red: el **historial de velocidad**

@@ -6,11 +6,15 @@ import androidx.lifecycle.viewModelScope
 import androidx.navigation.toRoute
 import com.alexandersv010.asvtools.core.navigation.ClientAccountDetailRoute
 import com.alexandersv010.asvtools.data.repository.ClientAccountRepository
+import com.alexandersv010.asvtools.data.repository.ClientVisitRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
@@ -23,6 +27,7 @@ data class ClientAccountDetailUiState(
     val isMissing: Boolean = false,
     val passwordError: Boolean = false,
     val isDeleted: Boolean = false,
+    val visitSaved: Boolean = false,
 )
 
 /**
@@ -33,6 +38,7 @@ data class ClientAccountDetailUiState(
 class ClientAccountDetailViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
     private val repository: ClientAccountRepository,
+    private val visits: ClientVisitRepository,
 ) : ViewModel() {
 
     private val route = savedStateHandle.toRoute<ClientAccountDetailRoute>()
@@ -41,8 +47,30 @@ class ClientAccountDetailViewModel @Inject constructor(
     private val _uiState = MutableStateFlow(ClientAccountDetailUiState())
     val uiState: StateFlow<ClientAccountDetailUiState> = _uiState.asStateFlow()
 
+    /** Visitas de esta cuenta, de la más reciente a la más antigua. */
+    val visitList: StateFlow<List<ClientVisit>> = visits.observeForClient(accountId)
+        .catch { emit(emptyList()) }
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5_000),
+            initialValue = emptyList(),
+        )
+
     init {
         refresh()
+    }
+
+    /** Apunta una visita en la ficha: fecha, trabajo y aparato dejado. */
+    fun addVisit(visitAt: Long, work: String, device: String) {
+        if (!ClientVisitMath.isValidWork(work)) return
+        viewModelScope.launch {
+            val ok = runCatching { visits.add(accountId, visitAt, work, device) }.isSuccess
+            _uiState.update { state -> state.copy(visitSaved = ok) }
+        }
+    }
+
+    fun onVisitSavedShown() {
+        _uiState.update { state -> state.copy(visitSaved = false) }
     }
 
     /** Vuelve a leer la cuenta al regresar de la edición. */
