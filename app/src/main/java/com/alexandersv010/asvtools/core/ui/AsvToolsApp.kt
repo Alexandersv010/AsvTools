@@ -111,6 +111,7 @@ import com.alexandersv010.asvtools.core.navigation.WifiCoverageRoute
 import com.alexandersv010.asvtools.core.navigation.GamePingRoute
 import com.alexandersv010.asvtools.core.navigation.SpeedMonitorRoute
 import com.alexandersv010.asvtools.core.navigation.HubRoute
+import com.alexandersv010.asvtools.core.navigation.HubSectionRoute
 import com.alexandersv010.asvtools.core.navigation.ImageCompressRoute
 import com.alexandersv010.asvtools.core.navigation.ImageHashRoute
 import com.alexandersv010.asvtools.core.navigation.ImageMetadataRoute
@@ -320,6 +321,7 @@ import com.alexandersv010.asvtools.feature.compass.route.RouteViewModel
 import com.alexandersv010.asvtools.feature.filehash.HashComparisonScreen
 import com.alexandersv010.asvtools.feature.filehash.HashComparisonViewModel
 import com.alexandersv010.asvtools.feature.hub.HubScreen
+import com.alexandersv010.asvtools.feature.hub.HubSectionScreen
 import com.alexandersv010.asvtools.feature.hub.HubViewModel
 import com.alexandersv010.asvtools.feature.images.PrivacyToolsScreen
 import com.alexandersv010.asvtools.feature.images.exif.MetadataScreen
@@ -497,15 +499,30 @@ fun AsvToolsApp(
             HubScreen(
                 uiState = uiState,
                 onToolClick = { tool -> tool.route?.let { route -> navController.navigate(route) } },
-                onSectionClick = { tool -> navController.navigate(tool.route) },
-                onToggleFavorite = viewModel::onToggleFavorite,
+                onSectionClick = { sectionId ->
+                    navController.navigate(HubSectionRoute(sectionId = sectionId.name))
+                },
+                onToggleFavorite = viewModel::toggleFavorite,
                 onRecentClick = { recent ->
                     recent.route?.let { route -> navController.navigate(route) }
                 },
-                onExpandedChange = viewModel::setExpanded,
                 onMoveSection = viewModel::moveSection,
                 onResetOrder = viewModel::resetOrder,
                 onSettingsClick = { navController.navigate(SettingsRoute) },
+            )
+        }
+
+        composable<HubSectionRoute> { backStackEntry ->
+            val viewModel: HubViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+            val route = backStackEntry.toRoute<HubSectionRoute>()
+
+            HubSectionScreen(
+                sectionId = route.sectionId,
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onToolClick = { tool -> tool.route?.let { target -> navController.navigate(target) } },
+                onToggleFavorite = viewModel::toggleFavorite,
             )
         }
 

@@ -99,6 +99,16 @@ object HubCatalog {
 
     val byId: Map<ToolId, HubSection> = sections.associateBy { section -> section.id }
 
+    /** Todas las claves estables, para sanear favoritas guardadas. */
+    val allKeys: List<String> = sections.flatMap { section ->
+        section.tools.map { tool -> tool.key }
+    }
+
+    /** Herramienta y sección por clave, para la fila de favoritas. */
+    val byKey: Map<String, HubToolRef> = sections.flatMap { section ->
+        section.tools.map { tool -> HubToolRef(section.id, tool) }
+    }.associateBy { ref -> ref.tool.key }
+
     /** Herramienta por su nombre de sección y título, para las recientes. */
     fun tool(section: ToolId, titleRes: Int): HubTool? =
         byId[section]?.tools?.firstOrNull { tool -> tool.titleRes == titleRes }
@@ -115,6 +125,9 @@ object HubCatalog {
             )
         },
     )
+
+    /** Sección a la que pertenece una herramienta. */
+    data class HubToolRef(val sectionId: ToolId, val tool: HubTool)
 
     /** Solo lo usan los dos documentos, que no tienen catálogo propio. */
     private data class DocsTool(

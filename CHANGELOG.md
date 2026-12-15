@@ -1,5 +1,36 @@
 # Registro de cambios de AsvTools
 
+## [1.23.1] — 2026-12-15
+
+**Hub más práctico.** Cambia solo la parte gráfica del hub: siguen las **20
+secciones** y **119 herramientas**, sin herramientas ni permisos nuevos.
+`versionCode` pasa a **30** y `versionName` a **1.23.1**; Room sigue en **33**.
+Hay **15 pruebas nuevas** (JVM) y **1178 en total**, sin fallos.
+
+- **Buscador arriba**: escribe «Buscar herramienta» y busca en las 119 por
+  nombre, sección y palabras de la descripción, sin importar mayúsculas ni
+  tildes. Mientras escribes salen los resultados en lista con su icono, su
+  sección debajo y la estrella; tocar abre la herramienta. Si no hay
+  resultados, un mensaje corto y el botón de borrar.
+- **Favoritos**: fila con hasta 4 herramientas. Se marcan y desmarcan con la
+  estrella de cada sección (y del resultado del buscador). Al marcar una
+  quinta sale la más antigua y un aviso corto lo dice. Si no hay ninguna, se
+  enseña una pista de cómo añadirlas. Se guardan en DataStore
+  (`hub_favorite_tool_keys`); las favoritas de atajos y widget siguen igual.
+- **Recientes**: hasta 3 chips con lo último de `tool_history`, sin inventar
+  datos si está vacío.
+- **Secciones en tarjetas**: dos columnas con el icono en un cuadro teñido, el
+  nombre y «N herr.», con fondo suave del color de cada sección. El modo
+  «Ordenar» con asa, flechas y restablecer sigue en la barra superior.
+- **Pantalla de sección**: al tocar una tarjeta se abre con volver, nombre,
+  buscador propio y una cabecera teñida con el icono grande y una frase corta
+  de la sección. Debajo, la cuadrícula de herramientas con icono, nombre y
+  estrella de favorita. Tocar una herramienta abre lo mismo que antes.
+- Se respetan el tema claro y oscuro y el acento de cada sección. Sin
+  dependencias nuevas y sin cambios en Room.
+- Compilación debug y release con R8 en verde; la APK firmada se publica en el
+  Release del tag con el certificado de siempre.
+
 ## [1.23.0] — 2026-12-15
 
 **Impresoras 3D y STL.** Dos secciones nuevas con trece herramientas: el hub

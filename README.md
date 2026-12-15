@@ -6,6 +6,8 @@ Ciento diecinueve herramientas de red, impresoras 3D, STL, sensores, imágenes, 
 
 **Android 8.0 o superior.** Gratis y sin cuenta. Funciona sin conexión salvo las herramientas de red y las impresoras 3D por red local.
 
+El hub muestra buscador, favoritas y recientes, y las 20 secciones como tarjetas con color. Toca una sección para abrir sus herramientas y marcar favoritas con la estrella.
+
 ## Secciones
 
 | Sección | Nº | Qué hace |
@@ -144,6 +146,7 @@ El segundo número es la versión de las herramientas y el tercero la de la part
 
 | Versión | Fecha | Novedad |
 | --- | --- | --- |
+| 1.23.1 | 2026-12-15 | Hub más práctico: buscador, favoritos, recientes y secciones con color |
 | 1.23.0 | 2026-12-15 | Impresoras 3D y STL: monitor en red local, G-code, coste, QR WiFi y herramientas STL |
 | 1.22.0 | 2026-12-15 | Test de velocidad: servidor cercano de la lista propia, actualizable sin publicar |
 | 1.21.0 | 2026-12-14 | Utilidades: cuadro de mando, copia de seguridad, notas y mapa de calor |

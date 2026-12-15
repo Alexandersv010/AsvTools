@@ -6,13 +6,13 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.alexandersv010.asvtools.core.tools.HubCatalog
 import com.alexandersv010.asvtools.core.tools.HubOrder
-import com.alexandersv010.asvtools.core.tools.Tool
-import com.alexandersv010.asvtools.core.tools.ToolId
+import com.alexandersv010.asvtools.core.tools.HubRecentMath
+import com.alexandersv010.asvtools.core.tools.HubRecentSource
 import com.alexandersv010.asvtools.core.tools.ToolRegistry
+import com.alexandersv010.asvtools.core.tools.ToolId
 import com.alexandersv010.asvtools.data.local.ToolHistoryDao
 import com.alexandersv010.asvtools.data.repository.NfcTagRepository
 import com.alexandersv010.asvtools.data.repository.ScanRepository
-import com.alexandersv010.asvtools.feature.system.shortcuts.FavoritesRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.flow.SharingStarted
@@ -22,18 +22,17 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
 /**
- * ViewModel del hub.
+ * ViewModel del hub y de la pantalla de sección.
  *
- * Junta el registro (14 secciones y 70 herramientas), el estado real de Room
- * (último escaneo, última etiqueta y las 5 acciones recientes) y las
- * preferencias de DataStore (orden y secciones plegadas). La búsqueda se hace
- * en la pantalla, porque necesita resolver los textos traducidos.
+ * Junta el catálogo (20 secciones y 119 herramientas), el estado real de Room
+ * (último escaneo, última etiqueta y las acciones recientes) y las
+ * preferencias de DataStore (orden de secciones y favoritas). La búsqueda se
+ * hace en la pantalla, porque necesita resolver los textos traducidos.
  */
 @HiltViewModel
 class HubViewModel @Inject constructor(
     scanRepository: ScanRepository,
     nfcTagRepository: NfcTagRepository,
-    private val favoritesRepository: FavoritesRepository,
     private val preferences: HubPreferencesRepository,
     toolHistoryDao: ToolHistoryDao,
 ) : ViewModel() {
@@ -41,8 +40,7 @@ class HubViewModel @Inject constructor(
     private val base = combine(
         scanRepository.observeLatestScan(),
         nfcTagRepository.observeLatestTag(),
-        favoritesRepository.favorites,
-    ) { scan, latestNfcTag, favorites ->
+    ) { scan, latestNfcTag ->
         val statuses = mapOf(
             ToolId.NETWORK_TOOLS to (
                 scan?.let { entity ->
@@ -62,51 +60,52 @@ class HubViewModel @Inject constructor(
                 } ?: HubToolStatus.Empty
                 ),
         )
-
-        Triple(statuses, favorites, latestNfcTag)
+        statuses
     }
 
     val uiState: StateFlow<HubUiState> = combine(
         base,
         preferences.sectionOrder,
-        preferences.collapsedSections,
+        preferences.favoriteTools,
         toolHistoryDao.observeRecent(limit = 60),
-    ) { (statuses, favorites, _), storedOrder, collapsed, history ->
+    ) { statuses, storedOrder, favoriteKeys, history ->
         val order = HubOrder.sanitize(storedOrder.map { id -> id.name })
         val sections = order.mapNotNull { id ->
             val section = HubCatalog.byId[id] ?: return@mapNotNull null
             val tool = ToolRegistry.tools.firstOrNull { it.id == id } ?: return@mapNotNull null
-            HubSectionUi(
-                section = section,
-                tool = tool,
-                expanded = id !in collapsed,
+            HubSectionUi(section = section, tool = tool)
+        }
+
+        val validSections = HubCatalog.sections.map { section -> section.id.name }.toSet()
+        val recent = HubRecentMath.pick(
+            entries = history.map { entity ->
+                HubRecentSource(
+                    title = entity.title,
+                    sectionName = entity.toolId.orEmpty(),
+                )
+            },
+            validSections = validSections,
+        ).mapNotNull { item ->
+            val sectionId = ToolId.entries.firstOrNull { id -> id.name == item.sectionName }
+                ?: return@mapNotNull null
+            HubRecent(
+                title = item.title,
+                icon = sectionIcon(sectionId),
+                route = sectionRoute(sectionId),
             )
         }
 
-        val recent = history
-            .asSequence()
-            .mapNotNull { entity ->
-                val sectionId = entity.toolId
-                    ?.let { name -> ToolId.entries.firstOrNull { id -> id.name == name } }
-                    ?: return@mapNotNull null
-                if (HubCatalog.byId[sectionId] == null) return@mapNotNull null
-                HubRecent(
-                    title = entity.title,
-                    icon = sectionIcon(sectionId),
-                    route = sectionRoute(sectionId),
-                )
+        val favorites = favoriteKeys.mapNotNull { key ->
+            HubCatalog.byKey[key]?.let { ref ->
+                HubFavoriteTool(key = key, tool = ref.tool, sectionId = ref.sectionId)
             }
-            .distinctBy { item -> item.title }
-            .take(5)
-            .toList()
+        }
 
         HubUiState(
             sections = sections,
             statuses = statuses,
             hasAnyData = statuses.values.any { status -> status != HubToolStatus.Empty },
-            favorites = favorites.mapNotNull { id ->
-                ToolRegistry.tools.firstOrNull { tool -> tool.id == id }
-            },
+            favorites = favorites,
             recent = recent,
             order = order,
             allTools = HubCatalog.sections.associate { section -> section.id to section.tools },
@@ -118,7 +117,7 @@ class HubViewModel @Inject constructor(
         initialValue = HubUiState(
             sections = HubCatalog.sections.mapNotNull { section ->
                 ToolRegistry.tools.firstOrNull { it.id == section.id }?.let { tool ->
-                    HubSectionUi(section = section, tool = tool, expanded = true)
+                    HubSectionUi(section = section, tool = tool)
                 }
             },
             order = HubOrder.defaultOrder(),
@@ -127,14 +126,9 @@ class HubViewModel @Inject constructor(
         ),
     )
 
-    /** Marca o desmarca una sección; los atajos y el widget se actualizan solos. */
-    fun onToggleFavorite(id: ToolId) {
-        viewModelScope.launch { favoritesRepository.toggle(id) }
-    }
-
-    /** Abre o pliega una sección y guarda el estado. */
-    fun setExpanded(id: ToolId, expanded: Boolean) {
-        viewModelScope.launch { preferences.setCollapsed(id, collapsed = !expanded) }
+    /** Marca o desmarca una herramienta; al llegar a 4 sale la más antigua. */
+    fun toggleFavorite(key: String) {
+        viewModelScope.launch { preferences.toggleFavoriteTool(key) }
     }
 
     /** Mueve una sección una posición y guarda el orden. */

@@ -4,6 +4,8 @@ import android.content.Context
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
+import com.alexandersv010.asvtools.core.tools.HubCatalog
+import com.alexandersv010.asvtools.core.tools.HubFavoritesMath
 import com.alexandersv010.asvtools.core.tools.HubOrder
 import com.alexandersv010.asvtools.core.tools.ToolId
 import com.alexandersv010.asvtools.settings.data.settingsDataStore
@@ -14,18 +16,23 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 
-/** Preferencias del hub: orden de secciones y secciones plegadas. */
+/** Preferencias del hub: orden de secciones, favoritas y secciones plegadas. */
 interface HubPreferencesRepository {
 
     val sectionOrder: Flow<List<ToolId>>
 
     val collapsedSections: Flow<Set<ToolId>>
 
+    /** Claves de las herramientas favoritas, de la más antigua a la más nueva. */
+    val favoriteTools: Flow<List<String>>
+
     suspend fun saveOrder(order: List<ToolId>)
 
     suspend fun resetOrder()
 
     suspend fun setCollapsed(id: ToolId, collapsed: Boolean)
+
+    suspend fun toggleFavoriteTool(key: String)
 }
 
 /**
@@ -60,11 +67,29 @@ class DataStoreHubPreferences @Inject constructor(
         }
     }
 
+    override val favoriteTools: Flow<List<String>> = context.settingsDataStore.data
+        .map { preferences ->
+            HubFavoritesMath.parse(preferences[FAVORITE_TOOLS], HubCatalog.allKeys)
+        }
+        .distinctUntilChanged()
+
     override suspend fun setCollapsed(id: ToolId, collapsed: Boolean) {
         context.settingsDataStore.edit { preferences ->
             val current = parseCollapsed(preferences[COLLAPSED])
             val updated = if (collapsed) current + id else current - id
             preferences[COLLAPSED] = updated.map { tool -> tool.name }.toSet()
+        }
+    }
+
+    override suspend fun toggleFavoriteTool(key: String) {
+        context.settingsDataStore.edit { preferences ->
+            val current = HubFavoritesMath.parse(preferences[FAVORITE_TOOLS], HubCatalog.allKeys)
+            val updated = HubFavoritesMath.toggle(current, key)
+            if (updated.isEmpty()) {
+                preferences.remove(FAVORITE_TOOLS)
+            } else {
+                preferences[FAVORITE_TOOLS] = HubFavoritesMath.serialize(updated)
+            }
         }
     }
 
@@ -76,5 +101,6 @@ class DataStoreHubPreferences @Inject constructor(
     private companion object {
         val SECTION_ORDER = stringPreferencesKey("hub_section_order")
         val COLLAPSED = stringSetPreferencesKey("hub_collapsed_sections")
+        val FAVORITE_TOOLS = stringPreferencesKey("hub_favorite_tool_keys")
     }
 }

@@ -40,6 +40,7 @@ fun AsvSearchField(
     onValueChange: (String) -> Unit,
     modifier: Modifier = Modifier,
     onClear: () -> Unit = {},
+    placeholder: String = stringResource(id = R.string.hub_search_hint),
 ) {
     OutlinedTextField(
         value = value,
@@ -47,7 +48,7 @@ fun AsvSearchField(
         modifier = modifier.fillMaxWidth(),
         singleLine = true,
         shape = RoundedCornerShape(Radius.medium),
-        placeholder = { Text(text = stringResource(id = R.string.hub_search_hint)) },
+        placeholder = { Text(text = placeholder) },
         leadingIcon = {
             Icon(
                 imageVector = Icons.Outlined.Search,

@@ -69,6 +69,16 @@ class HubCatalogTest {
         assertEquals(keys.size, keys.distinct().size)
     }
 
+    @Test
+    fun `el indice por clave cubre las ciento diecinueve herramientas`() {
+        assertEquals(119, HubCatalog.allKeys.size)
+        assertEquals(119, HubCatalog.allKeys.distinct().size)
+        assertEquals(119, HubCatalog.byKey.size)
+        HubCatalog.byKey.forEach { (key, ref) ->
+            assertEquals(key, ref.tool.key)
+        }
+    }
+
     /** Rutas nuevas de la 1.21.0, importadas aparte para no cargar Android. */
     private object UtilitiesRoutes {
         val all: List<Any> = listOf(

@@ -9,6 +9,10 @@ import kotlinx.serialization.Serializable
 @Serializable
 data object HubRoute
 
+/** Pantalla de una sección del hub, con buscador y herramientas. */
+@Serializable
+data class HubSectionRoute(val sectionId: String)
+
 /**
  * Enlace directo del widget y de otras apps: `asvtools://tool/<toolId>`.
  *

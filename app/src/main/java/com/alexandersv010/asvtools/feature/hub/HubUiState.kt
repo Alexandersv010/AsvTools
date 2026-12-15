@@ -25,11 +25,10 @@ sealed interface HubToolStatus {
     ) : HubToolStatus
 }
 
-/** Una sección pintada en el hub, con su estado de plegado. */
+/** Una sección del hub con su entrada en el registro. */
 data class HubSectionUi(
     val section: HubSection,
     val tool: Tool,
-    val expanded: Boolean,
 )
 
 /** Una herramienta reciente, leída de `tool_history`. */
@@ -39,15 +38,22 @@ data class HubRecent(
     val route: Any?,
 )
 
+/** Una herramienta marcada como favorita en el hub. */
+data class HubFavoriteTool(
+    val key: String,
+    val tool: HubTool,
+    val sectionId: ToolId,
+)
+
 /** Estado de la pantalla del hub. */
 data class HubUiState(
     val sections: List<HubSectionUi> = emptyList(),
     val statuses: Map<ToolId, HubToolStatus> = emptyMap(),
     /** Si al menos una herramienta tiene datos (para el pie discreto). */
     val hasAnyData: Boolean = false,
-    /** Secciones marcadas con la estrella (reutiliza atajos y widget). */
-    val favorites: List<Tool> = emptyList(),
-    /** Las 5 últimas acciones guardadas en `tool_history`. */
+    /** Herramientas favoritas, de la más antigua a la más nueva (máximo 4). */
+    val favorites: List<HubFavoriteTool> = emptyList(),
+    /** Las 3 últimas acciones guardadas en `tool_history`. */
     val recent: List<HubRecent> = emptyList(),
     /** Orden actual de las secciones, ya saneado. */
     val order: List<ToolId> = emptyList(),
