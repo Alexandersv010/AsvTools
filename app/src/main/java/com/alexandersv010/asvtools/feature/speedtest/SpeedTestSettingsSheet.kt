@@ -6,11 +6,14 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
@@ -27,6 +30,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.unit.dp
 import com.alexandersv010.asvtools.R
 import com.alexandersv010.asvtools.core.theme.Radius
 import com.alexandersv010.asvtools.core.theme.Spacing
@@ -39,9 +43,10 @@ import com.alexandersv010.asvtools.core.ui.components.SettingsHint
  * Hoja de ajustes del test de velocidad.
  *
  * Arriba, los servidores predefinidos: se eligen con un toque y se recuerdan
- * en DataStore. Abajo, «Personalizado» con las cuatro direcciones a mano,
- * validadas antes de guardar. Usa las mismas claves de DataStore que antes
- * (`speed_test_download_url`, `speed_test_upload_url`,
+ * en DataStore. Después, la lista propia de servidores cercanos con su botón
+ * para descargarla de nuevo. Abajo, «Personalizado» con las cuatro direcciones
+ * a mano, validadas antes de guardar. Usa las mismas claves de DataStore que
+ * antes (`speed_test_download_url`, `speed_test_upload_url`,
  * `speed_test_latency_host` y `speed_test_latency_port`), así que no se pierde
  * nada. Cada bloque es una tarjeta suave que se pliega sin líneas duras.
  */
@@ -51,13 +56,19 @@ fun SpeedTestSettingsSheet(
     targets: SpeedTestTargets,
     servers: List<SpeedTestServerItem>,
     selectedServerId: String,
+    nearbyServers: List<SpeedTestNearbyServer>,
+    isRefreshingNearby: Boolean,
+    nearbyRefreshResult: SpeedTestNearbyRefreshResult?,
+    nearbyUpdatedAt: Long?,
     onSelectServer: (String) -> Unit,
+    onRefreshNearbyServers: () -> Unit,
     onSave: (SpeedTestTargets) -> Unit,
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     var serversExpanded by rememberSaveable { mutableStateOf(true) }
+    var nearbyExpanded by rememberSaveable { mutableStateOf(true) }
     var customExpanded by rememberSaveable { mutableStateOf(true) }
 
     ModalBottomSheet(
@@ -85,7 +96,11 @@ fun SpeedTestSettingsSheet(
             Text(
                 text = stringResource(
                     id = R.string.speed_test_active_server,
-                    activeServerName(servers = servers, selectedServerId = selectedServerId),
+                    activeServerName(
+                        servers = servers,
+                        selectedServerId = selectedServerId,
+                        nearbyServers = nearbyServers,
+                    ),
                 ),
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.primary,
@@ -100,7 +115,23 @@ fun SpeedTestSettingsSheet(
                 ServerList(
                     servers = servers,
                     selectedServerId = selectedServerId,
+                    nearbyServers = nearbyServers,
                     onSelectServer = onSelectServer,
+                )
+            }
+
+            CollapsibleSettingsGroup(
+                title = stringResource(id = R.string.speed_test_settings_nearby_header),
+                hint = stringResource(id = R.string.speed_test_settings_nearby_hint),
+                expanded = nearbyExpanded,
+                onExpandedChange = { nearbyExpanded = it },
+            ) {
+                NearbyServersList(
+                    servers = nearbyServers,
+                    isRefreshing = isRefreshingNearby,
+                    result = nearbyRefreshResult,
+                    updatedAt = nearbyUpdatedAt,
+                    onRefresh = onRefreshNearbyServers,
                 )
             }
 
@@ -121,10 +152,14 @@ fun SpeedTestSettingsSheet(
 private fun activeServerName(
     servers: List<SpeedTestServerItem>,
     selectedServerId: String,
+    nearbyServers: List<SpeedTestNearbyServer>,
 ): String {
     if (selectedServerId == SpeedTestServerCatalog.AUTO_ID) {
         val best = servers.firstOrNull { item -> item.pingMs != null }?.server
         return best?.name ?: stringResource(id = R.string.speed_test_server_auto)
+    }
+    if (selectedServerId == SpeedTestServerCatalog.NEARBY_ID && nearbyServers.isNotEmpty()) {
+        return stringResource(id = R.string.speed_test_server_nearby)
     }
     return servers.firstOrNull { item -> item.server.id == selectedServerId }?.server?.name
         ?: stringResource(id = R.string.speed_test_server_auto)
@@ -135,6 +170,7 @@ private fun activeServerName(
 private fun ServerList(
     servers: List<SpeedTestServerItem>,
     selectedServerId: String,
+    nearbyServers: List<SpeedTestNearbyServer>,
     onSelectServer: (String) -> Unit,
 ) {
     SettingsChoiceRow(
@@ -143,6 +179,15 @@ private fun ServerList(
         selected = selectedServerId == SpeedTestServerCatalog.AUTO_ID,
         onClick = { onSelectServer(SpeedTestServerCatalog.AUTO_ID) },
     )
+
+    if (nearbyServers.isNotEmpty()) {
+        SettingsChoiceRow(
+            title = stringResource(id = R.string.speed_test_server_nearby),
+            subtitle = stringResource(id = R.string.speed_test_server_nearby_hint),
+            selected = selectedServerId == SpeedTestServerCatalog.NEARBY_ID,
+            onClick = { onSelectServer(SpeedTestServerCatalog.NEARBY_ID) },
+        )
+    }
 
     if (servers.isEmpty()) {
         SettingsEmpty(text = stringResource(id = R.string.speed_test_server_ping_loading))
@@ -158,6 +203,104 @@ private fun ServerList(
             selected = item.server.id == selectedServerId,
             onClick = { onSelectServer(item.server.id) },
         )
+    }
+}
+
+/** Lista propia de servidores cercanos, con el botón para refrescarla. */
+@Composable
+private fun NearbyServersList(
+    servers: List<SpeedTestNearbyServer>,
+    isRefreshing: Boolean,
+    result: SpeedTestNearbyRefreshResult?,
+    updatedAt: Long?,
+    onRefresh: () -> Unit,
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = Spacing.lg),
+        verticalArrangement = Arrangement.spacedBy(Spacing.xs),
+    ) {
+        if (servers.isEmpty()) {
+            SettingsEmpty(text = stringResource(id = R.string.speed_test_nearby_empty))
+        } else {
+            servers.forEach { server ->
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(vertical = Spacing.xs),
+                ) {
+                    Text(
+                        text = server.name,
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                    Text(
+                        text = server.subtitle,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+        }
+
+        updatedAt?.let { millis ->
+            Text(
+                text = stringResource(
+                    id = R.string.speed_test_nearby_updated_at,
+                    formatTestTimestamp(millis),
+                ),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+
+        OutlinedButton(
+            onClick = onRefresh,
+            enabled = !isRefreshing,
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            if (isRefreshing) {
+                CircularProgressIndicator(
+                    modifier = Modifier.size(18.dp),
+                    strokeWidth = 2.dp,
+                )
+                Spacer(modifier = Modifier.width(Spacing.sm))
+            }
+            Text(
+                text = stringResource(
+                    id = if (isRefreshing) {
+                        R.string.speed_test_nearby_refreshing
+                    } else {
+                        R.string.speed_test_nearby_refresh_action
+                    },
+                ),
+            )
+        }
+
+        when (result) {
+            is SpeedTestNearbyRefreshResult.Updated -> Text(
+                text = if (result.count == 0) {
+                    stringResource(id = R.string.speed_test_nearby_updated_empty)
+                } else {
+                    stringResource(id = R.string.speed_test_nearby_updated, result.count)
+                },
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.primary,
+            )
+
+            is SpeedTestNearbyRefreshResult.Failed -> Text(
+                text = if (result.cachedCount == 0) {
+                    stringResource(id = R.string.speed_test_nearby_failed_empty)
+                } else {
+                    stringResource(id = R.string.speed_test_nearby_failed_cached, result.cachedCount)
+                },
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.error,
+            )
+
+            null -> Unit
+        }
+        Spacer(modifier = Modifier.height(Spacing.xs))
     }
 }
 

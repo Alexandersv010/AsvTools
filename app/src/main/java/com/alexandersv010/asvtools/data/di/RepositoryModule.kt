@@ -56,7 +56,9 @@ import com.alexandersv010.asvtools.feature.dashboard.DataStoreDashboardPreferenc
 import com.alexandersv010.asvtools.feature.dashboard.DashboardPreferencesRepository
 import com.alexandersv010.asvtools.feature.hub.DataStoreHubPreferences
 import com.alexandersv010.asvtools.feature.hub.HubPreferencesRepository
+import com.alexandersv010.asvtools.feature.speedtest.data.DataStoreSpeedTestNearbyServersRepository
 import com.alexandersv010.asvtools.feature.speedtest.data.DataStoreSpeedTestTargetsRepository
+import com.alexandersv010.asvtools.feature.speedtest.data.SpeedTestNearbyServersRepository
 import com.alexandersv010.asvtools.feature.speedtest.data.SpeedTestTargetsRepository
 import com.alexandersv010.asvtools.feature.system.shortcuts.DataStoreFavoritesRepository
 import com.alexandersv010.asvtools.feature.system.shortcuts.FavoritesRepository
@@ -94,6 +96,12 @@ abstract class RepositoryModule {
     abstract fun bindSpeedTestTargetsRepository(
         implementation: DataStoreSpeedTestTargetsRepository,
     ): SpeedTestTargetsRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindSpeedTestNearbyServersRepository(
+        implementation: DataStoreSpeedTestNearbyServersRepository,
+    ): SpeedTestNearbyServersRepository
 
     @Binds
     @Singleton

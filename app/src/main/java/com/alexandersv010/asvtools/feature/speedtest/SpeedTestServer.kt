@@ -26,6 +26,8 @@ data class SpeedTestServer(
     val latencyPort: Int = 443,
     /** Si viene de las URLs manuales de Ajustes. */
     val isCustom: Boolean = false,
+    /** Si viene de la lista propia de servidores cercanos. */
+    val isNearby: Boolean = false,
 ) {
     val supportsUpload: Boolean get() = uploadUrl != null
 
@@ -50,6 +52,19 @@ object SpeedTestServerCatalog {
 
     /** Id del servidor formado con las URLs manuales de Ajustes. */
     const val CUSTOM_ID = "custom"
+
+    /** Opción que elige el mejor servidor de la lista propia al iniciar el test. */
+    const val NEARBY_ID = "nearby"
+
+    /** Servidor de respaldo: Cloudflare, el primero del catálogo. */
+    val cloudflare: SpeedTestServer get() = servers.first()
+
+    /** Marca de la opción «Cercano»; el servidor real se elige al iniciar el test. */
+    fun nearbyServer(): SpeedTestServer = cloudflare.copy(
+        id = NEARBY_ID,
+        name = "Cercano",
+        region = "Lista propia",
+    )
 
     val servers: List<SpeedTestServer> = listOf(
         SpeedTestServer(
@@ -210,4 +225,12 @@ data class SpeedTestServerSelectionUiState(
     val bestServer: SpeedTestServer? = null,
     /** Si queda algún ping en curso. */
     val isPinging: Boolean = false,
+    /** Servidores propios de la lista cercana (caché local validada). */
+    val nearbyServers: List<SpeedTestNearbyServer> = emptyList(),
+    /** Momento de la última descarga correcta de la lista cercana, o null. */
+    val nearbyUpdatedAt: Long? = null,
+    /** Si hay una descarga de la lista cercana en marcha. */
+    val isRefreshingNearby: Boolean = false,
+    /** Resultado de la última descarga pedida desde la hoja de ajustes. */
+    val nearbyRefreshResult: SpeedTestNearbyRefreshResult? = null,
 )

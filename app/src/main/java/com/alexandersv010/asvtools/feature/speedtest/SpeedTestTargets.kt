@@ -99,6 +99,28 @@ object SpeedTestTargetsValidation {
     fun parsePort(value: String): Int? =
         value.trim().toIntOrNull()?.takeIf { port -> port in MIN_PORT..MAX_PORT }
 
+    /** Un puerto válido está entre 1 y 65535. */
+    fun isValidPort(port: Int): Boolean = port in MIN_PORT..MAX_PORT
+
+    /**
+     * Servidor de la lista cercana: id y nombre visibles, las dos URLs HTTPS
+     * con host y la latencia por TCP con host sin esquema y puerto válido.
+     */
+    fun isValidNearbyServer(
+        id: String,
+        name: String,
+        downloadUrl: String,
+        uploadUrl: String,
+        pingHost: String,
+        pingPort: Int?,
+    ): Boolean = id.isNotBlank() &&
+        name.isNotBlank() &&
+        isValidUrl(downloadUrl) &&
+        isValidUrl(uploadUrl) &&
+        isValidHost(pingHost) &&
+        pingPort != null &&
+        isValidPort(pingPort)
+
     /** Campos mal escritos de un servidor propio, en el orden del formulario. */
     fun invalidFields(
         downloadUrl: String,

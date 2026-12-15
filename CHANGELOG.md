@@ -1,5 +1,28 @@
 # Registro de cambios de AsvTools
 
+## [1.22.0] — 2026-12-15
+
+**Test de velocidad con servidor cercano.** El selector del test añade la opción
+**«Cercano (lista propia)»** junto a «Automático» y «Personalizado». La lista
+son servidores propios verificados (pocos, sin servidores de Ookla) que se
+descargan de `config/speedtest-servers.json` en la rama main y se guardan en
+caché: se actualiza sin publicar versión con el botón «Actualizar lista» de la
+hoja de ajustes. Al iniciar el test se sondean con unas pocas sondas TCP y un
+tope de tiempo, se elige el de menor latencia y se comprueba por HTTPS con
+certificado válido; sirve para descarga, subida y ping. Si falla o tarda
+demasiado, el test sigue con Cloudflare y lo indica en pantalla. `versionCode`
+pasa a **28** y `versionName` a **1.22.0**; Room sigue en **31**, las
+herramientas en **106** y hay **29 pruebas nuevas** de validación, JSON,
+selección por latencia, caída a Cloudflare, caché y refresco (**993 en total**).
+
+- El archivo publicado va con la lista vacía hasta que Alex apruebe servidores
+  propios; la app descarta cualquier entrada sin HTTPS, con host mal escrito o
+  con puerto fuera de 1–65535.
+- Si la descarga de la lista falla, se sigue usando la caché anterior o
+  Cloudflare. Nada se envía: solo se lee el archivo fijo del repositorio.
+- El resto del test (catálogo de siempre, «Personalizado», historial y
+  resultados) sigue igual. Sin claves nuevas de Room ni cambios de base de datos.
+
 ## [1.21.0] — 2026-12-14
 
 **Utilidades.** Cuatro herramientas nuevas que cierran el documento de ideas: el

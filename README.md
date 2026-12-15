@@ -74,6 +74,7 @@ Widget del escritorio flexible: el tamaño que quieras, con una herramienta gran
 - Historial de velocidad: cada test con su red y sus cifras, media de los últimos 7 y 30 días, gráfica de bajada y subida, filtro por red, borrar y CSV.
 - Informe de red en PDF: vista previa con casillas para quitar secciones, nombre para el encabezado y compartir con el selector de Android. Nada se sube.
 - Diagnóstico del router: doble NAT, redirecciones UPnP si el router las ofrece y prueba de un puerto hacia fuera, con semáforo y pasos en lenguaje llano.
+- Test de velocidad con servidor cercano: la opción «Cercano» usa una lista propia de servidores verificados (`config/speedtest-servers.json`) que se refresca sin publicar versión; elige el de menor latencia al iniciar y, si falla, vuelve a Cloudflare.
 
 ## Clientes puerta a puerta
 
@@ -113,6 +114,7 @@ El segundo número es la versión de las herramientas y el tercero la de la part
 
 | Versión | Fecha | Novedad |
 | --- | --- | --- |
+| 1.22.0 | 2026-12-15 | Test de velocidad: servidor cercano de la lista propia, actualizable sin publicar |
 | 1.21.0 | 2026-12-14 | Utilidades: cuadro de mando, copia de seguridad, notas y mapa de calor |
 | 1.20.0 | 2026-12-14 | Clientes: modo entrega, visitas en la ficha y recordatorios |
 | 1.19.0 | 2026-12-13 | Red a fondo: historial de velocidad, informe PDF y diagnóstico del router |

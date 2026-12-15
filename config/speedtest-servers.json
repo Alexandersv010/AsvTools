@@ -1,0 +1,5 @@
+{
+  "format": 1,
+  "description": "Lista de servidores propios verificados para la opción «Cercano» del test de velocidad de AsvTools. La app descarga este archivo de la rama main y lo guarda en caché; no hace falta publicar una versión para cambiarlo. Cada elemento de «servers» tiene: id (único, texto), name (nombre visible), country (país o región visible), downloadUrl (URL HTTPS de descarga), uploadUrl (URL HTTPS de subida), pingHost (host sin esquema, sin barras y sin puerto) y pingPort (número entero de 1 a 65535). Solo se aceptan URLs https:// y entradas válidas; las demás se descartan. No se incluyen servidores de Ookla ni ningún servidor sin aprobación expresa.",
+  "servers": []
+}

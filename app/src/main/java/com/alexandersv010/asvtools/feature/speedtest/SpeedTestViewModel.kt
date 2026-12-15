@@ -8,6 +8,7 @@ import com.alexandersv010.asvtools.data.repository.SpeedHistoryRepository
 import com.alexandersv010.asvtools.data.repository.SpeedTestResultRepository
 import com.alexandersv010.asvtools.feature.networkscan.NetworkInfoProvider
 import com.alexandersv010.asvtools.feature.networkscan.NetworkLookupResult
+import com.alexandersv010.asvtools.feature.speedtest.data.SpeedTestNearbyServersRepository
 import com.alexandersv010.asvtools.feature.speedtest.data.SpeedTestTargetsRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
@@ -19,6 +20,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -30,14 +32,18 @@ import kotlinx.coroutines.withContext
  * - Mantiene el catálogo de servidores y el ping de cada uno en segundo plano.
  * - «Automático» usa el servidor con menor ping; si el usuario fija uno, se
  *   respeta y se guarda en DataStore.
- * - El test usa el servidor elegido para descarga y subida; si el servidor no
- *   admite subida, esa fase se omite con un aviso.
+ * - «Cercano» usa la lista propia descargada del repositorio: al iniciar el
+ *   test sondea sus servidores, elige el de menor latencia y, si ninguno
+ *   responde a tiempo, sigue con Cloudflare y lo indica en pantalla.
+ * - Si el servidor cercano falla durante el test, se repite con Cloudflare.
  * - El resultado se guarda en Room con nombre y host del servidor.
  */
 @HiltViewModel
 class SpeedTestViewModel @Inject constructor(
     private val engine: SpeedTestEngine,
     private val targetsRepository: SpeedTestTargetsRepository,
+    private val nearbyRepository: SpeedTestNearbyServersRepository,
+    private val nearbyProber: SpeedTestNearbyProber,
     private val resultRepository: SpeedTestResultRepository,
     private val historyRepository: SpeedHistoryRepository,
     private val networkInfoProvider: NetworkInfoProvider,
@@ -66,6 +72,11 @@ class SpeedTestViewModel @Inject constructor(
     private var savedServerId = SpeedTestServerCatalog.AUTO_ID
     private var lastCustomKey: String? = null
 
+    private var currentNearbyServers: List<SpeedTestNearbyServer> = emptyList()
+    private var nearbyUpdatedAt: Long? = null
+    private var isRefreshingNearby = false
+    private var nearbyRefreshResult: SpeedTestNearbyRefreshResult? = null
+
     /** Ping de cada servidor intentado; null si no respondió. */
     private val pingCache = mutableMapOf<String, Long?>()
     private val pingJobs = mutableMapOf<String, Job>()
@@ -83,6 +94,27 @@ class SpeedTestViewModel @Inject constructor(
                     rebuildServers(targets)
                 }
         }
+
+        viewModelScope.launch {
+            combine(
+                nearbyRepository.servers,
+                nearbyRepository.lastUpdatedAt,
+            ) { servers, updatedAt -> servers to updatedAt }
+                .collect { (servers, updatedAt) ->
+                    currentNearbyServers = servers
+                    nearbyUpdatedAt = updatedAt
+                    publishSelection()
+                }
+        }
+
+        viewModelScope.launch {
+            // Primera vez sin caché ni descarga previa: se intenta una descarga silenciosa.
+            val cached = nearbyRepository.servers.first()
+            val updatedAt = nearbyRepository.lastUpdatedAt.first()
+            if (cached.isEmpty() && updatedAt == null) {
+                refreshNearbyInternal(showResult = false)
+            }
+        }
     }
 
     /** Guarda los servidores propios desde la hoja de ajustes de la herramienta. */
@@ -90,14 +122,13 @@ class SpeedTestViewModel @Inject constructor(
         viewModelScope.launch { targetsRepository.saveTargets(targets) }
     }
 
-    /** El usuario elige «auto» o un servidor concreto del desplegable. */
+    /** El usuario elige «auto», «cercano» o un servidor concreto del desplegable. */
     fun onServerSelected(serverId: String) {
         if (_uiState.value.isRunning) return
-        if (serverId != SpeedTestServerCatalog.AUTO_ID &&
-            currentCatalog.none { server -> server.id == serverId }
-        ) {
-            return
-        }
+        val isValid = serverId == SpeedTestServerCatalog.AUTO_ID ||
+            currentCatalog.any { server -> server.id == serverId } ||
+            (serverId == SpeedTestServerCatalog.NEARBY_ID && currentNearbyServers.isNotEmpty())
+        if (!isValid) return
 
         savedServerId = serverId
         viewModelScope.launch {
@@ -129,153 +160,98 @@ class SpeedTestViewModel @Inject constructor(
         rebuildServers(currentTargets)
     }
 
+    /** Descarga la lista de servidores cercanos de la URL fija del repositorio. */
+    fun refreshNearbyServers() {
+        if (isRefreshingNearby) return
+        viewModelScope.launch { refreshNearbyInternal(showResult = true) }
+    }
+
+    private suspend fun refreshNearbyInternal(showResult: Boolean) {
+        isRefreshingNearby = true
+        if (showResult) nearbyRefreshResult = null
+        publishSelection()
+
+        val result = try {
+            nearbyRepository.refresh()
+        } catch (cancelled: CancellationException) {
+            isRefreshingNearby = false
+            publishSelection()
+            throw cancelled
+        } catch (_: Exception) {
+            SpeedTestNearbyRefreshResult.Failed(cachedCount = currentNearbyServers.size)
+        }
+
+        isRefreshingNearby = false
+        currentNearbyServers = nearbyRepository.servers.first()
+        nearbyUpdatedAt = nearbyRepository.lastUpdatedAt.first()
+        if (showResult) nearbyRefreshResult = result
+        publishSelection()
+    }
+
     /** Lanza un test completo; si ya hay uno en marcha, no hace nada. */
     fun startTest() {
         if (testJob?.isActive == true) return
 
-        val server = _serverSelection.value.effectiveServer ?: return
-        val serverTargets = SpeedTestTargets(
-            downloadUrl = server.downloadUrl,
-            uploadUrl = server.uploadUrl.orEmpty(),
-            latencyHost = server.latencyHost,
-            latencyPort = server.latencyPort,
-        )
-        val uploadSupported = server.supportsUpload
+        val selection = _serverSelection.value
+        val selectedServer = selection.effectiveServer ?: return
+        val useNearby = selection.selectedServerId == SpeedTestServerCatalog.NEARBY_ID
         cancelledByBackground = false
 
         _uiState.value = SpeedTestUiState(
-            phase = SpeedTestPhase.LATENCY,
+            phase = if (useNearby) SpeedTestPhase.SELECTING else SpeedTestPhase.LATENCY,
             phaseProgress = 0f,
-            serverUrl = server.hostLabel,
-            serverName = server.name,
-            serverHost = server.hostLabel,
+            serverUrl = if (useNearby) null else selectedServer.hostLabel,
+            serverName = if (useNearby) null else selectedServer.name,
+            serverHost = if (useNearby) null else selectedServer.hostLabel,
         )
 
         testJob = viewModelScope.launch {
             val startedAt = System.currentTimeMillis()
 
             try {
-                val latency = engine.measureLatency(serverTargets) { progress ->
-                    _uiState.update { state ->
-                        state.copy(
-                            phase = SpeedTestPhase.LATENCY,
-                            phaseProgress = progress.fraction,
-                            instantMbps = 0.0,
-                            peakMbps = 0.0,
-                        )
-                    }
-                }
-
-                _uiState.update { state ->
-                    state.copy(
-                        phase = SpeedTestPhase.DOWNLOAD,
-                        phaseProgress = 0f,
-                        pingMs = latency.pingMs,
-                        jitterMs = latency.jitterMs,
-                        instantMbps = 0.0,
-                        peakMbps = 0.0,
-                    )
-                }
-
-                val download = engine.measureDownload(serverTargets) { progress ->
-                    _uiState.update { state ->
-                        state.copy(
-                            phase = SpeedTestPhase.DOWNLOAD,
-                            phaseProgress = progress.fraction,
-                            instantMbps = progress.instantMbps,
-                            peakMbps = progress.peakMbps,
-                        )
-                    }
-                }
-
-                val upload = if (uploadSupported) {
-                    _uiState.update { state ->
-                        state.copy(
-                            phase = SpeedTestPhase.UPLOAD,
-                            phaseProgress = 0f,
-                            downloadMbps = download.averageMbps,
-                            downloadPeakMbps = download.peakMbps,
-                            instantMbps = 0.0,
-                            peakMbps = 0.0,
-                        )
-                    }
-
-                    engine.measureUpload(serverTargets) { progress ->
+                val server = if (useNearby) {
+                    val chosen = selectNearbyServer()
+                    if (chosen != null) {
                         _uiState.update { state ->
                             state.copy(
-                                phase = SpeedTestPhase.UPLOAD,
-                                phaseProgress = progress.fraction,
-                                instantMbps = progress.instantMbps,
-                                peakMbps = progress.peakMbps,
+                                serverName = chosen.name,
+                                serverUrl = chosen.hostLabel,
+                                serverHost = chosen.hostLabel,
                             )
                         }
+                        chosen
+                    } else {
+                        // La lista no respondió o tardó demasiado: Cloudflare.
+                        val fallback = SpeedTestServerCatalog.cloudflare
+                        _uiState.update { state ->
+                            state.copy(
+                                serverName = fallback.name,
+                                serverUrl = fallback.hostLabel,
+                                serverHost = fallback.hostLabel,
+                                usedCloudflareFallback = true,
+                            )
+                        }
+                        fallback
                     }
                 } else {
-                    // Servidor de solo descarga: no se lanza la fase de subida.
-                    null
+                    selectedServer
                 }
 
-                val uploadMbps = upload?.averageMbps ?: 0.0
-                val uploadPeakMbps = upload?.peakMbps ?: 0.0
-
-                val result = SpeedTestResultEntity(
-                    timestamp = startedAt,
-                    pingMs = latency.pingMs,
-                    jitterMs = latency.jitterMs,
-                    downloadMbps = download.averageMbps,
-                    downloadPeakMbps = download.peakMbps,
-                    uploadMbps = uploadMbps,
-                    uploadPeakMbps = uploadPeakMbps,
-                    serverUrl = server.hostLabel,
-                    error = null,
-                    serverName = server.name,
-                    serverHost = server.hostLabel,
-                )
-
-                val savedId = withContext(Dispatchers.IO) {
-                    resultRepository.saveResult(result)
-                }
-
-                // Historial nuevo con la red del test; si falla, el test sigue bien.
-                withContext(Dispatchers.IO) {
-                    runCatching {
-                        val snapshot = (networkInfoProvider.lookup() as?
-                            NetworkLookupResult.Available)?.snapshot
-                        val isMobile = networkInfoProvider.isMobileNetwork()
-                        val networkName = when {
-                            snapshot?.networkName != null -> snapshot.networkName
-                            snapshot != null -> "Ethernet"
-                            isMobile -> "Datos móviles"
-                            else -> "Red sin nombre"
-                        }
-                        historyRepository.save(
-                            SpeedTestRecordEntity(
-                                timestamp = startedAt,
-                                network = networkName,
-                                downloadMbps = download.averageMbps,
-                                uploadMbps = uploadMbps,
-                                pingMs = latency.pingMs,
-                                jitterMs = latency.jitterMs,
-                                serverName = server.name,
-                                serverHost = server.hostLabel,
-                                isMobile = isMobile,
-                            ),
-                        )
-                    }
-                }
-
-                _uiState.update { state ->
-                    state.copy(
-                        phase = SpeedTestPhase.FINISHED,
-                        instantMbps = uploadMbps,
-                        peakMbps = uploadPeakMbps,
-                        phaseProgress = 1f,
-                        uploadMbps = uploadMbps,
-                        uploadPeakMbps = uploadPeakMbps,
-                        uploadSkipped = !uploadSupported,
-                        savedResultId = savedId,
-                        completedAt = System.currentTimeMillis(),
+                try {
+                    runMeasurement(server = server, startedAt = startedAt)
+                } catch (error: SpeedTestException) {
+                    if (!server.isNearby || error.error == SpeedTestError.NO_NETWORK) throw error
+                    // El servidor cercano falló: se repite el test con Cloudflare y se avisa.
+                    val fallback = SpeedTestServerCatalog.cloudflare
+                    _uiState.value = SpeedTestUiState(
+                        phase = SpeedTestPhase.LATENCY,
+                        phaseProgress = 0f,
+                        serverName = fallback.name,
+                        serverUrl = fallback.hostLabel,
+                        serverHost = fallback.hostLabel,
+                        usedCloudflareFallback = true,
                     )
+                    runMeasurement(server = fallback, startedAt = System.currentTimeMillis())
                 }
             } catch (cancelled: CancellationException) {
                 _uiState.update { state ->
@@ -291,6 +267,9 @@ class SpeedTestViewModel @Inject constructor(
                         phase = SpeedTestPhase.FAILED,
                         error = error.error,
                         instantMbps = 0.0,
+                        // Sin red no se llegó a usar Cloudflare: solo se avisa del error.
+                        usedCloudflareFallback = state.usedCloudflareFallback &&
+                            error.error != SpeedTestError.NO_NETWORK,
                     )
                 }
             } catch (error: Exception) {
@@ -302,6 +281,173 @@ class SpeedTestViewModel @Inject constructor(
                     )
                 }
             }
+        }
+    }
+
+    /** Elige el servidor cercano de menor latencia; null si ninguno sirve a tiempo. */
+    private suspend fun selectNearbyServer(): SpeedTestServer? {
+        val candidates = currentNearbyServers
+        if (candidates.isEmpty()) return null
+        return SpeedTestNearbySelection.select(
+            servers = candidates,
+            probe = { host, port, timeoutMs -> nearbyProber.probeLatency(host, port, timeoutMs) },
+            verify = { server, timeoutMs -> nearbyProber.verifyHttps(server, timeoutMs) },
+        )?.toSpeedTestServer()
+    }
+
+    /** Mide latencia, descarga y subida con [server] y guarda el resultado. */
+    private suspend fun runMeasurement(server: SpeedTestServer, startedAt: Long) {
+        val serverTargets = SpeedTestTargets(
+            downloadUrl = server.downloadUrl,
+            uploadUrl = server.uploadUrl.orEmpty(),
+            latencyHost = server.latencyHost,
+            latencyPort = server.latencyPort,
+        )
+        val uploadSupported = server.supportsUpload
+
+        _uiState.update { state ->
+            state.copy(
+                phase = SpeedTestPhase.LATENCY,
+                phaseProgress = 0f,
+                instantMbps = 0.0,
+                peakMbps = 0.0,
+                pingMs = null,
+                jitterMs = null,
+                downloadMbps = null,
+                downloadPeakMbps = null,
+                uploadMbps = null,
+                uploadPeakMbps = null,
+                uploadSkipped = false,
+                error = null,
+                savedResultId = null,
+                completedAt = null,
+                serverUrl = server.hostLabel,
+                serverName = server.name,
+                serverHost = server.hostLabel,
+            )
+        }
+
+        val latency = engine.measureLatency(serverTargets) { progress ->
+            _uiState.update { state ->
+                state.copy(
+                    phase = SpeedTestPhase.LATENCY,
+                    phaseProgress = progress.fraction,
+                    instantMbps = 0.0,
+                    peakMbps = 0.0,
+                )
+            }
+        }
+
+        _uiState.update { state ->
+            state.copy(
+                phase = SpeedTestPhase.DOWNLOAD,
+                phaseProgress = 0f,
+                pingMs = latency.pingMs,
+                jitterMs = latency.jitterMs,
+                instantMbps = 0.0,
+                peakMbps = 0.0,
+            )
+        }
+
+        val download = engine.measureDownload(serverTargets) { progress ->
+            _uiState.update { state ->
+                state.copy(
+                    phase = SpeedTestPhase.DOWNLOAD,
+                    phaseProgress = progress.fraction,
+                    instantMbps = progress.instantMbps,
+                    peakMbps = progress.peakMbps,
+                )
+            }
+        }
+
+        val upload = if (uploadSupported) {
+            _uiState.update { state ->
+                state.copy(
+                    phase = SpeedTestPhase.UPLOAD,
+                    phaseProgress = 0f,
+                    downloadMbps = download.averageMbps,
+                    downloadPeakMbps = download.peakMbps,
+                    instantMbps = 0.0,
+                    peakMbps = 0.0,
+                )
+            }
+
+            engine.measureUpload(serverTargets) { progress ->
+                _uiState.update { state ->
+                    state.copy(
+                        phase = SpeedTestPhase.UPLOAD,
+                        phaseProgress = progress.fraction,
+                        instantMbps = progress.instantMbps,
+                        peakMbps = progress.peakMbps,
+                    )
+                }
+            }
+        } else {
+            // Servidor de solo descarga: no se lanza la fase de subida.
+            null
+        }
+
+        val uploadMbps = upload?.averageMbps ?: 0.0
+        val uploadPeakMbps = upload?.peakMbps ?: 0.0
+
+        val result = SpeedTestResultEntity(
+            timestamp = startedAt,
+            pingMs = latency.pingMs,
+            jitterMs = latency.jitterMs,
+            downloadMbps = download.averageMbps,
+            downloadPeakMbps = download.peakMbps,
+            uploadMbps = uploadMbps,
+            uploadPeakMbps = uploadPeakMbps,
+            serverUrl = server.hostLabel,
+            error = null,
+            serverName = server.name,
+            serverHost = server.hostLabel,
+        )
+
+        val savedId = withContext(Dispatchers.IO) {
+            resultRepository.saveResult(result)
+        }
+
+        // Historial nuevo con la red del test; si falla, el test sigue bien.
+        withContext(Dispatchers.IO) {
+            runCatching {
+                val snapshot = (networkInfoProvider.lookup() as?
+                    NetworkLookupResult.Available)?.snapshot
+                val isMobile = networkInfoProvider.isMobileNetwork()
+                val networkName = when {
+                    snapshot?.networkName != null -> snapshot.networkName
+                    snapshot != null -> "Ethernet"
+                    isMobile -> "Datos móviles"
+                    else -> "Red sin nombre"
+                }
+                historyRepository.save(
+                    SpeedTestRecordEntity(
+                        timestamp = startedAt,
+                        network = networkName,
+                        downloadMbps = download.averageMbps,
+                        uploadMbps = uploadMbps,
+                        pingMs = latency.pingMs,
+                        jitterMs = latency.jitterMs,
+                        serverName = server.name,
+                        serverHost = server.hostLabel,
+                        isMobile = isMobile,
+                    ),
+                )
+            }
+        }
+
+        _uiState.update { state ->
+            state.copy(
+                phase = SpeedTestPhase.FINISHED,
+                instantMbps = uploadMbps,
+                peakMbps = uploadPeakMbps,
+                phaseProgress = 1f,
+                uploadMbps = uploadMbps,
+                uploadPeakMbps = uploadPeakMbps,
+                uploadSkipped = !uploadSupported,
+                savedResultId = savedId,
+                completedAt = System.currentTimeMillis(),
+            )
         }
     }
 
@@ -380,15 +526,26 @@ class SpeedTestViewModel @Inject constructor(
         )
 
         val best = ordered.firstOrNull { item -> item.pingMs != null }?.server
-        val hasSaved = savedServerId != SpeedTestServerCatalog.AUTO_ID &&
+        val hasNearbySaved = savedServerId == SpeedTestServerCatalog.NEARBY_ID &&
+            currentNearbyServers.isNotEmpty()
+        val hasCatalogSaved = savedServerId != SpeedTestServerCatalog.AUTO_ID &&
+            savedServerId != SpeedTestServerCatalog.NEARBY_ID &&
             ordered.any { item -> item.server.id == savedServerId }
-        val resolvedId = if (hasSaved) savedServerId else SpeedTestServerCatalog.AUTO_ID
-        val effective = SpeedTestServerResolver.resolve(
-            selectedServerId = resolvedId,
-            catalog = currentCatalog,
-            pingByServerId = pingCache,
-            fallback = SpeedTestServerCatalog.servers.first(),
-        )
+        val resolvedId = when {
+            hasNearbySaved -> SpeedTestServerCatalog.NEARBY_ID
+            hasCatalogSaved -> savedServerId
+            else -> SpeedTestServerCatalog.AUTO_ID
+        }
+        val effective = if (resolvedId == SpeedTestServerCatalog.NEARBY_ID) {
+            SpeedTestServerCatalog.nearbyServer()
+        } else {
+            SpeedTestServerResolver.resolve(
+                selectedServerId = resolvedId,
+                catalog = currentCatalog,
+                pingByServerId = pingCache,
+                fallback = SpeedTestServerCatalog.cloudflare,
+            )
+        }
 
         _serverSelection.value = SpeedTestServerSelectionUiState(
             servers = ordered,
@@ -396,6 +553,10 @@ class SpeedTestViewModel @Inject constructor(
             effectiveServer = effective,
             bestServer = best,
             isPinging = pingingIds.isNotEmpty(),
+            nearbyServers = currentNearbyServers,
+            nearbyUpdatedAt = nearbyUpdatedAt,
+            isRefreshingNearby = isRefreshingNearby,
+            nearbyRefreshResult = nearbyRefreshResult,
         )
     }
 }

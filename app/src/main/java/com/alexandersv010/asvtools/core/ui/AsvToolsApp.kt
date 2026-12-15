@@ -784,6 +784,7 @@ fun AsvToolsApp(
                 onOpenHistory = { navController.navigate(SpeedTestHistoryRoute) },
                 onServerSelected = viewModel::onServerSelected,
                 onRefreshServerPings = viewModel::refreshServerPings,
+                onRefreshNearbyServers = viewModel::refreshNearbyServers,
                 onChangeServer = viewModel::chooseAnotherServer,
                 onAppMovedToBackground = viewModel::onAppMovedToBackground,
             )

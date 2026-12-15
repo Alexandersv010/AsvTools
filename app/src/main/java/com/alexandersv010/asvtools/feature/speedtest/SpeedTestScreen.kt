@@ -78,6 +78,7 @@ fun SpeedTestScreen(
     onOpenHistory: () -> Unit,
     onServerSelected: (String) -> Unit,
     onRefreshServerPings: () -> Unit,
+    onRefreshNearbyServers: () -> Unit,
     onChangeServer: () -> Unit,
     onAppMovedToBackground: () -> Unit,
     modifier: Modifier = Modifier,
@@ -145,11 +146,30 @@ fun SpeedTestScreen(
 
             serverSelection.effectiveServer?.let { active ->
                 Spacer(modifier = Modifier.height(4.dp))
+                val activeName = if (serverSelection.selectedServerId == SpeedTestServerCatalog.NEARBY_ID) {
+                    stringResource(id = R.string.speed_test_server_nearby)
+                } else {
+                    active.name
+                }
                 Text(
                     text = stringResource(
                         id = R.string.speed_test_active_server,
-                        active.name,
+                        activeName,
                     ),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+            }
+
+            if (uiState.usedCloudflareFallback) {
+                Spacer(modifier = Modifier.height(8.dp))
+                SpeedNoticeBanner(text = stringResource(id = R.string.speed_test_nearby_fallback))
+            }
+
+            if (uiState.phase == SpeedTestPhase.SELECTING) {
+                Spacer(modifier = Modifier.height(8.dp))
+                Text(
+                    text = stringResource(id = R.string.speed_test_selecting_nearby),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.primary,
                 )
@@ -173,10 +193,14 @@ fun SpeedTestScreen(
 
             if (uiState.isRunning) {
                 Spacer(modifier = Modifier.height(12.dp))
-                LinearProgressIndicator(
-                    progress = { uiState.phaseProgress },
-                    modifier = Modifier.fillMaxWidth(),
-                )
+                if (uiState.phase == SpeedTestPhase.SELECTING) {
+                    LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
+                } else {
+                    LinearProgressIndicator(
+                        progress = { uiState.phaseProgress },
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
             }
 
             val error = uiState.error
@@ -273,7 +297,12 @@ fun SpeedTestScreen(
             targets = targets,
             servers = serverSelection.servers,
             selectedServerId = serverSelection.selectedServerId,
+            nearbyServers = serverSelection.nearbyServers,
+            isRefreshingNearby = serverSelection.isRefreshingNearby,
+            nearbyRefreshResult = serverSelection.nearbyRefreshResult,
+            nearbyUpdatedAt = serverSelection.nearbyUpdatedAt,
             onSelectServer = onServerSelected,
+            onRefreshNearbyServers = onRefreshNearbyServers,
             onSave = onSaveTargets,
             onDismiss = { showSettings = false },
         )
@@ -299,16 +328,23 @@ private fun SpeedTestServerSelector(
         item.server.id == selection.selectedServerId
     }
     val isAuto = selection.selectedServerId == SpeedTestServerCatalog.AUTO_ID
+    val isNearby = selection.selectedServerId == SpeedTestServerCatalog.NEARBY_ID
     val autoLabel = stringResource(id = R.string.speed_test_server_auto)
-    val displayName = if (isAuto) autoLabel else selectedItem?.server?.name ?: autoLabel
-    val displayPing = if (isAuto) {
-        selection.bestServer?.let { best ->
+    val nearbyLabel = stringResource(id = R.string.speed_test_server_nearby)
+    val displayName = when {
+        isAuto -> autoLabel
+        isNearby -> nearbyLabel
+        else -> selectedItem?.server?.name ?: autoLabel
+    }
+    val displayPing = when {
+        isAuto -> selection.bestServer?.let { best ->
             selection.servers.firstOrNull { item -> item.server.id == best.id }?.pingMs
         }
-    } else {
-        selectedItem?.pingMs
+        isNearby -> null
+        else -> selectedItem?.pingMs
     }
     val pingText = when {
+        isNearby -> stringResource(id = R.string.speed_test_nearby_ping_hint)
         displayPing != null -> stringResource(id = R.string.speed_test_server_ping_value, displayPing)
         selection.isPinging -> stringResource(id = R.string.speed_test_server_ping_loading)
         else -> stringResource(id = R.string.speed_test_server_ping_unknown)
@@ -338,10 +374,10 @@ private fun SpeedTestServerSelector(
                     horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
                     Text(
-                        text = if (isAuto) {
-                            stringResource(id = R.string.speed_test_server_auto_hint)
-                        } else {
-                            selectedItem?.server?.region.orEmpty()
+                        text = when {
+                            isAuto -> stringResource(id = R.string.speed_test_server_auto_hint)
+                            isNearby -> stringResource(id = R.string.speed_test_server_nearby_hint)
+                            else -> selectedItem?.server?.region.orEmpty()
                         },
                     )
                     Text(text = pingText)
@@ -413,6 +449,35 @@ private fun SpeedTestServerSelector(
                     null
                 },
             )
+
+            if (selection.nearbyServers.isNotEmpty()) {
+                DropdownMenuItem(
+                    text = {
+                        Column {
+                            Text(text = nearbyLabel)
+                            Text(
+                                text = stringResource(id = R.string.speed_test_server_nearby_hint),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                    },
+                    onClick = {
+                        onServerSelected(SpeedTestServerCatalog.NEARBY_ID)
+                        expanded = false
+                    },
+                    trailingIcon = if (isNearby) {
+                        {
+                            Icon(
+                                imageVector = Icons.Outlined.Check,
+                                contentDescription = null,
+                            )
+                        }
+                    } else {
+                        null
+                    },
+                )
+            }
 
             if (selection.servers.isEmpty()) {
                 DropdownMenuItem(
@@ -492,7 +557,10 @@ private fun SpeedTestServerSelector(
 
 @Composable
 private fun PhaseIndicator(uiState: SpeedTestUiState) {
-    if (uiState.phase == SpeedTestPhase.IDLE || uiState.phase == SpeedTestPhase.FAILED) {
+    if (uiState.phase == SpeedTestPhase.IDLE ||
+        uiState.phase == SpeedTestPhase.FAILED ||
+        uiState.phase == SpeedTestPhase.SELECTING
+    ) {
         return
     }
 
@@ -631,6 +699,7 @@ private fun SpeedNoticeBanner(text: String) {
 @StringRes
 private fun SpeedTestPhase.labelRes(): Int = when (this) {
     SpeedTestPhase.IDLE -> R.string.speed_test_phase_ready
+    SpeedTestPhase.SELECTING -> R.string.speed_test_phase_selecting
     SpeedTestPhase.LATENCY -> R.string.speed_test_phase_latency
     SpeedTestPhase.DOWNLOAD -> R.string.speed_test_phase_download
     SpeedTestPhase.UPLOAD -> R.string.speed_test_phase_upload

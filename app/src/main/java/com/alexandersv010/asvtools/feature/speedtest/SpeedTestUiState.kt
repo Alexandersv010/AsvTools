@@ -4,6 +4,8 @@ package com.alexandersv010.asvtools.feature.speedtest
 enum class SpeedTestPhase {
     /** Esperando a que el usuario empiece. */
     IDLE,
+    /** Buscando el servidor cercano de menor latencia antes del test. */
+    SELECTING,
     /** Midiendo latencia (handshake TCP). */
     LATENCY,
     /** Midiendo descarga. */
@@ -44,6 +46,8 @@ data class SpeedTestUiState(
     val serverHost: String? = null,
     /** Si el servidor solo permite descarga y se omitió la subida. */
     val uploadSkipped: Boolean = false,
+    /** Si se eligió «Cercano» y el test acabó usando Cloudflare. */
+    val usedCloudflareFallback: Boolean = false,
     /** Id del resultado guardado en Room. */
     val savedResultId: Long? = null,
     /** Momento en que terminó el test, en epoch millis. */
@@ -51,7 +55,8 @@ data class SpeedTestUiState(
 ) {
 
     val isRunning: Boolean
-        get() = phase == SpeedTestPhase.LATENCY ||
+        get() = phase == SpeedTestPhase.SELECTING ||
+            phase == SpeedTestPhase.LATENCY ||
             phase == SpeedTestPhase.DOWNLOAD ||
             phase == SpeedTestPhase.UPLOAD
 
