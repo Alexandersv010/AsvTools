@@ -1,10 +1,16 @@
 package com.alexandersv010.asvtools.feature.printers
 
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Calculate
+import androidx.compose.material.icons.outlined.Description
 import androidx.compose.material.icons.outlined.Print
+import androidx.compose.material.icons.outlined.QrCode2
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.alexandersv010.asvtools.R
+import com.alexandersv010.asvtools.core.navigation.GcodeAnalyzerRoute
+import com.alexandersv010.asvtools.core.navigation.PrintCostRoute
 import com.alexandersv010.asvtools.core.navigation.PrinterListRoute
+import com.alexandersv010.asvtools.core.navigation.WifiQrRoute
 import com.alexandersv010.asvtools.core.tools.CatalogTool
 
 /** Una herramienta de la sección «Impresoras 3D». */
@@ -16,8 +22,8 @@ data class PrinterTool(
 ) : CatalogTool
 
 /**
- * Catálogo de «Impresoras 3D»: una entrada que abre la lista de impresoras, el
- * descubrimiento en la red local y el monitor de cada una.
+ * Catálogo de «Impresoras 3D»: monitor local, analizador de G-code,
+ * calculadora de coste y QR de WiFi de la placa.
  */
 object PrintersCatalog {
 
@@ -27,6 +33,24 @@ object PrintersCatalog {
             descriptionRes = R.string.tool_printer_monitor_description,
             icon = Icons.Outlined.Print,
             route = PrinterListRoute,
+        ),
+        PrinterTool(
+            titleRes = R.string.tool_gcode_title,
+            descriptionRes = R.string.tool_gcode_description,
+            icon = Icons.Outlined.Description,
+            route = GcodeAnalyzerRoute,
+        ),
+        PrinterTool(
+            titleRes = R.string.tool_cost_title,
+            descriptionRes = R.string.tool_cost_description,
+            icon = Icons.Outlined.Calculate,
+            route = PrintCostRoute(),
+        ),
+        PrinterTool(
+            titleRes = R.string.tool_wifiqr_title,
+            descriptionRes = R.string.tool_wifiqr_description,
+            icon = Icons.Outlined.QrCode2,
+            route = WifiQrRoute,
         ),
     )
 }

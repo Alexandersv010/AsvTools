@@ -640,6 +640,21 @@ data class PrinterFormRoute(
 @Serializable
 data class PrinterMonitorRoute(val printerId: Long)
 
+/** Analizador de G-code: tiempo, filamento, capas y avisos de seguridad. */
+@Serializable
+data object GcodeAnalyzerRoute
+
+/** Calculadora de coste y consumo; admite gramos y horas del analizador. */
+@Serializable
+data class PrintCostRoute(
+    val prefillGrams: Double = -1.0,
+    val prefillHours: Double = -1.0,
+)
+
+/** QR WiFi de la placa de la impresora. */
+@Serializable
+data object WifiQrRoute
+
 /** Ajustes de la app. */
 @Serializable
 data object SettingsRoute

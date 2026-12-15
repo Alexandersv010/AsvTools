@@ -28,6 +28,7 @@ import com.alexandersv010.asvtools.data.local.entity.NetworkDeviceEntity
 import com.alexandersv010.asvtools.data.local.entity.NetworkSightingEntity
 import com.alexandersv010.asvtools.data.local.entity.NfcTagEntity
 import com.alexandersv010.asvtools.data.local.entity.PressureReadingEntity
+import com.alexandersv010.asvtools.data.local.entity.PrintCostEstimateEntity
 import com.alexandersv010.asvtools.data.local.entity.PrinterEntity
 import com.alexandersv010.asvtools.data.local.entity.QrGeneratedEntity
 import com.alexandersv010.asvtools.data.local.entity.QuickNoteEntity
@@ -56,6 +57,9 @@ import com.alexandersv010.asvtools.data.local.entity.WorkoutSetEntity
 
 /**
  * Base de datos local de AsvTools.
+ *
+ * Versión 33: añade `print_cost_estimates` (cálculos de coste de impresión
+ * guardados).
  *
  * Versión 32: añade `printers` (perfiles de impresoras 3D con su clave de API
  * cifrada).
@@ -158,8 +162,9 @@ import com.alexandersv010.asvtools.data.local.entity.WorkoutSetEntity
         QuickNoteEntity::class,
         WifiHeatPointEntity::class,
         PrinterEntity::class,
+        PrintCostEstimateEntity::class,
     ],
-    version = 32,
+    version = 33,
     exportSchema = true,
 )
 abstract class AsvToolsDatabase : RoomDatabase() {
@@ -226,12 +231,14 @@ abstract class AsvToolsDatabase : RoomDatabase() {
 
     abstract fun printerDao(): PrinterDao
 
+    abstract fun printCostEstimateDao(): PrintCostEstimateDao
+
     abstract fun dashboardDao(): DashboardDao
 
     companion object {
         const val DATABASE_NAME = "asvtools.db"
 
         /** Versión actual; la copia de seguridad la usa para validar el archivo. */
-        const val VERSION = 32
+        const val VERSION = 33
     }
 }

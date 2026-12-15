@@ -9,6 +9,7 @@ import com.alexandersv010.asvtools.data.repository.GlobalHistoryRepository
 import com.alexandersv010.asvtools.data.repository.NetworkAlertsRepository
 import com.alexandersv010.asvtools.data.repository.MindRepository
 import com.alexandersv010.asvtools.data.repository.NutritionRepository
+import com.alexandersv010.asvtools.data.repository.PrintCostRepository
 import com.alexandersv010.asvtools.data.repository.PrinterRepository
 import com.alexandersv010.asvtools.data.repository.NfcTagRepository
 import com.alexandersv010.asvtools.data.repository.QrGeneratedRepository
@@ -25,6 +26,7 @@ import com.alexandersv010.asvtools.data.repository.RoomCarrierQualityRepository
 import com.alexandersv010.asvtools.data.repository.RoomNetworkAlertsRepository
 import com.alexandersv010.asvtools.data.repository.RoomMindRepository
 import com.alexandersv010.asvtools.data.repository.RoomNutritionRepository
+import com.alexandersv010.asvtools.data.repository.RoomPrintCostRepository
 import com.alexandersv010.asvtools.data.repository.RoomPrinterRepository
 import com.alexandersv010.asvtools.data.repository.RoomNfcTagRepository
 import com.alexandersv010.asvtools.data.repository.RoomQrGeneratedRepository
@@ -272,6 +274,12 @@ abstract class RepositoryModule {
     abstract fun bindPrinterRepository(
         implementation: RoomPrinterRepository,
     ): PrinterRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindPrintCostRepository(
+        implementation: RoomPrintCostRepository,
+    ): PrintCostRepository
 
     @Binds
     @Singleton

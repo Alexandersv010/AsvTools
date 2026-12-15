@@ -18,6 +18,7 @@ import com.alexandersv010.asvtools.data.local.NetworkAlertsDao
 import com.alexandersv010.asvtools.data.local.NetworkDeviceDao
 import com.alexandersv010.asvtools.data.local.NfcTagDao
 import com.alexandersv010.asvtools.data.local.PressureReadingDao
+import com.alexandersv010.asvtools.data.local.PrintCostEstimateDao
 import com.alexandersv010.asvtools.data.local.PrinterDao
 import com.alexandersv010.asvtools.data.local.QrGeneratedDao
 import com.alexandersv010.asvtools.data.local.QrScanDao
@@ -93,6 +94,7 @@ object DatabaseModule {
                 DatabaseMigrations.MIGRATION_29_30,
                 DatabaseMigrations.MIGRATION_30_31,
                 DatabaseMigrations.MIGRATION_31_32,
+                DatabaseMigrations.MIGRATION_32_33,
             )
             .build()
 
@@ -205,6 +207,10 @@ object DatabaseModule {
 
     @Provides
     fun providePrinterDao(database: AsvToolsDatabase): PrinterDao = database.printerDao()
+
+    @Provides
+    fun providePrintCostEstimateDao(database: AsvToolsDatabase): PrintCostEstimateDao =
+        database.printCostEstimateDao()
 
     @Provides
     fun provideDashboardDao(database: AsvToolsDatabase): DashboardDao = database.dashboardDao()

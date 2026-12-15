@@ -1233,4 +1233,45 @@ object DatabaseMigrations {
             )
         }
     }
+
+    /**
+     * Versión 32 → 33: añade `print_cost_estimates` con los cálculos de coste
+     * de impresión guardados y su índice por fecha.
+     *
+     * El SQL coincide con [PrintCostEstimateEntity]; Room valida el esquema al
+     * abrir la base de datos.
+     */
+    val MIGRATION_32_33: Migration = object : Migration(32, 33) {
+        override fun migrate(database: SupportSQLiteDatabase) {
+            database.execSQL(
+                """
+                CREATE TABLE IF NOT EXISTS `print_cost_estimates` (
+                    `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                    `name` TEXT NOT NULL,
+                    `grams` REAL NOT NULL,
+                    `pricePerKg` REAL NOT NULL,
+                    `hours` REAL NOT NULL,
+                    `watts` REAL NOT NULL,
+                    `pricePerKwh` REAL NOT NULL,
+                    `machineCostPerHour` REAL NOT NULL,
+                    `marginPercent` REAL NOT NULL,
+                    `units` INTEGER NOT NULL,
+                    `materialCost` REAL NOT NULL,
+                    `energyCost` REAL NOT NULL,
+                    `machineCost` REAL NOT NULL,
+                    `totalCost` REAL NOT NULL,
+                    `salePriceWithMargin` REAL NOT NULL,
+                    `costPerUnit` REAL NOT NULL,
+                    `pricePerUnit` REAL NOT NULL,
+                    `profitTotal` REAL NOT NULL,
+                    `createdAt` INTEGER NOT NULL
+                )
+                """.trimIndent(),
+            )
+            database.execSQL(
+                "CREATE INDEX IF NOT EXISTS `index_print_cost_estimates_createdAt` " +
+                    "ON `print_cost_estimates` (`createdAt`)",
+            )
+        }
+    }
 }

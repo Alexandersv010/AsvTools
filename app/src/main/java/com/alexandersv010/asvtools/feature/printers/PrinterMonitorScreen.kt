@@ -196,7 +196,7 @@ fun PrinterMonitorScreen(
         ) {
             uiState.error?.let { failure ->
                 item(key = "monitor-error") {
-                    Notice(text = failureText(failure))
+                    Notice(text = printerFailureText(failure))
                 }
             }
             if (uiState.commandError) {
@@ -306,21 +306,6 @@ fun PrinterMonitorScreen(
         }
     }
 }
-
-@Composable
-private fun failureText(failure: PrinterFailure): String = stringResource(
-    id = when (failure) {
-        PrinterFailure.INSECURE_HTTP -> R.string.printer_error_insecure_http
-        PrinterFailure.TIMEOUT -> R.string.printer_error_timeout
-        PrinterFailure.UNREACHABLE -> R.string.printer_error_unreachable
-        PrinterFailure.TLS -> R.string.printer_error_tls
-        PrinterFailure.UNAUTHORIZED -> R.string.printer_error_unauthorized
-        PrinterFailure.INVALID_RESPONSE -> R.string.printer_error_invalid_response
-        PrinterFailure.KEY_MISSING -> R.string.printer_error_key_missing
-        PrinterFailure.KEY_UNREADABLE -> R.string.printer_error_key_unreadable
-        PrinterFailure.COMMAND_FAILED -> R.string.printer_monitor_command_failed
-    },
-)
 
 @Composable
 private fun statusLabel(status: PrinterStatus): String = stringResource(

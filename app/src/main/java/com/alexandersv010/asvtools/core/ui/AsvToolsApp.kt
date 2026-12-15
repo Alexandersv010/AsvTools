@@ -177,6 +177,12 @@ import com.alexandersv010.asvtools.core.navigation.PrintersRoute
 import com.alexandersv010.asvtools.core.navigation.PrinterListRoute
 import com.alexandersv010.asvtools.core.navigation.PrinterFormRoute
 import com.alexandersv010.asvtools.core.navigation.PrinterMonitorRoute
+import com.alexandersv010.asvtools.core.navigation.GcodeAnalyzerRoute
+import com.alexandersv010.asvtools.core.navigation.PrintCostRoute
+import com.alexandersv010.asvtools.core.navigation.WifiQrRoute
+import com.alexandersv010.asvtools.feature.printers.gcode.GcodeAnalyzerScreen
+import com.alexandersv010.asvtools.feature.printers.cost.PrintCostScreen
+import com.alexandersv010.asvtools.feature.printers.wifiqr.WifiQrScreen
 import com.alexandersv010.asvtools.core.permissions.rememberPermissionsRequest
 import com.alexandersv010.asvtools.feature.bluetooth.BtToolsScreen
 import com.alexandersv010.asvtools.feature.bluetooth.beacon.BeaconEmulatorScreen
@@ -2225,6 +2231,25 @@ fun AsvToolsApp(
                     navController.navigate(PrinterFormRoute(printerId = printerId))
                 },
             )
+        }
+
+        composable<GcodeAnalyzerRoute> {
+            GcodeAnalyzerScreen(
+                onBack = { navController.popBackStack() },
+                onUseInCost = { grams, hours ->
+                    navController.navigate(
+                        PrintCostRoute(prefillGrams = grams, prefillHours = hours),
+                    )
+                },
+            )
+        }
+
+        composable<PrintCostRoute> {
+            PrintCostScreen(onBack = { navController.popBackStack() })
+        }
+
+        composable<WifiQrRoute> {
+            WifiQrScreen(onBack = { navController.popBackStack() })
         }
 
         composable<DashboardRoute> {

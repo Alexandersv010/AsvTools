@@ -20,7 +20,10 @@ object PrinterApiUrls {
 
     fun moonrakerInfo(baseUrl: String): String = "$baseUrl/printer/info"
 
-    /** Listado de archivos de Moonraker (por si se quiere comprobar la API de archivos). */
+    /** Listado de archivos de OctoPrint con subcarpetas. */
+    fun octoPrintFiles(baseUrl: String): String = "$baseUrl/api/files/local?recursive=true"
+
+    /** Listado de archivos de Moonraker. */
     fun moonrakerFiles(baseUrl: String): String = "$baseUrl/server/files/list?root=gcodes"
 
     fun moonrakerMetadata(baseUrl: String, fileName: String): String {

@@ -39,4 +39,13 @@ object PrinterFormat {
 
     fun clockTime(millis: Long, locale: Locale = Locale.getDefault()): String =
         SimpleDateFormat("HH:mm:ss", locale).format(Date(millis))
+
+    fun bytes(bytes: Long?): String {
+        if (bytes == null || bytes < 0L) return "—"
+        return when {
+            bytes < 1024L -> "$bytes B"
+            bytes < 1024L * 1024L -> String.format(Locale.US, "%.1f KB", bytes / 1024.0)
+            else -> String.format(Locale.US, "%.1f MB", bytes / (1024.0 * 1024.0))
+        }
+    }
 }

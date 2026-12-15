@@ -34,8 +34,8 @@ class PrinterHttpStream(
     val contentType: String?,
     val input: InputStream,
     private val closer: () -> Unit,
-) {
-    fun close() {
+) : java.io.Closeable {
+    override fun close() {
         runCatching { input.close() }
         runCatching { closer() }
     }

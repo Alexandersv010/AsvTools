@@ -1,28 +1,32 @@
 package com.alexandersv010.asvtools.core.tools
 
+import com.alexandersv010.asvtools.core.navigation.GcodeAnalyzerRoute
+import com.alexandersv010.asvtools.core.navigation.PrintCostRoute
+import com.alexandersv010.asvtools.core.navigation.PrinterListRoute
+import com.alexandersv010.asvtools.core.navigation.WifiQrRoute
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** Recuento del hub: 19 secciones y 107 herramientas en la 1.23.0 (pieza 1). */
+/** Recuento del hub: 19 secciones y 110 herramientas en la 1.23.0 (pieza 2). */
 class HubCatalogTest {
 
     @Test
-    fun `el hub tiene diecinueve secciones y ciento siete herramientas`() {
+    fun `el hub tiene diecinueve secciones y ciento diez herramientas`() {
         assertEquals(19, HubCatalog.sections.size)
-        assertEquals(107, HubCatalog.totalTools)
+        assertEquals(110, HubCatalog.totalTools)
     }
 
     @Test
-    fun `la seccion de impresoras esta al final y trae su herramienta`() {
+    fun `la seccion de impresoras esta al final y trae sus cuatro herramientas`() {
         val section = HubCatalog.sections.last()
         assertEquals(ToolId.PRINTERS, section.id)
-        assertEquals(1, section.toolCount)
-        assertTrue(
-            section.tools.any { tool ->
-                tool.route == com.alexandersv010.asvtools.core.navigation.PrinterListRoute
-            },
-        )
+        assertEquals(4, section.toolCount)
+        val routes = section.tools.map { tool -> tool.route }
+        assertTrue(routes.any { route -> route == PrinterListRoute })
+        assertTrue(routes.any { route -> route == GcodeAnalyzerRoute })
+        assertTrue(routes.any { route -> route == PrintCostRoute() })
+        assertTrue(routes.any { route -> route == WifiQrRoute })
     }
 
     @Test
