@@ -121,6 +121,13 @@ Widget del escritorio flexible: el tamaño que quieras, con una herramienta gran
 - Huella SHA-256 de un archivo, sin subirlo, y comparación con un hash pegado.
 - Historial de análisis y ajustes con la clave opcional de VirusTotal.
 
+## APK publicada (1.23.0)
+
+- **Archivo:** `AsvTools-1.23.0.apk` · [Release v1.23.0](https://github.com/Alexandersv010/AsvTools/releases/tag/v1.23.0)
+- **Versión:** `versionName` 1.23.0 · `versionCode` 29 · Android 8.0 o superior
+- **Tamaño:** 7.085.208 bytes (≈ 6,76 MiB)
+- **SHA-256:** `4f61da663315e08c504daf45ad2d4a0df9f27f2d648cea93deb5ecfd3cc97d2a`
+
 ## Compilar
 
 Necesitas JDK 17 y el SDK de Android 35.
