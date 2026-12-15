@@ -28,9 +28,7 @@ class BleScanSaver @Inject constructor(
     ) {
         if (devices.isEmpty()) return
         scope.launch {
-            val saved = runCatching { repository.saveScan(devices) }
-                .onFailure { error -> error.printStackTrace() }
-                .isSuccess
+            val saved = runCatching { repository.saveScan(devices) }.isSuccess
             withContext(Dispatchers.Main.immediate) {
                 onFinished(saved)
             }

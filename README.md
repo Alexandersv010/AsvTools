@@ -1,10 +1,10 @@
 # 🧰 AsvTools
 
-Ciento seis herramientas de red, sensores, imágenes, texto, documentos, clientes, salud, utilidades y seguridad en una app Android. Sin cuentas, sin anuncios y sin telemetría: todo se queda en el dispositivo.
+Ciento diecinueve herramientas de red, impresoras 3D, STL, sensores, imágenes, texto, documentos, clientes, salud, utilidades y seguridad en una app Android. Sin cuentas, sin anuncios y sin telemetría: todo se queda en el dispositivo.
 
 [⬇️ Descargar la última APK](https://github.com/Alexandersv010/AsvTools/releases/latest) · [Cambios](CHANGELOG.md)
 
-**Android 8.0 o superior.** Gratis y sin cuenta. Funciona sin conexión salvo las herramientas de red.
+**Android 8.0 o superior.** Gratis y sin cuenta. Funciona sin conexión salvo las herramientas de red y las impresoras 3D por red local.
 
 ## Secciones
 
@@ -28,8 +28,31 @@ Ciento seis herramientas de red, sensores, imágenes, texto, documentos, cliente
 | 📄 Documentos | 2 | Escáner a PDF y biblioteca |
 | 👥 Clientes | 4 | Altas, modo entrega, visitas y recordatorios |
 | 🧰 Utilidades | 4 | Cuadro de mando, copia de seguridad, notas y mapa de calor WiFi |
+| 🖨️ Impresoras 3D | 4 | Perfiles, monitor en red local, G-code, coste y QR WiFi |
+| 🧊 STL y modelos | 9 | Visor, reparar, escalar, girar, cortar, convertir y generar |
 
 Widget del escritorio flexible: el tamaño que quieras, con una herramienta grande o una lista de hasta 8 accesos que abren su herramienta aunque la app esté abierta.
+
+## Impresoras 3D
+
+- Perfiles locales: nombre, tipo (OctoPrint o Klipper/Moonraker), dirección, volumen, material y webcam opcional; la clave de API se guarda cifrada en el móvil.
+- Descubrimiento en la red local por mDNS, SSDP y sondas a los puertos 80 y 4408, con botón de cancelar y alta con un toque.
+- Monitor en vivo: estado, trabajo, progreso y temperaturas; pausar, reanudar, cancelar, webcam por foto o MJPEG y avisos al terminar o fallar.
+- Analizador de G-code: desde el móvil o desde una impresora en streaming; tiempo del slicer y estimación, filamento, capas, material, boquilla, tamaño y avisos de seguridad.
+- Calculadora de coste: material, luz, máquina, precio y margen, con historial local, borrado y CSV.
+- QR WiFi para la placa: se guarda como PNG, se comparte o se copia el texto.
+
+## STL y modelos
+
+- Visor 3D con giro, medidas, peso estimado y encaje en el volumen y material del perfil de impresora.
+- Reparar: suelda vértices, tapa agujeros simples, quita triángulos malos y arregla normales.
+- Escalar y girar: por porcentaje o por medida, giro, centrado y apoyo sobre la cama.
+- Cortar: plano X, Y o Z, una o las dos mitades y tapón opcional.
+- Convertir: STL binario y ASCII, 3MF y OBJ, sin librerías externas.
+- Generar desde imagen: litofanía, heightmap y silueta o logo.
+- Generar desde texto: fuentes del sistema, tamaño y altura, con apertura en Reparar STL.
+- Generar desde QR: QR en relieve con tamaño recomendado y placa opcional con texto.
+- Generar paramétrico: caja, tubo, arandela, soporte en L, organizador, separador, llavero y prueba de tolerancias.
 
 ## Salud
 
@@ -114,6 +137,7 @@ El segundo número es la versión de las herramientas y el tercero la de la part
 
 | Versión | Fecha | Novedad |
 | --- | --- | --- |
+| 1.23.0 | 2026-12-15 | Impresoras 3D y STL: monitor en red local, G-code, coste, QR WiFi y herramientas STL |
 | 1.22.0 | 2026-12-15 | Test de velocidad: servidor cercano de la lista propia, actualizable sin publicar |
 | 1.21.0 | 2026-12-14 | Utilidades: cuadro de mando, copia de seguridad, notas y mapa de calor |
 | 1.20.0 | 2026-12-14 | Clientes: modo entrega, visitas en la ficha y recordatorios |

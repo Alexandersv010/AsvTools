@@ -1,5 +1,69 @@
 # Registro de cambios de AsvTools
 
+## [1.23.0] — 2026-12-15
+
+**Impresoras 3D y STL.** Dos secciones nuevas con trece herramientas: el hub
+pasa a **20 secciones** y **119 herramientas**. `versionCode` pasa a **29** y
+`versionName` a **1.23.0**; Room sube a **33** con la tabla de cálculos de
+coste guardados. Hay **170 pruebas nuevas** (JVM) y **1163 en total**, sin
+fallos. Todo sigue sin cuentas, sin anuncios y sin nube.
+
+### Impresoras 3D
+
+- **Impresoras y monitor**: perfiles locales con nombre, tipo (OctoPrint o
+  Klipper/Moonraker), dirección, volumen, material y webcam opcional. La clave
+  de API se guarda cifrada con el Android Keystore y nunca se muestra.
+- **Descubrimiento en la red local**: busca por mDNS, SSDP y sondas a los
+  puertos 80 y 4408, con tope de tiempo y botón para cancelar; lo encontrado se
+  añade con un toque o se escribe a mano.
+- **Monitor en vivo**: estado, trabajo, progreso y temperaturas; pausar,
+  reanudar y cancelar; webcam por foto o stream MJPEG; avisos locales al
+  terminar o fallar con servicio en primer plano. El http se limita a la red
+  local; https fuera no envía la clave en claro.
+- **Analizador de G-code**: lee un `.gcode` o `.gco` del móvil o de una
+  impresora guardada, en streaming y sin subirlo. Da tiempo del slicer y
+  estimación propia, filamento en metros y gramos, capas, altura de capa,
+  material, boquilla, tamaño del modelo y avisos de seguridad; el resultado se
+  puede pasar a la calculadora de coste.
+- **Calculadora de coste**: material, luz, máquina, precio y margen. Guarda los
+  cálculos en Room 33 (`print_cost_estimates`), permite borrarlos y exportarlos
+  a CSV. Incluye migración explícita 32 → 33.
+- **QR WiFi para la placa**: genera un QR `WIFI:` con SSID, contraseña y tipo
+  de seguridad; se guarda como PNG, se comparte o se copia el texto.
+
+### STL y modelos
+
+- **Visor y medidas**: abre `.stl` y `.3mf`, gira la pieza, muestra medidas,
+  peso estimado y si cabe en el volumen y material del perfil de impresora.
+- **Reparar**: suelda vértices, tapa agujeros simples, quita triángulos malos y
+  arregla las normales.
+- **Escalar y girar**: cambio de tamaño por porcentaje o por medida, giro,
+  centrado y apoyo sobre la cama.
+- **Cortar**: corte por un plano X, Y o Z, guarda una mitad o las dos y tapa el
+  corte si se quiere.
+- **Convertir**: STL binario y ASCII, STL a 3MF, 3MF a STL y STL a OBJ, sin
+  librerías externas.
+- **Generar desde imagen**: litofanía (grises a grosor, inversión, base, altura,
+  suavizado y contraste), heightmap con marcha de cubos propia y silueta o logo
+  por alfa o umbral de brillo.
+- **Generar desde texto**: texto extruido con fuentes del sistema, tamaño,
+  altura, centrado y apoyo en la cama, con apertura directa en «Reparar STL».
+- **Generar desde QR**: QR extruido con ZXing, tamaño, altura y relieve, placa
+  opcional con texto debajo y aviso si se elige menos del tamaño recomendado.
+- **Generar paramétrico**: caja o contenedor, cilindro o tubo, arandela, soporte
+  en L, organizador de cajones, separador, llavero con agujero y prueba de
+  tolerancias, con validación y vista previa en vivo.
+- Los generadores trabajan fuera del hilo principal, muestran progreso y se
+  pueden cancelar; respetan un límite de 200 000 triángulos con aviso. Todo se
+  guarda como archivo nuevo con el selector de Android y se reutiliza el mismo
+  visor, escritor STL, resumen y peso.
+
+### Build, CI y documentación
+
+- Compilación debug y release con R8 en verde; la APK firmada se publica en el
+  Release del tag con el certificado de siempre.
+- README con las 20 secciones, 119 herramientas y los datos de la APK publicada.
+
 ## [1.22.0] — 2026-12-15
 
 **Test de velocidad con servidor cercano.** El selector del test añade la opción

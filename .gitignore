@@ -3,6 +3,8 @@
 build/
 */build/
 app/build/
+# APK de prueba y de Release descargadas
+AsvTools-*.apk
 # Los esquemas de Room se generan al compilar
 app/schemas/
 

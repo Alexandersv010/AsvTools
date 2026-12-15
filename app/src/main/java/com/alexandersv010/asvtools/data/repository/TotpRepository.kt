@@ -25,8 +25,8 @@ interface TotpRepository {
     /** Descifra el secreto en Base32; lanza si el Keystore falla. */
     suspend fun decryptSecret(account: TotpAccountEntity): String
 
-    // TODO(1.7.0): exportación/importación de cuentas TOTP. Pendiente de
-    // diseño y sin implementar a propósito en esta pieza: sería un archivo
-    // propio cifrado que el usuario elige guardar y volver a abrir. Nada de
-    // copia en la nube ni de sincronización automática.
+    // Pendiente (1.7.0): exportación/importación de cuentas TOTP. Queda sin
+    // implementar a propósito: sería un archivo propio cifrado que el usuario
+    // elige guardar y volver a abrir. Nada de copia en la nube ni de
+    // sincronización automática.
 }

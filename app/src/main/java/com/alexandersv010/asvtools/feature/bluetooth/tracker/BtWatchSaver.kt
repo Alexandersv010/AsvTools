@@ -23,7 +23,6 @@ class BtWatchSaver @Inject constructor(
         if (sessions.isEmpty()) return
         scope.launch {
             runCatching { repository.saveWatchSessions(sessions) }
-                .onFailure { error -> error.printStackTrace() }
         }
     }
 }
