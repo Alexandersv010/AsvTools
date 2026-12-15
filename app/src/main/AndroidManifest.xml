@@ -110,6 +110,7 @@
         android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
+        android:networkSecurityConfig="@xml/network_security_config"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.AsvTools">
@@ -223,6 +224,18 @@
                     android:scheme="asvtools" />
             </intent-filter>
         </activity>
+
+        <!-- Impresoras 3D: sigue una impresión vigilada y avisa al terminar o
+             fallar. La notificación fija permite dejar de vigilar. -->
+        <service
+            android:name=".feature.printers.PrinterWatchService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse"
+            android:stopWithTask="false">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="3D printer job monitoring for local completion alerts" />
+        </service>
 
         <service
             android:name=".feature.health.mind.WhiteNoiseService"

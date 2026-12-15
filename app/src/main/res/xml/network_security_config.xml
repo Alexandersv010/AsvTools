@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  El tráfico HTTP sin cifrar queda prohibido para toda la app. Las impresoras
+  3D de la red local usan http:// con un cliente propio que solo abre sockets
+  a hosts locales (ver PrinterUrlPolicy); nunca se abre cleartext global.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+</network-security-config>

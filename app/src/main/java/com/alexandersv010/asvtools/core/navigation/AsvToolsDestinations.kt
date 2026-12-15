@@ -619,6 +619,27 @@ data object WifiHeatmapRoute
 @Serializable
 data object WifiRoute
 
+/** Impresoras 3D: índice de la sección. */
+@Serializable
+data object PrintersRoute
+
+/** Impresoras 3D: lista de perfiles guardados y descubrimiento local. */
+@Serializable
+data object PrinterListRoute
+
+/** Alta o edición de una impresora; -1 crea una nueva. */
+@Serializable
+data class PrinterFormRoute(
+    val printerId: Long = -1L,
+    val prefillName: String = "",
+    val prefillType: String = "",
+    val prefillUrl: String = "",
+)
+
+/** Monitor de una impresora: estado, control, avisos y cámara. */
+@Serializable
+data class PrinterMonitorRoute(val printerId: Long)
+
 /** Ajustes de la app. */
 @Serializable
 data object SettingsRoute

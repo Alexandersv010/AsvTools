@@ -173,6 +173,10 @@ import com.alexandersv010.asvtools.core.navigation.DashboardRoute
 import com.alexandersv010.asvtools.core.navigation.BackupRoute
 import com.alexandersv010.asvtools.core.navigation.QuickNotesRoute
 import com.alexandersv010.asvtools.core.navigation.WifiHeatmapRoute
+import com.alexandersv010.asvtools.core.navigation.PrintersRoute
+import com.alexandersv010.asvtools.core.navigation.PrinterListRoute
+import com.alexandersv010.asvtools.core.navigation.PrinterFormRoute
+import com.alexandersv010.asvtools.core.navigation.PrinterMonitorRoute
 import com.alexandersv010.asvtools.core.permissions.rememberPermissionsRequest
 import com.alexandersv010.asvtools.feature.bluetooth.BtToolsScreen
 import com.alexandersv010.asvtools.feature.bluetooth.beacon.BeaconEmulatorScreen
@@ -262,6 +266,10 @@ import com.alexandersv010.asvtools.feature.codes.generator.QrGeneratorScreen
 import com.alexandersv010.asvtools.feature.codes.generator.QrGeneratorViewModel
 import com.alexandersv010.asvtools.feature.texttools.TextToolsScreen
 import com.alexandersv010.asvtools.feature.utilities.UtilitiesScreen
+import com.alexandersv010.asvtools.feature.printers.PrintersScreen
+import com.alexandersv010.asvtools.feature.printers.PrinterListScreen
+import com.alexandersv010.asvtools.feature.printers.PrinterFormScreen
+import com.alexandersv010.asvtools.feature.printers.PrinterMonitorScreen
 import com.alexandersv010.asvtools.feature.dashboard.DashboardRouteScreen
 import com.alexandersv010.asvtools.feature.backup.BackupRouteScreen
 import com.alexandersv010.asvtools.feature.utilities.notes.QuickNotesRouteScreen
@@ -2174,6 +2182,48 @@ fun AsvToolsApp(
             UtilitiesScreen(
                 onBack = { navController.popBackStack() },
                 onOpenTool = { route -> navController.navigate(route) },
+            )
+        }
+
+        composable<PrintersRoute> {
+            PrintersScreen(
+                onBack = { navController.popBackStack() },
+                onOpenTool = { route -> navController.navigate(route) },
+            )
+        }
+
+        composable<PrinterListRoute> {
+            PrinterListScreen(
+                onBack = { navController.popBackStack() },
+                onAdd = { navController.navigate(PrinterFormRoute()) },
+                onEdit = { printerId ->
+                    navController.navigate(PrinterFormRoute(printerId = printerId))
+                },
+                onOpen = { printerId ->
+                    navController.navigate(PrinterMonitorRoute(printerId = printerId))
+                },
+                onAddDiscovered = { name, type, url ->
+                    navController.navigate(
+                        PrinterFormRoute(
+                            prefillName = name,
+                            prefillType = type,
+                            prefillUrl = url,
+                        ),
+                    )
+                },
+            )
+        }
+
+        composable<PrinterFormRoute> {
+            PrinterFormScreen(onBack = { navController.popBackStack() })
+        }
+
+        composable<PrinterMonitorRoute> {
+            PrinterMonitorScreen(
+                onBack = { navController.popBackStack() },
+                onEdit = { printerId ->
+                    navController.navigate(PrinterFormRoute(printerId = printerId))
+                },
             )
         }
 

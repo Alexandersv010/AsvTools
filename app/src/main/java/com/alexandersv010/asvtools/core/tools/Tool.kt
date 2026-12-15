@@ -38,4 +38,5 @@ enum class ToolId {
     HEALTH,
     SECURITY,
     UTILITIES,
+    PRINTERS,
 }

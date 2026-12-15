@@ -1206,4 +1206,31 @@ object DatabaseMigrations {
             )
         }
     }
+
+    /**
+     * Versión 31 → 32: añade `printers` con los perfiles de impresoras 3D.
+     *
+     * La clave de API se guarda cifrada (texto y vector de inicialización en
+     * Base64, ambos en columnas aparte). El SQL coincide con [PrinterEntity];
+     * Room valida el esquema al abrir la base de datos.
+     */
+    val MIGRATION_31_32: Migration = object : Migration(31, 32) {
+        override fun migrate(database: SupportSQLiteDatabase) {
+            database.execSQL(
+                """
+                CREATE TABLE IF NOT EXISTS `printers` (
+                    `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                    `name` TEXT NOT NULL,
+                    `type` TEXT NOT NULL,
+                    `baseUrl` TEXT NOT NULL,
+                    `apiKeyCipher` TEXT NOT NULL,
+                    `apiKeyIv` TEXT NOT NULL,
+                    `webcamUrl` TEXT NOT NULL,
+                    `createdAt` INTEGER NOT NULL,
+                    `updatedAt` INTEGER NOT NULL
+                )
+                """.trimIndent(),
+            )
+        }
+    }
 }

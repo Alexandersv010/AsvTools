@@ -18,6 +18,7 @@ import com.alexandersv010.asvtools.data.local.NetworkAlertsDao
 import com.alexandersv010.asvtools.data.local.NetworkDeviceDao
 import com.alexandersv010.asvtools.data.local.NfcTagDao
 import com.alexandersv010.asvtools.data.local.PressureReadingDao
+import com.alexandersv010.asvtools.data.local.PrinterDao
 import com.alexandersv010.asvtools.data.local.QrGeneratedDao
 import com.alexandersv010.asvtools.data.local.QrScanDao
 import com.alexandersv010.asvtools.data.local.ReminderDao
@@ -91,6 +92,7 @@ object DatabaseModule {
                 DatabaseMigrations.MIGRATION_28_29,
                 DatabaseMigrations.MIGRATION_29_30,
                 DatabaseMigrations.MIGRATION_30_31,
+                DatabaseMigrations.MIGRATION_31_32,
             )
             .build()
 
@@ -200,6 +202,9 @@ object DatabaseModule {
     @Provides
     fun provideWifiHeatPointDao(database: AsvToolsDatabase): WifiHeatPointDao =
         database.wifiHeatPointDao()
+
+    @Provides
+    fun providePrinterDao(database: AsvToolsDatabase): PrinterDao = database.printerDao()
 
     @Provides
     fun provideDashboardDao(database: AsvToolsDatabase): DashboardDao = database.dashboardDao()

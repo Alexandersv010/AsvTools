@@ -12,6 +12,7 @@ import androidx.compose.material.icons.outlined.FavoriteBorder
 import androidx.compose.material.icons.outlined.ManageAccounts
 import androidx.compose.material.icons.outlined.Map
 import androidx.compose.material.icons.outlined.Nfc
+import androidx.compose.material.icons.outlined.Print
 import androidx.compose.material.icons.outlined.PrivacyTip
 import androidx.compose.material.icons.outlined.QrCodeScanner
 import androidx.compose.material.icons.outlined.Security
@@ -38,6 +39,7 @@ import com.alexandersv010.asvtools.core.navigation.SensorsRoute
 import com.alexandersv010.asvtools.core.navigation.SystemToolsRoute
 import com.alexandersv010.asvtools.core.navigation.TextToolsRoute
 import com.alexandersv010.asvtools.core.navigation.UtilitiesRoute
+import com.alexandersv010.asvtools.core.navigation.PrintersRoute
 
 /**
  * Registro central de herramientas del hub.
@@ -174,6 +176,13 @@ object ToolRegistry {
             descriptionRes = R.string.tool_utilities_description,
             icon = Icons.Outlined.Widgets,
             route = UtilitiesRoute,
+        ),
+        Tool(
+            id = ToolId.PRINTERS,
+            titleRes = R.string.tool_printers_title,
+            descriptionRes = R.string.tool_printers_description,
+            icon = Icons.Outlined.Print,
+            route = PrintersRoute,
         ),
     )
 }

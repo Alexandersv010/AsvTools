@@ -28,6 +28,7 @@ import com.alexandersv010.asvtools.data.local.entity.NetworkDeviceEntity
 import com.alexandersv010.asvtools.data.local.entity.NetworkSightingEntity
 import com.alexandersv010.asvtools.data.local.entity.NfcTagEntity
 import com.alexandersv010.asvtools.data.local.entity.PressureReadingEntity
+import com.alexandersv010.asvtools.data.local.entity.PrinterEntity
 import com.alexandersv010.asvtools.data.local.entity.QrGeneratedEntity
 import com.alexandersv010.asvtools.data.local.entity.QuickNoteEntity
 import com.alexandersv010.asvtools.data.local.entity.ReminderEntity
@@ -55,6 +56,9 @@ import com.alexandersv010.asvtools.data.local.entity.WorkoutSetEntity
 
 /**
  * Base de datos local de AsvTools.
+ *
+ * Versión 32: añade `printers` (perfiles de impresoras 3D con su clave de API
+ * cifrada).
  *
  * Versión 31: añade `quick_notes` (notas rápidas con etiquetas y fijadas) y
  * `wifi_heat_points` (puntos medidos del mapa de calor WiFi).
@@ -153,8 +157,9 @@ import com.alexandersv010.asvtools.data.local.entity.WorkoutSetEntity
         ReminderEntity::class,
         QuickNoteEntity::class,
         WifiHeatPointEntity::class,
+        PrinterEntity::class,
     ],
-    version = 31,
+    version = 32,
     exportSchema = true,
 )
 abstract class AsvToolsDatabase : RoomDatabase() {
@@ -219,12 +224,14 @@ abstract class AsvToolsDatabase : RoomDatabase() {
 
     abstract fun wifiHeatPointDao(): WifiHeatPointDao
 
+    abstract fun printerDao(): PrinterDao
+
     abstract fun dashboardDao(): DashboardDao
 
     companion object {
         const val DATABASE_NAME = "asvtools.db"
 
         /** Versión actual; la copia de seguridad la usa para validar el archivo. */
-        const val VERSION = 31
+        const val VERSION = 32
     }
 }

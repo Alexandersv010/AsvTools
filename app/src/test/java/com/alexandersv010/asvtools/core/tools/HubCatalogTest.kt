@@ -4,13 +4,25 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** Recuento del hub: 18 secciones y 106 herramientas en la 1.21.0. */
+/** Recuento del hub: 19 secciones y 107 herramientas en la 1.23.0 (pieza 1). */
 class HubCatalogTest {
 
     @Test
-    fun `el hub tiene dieciocho secciones y ciento seis herramientas`() {
-        assertEquals(18, HubCatalog.sections.size)
-        assertEquals(106, HubCatalog.totalTools)
+    fun `el hub tiene diecinueve secciones y ciento siete herramientas`() {
+        assertEquals(19, HubCatalog.sections.size)
+        assertEquals(107, HubCatalog.totalTools)
+    }
+
+    @Test
+    fun `la seccion de impresoras esta al final y trae su herramienta`() {
+        val section = HubCatalog.sections.last()
+        assertEquals(ToolId.PRINTERS, section.id)
+        assertEquals(1, section.toolCount)
+        assertTrue(
+            section.tools.any { tool ->
+                tool.route == com.alexandersv010.asvtools.core.navigation.PrinterListRoute
+            },
+        )
     }
 
     @Test
