@@ -3,15 +3,23 @@ package com.alexandersv010.asvtools.feature.stl
 import androidx.annotation.StringRes
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Build
+import androidx.compose.material.icons.outlined.Category
 import androidx.compose.material.icons.outlined.ContentCut
+import androidx.compose.material.icons.outlined.Image
 import androidx.compose.material.icons.outlined.OpenWith
+import androidx.compose.material.icons.outlined.QrCode2
 import androidx.compose.material.icons.outlined.SwapHoriz
+import androidx.compose.material.icons.outlined.TextFields
 import androidx.compose.material.icons.outlined.ViewInAr
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.alexandersv010.asvtools.R
 import com.alexandersv010.asvtools.core.navigation.StlConvertRoute
 import com.alexandersv010.asvtools.core.navigation.StlCutRoute
+import com.alexandersv010.asvtools.core.navigation.StlImageRoute
+import com.alexandersv010.asvtools.core.navigation.StlParametricRoute
+import com.alexandersv010.asvtools.core.navigation.StlQrRoute
 import com.alexandersv010.asvtools.core.navigation.StlRepairRoute
+import com.alexandersv010.asvtools.core.navigation.StlTextRoute
 import com.alexandersv010.asvtools.core.navigation.StlTransformRoute
 import com.alexandersv010.asvtools.core.navigation.StlViewerRoute
 import com.alexandersv010.asvtools.core.tools.CatalogTool
@@ -54,7 +62,7 @@ data class StlToolEntry(
     @StringRes override val descriptionRes: Int,
     override val icon: ImageVector,
     override val route: Any,
-    val tool: StlTool,
+    val tool: StlTool? = null,
 ) : CatalogTool
 
 object StlToolsCatalog {
@@ -94,6 +102,30 @@ object StlToolsCatalog {
             icon = Icons.Outlined.SwapHoriz,
             route = StlConvertRoute,
             tool = StlTool.CONVERT,
+        ),
+        StlToolEntry(
+            titleRes = R.string.tool_stl_image_title,
+            descriptionRes = R.string.tool_stl_image_description,
+            icon = Icons.Outlined.Image,
+            route = StlImageRoute,
+        ),
+        StlToolEntry(
+            titleRes = R.string.tool_stl_text_title,
+            descriptionRes = R.string.tool_stl_text_description,
+            icon = Icons.Outlined.TextFields,
+            route = StlTextRoute,
+        ),
+        StlToolEntry(
+            titleRes = R.string.tool_stl_qr_title,
+            descriptionRes = R.string.tool_stl_qr_description,
+            icon = Icons.Outlined.QrCode2,
+            route = StlQrRoute,
+        ),
+        StlToolEntry(
+            titleRes = R.string.tool_stl_parametric_title,
+            descriptionRes = R.string.tool_stl_parametric_description,
+            icon = Icons.Outlined.Category,
+            route = StlParametricRoute,
         ),
     )
 }

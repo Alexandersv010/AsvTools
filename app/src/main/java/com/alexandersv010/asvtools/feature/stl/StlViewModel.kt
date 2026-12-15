@@ -133,6 +133,55 @@ class StlViewModel @Inject constructor(
                 _uiState.update { state -> state.copy(volume = value) }
             }
         }
+        // Si venimos de un generador con «Abrir en Reparar STL», se carga en memoria.
+        StlHandoff.take()?.let { handoff ->
+            if (!handoff.mesh.isEmpty) {
+                viewModelScope.launch {
+                    try {
+                        val mesh = handoff.mesh
+                        val stats = withContext(Dispatchers.Default) { MeshAnalysis.analyze(mesh) }
+                        val preview = withContext(Dispatchers.Default) { MeshPreview.build(mesh) }
+                        _uiState.update { state ->
+                            state.copy(
+                                loading = false,
+                                loadProgress = 1f,
+                                fileName = handoff.fileName,
+                                fileSizeBytes = null,
+                                sourceLabel = handoff.label,
+                                is3mf = false,
+                                partCount = 1,
+                                parts = emptyList(),
+                                mesh = mesh,
+                                preview = preview,
+                                stats = stats,
+                                error = null,
+                                repairMesh = null,
+                                repairReport = null,
+                                repairStats = null,
+                                repairPreview = null,
+                                transformMesh = null,
+                                transformPreview = null,
+                                transformBounds = null,
+                                transformError = null,
+                                cutResult = null,
+                                cutPreview = null,
+                                cutNegStats = null,
+                                cutPosStats = null,
+                                cutError = null,
+                                exportQueue = emptyList(),
+                                cutValue = formatNumber(stats.bounds.centerAxis(state.cutAxis)),
+                            )
+                        }
+                        scheduleTransformPreview()
+                        scheduleCut()
+                    } catch (_: Exception) {
+                        _uiState.update { state ->
+                            state.copy(notice = appContext.getString(R.string.stl_error_unreadable))
+                        }
+                    }
+                }
+            }
+        }
     }
 
     fun showSettings(show: Boolean) {

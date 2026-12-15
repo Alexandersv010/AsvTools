@@ -189,9 +189,15 @@ import com.alexandersv010.asvtools.core.navigation.StlRepairRoute
 import com.alexandersv010.asvtools.core.navigation.StlTransformRoute
 import com.alexandersv010.asvtools.core.navigation.StlCutRoute
 import com.alexandersv010.asvtools.core.navigation.StlConvertRoute
+import com.alexandersv010.asvtools.core.navigation.StlImageRoute
+import com.alexandersv010.asvtools.core.navigation.StlParametricRoute
+import com.alexandersv010.asvtools.core.navigation.StlQrRoute
+import com.alexandersv010.asvtools.core.navigation.StlTextRoute
 import com.alexandersv010.asvtools.feature.stl.StlSectionScreen
 import com.alexandersv010.asvtools.feature.stl.StlTool
 import com.alexandersv010.asvtools.feature.stl.StlToolScreen
+import com.alexandersv010.asvtools.feature.stl.generators.StlGeneratorScreen
+import com.alexandersv010.asvtools.feature.stl.generators.StlGeneratorTool
 import com.alexandersv010.asvtools.core.permissions.rememberPermissionsRequest
 import com.alexandersv010.asvtools.feature.bluetooth.BtToolsScreen
 import com.alexandersv010.asvtools.feature.bluetooth.beacon.BeaconEmulatorScreen
@@ -2286,6 +2292,38 @@ fun AsvToolsApp(
 
         composable<StlConvertRoute> {
             StlToolScreen(tool = StlTool.CONVERT, onBack = { navController.popBackStack() })
+        }
+
+        composable<StlImageRoute> {
+            StlGeneratorScreen(
+                tool = StlGeneratorTool.IMAGE,
+                onBack = { navController.popBackStack() },
+                onOpenRepair = { navController.navigate(StlRepairRoute) },
+            )
+        }
+
+        composable<StlTextRoute> {
+            StlGeneratorScreen(
+                tool = StlGeneratorTool.TEXT,
+                onBack = { navController.popBackStack() },
+                onOpenRepair = { navController.navigate(StlRepairRoute) },
+            )
+        }
+
+        composable<StlQrRoute> {
+            StlGeneratorScreen(
+                tool = StlGeneratorTool.QR,
+                onBack = { navController.popBackStack() },
+                onOpenRepair = { navController.navigate(StlRepairRoute) },
+            )
+        }
+
+        composable<StlParametricRoute> {
+            StlGeneratorScreen(
+                tool = StlGeneratorTool.PARAMETRIC,
+                onBack = { navController.popBackStack() },
+                onOpenRepair = { navController.navigate(StlRepairRoute) },
+            )
         }
 
         composable<DashboardRoute> {

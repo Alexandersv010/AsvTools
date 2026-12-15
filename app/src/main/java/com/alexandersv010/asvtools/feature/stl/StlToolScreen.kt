@@ -430,7 +430,7 @@ private fun errorTextRes(error: MeshError): Int = when (error) {
 }
 
 @Composable
-private fun SaveBlock(label: String, enabled: Boolean, onClick: () -> Unit) {
+internal fun SaveBlock(label: String, enabled: Boolean, onClick: () -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
         Button(
             onClick = onClick,
@@ -444,7 +444,7 @@ private fun SaveBlock(label: String, enabled: Boolean, onClick: () -> Unit) {
 }
 
 @Composable
-private fun StatsCard(
+internal fun StatsCard(
     stats: MeshStats,
     material: FilamentMaterial,
     diameterMm: Double,
@@ -553,7 +553,7 @@ private fun StatsCard(
 }
 
 @Composable
-private fun StatsNotices(stats: MeshStats, volume: PrinterVolume) {
+internal fun StatsNotices(stats: MeshStats, volume: PrinterVolume) {
     val bounds = stats.bounds
     val exceeds = bounds.sizeX > volume.xMm + 0.5 ||
         bounds.sizeY > volume.yMm + 0.5 ||

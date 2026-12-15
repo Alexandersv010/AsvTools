@@ -679,6 +679,22 @@ data object StlCutRoute
 @Serializable
 data object StlConvertRoute
 
+/** STL: generar desde una imagen (litofanía, heightmap o silueta). */
+@Serializable
+data object StlImageRoute
+
+/** STL: generar desde texto con una fuente del sistema. */
+@Serializable
+data object StlTextRoute
+
+/** STL: generar un QR extruido, con placa y texto opcionales. */
+@Serializable
+data object StlQrRoute
+
+/** STL: piezas paramétricas (caja, tubo, arandela, soporte, organizador...). */
+@Serializable
+data object StlParametricRoute
+
 /** Ajustes de la app. */
 @Serializable
 data object SettingsRoute

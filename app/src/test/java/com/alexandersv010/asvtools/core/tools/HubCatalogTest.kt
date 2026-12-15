@@ -5,7 +5,11 @@ import com.alexandersv010.asvtools.core.navigation.PrintCostRoute
 import com.alexandersv010.asvtools.core.navigation.PrinterListRoute
 import com.alexandersv010.asvtools.core.navigation.StlConvertRoute
 import com.alexandersv010.asvtools.core.navigation.StlCutRoute
+import com.alexandersv010.asvtools.core.navigation.StlImageRoute
+import com.alexandersv010.asvtools.core.navigation.StlParametricRoute
+import com.alexandersv010.asvtools.core.navigation.StlQrRoute
 import com.alexandersv010.asvtools.core.navigation.StlRepairRoute
+import com.alexandersv010.asvtools.core.navigation.StlTextRoute
 import com.alexandersv010.asvtools.core.navigation.StlTransformRoute
 import com.alexandersv010.asvtools.core.navigation.StlViewerRoute
 import com.alexandersv010.asvtools.core.navigation.WifiQrRoute
@@ -13,13 +17,13 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** Recuento del hub: 20 secciones y 115 herramientas en la 1.23.0 (pieza 3). */
+/** Recuento del hub: 20 secciones y 119 herramientas en la 1.23.0 (pieza 4). */
 class HubCatalogTest {
 
     @Test
-    fun `el hub tiene veinte secciones y ciento quince herramientas`() {
+    fun `el hub tiene veinte secciones y ciento diecinueve herramientas`() {
         assertEquals(20, HubCatalog.sections.size)
-        assertEquals(115, HubCatalog.totalTools)
+        assertEquals(119, HubCatalog.totalTools)
     }
 
     @Test
@@ -34,16 +38,20 @@ class HubCatalogTest {
     }
 
     @Test
-    fun `la seccion STL y modelos esta al final y trae sus cinco herramientas`() {
+    fun `la seccion STL y modelos esta al final y trae sus nueve herramientas`() {
         val section = HubCatalog.sections.last()
         assertEquals(ToolId.STLS, section.id)
-        assertEquals(5, section.toolCount)
+        assertEquals(9, section.toolCount)
         val routes = section.tools.map { tool -> tool.route }
         assertTrue(routes.any { route -> route == StlViewerRoute })
         assertTrue(routes.any { route -> route == StlRepairRoute })
         assertTrue(routes.any { route -> route == StlTransformRoute })
         assertTrue(routes.any { route -> route == StlCutRoute })
         assertTrue(routes.any { route -> route == StlConvertRoute })
+        assertTrue(routes.any { route -> route == StlImageRoute })
+        assertTrue(routes.any { route -> route == StlTextRoute })
+        assertTrue(routes.any { route -> route == StlQrRoute })
+        assertTrue(routes.any { route -> route == StlParametricRoute })
     }
 
     @Test
