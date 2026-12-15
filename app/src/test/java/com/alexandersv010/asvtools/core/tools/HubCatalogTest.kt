@@ -3,30 +3,47 @@ package com.alexandersv010.asvtools.core.tools
 import com.alexandersv010.asvtools.core.navigation.GcodeAnalyzerRoute
 import com.alexandersv010.asvtools.core.navigation.PrintCostRoute
 import com.alexandersv010.asvtools.core.navigation.PrinterListRoute
+import com.alexandersv010.asvtools.core.navigation.StlConvertRoute
+import com.alexandersv010.asvtools.core.navigation.StlCutRoute
+import com.alexandersv010.asvtools.core.navigation.StlRepairRoute
+import com.alexandersv010.asvtools.core.navigation.StlTransformRoute
+import com.alexandersv010.asvtools.core.navigation.StlViewerRoute
 import com.alexandersv010.asvtools.core.navigation.WifiQrRoute
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** Recuento del hub: 19 secciones y 110 herramientas en la 1.23.0 (pieza 2). */
+/** Recuento del hub: 20 secciones y 115 herramientas en la 1.23.0 (pieza 3). */
 class HubCatalogTest {
 
     @Test
-    fun `el hub tiene diecinueve secciones y ciento diez herramientas`() {
-        assertEquals(19, HubCatalog.sections.size)
-        assertEquals(110, HubCatalog.totalTools)
+    fun `el hub tiene veinte secciones y ciento quince herramientas`() {
+        assertEquals(20, HubCatalog.sections.size)
+        assertEquals(115, HubCatalog.totalTools)
     }
 
     @Test
-    fun `la seccion de impresoras esta al final y trae sus cuatro herramientas`() {
-        val section = HubCatalog.sections.last()
-        assertEquals(ToolId.PRINTERS, section.id)
+    fun `la seccion de impresoras esta antes de STL y trae sus cuatro herramientas`() {
+        val section = HubCatalog.byId.getValue(ToolId.PRINTERS)
         assertEquals(4, section.toolCount)
         val routes = section.tools.map { tool -> tool.route }
         assertTrue(routes.any { route -> route == PrinterListRoute })
         assertTrue(routes.any { route -> route == GcodeAnalyzerRoute })
         assertTrue(routes.any { route -> route == PrintCostRoute() })
         assertTrue(routes.any { route -> route == WifiQrRoute })
+    }
+
+    @Test
+    fun `la seccion STL y modelos esta al final y trae sus cinco herramientas`() {
+        val section = HubCatalog.sections.last()
+        assertEquals(ToolId.STLS, section.id)
+        assertEquals(5, section.toolCount)
+        val routes = section.tools.map { tool -> tool.route }
+        assertTrue(routes.any { route -> route == StlViewerRoute })
+        assertTrue(routes.any { route -> route == StlRepairRoute })
+        assertTrue(routes.any { route -> route == StlTransformRoute })
+        assertTrue(routes.any { route -> route == StlCutRoute })
+        assertTrue(routes.any { route -> route == StlConvertRoute })
     }
 
     @Test

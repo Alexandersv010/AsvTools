@@ -20,6 +20,7 @@ import androidx.compose.material.icons.outlined.Sensors
 import androidx.compose.material.icons.outlined.SettingsEthernet
 import androidx.compose.material.icons.outlined.TextFields
 import androidx.compose.material.icons.outlined.Widgets
+import androidx.compose.material.icons.outlined.ViewInAr
 import com.alexandersv010.asvtools.R
 import com.alexandersv010.asvtools.core.navigation.AudioRoute
 import com.alexandersv010.asvtools.core.navigation.BtToolsRoute
@@ -40,6 +41,7 @@ import com.alexandersv010.asvtools.core.navigation.SystemToolsRoute
 import com.alexandersv010.asvtools.core.navigation.TextToolsRoute
 import com.alexandersv010.asvtools.core.navigation.UtilitiesRoute
 import com.alexandersv010.asvtools.core.navigation.PrintersRoute
+import com.alexandersv010.asvtools.core.navigation.StlsRoute
 
 /**
  * Registro central de herramientas del hub.
@@ -183,6 +185,13 @@ object ToolRegistry {
             descriptionRes = R.string.tool_printers_description,
             icon = Icons.Outlined.Print,
             route = PrintersRoute,
+        ),
+        Tool(
+            id = ToolId.STLS,
+            titleRes = R.string.tool_stls_title,
+            descriptionRes = R.string.tool_stls_description,
+            icon = Icons.Outlined.ViewInAr,
+            route = StlsRoute,
         ),
     )
 }

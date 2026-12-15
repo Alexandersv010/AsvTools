@@ -183,6 +183,15 @@ import com.alexandersv010.asvtools.core.navigation.WifiQrRoute
 import com.alexandersv010.asvtools.feature.printers.gcode.GcodeAnalyzerScreen
 import com.alexandersv010.asvtools.feature.printers.cost.PrintCostScreen
 import com.alexandersv010.asvtools.feature.printers.wifiqr.WifiQrScreen
+import com.alexandersv010.asvtools.core.navigation.StlsRoute
+import com.alexandersv010.asvtools.core.navigation.StlViewerRoute
+import com.alexandersv010.asvtools.core.navigation.StlRepairRoute
+import com.alexandersv010.asvtools.core.navigation.StlTransformRoute
+import com.alexandersv010.asvtools.core.navigation.StlCutRoute
+import com.alexandersv010.asvtools.core.navigation.StlConvertRoute
+import com.alexandersv010.asvtools.feature.stl.StlSectionScreen
+import com.alexandersv010.asvtools.feature.stl.StlTool
+import com.alexandersv010.asvtools.feature.stl.StlToolScreen
 import com.alexandersv010.asvtools.core.permissions.rememberPermissionsRequest
 import com.alexandersv010.asvtools.feature.bluetooth.BtToolsScreen
 import com.alexandersv010.asvtools.feature.bluetooth.beacon.BeaconEmulatorScreen
@@ -2250,6 +2259,33 @@ fun AsvToolsApp(
 
         composable<WifiQrRoute> {
             WifiQrScreen(onBack = { navController.popBackStack() })
+        }
+
+        composable<StlsRoute> {
+            StlSectionScreen(
+                onBack = { navController.popBackStack() },
+                onOpenTool = { route -> navController.navigate(route) },
+            )
+        }
+
+        composable<StlViewerRoute> {
+            StlToolScreen(tool = StlTool.VIEWER, onBack = { navController.popBackStack() })
+        }
+
+        composable<StlRepairRoute> {
+            StlToolScreen(tool = StlTool.REPAIR, onBack = { navController.popBackStack() })
+        }
+
+        composable<StlTransformRoute> {
+            StlToolScreen(tool = StlTool.TRANSFORM, onBack = { navController.popBackStack() })
+        }
+
+        composable<StlCutRoute> {
+            StlToolScreen(tool = StlTool.CUT, onBack = { navController.popBackStack() })
+        }
+
+        composable<StlConvertRoute> {
+            StlToolScreen(tool = StlTool.CONVERT, onBack = { navController.popBackStack() })
         }
 
         composable<DashboardRoute> {

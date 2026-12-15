@@ -39,4 +39,5 @@ enum class ToolId {
     SECURITY,
     UTILITIES,
     PRINTERS,
+    STLS,
 }

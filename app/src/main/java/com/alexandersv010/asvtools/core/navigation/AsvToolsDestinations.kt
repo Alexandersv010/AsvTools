@@ -655,6 +655,30 @@ data class PrintCostRoute(
 @Serializable
 data object WifiQrRoute
 
+/** STL y modelos 3D: índice de la sección. */
+@Serializable
+data object StlsRoute
+
+/** STL: visor 3D y medidas del modelo. */
+@Serializable
+data object StlViewerRoute
+
+/** STL: reparación básica de la malla. */
+@Serializable
+data object StlRepairRoute
+
+/** STL: escalar, girar, centrar y apoyar sobre la cama. */
+@Serializable
+data object StlTransformRoute
+
+/** STL: cortar por un plano X, Y o Z. */
+@Serializable
+data object StlCutRoute
+
+/** STL: convertir entre STL, 3MF y OBJ. */
+@Serializable
+data object StlConvertRoute
+
 /** Ajustes de la app. */
 @Serializable
 data object SettingsRoute

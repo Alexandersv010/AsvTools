@@ -25,6 +25,7 @@ import com.alexandersv010.asvtools.feature.sensors.SensorsCatalog
 import com.alexandersv010.asvtools.feature.system.SystemCatalog
 import com.alexandersv010.asvtools.feature.texttools.TextToolsCatalog
 import com.alexandersv010.asvtools.feature.printers.PrintersCatalog
+import com.alexandersv010.asvtools.feature.stl.StlToolsCatalog
 import com.alexandersv010.asvtools.feature.utilities.UtilitiesCatalog
 
 /** Una herramienta dentro de una sección del hub. */
@@ -46,7 +47,7 @@ data class HubSection(
 }
 
 /**
- * Índice completo del hub: las 19 secciones y sus herramientas.
+ * Índice completo del hub: las 20 secciones y sus herramientas.
  *
  * Se construye desde los catálogos de cada sección, que son la única fuente de
  * verdad de títulos, descripciones, iconos y rutas. Así el buscador y los
@@ -90,6 +91,7 @@ object HubCatalog {
         section(ToolId.SECURITY, SecurityCatalog.tools),
         section(ToolId.UTILITIES, UtilitiesCatalog.tools),
         section(ToolId.PRINTERS, PrintersCatalog.tools),
+        section(ToolId.STLS, StlToolsCatalog.tools),
     )
 
     /** Número real de herramientas del hub. */

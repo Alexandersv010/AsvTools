@@ -1,0 +1,99 @@
+package com.alexandersv010.asvtools.feature.stl
+
+import androidx.annotation.StringRes
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Build
+import androidx.compose.material.icons.outlined.ContentCut
+import androidx.compose.material.icons.outlined.OpenWith
+import androidx.compose.material.icons.outlined.SwapHoriz
+import androidx.compose.material.icons.outlined.ViewInAr
+import androidx.compose.ui.graphics.vector.ImageVector
+import com.alexandersv010.asvtools.R
+import com.alexandersv010.asvtools.core.navigation.StlConvertRoute
+import com.alexandersv010.asvtools.core.navigation.StlCutRoute
+import com.alexandersv010.asvtools.core.navigation.StlRepairRoute
+import com.alexandersv010.asvtools.core.navigation.StlTransformRoute
+import com.alexandersv010.asvtools.core.navigation.StlViewerRoute
+import com.alexandersv010.asvtools.core.tools.CatalogTool
+
+/** Herramientas de la sección «STL y modelos». */
+enum class StlTool(
+    @StringRes val titleRes: Int,
+    @StringRes val descriptionRes: Int,
+    @StringRes val introRes: Int,
+) {
+    VIEWER(
+        titleRes = R.string.tool_stl_viewer_title,
+        descriptionRes = R.string.tool_stl_viewer_description,
+        introRes = R.string.stl_intro_viewer,
+    ),
+    REPAIR(
+        titleRes = R.string.tool_stl_repair_title,
+        descriptionRes = R.string.tool_stl_repair_description,
+        introRes = R.string.stl_intro_repair,
+    ),
+    TRANSFORM(
+        titleRes = R.string.tool_stl_transform_title,
+        descriptionRes = R.string.tool_stl_transform_description,
+        introRes = R.string.stl_intro_transform,
+    ),
+    CUT(
+        titleRes = R.string.tool_stl_cut_title,
+        descriptionRes = R.string.tool_stl_cut_description,
+        introRes = R.string.stl_intro_cut,
+    ),
+    CONVERT(
+        titleRes = R.string.tool_stl_convert_title,
+        descriptionRes = R.string.tool_stl_convert_description,
+        introRes = R.string.stl_intro_convert,
+    ),
+}
+
+data class StlToolEntry(
+    @StringRes override val titleRes: Int,
+    @StringRes override val descriptionRes: Int,
+    override val icon: ImageVector,
+    override val route: Any,
+    val tool: StlTool,
+) : CatalogTool
+
+object StlToolsCatalog {
+
+    val tools: List<StlToolEntry> = listOf(
+        StlToolEntry(
+            titleRes = R.string.tool_stl_viewer_title,
+            descriptionRes = R.string.tool_stl_viewer_description,
+            icon = Icons.Outlined.ViewInAr,
+            route = StlViewerRoute,
+            tool = StlTool.VIEWER,
+        ),
+        StlToolEntry(
+            titleRes = R.string.tool_stl_repair_title,
+            descriptionRes = R.string.tool_stl_repair_description,
+            icon = Icons.Outlined.Build,
+            route = StlRepairRoute,
+            tool = StlTool.REPAIR,
+        ),
+        StlToolEntry(
+            titleRes = R.string.tool_stl_transform_title,
+            descriptionRes = R.string.tool_stl_transform_description,
+            icon = Icons.Outlined.OpenWith,
+            route = StlTransformRoute,
+            tool = StlTool.TRANSFORM,
+        ),
+        StlToolEntry(
+            titleRes = R.string.tool_stl_cut_title,
+            descriptionRes = R.string.tool_stl_cut_description,
+            icon = Icons.Outlined.ContentCut,
+            route = StlCutRoute,
+            tool = StlTool.CUT,
+        ),
+        StlToolEntry(
+            titleRes = R.string.tool_stl_convert_title,
+            descriptionRes = R.string.tool_stl_convert_description,
+            icon = Icons.Outlined.SwapHoriz,
+            route = StlConvertRoute,
+            tool = StlTool.CONVERT,
+        ),
+    )
+}
