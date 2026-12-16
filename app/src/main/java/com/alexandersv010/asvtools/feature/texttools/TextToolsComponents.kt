@@ -17,19 +17,21 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.outlined.ContentCopy
-import androidx.compose.material3.Card
+import com.alexandersv010.asvtools.core.ui.components.AsvErrorState
+import com.alexandersv010.asvtools.core.ui.components.AsvResultCard
+import com.alexandersv010.asvtools.core.ui.components.Card
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedCard
+import com.alexandersv010.asvtools.core.ui.components.OutlinedCard
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Scaffold
+import com.alexandersv010.asvtools.core.ui.components.Scaffold
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
+import com.alexandersv010.asvtools.core.ui.components.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -169,28 +171,21 @@ fun OutputCard(
     modifier: Modifier = Modifier,
     emptyMessage: String = stringResource(id = R.string.text_tools_output_empty),
 ) {
-    OutlinedCard(modifier = modifier.fillMaxWidth()) {
-        Column(modifier = Modifier.padding(12.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    text = title,
-                    style = MaterialTheme.typography.titleSmall,
-                    modifier = Modifier.weight(1f),
-                )
-                CopyButton(text = text)
-            }
-            HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
-            SelectionContainer {
-                Text(
-                    text = text.ifEmpty { emptyMessage },
-                    style = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace),
-                    color = if (text.isEmpty()) {
-                        MaterialTheme.colorScheme.onSurfaceVariant
-                    } else {
-                        MaterialTheme.colorScheme.onSurface
-                    },
-                )
-            }
+    AsvResultCard(
+        title = title,
+        modifier = modifier.fillMaxWidth(),
+        action = { CopyButton(text = text) },
+    ) {
+        SelectionContainer {
+            Text(
+                text = text.ifEmpty { emptyMessage },
+                style = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace),
+                color = if (text.isEmpty()) {
+                    MaterialTheme.colorScheme.onSurfaceVariant
+                } else {
+                    MaterialTheme.colorScheme.onSurface
+                },
+            )
         }
     }
 }
@@ -227,19 +222,7 @@ fun ToolSlider(
 
 @Composable
 fun ErrorText(text: String) {
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        colors = androidx.compose.material3.CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.errorContainer,
-        ),
-    ) {
-        Text(
-            text = text,
-            modifier = Modifier.padding(12.dp),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onErrorContainer,
-        )
-    }
+    AsvErrorState(message = text)
 }
 
 @Composable

@@ -1,7 +1,7 @@
 package com.alexandersv010.asvtools.feature.texttools.uuid
 
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material3.OutlinedButton
+import com.alexandersv010.asvtools.core.ui.components.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue

@@ -17,8 +17,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.Settings
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
+import com.alexandersv010.asvtools.core.ui.components.Button
+import com.alexandersv010.asvtools.core.ui.components.Card
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
@@ -26,9 +26,9 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Scaffold
+import com.alexandersv010.asvtools.core.ui.components.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
+import com.alexandersv010.asvtools.core.ui.components.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -46,7 +46,9 @@ import com.alexandersv010.asvtools.R
 import com.alexandersv010.asvtools.core.theme.Radius
 import com.alexandersv010.asvtools.core.theme.Spacing
 import com.alexandersv010.asvtools.core.ui.components.AsvSearchField
+import com.alexandersv010.asvtools.core.ui.components.AsvSettingsSheet
 import com.alexandersv010.asvtools.core.ui.components.EmptyState
+import com.alexandersv010.asvtools.core.ui.components.AsvPrimaryButton
 
 /** Lista de presupuestos y recibos con buscador, orden y ajustes del negocio. */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -251,20 +253,10 @@ private fun QuotesSettingsSheet(
 ) {
     var draft by remember { mutableStateOf(business) }
 
-    ModalBottomSheet(onDismissRequest = onDismiss) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .heightIn(max = 600.dp)
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = Spacing.lg)
-                .padding(bottom = Spacing.xl),
-            verticalArrangement = Arrangement.spacedBy(Spacing.sm),
-        ) {
-            Text(
-                text = stringResource(id = R.string.quotes_settings),
-                style = MaterialTheme.typography.titleLarge,
-            )
+    AsvSettingsSheet(
+        title = stringResource(id = R.string.quotes_settings),
+        onDismiss = onDismiss,
+    ) {
             Text(
                 text = stringResource(id = R.string.quotes_settings_hint),
                 style = MaterialTheme.typography.bodySmall,
@@ -314,9 +306,10 @@ private fun QuotesSettingsSheet(
                 shape = RoundedCornerShape(Radius.medium),
                 modifier = Modifier.fillMaxWidth(),
             )
-            Button(onClick = onDismiss, modifier = Modifier.fillMaxWidth()) {
-                Text(text = stringResource(id = R.string.quotes_settings_done))
-            }
-        }
+            AsvPrimaryButton(
+                text = stringResource(id = R.string.quotes_settings_done),
+                onClick = onDismiss,
+                modifier = Modifier.fillMaxWidth(),
+            )
     }
 }

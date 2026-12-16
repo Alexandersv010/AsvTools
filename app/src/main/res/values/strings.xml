@@ -735,6 +735,7 @@
 
     <!-- Acciones comunes -->
     <string name="action_back">Volver</string>
+    <string name="action_retry">Reintentar</string>
     <string name="action_close">Cerrar</string>
     <string name="export_csv_action">Exportar CSV</string>
     <string name="export_share_title">Compartir CSV</string>

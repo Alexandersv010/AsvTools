@@ -21,8 +21,8 @@ import androidx.compose.material.icons.outlined.FileDownload
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.AssistChip
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
+import com.alexandersv010.asvtools.core.ui.components.Button
+import com.alexandersv010.asvtools.core.ui.components.Card
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
@@ -30,15 +30,15 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.OutlinedButton
+import com.alexandersv010.asvtools.core.ui.components.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Scaffold
+import com.alexandersv010.asvtools.core.ui.components.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
+import com.alexandersv010.asvtools.core.ui.components.TextButton
+import com.alexandersv010.asvtools.core.ui.components.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -56,6 +56,8 @@ import com.alexandersv010.asvtools.R
 import com.alexandersv010.asvtools.core.export.CsvExportEffects
 import com.alexandersv010.asvtools.core.theme.Radius
 import com.alexandersv010.asvtools.core.theme.Spacing
+import com.alexandersv010.asvtools.core.ui.components.AsvPrimaryButton
+import com.alexandersv010.asvtools.core.ui.components.AsvSettingsSheet
 import com.alexandersv010.asvtools.core.ui.components.EmptyState
 import com.alexandersv010.asvtools.core.ui.components.Notice
 import com.alexandersv010.asvtools.core.ui.components.SettingsGroupCard
@@ -304,20 +306,10 @@ private fun ClientAccountsSettingsSheet(
     onDomain: (String) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    ModalBottomSheet(onDismissRequest = onDismiss) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .heightIn(max = 560.dp)
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = Spacing.lg)
-                .padding(bottom = Spacing.xl),
-            verticalArrangement = Arrangement.spacedBy(Spacing.sm),
-        ) {
-            Text(
-                text = stringResource(id = R.string.clients_settings),
-                style = MaterialTheme.typography.titleLarge,
-            )
+    AsvSettingsSheet(
+        title = stringResource(id = R.string.clients_settings),
+        onDismiss = onDismiss,
+    ) {
 
             SettingsGroupCard {
                 Column(
@@ -371,13 +363,11 @@ private fun ClientAccountsSettingsSheet(
                 )
             }
 
-            OutlinedButton(
+            AsvPrimaryButton(
+                text = stringResource(id = R.string.clients_settings_done),
                 onClick = onDismiss,
                 modifier = Modifier.fillMaxWidth(),
-            ) {
-                Text(text = stringResource(id = R.string.clients_settings_done))
-            }
-        }
+            )
     }
 }
 

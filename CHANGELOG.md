@@ -1,5 +1,28 @@
 # Registro de cambios de AsvTools
 
+## [1.24.1] — 2026-12-16
+
+**Herramientas a juego con el hub.** Solo cambia la parte gráfica: `versionCode`
+pasa a **32** y `versionName` a **1.24.1**; Room sigue en **34**, con **20
+secciones** y **123 herramientas**. Sin herramientas nuevas, sin dependencias
+nuevas y sin cambios de comportamiento ni de datos. Hay **3 pruebas nuevas**
+(JVM) y **1218 en total**, sin fallos.
+
+### Aspecto común
+
+- Todas las pantallas de herramientas y de sección usan el mismo armazón: barra
+  superior con volver y nombre, franja con el color, icono y frase corta de su
+  sección, y contenido con los mismos márgenes, scroll y tipografía.
+- Tarjetas suaves con los radios del hub, botones principales y secundarios más
+  altos y cómodos, campos y chips con la misma forma, y hojas de ajustes
+  redondeadas con los ajustes de siempre.
+- Las pantallas especiales (cámara y QR, mapas, brújula, HUD, radar BLE, visor
+  STL, monitor de impresora, test de pantalla, tonos y otras) conservan su
+  función completa y comparten barras, botones, tarjetas, hojas y avisos.
+- Tema claro y oscuro respetados, con el color de cada sección intacto. Los
+  cálculos, permisos, claves de DataStore, tablas de Room, flujos y textos de
+  ayuda no cambian.
+
 ## [1.24.0] — 2026-12-16
 
 **Utilidades de verdad.** Cuatro herramientas nuevas, offline y sin cuentas: el

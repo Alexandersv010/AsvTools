@@ -58,6 +58,7 @@ import com.alexandersv010.asvtools.core.tools.HubSearch
 import com.alexandersv010.asvtools.core.tools.HubTool
 import com.alexandersv010.asvtools.core.tools.ToolId
 import com.alexandersv010.asvtools.core.tools.ToolRegistry
+import com.alexandersv010.asvtools.core.tools.sectionIntroRes
 import com.alexandersv010.asvtools.core.ui.components.AsvSearchField
 import com.alexandersv010.asvtools.core.ui.components.EmptyState
 import com.alexandersv010.asvtools.core.ui.components.IconAction
@@ -344,27 +345,3 @@ private fun ToolCard(
     }
 }
 
-/** Frase corta de cada sección. */
-@StringRes
-private fun sectionIntroRes(id: ToolId): Int = when (id) {
-    ToolId.NETWORK_TOOLS -> R.string.hub_section_intro_network_tools
-    ToolId.NFC -> R.string.hub_section_intro_nfc
-    ToolId.CODES -> R.string.hub_section_intro_codes
-    ToolId.TEXT_TOOLS -> R.string.hub_section_intro_text_tools
-    ToolId.BLUETOOTH -> R.string.hub_section_intro_bluetooth
-    ToolId.COMPASS -> R.string.hub_section_intro_compass
-    ToolId.IMAGES_PRIVACY -> R.string.hub_section_intro_images_privacy
-    ToolId.CALC_MEASURE -> R.string.hub_section_intro_calc_measure
-    ToolId.MAPS_GPS -> R.string.hub_section_intro_maps_gps
-    ToolId.SENSORS -> R.string.hub_section_intro_sensors
-    ToolId.AUDIO -> R.string.hub_section_intro_audio
-    ToolId.SYSTEM -> R.string.hub_section_intro_system
-    ToolId.DOCUMENTS -> R.string.hub_section_intro_documents
-    ToolId.DEVICE -> R.string.hub_section_intro_device
-    ToolId.CLIENTS -> R.string.hub_section_intro_clients
-    ToolId.HEALTH -> R.string.hub_section_intro_health
-    ToolId.SECURITY -> R.string.hub_section_intro_security
-    ToolId.UTILITIES -> R.string.hub_section_intro_utilities
-    ToolId.PRINTERS -> R.string.hub_section_intro_printers
-    ToolId.STLS -> R.string.hub_section_intro_stls
-}

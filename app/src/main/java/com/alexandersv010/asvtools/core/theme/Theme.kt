@@ -2,7 +2,9 @@ package com.alexandersv010.asvtools.core.theme
 
 import android.app.Activity
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Shapes
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.platform.LocalView
@@ -37,6 +39,16 @@ fun AsvToolsTheme(
     MaterialTheme(
         colorScheme = if (darkTheme) DarkColors else LightColors,
         typography = AsvToolsTypography,
+        shapes = AsvShapes,
         content = content,
     )
 }
+
+/** Radios del hub aplicados a todos los componentes Material 3. */
+private val AsvShapes = Shapes(
+    extraSmall = RoundedCornerShape(Radius.small),
+    small = RoundedCornerShape(Radius.small),
+    medium = RoundedCornerShape(Radius.medium),
+    large = RoundedCornerShape(Radius.large),
+    extraLarge = RoundedCornerShape(Radius.group),
+)
