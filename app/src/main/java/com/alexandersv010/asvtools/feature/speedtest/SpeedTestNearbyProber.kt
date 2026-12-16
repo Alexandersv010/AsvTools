@@ -74,6 +74,6 @@ class SpeedTestNearbyProber @Inject constructor() {
         }
 
     private companion object {
-        const val USER_AGENT = "AsvTools/1.24.1"
+        const val USER_AGENT = "AsvTools/1.24.2"
     }
 }

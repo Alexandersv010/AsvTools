@@ -667,6 +667,13 @@
     <!-- WiFi: detalle -->
     <string name="wifi_detail_title">Detalle de la red</string>
     <string name="wifi_detail_vendor">Fabricante</string>
+    <string name="wifi_connected_collapse">Plegar información de la red</string>
+    <string name="wifi_connected_expand">Desplegar información de la red</string>
+    <string name="wifi_router_brand_label">Marca del router</string>
+    <string name="wifi_router_brand_unavailable">Marca del router no disponible en este móvil</string>
+    <string name="wifi_router_brand_unavailable_short">Marca no disponible</string>
+    <string name="wifi_router_brand_unknown">Fabricante desconocido (OUI %1$s)</string>
+    <string name="wifi_router_brand_note">La marca puede ser del fabricante de la placa o chip, no siempre la del router.</string>
     <string name="wifi_detail_capabilities">Capacidades</string>
     <string name="wifi_detail_distance">Distancia estimada</string>
     <string name="wifi_detail_distance_value">≈ %1$s m</string>

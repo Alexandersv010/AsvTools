@@ -53,6 +53,7 @@ fun WifiScreen(
     onScan: () -> Unit,
     onFilterSelected: (WifiFilter) -> Unit,
     onNetworkSelected: (NearbyNetwork?) -> Unit,
+    onToggleConnectedCollapsed: () -> Unit,
     onScreenVisible: () -> Unit,
     onScreenHidden: () -> Unit,
     onAppMovedToBackground: () -> Unit,
@@ -140,6 +141,8 @@ fun WifiScreen(
                     ConnectedNetworkCard(
                         info = uiState.connected,
                         isLoading = uiState.isLoadingConnected,
+                        collapsed = uiState.isConnectedCollapsed,
+                        onToggleCollapsed = onToggleConnectedCollapsed,
                         onOpenWifiSettings = {
                             openSystemSettings(Settings.ACTION_WIFI_SETTINGS)
                         },

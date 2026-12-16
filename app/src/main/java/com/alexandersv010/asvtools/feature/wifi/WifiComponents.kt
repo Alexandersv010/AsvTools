@@ -1,6 +1,9 @@
 package com.alexandersv010.asvtools.feature.wifi
 
 import android.os.SystemClock
+import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -16,24 +19,30 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.ExpandMore
 import androidx.compose.material3.AlertDialog
 import com.alexandersv010.asvtools.core.ui.components.Button
 import com.alexandersv010.asvtools.core.ui.components.Card
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import com.alexandersv010.asvtools.core.ui.components.OutlinedButton
 import androidx.compose.material3.Text
 import com.alexandersv010.asvtools.core.ui.components.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.alexandersv010.asvtools.R
 import com.alexandersv010.asvtools.core.ui.relativeTimeText
@@ -78,56 +87,135 @@ internal fun SignalBars(
 internal fun ConnectedNetworkCard(
     info: ConnectedNetworkInfo?,
     isLoading: Boolean,
+    collapsed: Boolean,
+    onToggleCollapsed: () -> Unit,
     onOpenWifiSettings: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Card(modifier = modifier.fillMaxWidth()) {
-        Column(modifier = Modifier.padding(16.dp)) {
-            when {
-                isLoading && info == null -> Row(verticalAlignment = Alignment.CenterVertically) {
-                    CircularProgressIndicator(
-                        modifier = Modifier.size(20.dp),
-                        strokeWidth = 2.dp,
-                    )
-                    Spacer(modifier = Modifier.width(12.dp))
-                    Text(
-                        text = stringResource(id = R.string.wifi_loading_connected),
-                        style = MaterialTheme.typography.bodyMedium,
-                    )
-                }
+    Card(
+        modifier = modifier
+            .fillMaxWidth()
+            .animateContentSize(animationSpec = tween(220)),
+    ) {
+        when {
+            isLoading && info == null -> Row(
+                modifier = Modifier.padding(16.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                CircularProgressIndicator(
+                    modifier = Modifier.size(20.dp),
+                    strokeWidth = 2.dp,
+                )
+                Spacer(modifier = Modifier.width(12.dp))
+                Text(
+                    text = stringResource(id = R.string.wifi_loading_connected),
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+            }
 
-                info == null -> {
-                    Text(
-                        text = stringResource(id = R.string.wifi_no_network_title),
-                        style = MaterialTheme.typography.titleMedium,
-                    )
-                    Spacer(modifier = Modifier.height(4.dp))
-                    Text(
-                        text = stringResource(id = R.string.wifi_no_network_hint),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                    Spacer(modifier = Modifier.height(12.dp))
-                    OutlinedButton(onClick = onOpenWifiSettings) {
-                        Text(text = stringResource(id = R.string.wifi_open_settings_action))
-                    }
-                }
-
-                else -> {
-                    Text(
-                        text = stringResource(
-                            id = if (info.transport == NetworkTransport.WIFI) {
-                                R.string.wifi_connected_title
-                            } else {
-                                R.string.wifi_data_title
-                            },
-                        ),
-                        style = MaterialTheme.typography.titleMedium,
-                    )
-                    Spacer(modifier = Modifier.height(8.dp))
-                    ConnectedNetworkRows(info = info)
+            info == null -> Column(modifier = Modifier.padding(16.dp)) {
+                Text(
+                    text = stringResource(id = R.string.wifi_no_network_title),
+                    style = MaterialTheme.typography.titleMedium,
+                )
+                Spacer(modifier = Modifier.height(4.dp))
+                Text(
+                    text = stringResource(id = R.string.wifi_no_network_hint),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Spacer(modifier = Modifier.height(12.dp))
+                OutlinedButton(onClick = onOpenWifiSettings) {
+                    Text(text = stringResource(id = R.string.wifi_open_settings_action))
                 }
             }
+
+            else -> ConnectedNetworkContent(
+                info = info,
+                collapsed = collapsed,
+                onToggleCollapsed = onToggleCollapsed,
+            )
+        }
+    }
+}
+
+@Composable
+private fun ConnectedNetworkContent(
+    info: ConnectedNetworkInfo,
+    collapsed: Boolean,
+    onToggleCollapsed: () -> Unit,
+) {
+    val unavailable = stringResource(id = R.string.wifi_unavailable)
+    val isWifi = info.transport == NetworkTransport.WIFI
+    val expandedTitle = stringResource(
+        id = if (isWifi) R.string.wifi_connected_title else R.string.wifi_data_title,
+    )
+    val collapsedTitle = if (isWifi) {
+        info.ssid ?: stringResource(id = R.string.wifi_nearby_hidden_ssid)
+    } else {
+        expandedTitle
+    }
+    val summary = if (isWifi) {
+        val signal = info.rssiDbm?.let { rssi ->
+            if (info.signalPercent != null) {
+                stringResource(R.string.wifi_signal_compact, rssi, info.signalPercent)
+            } else {
+                stringResource(R.string.wifi_signal_short, rssi)
+            }
+        } ?: unavailable
+        listOfNotNull(
+            signal,
+            info.band.takeIf { it != WifiBand.UNKNOWN }
+                ?.let { band -> stringResource(id = band.labelRes()) },
+        ).joinToString(" · ")
+    } else {
+        info.localIp ?: unavailable
+    }
+    val arrowRotation by animateFloatAsState(
+        targetValue = if (collapsed) 0f else 180f,
+        animationSpec = tween(durationMillis = 200),
+        label = "wifiConnectedArrow",
+    )
+    val arrowDescription = stringResource(
+        id = if (collapsed) R.string.wifi_connected_expand else R.string.wifi_connected_collapse,
+    )
+
+    Column(modifier = Modifier.padding(16.dp)) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clickable(onClick = onToggleCollapsed),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = if (collapsed) collapsedTitle else expandedTitle,
+                    style = MaterialTheme.typography.titleMedium,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                if (collapsed) {
+                    Spacer(modifier = Modifier.height(2.dp))
+                    Text(
+                        text = summary,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+            }
+            Spacer(modifier = Modifier.width(8.dp))
+            Icon(
+                imageVector = Icons.Outlined.ExpandMore,
+                contentDescription = arrowDescription,
+                modifier = Modifier.rotate(arrowRotation),
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        if (!collapsed) {
+            Spacer(modifier = Modifier.height(8.dp))
+            ConnectedNetworkRows(info = info)
         }
     }
 }
@@ -143,6 +231,16 @@ private fun ConnectedNetworkRows(info: ConnectedNetworkInfo) {
     if (info.transport == NetworkTransport.WIFI) {
         DetailRow(stringResource(R.string.wifi_ssid_label), info.ssid ?: unavailable)
         DetailRow(stringResource(R.string.wifi_bssid_label), info.bssid ?: unavailable)
+        val brand = routerBrandFor(info.bssid, info.routerVendor)
+        DetailRow(stringResource(R.string.wifi_router_brand_label), routerBrandText(brand))
+        if (brand !is RouterBrand.Unavailable) {
+            Text(
+                text = stringResource(R.string.wifi_router_brand_note),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(top = 2.dp, bottom = 4.dp),
+            )
+        }
     }
     DetailRow(stringResource(R.string.wifi_local_ip_label), info.localIp ?: unavailable)
     DetailRow(stringResource(R.string.wifi_mask_label), info.subnetMask ?: unavailable)
@@ -378,8 +476,14 @@ private fun NearbyNetworkRow(
     val hidden = stringResource(id = R.string.wifi_nearby_hidden_ssid)
     val quality = signalQuality(network.rssiDbm)
 
+    val brand = routerBrandFor(network.bssid, network.vendor)
+    val vendorText = when (brand) {
+        RouterBrand.Unavailable -> stringResource(id = R.string.wifi_router_brand_unavailable_short)
+        is RouterBrand.Known -> brand.vendor
+        is RouterBrand.Unknown -> stringResource(id = R.string.device_unknown_value)
+    }
     val subtitle = listOfNotNull(
-        network.vendor ?: stringResource(id = R.string.device_unknown_value),
+        vendorText,
         network.channel?.let { channel -> stringResource(R.string.wifi_channel_value, channel) },
         stringResource(id = network.band.labelRes()),
         stringResource(id = network.security.labelRes()),
@@ -534,6 +638,7 @@ internal fun NetworkDetailDialog(
     onDismiss: () -> Unit,
 ) {
     val unavailable = stringResource(id = R.string.wifi_unavailable)
+    val brand = routerBrandFor(network.bssid, network.vendor)
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -543,9 +648,17 @@ internal fun NetworkDetailDialog(
                 DetailRow(stringResource(R.string.wifi_ssid_label), network.ssid ?: unavailable)
                 DetailRow(stringResource(R.string.wifi_bssid_label), network.bssid)
                 DetailRow(
-                    stringResource(R.string.wifi_detail_vendor),
-                    network.vendor ?: stringResource(R.string.device_unknown_value),
+                    stringResource(R.string.wifi_router_brand_label),
+                    routerBrandText(brand),
                 )
+                if (brand !is RouterBrand.Unavailable) {
+                    Text(
+                        text = stringResource(id = R.string.wifi_router_brand_note),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(bottom = 4.dp),
+                    )
+                }
                 DetailRow(
                     stringResource(R.string.wifi_channel_label),
                     network.channel?.toString() ?: unavailable,
@@ -698,6 +811,13 @@ internal fun WifiLocationNote() {
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
+}
+
+@Composable
+private fun routerBrandText(brand: RouterBrand): String = when (brand) {
+    RouterBrand.Unavailable -> stringResource(R.string.wifi_router_brand_unavailable)
+    is RouterBrand.Known -> brand.vendor
+    is RouterBrand.Unknown -> stringResource(R.string.wifi_router_brand_unknown, brand.oui)
 }
 
 @Composable

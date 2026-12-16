@@ -1722,6 +1722,7 @@ fun AsvToolsApp(
                 onScan = viewModel::scanNearby,
                 onFilterSelected = viewModel::onFilterSelected,
                 onNetworkSelected = viewModel::onNetworkSelected,
+                onToggleConnectedCollapsed = viewModel::toggleConnectedCollapsed,
                 onScreenVisible = viewModel::onScreenVisible,
                 onScreenHidden = viewModel::onScreenHidden,
                 onAppMovedToBackground = viewModel::onAppMovedToBackground,

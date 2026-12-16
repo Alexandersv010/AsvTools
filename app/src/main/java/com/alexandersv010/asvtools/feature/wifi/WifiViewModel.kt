@@ -15,6 +15,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
@@ -32,6 +33,7 @@ import kotlinx.coroutines.withContext
 class WifiViewModel @Inject constructor(
     private val infoProvider: WifiInfoProvider,
     private val scanner: WifiScanner,
+    private val preferences: WifiPreferences,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(WifiUiState())
@@ -45,6 +47,11 @@ class WifiViewModel @Inject constructor(
 
     init {
         refreshConnected()
+        viewModelScope.launch {
+            preferences.connectedCollapsed.collect { collapsed ->
+                _uiState.update { state -> state.copy(isConnectedCollapsed = collapsed) }
+            }
+        }
     }
 
     /**
@@ -93,6 +100,13 @@ class WifiViewModel @Inject constructor(
     fun refreshAll() {
         refreshConnected()
         scanNearby()
+    }
+
+    /** Pliega o despliega la tarjeta de la red conectada y lo recuerda. */
+    fun toggleConnectedCollapsed() {
+        val collapsed = !_uiState.value.isConnectedCollapsed
+        _uiState.update { state -> state.copy(isConnectedCollapsed = collapsed) }
+        viewModelScope.launch { preferences.setConnectedCollapsed(collapsed) }
     }
 
     /** Cambia el filtro y recalcula grupos y congestión. */

@@ -130,12 +130,12 @@ Widget del escritorio flexible: el tamaño que quieras, con una herramienta gran
 - Huella SHA-256 de un archivo, sin subirlo, y comparación con un hash pegado.
 - Historial de análisis y ajustes con la clave opcional de VirusTotal.
 
-## APK publicada (1.24.1)
+## APK publicada (1.24.2)
 
-- **Archivo:** `AsvTools-1.24.1.apk` · [Release v1.24.1](https://github.com/Alexandersv010/AsvTools/releases/tag/v1.24.1)
-- **Versión:** `versionName` 1.24.1 · `versionCode` 32 · Android 8.0 o superior
-- **Tamaño:** 7.353.377 bytes (≈ 7,01 MiB)
-- **SHA-256:** `25becbb393603e728004e174c11549c072b9e530131300f0d5f18e11800a4a10`
+- **Archivo:** `AsvTools-1.24.2.apk` · [Release v1.24.2](https://github.com/Alexandersv010/AsvTools/releases/tag/v1.24.2)
+- **Versión:** `versionName` 1.24.2 · `versionCode` 33 · Android 8.0 o superior
+- **Tamaño:** pendiente de publicar
+- **SHA-256:** pendiente de publicar
 
 ## Compilar
 
@@ -153,6 +153,7 @@ El segundo número es la versión de las herramientas y el tercero la de la part
 
 | Versión | Fecha | Novedad |
 | --- | --- | --- |
+| 1.24.2 | 2026-12-16 | WiFi: red conectada plegable y marca del router desde su MAC/BSSID |
 | 1.24.1 | 2026-12-16 | Herramientas a juego con el hub: mismo armazón, tarjetas, botones, campos y hojas en todas las pantallas |
 | 1.24.0 | 2026-12-16 | Utilidades de verdad: códigos de barras, almacenamiento, imágenes a PDF y presupuestos |
 | 1.23.1 | 2026-12-15 | Hub más práctico: buscador, favoritos, recientes y secciones con color |

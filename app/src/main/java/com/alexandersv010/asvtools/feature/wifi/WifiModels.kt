@@ -3,6 +3,7 @@ package com.alexandersv010.asvtools.feature.wifi
 import android.net.wifi.ScanResult
 import android.net.wifi.WifiManager
 import android.os.Build
+import com.alexandersv010.asvtools.feature.networkscan.OuiLookup
 import java.util.Locale
 import kotlin.math.abs
 import kotlin.math.pow
@@ -63,6 +64,7 @@ data class ConnectedNetworkInfo(
     val transport: NetworkTransport,
     val ssid: String? = null,
     val bssid: String? = null,
+    val routerVendor: String? = null,
     val localIp: String? = null,
     val subnetMask: String? = null,
     val gateway: String? = null,
@@ -253,8 +255,11 @@ internal fun cleanSsid(raw: String?): String? {
 }
 
 /** BSSID limpio: null si Android devuelve el valor de "desconocido". */
-internal fun cleanBssid(raw: String?): String? =
-    raw?.takeIf { it.isNotBlank() && it != UNKNOWN_BSSID }
+internal fun cleanBssid(raw: String?): String? {
+    val value = raw?.trim()?.takeIf { it.isNotEmpty() } ?: return null
+    if (value.equals(UNKNOWN_BSSID, ignoreCase = true) || value == ZERO_BSSID) return null
+    return value.takeIf { OuiLookup.formatOui(it) != null }
+}
 
 /** Redes que pasan el filtro elegido. */
 internal fun filterNetworks(
@@ -301,6 +306,9 @@ internal fun channelLoads(networks: List<NearbyNetwork>): List<ChannelLoad> =
 
 /** BSSID que Android usa cuando no conoce el real. */
 private const val UNKNOWN_BSSID = "02:00:00:00:00:00"
+
+/** BSSID todo ceros: tampoco es una MAC real. */
+private const val ZERO_BSSID = "00:00:00:00:00:00"
 
 private const val PERCENT_LEVELS = 100
 

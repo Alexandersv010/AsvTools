@@ -27,6 +27,8 @@ enum class WifiFilter {
 data class WifiUiState(
     val isLoadingConnected: Boolean = true,
     val connected: ConnectedNetworkInfo? = null,
+    /** Si la tarjeta de la red conectada está plegada. */
+    val isConnectedCollapsed: Boolean = false,
     val isScanning: Boolean = false,
     val networks: List<NearbyNetwork> = emptyList(),
     val groups: List<NearbyGroup> = emptyList(),

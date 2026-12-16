@@ -6,6 +6,7 @@ import android.net.NetworkCapabilities
 import android.net.wifi.ScanResult
 import android.net.wifi.WifiManager
 import android.os.Build
+import com.alexandersv010.asvtools.feature.networkscan.OuiLookup
 import com.alexandersv010.asvtools.feature.wifi.ConnectedNetworkInfo
 import com.alexandersv010.asvtools.feature.wifi.NetworkTransport
 import com.alexandersv010.asvtools.feature.wifi.WifiStandard
@@ -32,6 +33,7 @@ import javax.inject.Singleton
 @Singleton
 class WifiInfoProvider @Inject constructor(
     @ApplicationContext private val context: Context,
+    private val ouiLookup: OuiLookup,
 ) {
 
     private val wifiManager: WifiManager? =
@@ -80,6 +82,7 @@ class WifiInfoProvider @Inject constructor(
             transport = transport,
             ssid = cleanSsid(wifiInfo?.ssid),
             bssid = bssid,
+            routerVendor = ouiLookup.lookup(bssid),
             localIp = fallback?.address?.hostAddress,
             subnetMask = ipv4?.let { address -> maskFromPrefix(address.prefixLength) },
             gateway = gateway,

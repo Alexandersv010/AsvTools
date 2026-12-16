@@ -11,10 +11,12 @@ import org.json.JSONObject
 /**
  * Fabricante de un dispositivo a partir de los 3 primeros bytes de su MAC (OUI).
  *
- * La tabla está en `res/raw/oui_prefixes.json`: 250 prefijos de fabricantes
- * habituales en redes domésticas (routers, móviles, TV, impresoras e IoT),
- * extraídos del registro público de asignaciones OUI del IEEE. Si el prefijo no
- * está en la tabla, el fabricante se muestra como "Desconocido".
+ * La tabla está en `res/raw/oui_prefixes.json`: más de 400 prefijos de
+ * fabricantes habituales en redes domésticas (routers, móviles, TV, impresoras
+ * e IoT), extraídos del registro público de asignaciones OUI del IEEE. La
+ * búsqueda acepta mayúsculas o minúsculas y direcciones con dos puntos, guiones
+ * o sin separadores. Si el prefijo no está en la tabla, el fabricante se muestra
+ * como "Desconocido".
  */
 @Singleton
 class OuiLookup @Inject constructor(
@@ -25,10 +27,7 @@ class OuiLookup @Inject constructor(
     private val prefixes: Map<String, String> by lazy { loadPrefixes() }
 
     /** Fabricante del OUI de [mac], o null si no está en la tabla. */
-    fun lookup(mac: String?): String? {
-        val prefix = mac?.uppercase(Locale.US)?.take(OUI_LENGTH) ?: return null
-        return prefixes[prefix]
-    }
+    fun lookup(mac: String?): String? = lookup(mac, prefixes)
 
     private fun loadPrefixes(): Map<String, String> = try {
         val json = context.resources.openRawResource(R.raw.oui_prefixes)
@@ -46,8 +45,28 @@ class OuiLookup @Inject constructor(
         emptyMap()
     }
 
-    private companion object {
-        /** Longitud de "AA:BB:CC". */
-        const val OUI_LENGTH = 8
+    companion object {
+        /**
+         * Normaliza una MAC a sus 3 primeros bytes como "AA:BB:CC".
+         *
+         * Acepta `aa:bb:cc:dd:ee:ff`, `AA-BB-CC-DD-EE-FF`, `aabbccddeeff` o
+         * `aa:bb:cc`. Devuelve null si no hay al menos 6 dígitos hexadecimales.
+         */
+        fun formatOui(mac: String?): String? {
+            if (mac.isNullOrBlank()) return null
+            val hex = mac.filter { it.isLetterOrDigit() }.uppercase(Locale.US)
+            if (hex.length < OUI_HEX_LENGTH) return null
+            if (!hex.all { it in '0'..'9' || it in 'A'..'F' }) return null
+            return "${hex.substring(0, 2)}:${hex.substring(2, 4)}:${hex.substring(4, 6)}"
+        }
+
+        /** Busca la MAC en un mapa de prefijos OUI ya cargado. */
+        fun lookup(mac: String?, prefixes: Map<String, String>): String? {
+            val oui = formatOui(mac) ?: return null
+            return prefixes[oui] ?: prefixes[oui.lowercase(Locale.US)]
+        }
+
+        /** Longitud de "AABBCC". */
+        private const val OUI_HEX_LENGTH = 6
     }
 }

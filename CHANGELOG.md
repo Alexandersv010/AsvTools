@@ -1,5 +1,30 @@
 # Registro de cambios de AsvTools
 
+## [1.24.2] — 2026-12-16
+
+**Red conectada plegable y marca del router.** `versionCode` pasa a **33** y
+`versionName` a **1.24.2**; Room sigue en **34**, con **20 secciones** y **123
+herramientas**. Sin herramientas nuevas, sin dependencias nuevas y sin cambios
+en el escaneo, los permisos ni los datos guardados. Hay **12 pruebas nuevas**
+(JVM) y **1230 en total**, sin fallos.
+
+### WiFi
+
+- La tarjeta de la red conectada se pliega y se despliega con un toque. Plegada
+  queda una fila con el nombre de la red, la señal y la banda, y una flecha; la
+  lista de redes visibles ocupa su sitio. Se recuerda el estado en DataStore.
+- Animación suave al plegar y desplegar, con tema claro y oscuro.
+
+### Marca del router
+
+- La tarjeta de la red conectada y el detalle de cada red muestran la marca del
+  fabricante deducida de los 3 primeros bytes de la MAC o BSSID, con la tabla OUI
+  que ya usaba el analizador de red, ampliada con más routers habituales.
+- Si Android no entrega el BSSID real se indica «Marca del router no disponible
+  en este móvil». Si la OUI no está en la tabla se muestra «Fabricante
+  desconocido» con la OUI en hexadecimal, y una nota aclara que la marca puede
+  ser del fabricante de la placa o chip.
+
 ## [1.24.1] — 2026-12-16
 
 **Herramientas a juego con el hub.** Solo cambia la parte gráfica: `versionCode`
