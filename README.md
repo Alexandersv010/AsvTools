@@ -134,8 +134,8 @@ Widget del escritorio flexible: el tamaño que quieras, con una herramienta gran
 
 - **Archivo:** `AsvTools-1.24.1.apk` · [Release v1.24.1](https://github.com/Alexandersv010/AsvTools/releases/tag/v1.24.1)
 - **Versión:** `versionName` 1.24.1 · `versionCode` 32 · Android 8.0 o superior
-- **Tamaño:** pendiente de publicar
-- **SHA-256:** pendiente de publicar
+- **Tamaño:** 7.353.377 bytes (≈ 7,01 MiB)
+- **SHA-256:** `25becbb393603e728004e174c11549c072b9e530131300f0d5f18e11800a4a10`
 
 ## Compilar
 
