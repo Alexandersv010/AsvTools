@@ -22,6 +22,7 @@ import com.alexandersv010.asvtools.data.local.PrintCostEstimateDao
 import com.alexandersv010.asvtools.data.local.PrinterDao
 import com.alexandersv010.asvtools.data.local.QrGeneratedDao
 import com.alexandersv010.asvtools.data.local.QrScanDao
+import com.alexandersv010.asvtools.data.local.QuoteDao
 import com.alexandersv010.asvtools.data.local.ReminderDao
 import com.alexandersv010.asvtools.data.local.RouteDao
 import com.alexandersv010.asvtools.data.local.ScannedDocumentDao
@@ -95,6 +96,7 @@ object DatabaseModule {
                 DatabaseMigrations.MIGRATION_30_31,
                 DatabaseMigrations.MIGRATION_31_32,
                 DatabaseMigrations.MIGRATION_32_33,
+                DatabaseMigrations.MIGRATION_33_34,
             )
             .build()
 
@@ -211,6 +213,9 @@ object DatabaseModule {
     @Provides
     fun providePrintCostEstimateDao(database: AsvToolsDatabase): PrintCostEstimateDao =
         database.printCostEstimateDao()
+
+    @Provides
+    fun provideQuoteDao(database: AsvToolsDatabase): QuoteDao = database.quoteDao()
 
     @Provides
     fun provideDashboardDao(database: AsvToolsDatabase): DashboardDao = database.dashboardDao()

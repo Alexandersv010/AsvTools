@@ -19,11 +19,15 @@ import androidx.navigation.toRoute
 import com.alexandersv010.asvtools.BuildConfig
 import com.alexandersv010.asvtools.core.content.SharedFileInbox
 import com.alexandersv010.asvtools.core.navigation.AudioEmergencyRoute
+import com.alexandersv010.asvtools.core.navigation.BarcodeGeneratorRoute
 import com.alexandersv010.asvtools.core.navigation.ClientAccountDetailRoute
 import com.alexandersv010.asvtools.core.navigation.ClientAccountFormRoute
 import com.alexandersv010.asvtools.core.navigation.ClientVisitsRoute
 import com.alexandersv010.asvtools.core.navigation.ClientsRoute
 import com.alexandersv010.asvtools.core.navigation.DeliveryModeRoute
+import com.alexandersv010.asvtools.core.navigation.QuoteDetailRoute
+import com.alexandersv010.asvtools.core.navigation.QuoteFormRoute
+import com.alexandersv010.asvtools.core.navigation.QuotesRoute
 import com.alexandersv010.asvtools.core.navigation.ReminderFormRoute
 import com.alexandersv010.asvtools.core.navigation.RemindersRoute
 import com.alexandersv010.asvtools.core.navigation.ActiveBreaksRoute
@@ -74,6 +78,7 @@ import com.alexandersv010.asvtools.core.navigation.DocumentsRoute
 import com.alexandersv010.asvtools.core.navigation.GlobalHistoryRoute
 import com.alexandersv010.asvtools.core.navigation.ScreenTestRoute
 import com.alexandersv010.asvtools.core.navigation.ShortcutsWidgetRoute
+import com.alexandersv010.asvtools.core.navigation.StorageAnalyzerRoute
 import com.alexandersv010.asvtools.core.navigation.SystemToolsRoute
 import com.alexandersv010.asvtools.core.navigation.ToolLaunch
 import com.alexandersv010.asvtools.core.navigation.WidgetToolRoute
@@ -116,6 +121,7 @@ import com.alexandersv010.asvtools.core.navigation.ImageCompressRoute
 import com.alexandersv010.asvtools.core.navigation.ImageHashRoute
 import com.alexandersv010.asvtools.core.navigation.ImageMetadataRoute
 import com.alexandersv010.asvtools.core.navigation.ImagesToolsRoute
+import com.alexandersv010.asvtools.core.navigation.ImagesToPdfRoute
 import com.alexandersv010.asvtools.core.navigation.LightMeterRoute
 import com.alexandersv010.asvtools.core.navigation.MapsGpsRoute
 import com.alexandersv010.asvtools.core.navigation.SoundMeterRoute
@@ -270,6 +276,10 @@ import com.alexandersv010.asvtools.feature.system.charging.ChargingViewModel
 import com.alexandersv010.asvtools.feature.system.history.GlobalHistoryScreen
 import com.alexandersv010.asvtools.feature.system.history.GlobalHistoryViewModel
 import com.alexandersv010.asvtools.feature.system.screentest.ScreenTestScreen
+import com.alexandersv010.asvtools.feature.system.storage.StorageAnalyzerScreen
+import com.alexandersv010.asvtools.feature.clients.quotes.QuoteDetailScreen
+import com.alexandersv010.asvtools.feature.clients.quotes.QuoteFormScreen
+import com.alexandersv010.asvtools.feature.clients.quotes.QuotesScreen
 import com.alexandersv010.asvtools.feature.system.shortcuts.ShortcutsScreen
 import com.alexandersv010.asvtools.feature.system.shortcuts.ShortcutsViewModel
 import com.alexandersv010.asvtools.feature.maps.MapsGpsScreen
@@ -284,6 +294,7 @@ import com.alexandersv010.asvtools.feature.maps.waypoints.WaypointsViewModel
 import com.alexandersv010.asvtools.feature.maps.offline.OfflineMapScreen
 import com.alexandersv010.asvtools.feature.maps.offline.OfflineMapViewModel
 import com.alexandersv010.asvtools.feature.codes.CodesToolsScreen
+import com.alexandersv010.asvtools.feature.codes.barcode.BarcodeGeneratorScreen
 import com.alexandersv010.asvtools.feature.codes.generator.QrGeneratorScreen
 import com.alexandersv010.asvtools.feature.codes.generator.QrGeneratorViewModel
 import com.alexandersv010.asvtools.feature.texttools.TextToolsScreen
@@ -326,6 +337,7 @@ import com.alexandersv010.asvtools.feature.hub.HubViewModel
 import com.alexandersv010.asvtools.feature.images.PrivacyToolsScreen
 import com.alexandersv010.asvtools.feature.images.exif.MetadataScreen
 import com.alexandersv010.asvtools.feature.images.exif.MetadataViewModel
+import com.alexandersv010.asvtools.feature.images.pdf.ImagesToPdfScreen
 import com.alexandersv010.asvtools.feature.images.resize.CompressScreen
 import com.alexandersv010.asvtools.feature.images.resize.CompressViewModel
 import com.alexandersv010.asvtools.feature.totp.TotpScreen
@@ -1218,6 +1230,10 @@ fun AsvToolsApp(
             )
         }
 
+        composable<BarcodeGeneratorRoute> {
+            BarcodeGeneratorScreen(onBack = { navController.popBackStack() })
+        }
+
         composable<CodesHistoryRoute> {
             val viewModel: CodesHistoryViewModel = hiltViewModel()
             val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -1329,6 +1345,10 @@ fun AsvToolsApp(
                 onNoticeShown = viewModel::onNoticeShown,
                 onPermissionDenied = viewModel::onPermissionDenied,
             )
+        }
+
+        composable<ImagesToPdfRoute> {
+            ImagesToPdfScreen(onBack = { navController.popBackStack() })
         }
 
         composable<ImageHashRoute> {
@@ -1744,6 +1764,10 @@ fun AsvToolsApp(
                 onBack = { navController.popBackStack() },
                 onToggleFavorite = viewModel::toggle,
             )
+        }
+
+        composable<StorageAnalyzerRoute> {
+            StorageAnalyzerScreen(onBack = { navController.popBackStack() })
         }
 
         composable<GlobalHistoryRoute> {
@@ -2177,6 +2201,41 @@ fun AsvToolsApp(
                 onOpenClients = {
                     navController.navigate(ClientsRoute) { launchSingleTop = true }
                 },
+            )
+        }
+
+        composable<QuotesRoute> {
+            QuotesScreen(
+                onBack = { navController.popBackStack() },
+                onNewQuote = { navController.navigate(QuoteFormRoute(type = "QUOTE")) },
+                onNewReceipt = { navController.navigate(QuoteFormRoute(type = "RECEIPT")) },
+                onOpen = { quoteId -> navController.navigate(QuoteDetailRoute(quoteId = quoteId)) },
+            )
+        }
+
+        composable<QuoteFormRoute> {
+            QuoteFormScreen(
+                onBack = { navController.popBackStack() },
+                onSaved = { quoteId ->
+                    navController.navigate(QuoteDetailRoute(quoteId = quoteId)) {
+                        popUpTo<QuotesRoute> { inclusive = false }
+                    }
+                },
+            )
+        }
+
+        composable<QuoteDetailRoute> {
+            QuoteDetailScreen(
+                onBack = { navController.popBackStack() },
+                onEdit = { quoteId ->
+                    navController.navigate(QuoteFormRoute(quoteId = quoteId))
+                },
+                onDuplicated = { newId ->
+                    navController.navigate(QuoteDetailRoute(quoteId = newId)) {
+                        popUpTo<QuotesRoute> { inclusive = false }
+                    }
+                },
+                onDeleted = { navController.popBackStack() },
             )
         }
 

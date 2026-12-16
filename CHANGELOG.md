@@ -1,5 +1,53 @@
 # Registro de cambios de AsvTools
 
+## [1.24.0] — 2026-12-16
+
+**Utilidades de verdad.** Cuatro herramientas nuevas, offline y sin cuentas: el
+hub pasa a **20 secciones** y **123 herramientas**. `versionCode` pasa a **31** y
+`versionName` a **1.24.0**; Room sube a **34** con las tablas de presupuestos y
+clientes guardados. Hay **37 pruebas nuevas** (JVM) y **1215 en total**, sin
+fallos. Sin dependencias nuevas y sin `MANAGE_EXTERNAL_STORAGE`.
+
+### Códigos
+
+- **Generador de códigos de barras**: Code 128, Code 39, EAN-13, EAN-8 e ITF.
+  Valida longitud, caracteres y dígito de control con un mensaje corto; en
+  EAN se puede escribir sin el dígito de control y se añade solo. Vista previa
+  en blanco y negro, texto opcional debajo, tamaño, PNG en Pictures/AsvTools y
+  compartir. Respeta el tema claro y oscuro.
+
+### Batería y sistema
+
+- **Analizador de almacenamiento**: resumen por tipo (imágenes, vídeos, audio,
+  documentos, apps y otros) con barras y tamaños, archivos más grandes con
+  abrir o borrar con confirmación del sistema, y duplicados por tamaño y huella
+  SHA-256 (primero un trozo y luego el archivo completo), agrupados y con
+  selección. Lee con MediaStore y StorageStatsManager; si falta permiso de
+  lectura o acceso de uso lo dice en pantalla y ofrece abrirlo. No usa Room.
+
+### Imágenes y privacidad
+
+- **Imágenes a PDF**: elige varias imágenes con el selector del sistema,
+  reordena, quita y ve la vista previa de cada página. Tamaño A4 o carta,
+  ajuste encajar o rellenar, calidad baja, media o alta, hasta 50 páginas con
+  progreso. Genera el PDF con `PdfDocument`, lo guarda en Descargas/AsvTools y
+  lo comparte.
+
+### Clientes
+
+- **Presupuestos y recibos**: datos del negocio una sola vez, cliente a mano o
+  guardado, líneas con concepto, cantidad y precio, descuento e IVA
+  configurable (21 % por defecto, otros tipos o exento). Totales en céntimos
+  con redondeo correcto, serie y numeración automática por tipo, fecha, estado
+  (borrador, enviado o cobrado) y notas. Se guardan en Room 34 con migración
+  33 → 34, se exportan a PDF, se copia el resumen como texto, se buscan, se
+  ordenan por fecha, se ven en detalle y se duplican.
+
+- Las cuatro salen en el hub con su sección, icono, color y palabras clave, y
+  funcionan en el buscador, favoritas y recientes como las demás.
+- Compilación debug y release con R8 en verde; la APK firmada se publica en el
+  Release del tag con el certificado de siempre.
+
 ## [1.23.1] — 2026-12-15
 
 **Hub más práctico.** Cambia solo la parte gráfica del hub: siguen las **20

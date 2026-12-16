@@ -70,6 +70,16 @@
     <uses-permission
         android:name="android.permission.WRITE_EXTERNAL_STORAGE"
         android:maxSdkVersion="28" />
+    <!-- Analizador de almacenamiento: leer los archivos propios del móvil con
+         MediaStore. En Android 13+ se piden los tres permisos de medios; hasta
+         Android 12 basta el de lectura. Sin ellos la pantalla lo explica y
+         solo se ve el espacio total. Nunca se pide acceso total al almacenamiento. -->
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
     <uses-feature
         android:name="android.hardware.camera"
         android:required="false" />

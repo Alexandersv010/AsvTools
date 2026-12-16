@@ -1274,4 +1274,64 @@ object DatabaseMigrations {
             )
         }
     }
+
+    /**
+     * Versión 33 → 34: añade `quote_documents` (presupuestos y recibos) y
+     * `quote_clients` (clientes guardados para reutilizarlos).
+     *
+     * El SQL coincide con [QuoteDocumentEntity] y [QuoteClientEntity]; Room
+     * valida el esquema al abrir la base de datos.
+     */
+    val MIGRATION_33_34: Migration = object : Migration(33, 34) {
+        override fun migrate(database: SupportSQLiteDatabase) {
+            database.execSQL(
+                """
+                CREATE TABLE IF NOT EXISTS `quote_documents` (
+                    `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                    `docType` TEXT NOT NULL,
+                    `series` TEXT NOT NULL,
+                    `number` INTEGER NOT NULL,
+                    `dateMillis` INTEGER NOT NULL,
+                    `status` TEXT NOT NULL,
+                    `clientName` TEXT NOT NULL,
+                    `clientNif` TEXT NOT NULL,
+                    `clientAddress` TEXT NOT NULL,
+                    `notes` TEXT NOT NULL,
+                    `linesJson` TEXT NOT NULL,
+                    `discountPercent` INTEGER NOT NULL,
+                    `vatPercent` INTEGER NOT NULL,
+                    `subtotalCents` INTEGER NOT NULL,
+                    `discountCents` INTEGER NOT NULL,
+                    `taxCents` INTEGER NOT NULL,
+                    `totalCents` INTEGER NOT NULL,
+                    `createdAt` INTEGER NOT NULL,
+                    `updatedAt` INTEGER NOT NULL
+                )
+                """.trimIndent(),
+            )
+            database.execSQL(
+                "CREATE INDEX IF NOT EXISTS `index_quote_documents_docType` " +
+                    "ON `quote_documents` (`docType`)",
+            )
+            database.execSQL(
+                "CREATE INDEX IF NOT EXISTS `index_quote_documents_dateMillis` " +
+                    "ON `quote_documents` (`dateMillis`)",
+            )
+            database.execSQL(
+                "CREATE INDEX IF NOT EXISTS `index_quote_documents_updatedAt` " +
+                    "ON `quote_documents` (`updatedAt`)",
+            )
+            database.execSQL(
+                """
+                CREATE TABLE IF NOT EXISTS `quote_clients` (
+                    `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                    `name` TEXT NOT NULL,
+                    `nif` TEXT NOT NULL,
+                    `address` TEXT NOT NULL,
+                    `createdAt` INTEGER NOT NULL
+                )
+                """.trimIndent(),
+            )
+        }
+    }
 }

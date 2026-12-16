@@ -4,9 +4,11 @@ import androidx.annotation.StringRes
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.QrCode2
 import androidx.compose.material.icons.outlined.QrCodeScanner
+import androidx.compose.material.icons.outlined.ViewWeek
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.alexandersv010.asvtools.R
 import com.alexandersv010.asvtools.core.tools.CatalogTool
+import com.alexandersv010.asvtools.core.navigation.BarcodeGeneratorRoute
 import com.alexandersv010.asvtools.core.navigation.CodesGeneratorRoute
 import com.alexandersv010.asvtools.core.navigation.CodesScannerRoute
 
@@ -14,6 +16,7 @@ import com.alexandersv010.asvtools.core.navigation.CodesScannerRoute
 enum class CodesToolId {
     SCANNER,
     GENERATOR,
+    BARCODE_GENERATOR,
 }
 
 /**
@@ -53,6 +56,13 @@ object CodesToolsCatalog {
             descriptionRes = R.string.tool_codes_generator_description,
             icon = Icons.Outlined.QrCode2,
             route = CodesGeneratorRoute(),
+        ),
+        CodesTool(
+            id = CodesToolId.BARCODE_GENERATOR,
+            titleRes = R.string.tool_codes_barcode_title,
+            descriptionRes = R.string.tool_codes_barcode_description,
+            icon = Icons.Outlined.ViewWeek,
+            route = BarcodeGeneratorRoute,
         ),
     )
 }

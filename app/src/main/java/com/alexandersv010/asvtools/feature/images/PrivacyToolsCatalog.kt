@@ -5,6 +5,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Fingerprint
 import androidx.compose.material.icons.outlined.LocationOff
 import androidx.compose.material.icons.outlined.PhotoSizeSelectLarge
+import androidx.compose.material.icons.outlined.PictureAsPdf
 import androidx.compose.material.icons.outlined.Security
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.alexandersv010.asvtools.R
@@ -12,12 +13,14 @@ import com.alexandersv010.asvtools.core.tools.CatalogTool
 import com.alexandersv010.asvtools.core.navigation.ImageCompressRoute
 import com.alexandersv010.asvtools.core.navigation.ImageHashRoute
 import com.alexandersv010.asvtools.core.navigation.ImageMetadataRoute
+import com.alexandersv010.asvtools.core.navigation.ImagesToPdfRoute
 import com.alexandersv010.asvtools.core.navigation.TotpRoute
 
 /** Identidad estable de cada herramienta de la sección. */
 enum class PrivacyToolId {
     METADATA_CLEANER,
     COMPRESSOR,
+    IMAGES_TO_PDF,
     HASH_COMPARISON,
     TOTP,
 }
@@ -68,6 +71,13 @@ object PrivacyToolsCatalog {
                     descriptionRes = R.string.images_tool_compress_description,
                     icon = Icons.Outlined.PhotoSizeSelectLarge,
                     route = ImageCompressRoute(),
+                ),
+                PrivacyTool(
+                    id = PrivacyToolId.IMAGES_TO_PDF,
+                    titleRes = R.string.images_tool_pdf_title,
+                    descriptionRes = R.string.images_tool_pdf_description,
+                    icon = Icons.Outlined.PictureAsPdf,
+                    route = ImagesToPdfRoute,
                 ),
             ),
         ),

@@ -1,6 +1,6 @@
 # 🧰 AsvTools
 
-Ciento diecinueve herramientas de red, impresoras 3D, STL, sensores, imágenes, texto, documentos, clientes, salud, utilidades y seguridad en una app Android. Sin cuentas, sin anuncios y sin telemetría: todo se queda en el dispositivo.
+Ciento veintitrés herramientas de red, impresoras 3D, STL, sensores, imágenes, texto, documentos, clientes, salud, utilidades y seguridad en una app Android. Sin cuentas, sin anuncios y sin telemetría: todo se queda en el dispositivo.
 
 [⬇️ Descargar la última APK](https://github.com/Alexandersv010/AsvTools/releases/latest) · [Cambios](CHANGELOG.md)
 
@@ -18,22 +18,29 @@ El hub muestra buscador, favoritas y recientes, y las 20 secciones como tarjetas
 | 🔧 Diagnóstico | 6 | Sensores, batería, hardware, audio, benchmark y apps |
 | 🛡️ Seguridad | 6 | Auditoría de apps, firmas, enlaces, huellas e historial |
 | 🔵 Bluetooth | 5 | Escáner, detector, buscador, GATT y beacon |
-| 🖼️ Imágenes | 4 | Metadatos, compresión, hashes y 2FA |
+| 🖼️ Imágenes | 5 | Metadatos, compresión, hashes, 2FA e imágenes a PDF |
 | 📈 Sensores | 4 | Burbuja, altímetro, velocímetro y afinador |
-| 🔋 Sistema | 4 | Carga, pantalla, atajos, widget e historial |
+| 🔋 Sistema | 5 | Carga, pantalla, atajos, widget, historial y almacenamiento |
 | 📡 NFC | 3 | Lee, escribe y emula etiquetas |
 | 🧮 Cálculo | 3 | Calculadora, sonómetro y luxómetro |
 | 🗺️ Mapas | 3 | Coordenadas, waypoints y mapa sin conexión |
 | 🔊 Audio | 3 | Tonos, emergencia y morse |
-| ▦ Códigos | 2 | Lee QR y barras, y genera QR |
+| ▦ Códigos | 3 | Lee QR y barras, genera QR y códigos de barras |
 | 🧭 Brújula y ruta | 2 | Brújula y rastreador GPS con GPX |
 | 📄 Documentos | 2 | Escáner a PDF y biblioteca |
-| 👥 Clientes | 4 | Altas, modo entrega, visitas y recordatorios |
+| 👥 Clientes | 5 | Altas, modo entrega, visitas, recordatorios y presupuestos |
 | 🧰 Utilidades | 4 | Cuadro de mando, copia de seguridad, notas y mapa de calor WiFi |
 | 🖨️ Impresoras 3D | 4 | Perfiles, monitor en red local, G-code, coste y QR WiFi |
 | 🧊 STL y modelos | 9 | Visor, reparar, escalar, girar, cortar, convertir y generar |
 
 Widget del escritorio flexible: el tamaño que quieras, con una herramienta grande o una lista de hasta 8 accesos que abren su herramienta aunque la app esté abierta.
+
+## Utilidades de verdad
+
+- **Generador de códigos de barras**: Code 128, Code 39, EAN-13, EAN-8 e ITF, con validación clara, vista previa, texto opcional, tamaño, PNG y compartir.
+- **Analizador de almacenamiento**: uso por tipo con barras, archivos más grandes y duplicados por tamaño y SHA-256; borrar siempre con confirmación del sistema y sin acceso total.
+- **Imágenes a PDF**: varias imágenes con orden y vista previa, A4 o carta, encajar o rellenar, calidad y hasta 50 páginas; guardar en Descargas o compartir.
+- **Presupuestos y recibos**: datos del negocio, cliente guardado, líneas, descuento, IVA configurable, numeración automática, estados, PDF y resumen como texto.
 
 ## Impresoras 3D
 
@@ -123,12 +130,12 @@ Widget del escritorio flexible: el tamaño que quieras, con una herramienta gran
 - Huella SHA-256 de un archivo, sin subirlo, y comparación con un hash pegado.
 - Historial de análisis y ajustes con la clave opcional de VirusTotal.
 
-## APK publicada (1.23.1)
+## APK publicada (1.24.0)
 
-- **Archivo:** `AsvTools-1.23.1.apk` · [Release v1.23.1](https://github.com/Alexandersv010/AsvTools/releases/tag/v1.23.1)
-- **Versión:** `versionName` 1.23.1 · `versionCode` 30 · Android 8.0 o superior
-- **Tamaño:** 7.096.992 bytes (≈ 6,77 MiB)
-- **SHA-256:** `1223612f2b36885cd3c1426829ce6f3c2134180f8f8caebbcd4ca56efa7908d2`
+- **Archivo:** `AsvTools-1.24.0.apk` · [Release v1.24.0](https://github.com/Alexandersv010/AsvTools/releases/tag/v1.24.0)
+- **Versión:** `versionName` 1.24.0 · `versionCode` 31 · Android 8.0 o superior
+- **Tamaño:** pendiente de publicación
+- **SHA-256:** pendiente de publicación
 
 ## Compilar
 
@@ -146,6 +153,7 @@ El segundo número es la versión de las herramientas y el tercero la de la part
 
 | Versión | Fecha | Novedad |
 | --- | --- | --- |
+| 1.24.0 | 2026-12-16 | Utilidades de verdad: códigos de barras, almacenamiento, imágenes a PDF y presupuestos |
 | 1.23.1 | 2026-12-15 | Hub más práctico: buscador, favoritos, recientes y secciones con color |
 | 1.23.0 | 2026-12-15 | Impresoras 3D y STL: monitor en red local, G-code, coste, QR WiFi y herramientas STL |
 | 1.22.0 | 2026-12-15 | Test de velocidad: servidor cercano de la lista propia, actualizable sin publicar |

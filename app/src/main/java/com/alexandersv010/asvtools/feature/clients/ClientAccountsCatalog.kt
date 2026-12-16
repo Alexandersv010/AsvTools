@@ -5,11 +5,13 @@ import androidx.compose.material.icons.automirrored.outlined.EventNote
 import androidx.compose.material.icons.outlined.Cast
 import androidx.compose.material.icons.outlined.ManageAccounts
 import androidx.compose.material.icons.outlined.NotificationsActive
+import androidx.compose.material.icons.outlined.ReceiptLong
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.alexandersv010.asvtools.R
 import com.alexandersv010.asvtools.core.navigation.ClientVisitsRoute
 import com.alexandersv010.asvtools.core.navigation.ClientsRoute
 import com.alexandersv010.asvtools.core.navigation.DeliveryModeRoute
+import com.alexandersv010.asvtools.core.navigation.QuotesRoute
 import com.alexandersv010.asvtools.core.navigation.RemindersRoute
 import com.alexandersv010.asvtools.core.tools.CatalogTool
 
@@ -55,6 +57,12 @@ object ClientAccountsCatalog {
             descriptionRes = R.string.tool_reminders_description,
             icon = Icons.Outlined.NotificationsActive,
             route = RemindersRoute,
+        ),
+        ClientAccountsTool(
+            titleRes = R.string.tool_quotes_title,
+            descriptionRes = R.string.tool_quotes_description,
+            icon = Icons.Outlined.ReceiptLong,
+            route = QuotesRoute,
         ),
     )
 }

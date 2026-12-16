@@ -6,6 +6,7 @@ import androidx.compose.material.icons.outlined.BatteryChargingFull
 import androidx.compose.material.icons.outlined.History
 import androidx.compose.material.icons.outlined.PhoneAndroid
 import androidx.compose.material.icons.outlined.Star
+import androidx.compose.material.icons.outlined.Storage
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.alexandersv010.asvtools.R
 import com.alexandersv010.asvtools.core.tools.CatalogTool
@@ -13,11 +14,13 @@ import com.alexandersv010.asvtools.core.navigation.ChargingDiagnosticRoute
 import com.alexandersv010.asvtools.core.navigation.GlobalHistoryRoute
 import com.alexandersv010.asvtools.core.navigation.ScreenTestRoute
 import com.alexandersv010.asvtools.core.navigation.ShortcutsWidgetRoute
+import com.alexandersv010.asvtools.core.navigation.StorageAnalyzerRoute
 
 /** Identidad estable de cada herramienta de la sección. */
 enum class SystemToolId {
     CHARGING,
     SCREEN_TEST,
+    STORAGE,
     SHORTCUTS,
     HISTORY,
 }
@@ -64,6 +67,13 @@ object SystemCatalog {
                     descriptionRes = R.string.system_tool_screen_test_description,
                     icon = Icons.Outlined.PhoneAndroid,
                     route = ScreenTestRoute,
+                ),
+                SystemTool(
+                    id = SystemToolId.STORAGE,
+                    titleRes = R.string.tool_system_storage_title,
+                    descriptionRes = R.string.tool_system_storage_description,
+                    icon = Icons.Outlined.Storage,
+                    route = StorageAnalyzerRoute,
                 ),
             ),
         ),

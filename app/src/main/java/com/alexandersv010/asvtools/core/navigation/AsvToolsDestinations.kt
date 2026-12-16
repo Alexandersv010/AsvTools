@@ -185,6 +185,10 @@ data object CodesScannerRoute
 @Serializable
 data class CodesGeneratorRoute(val generatedId: Long = -1L)
 
+/** Generador de códigos de barras: Code 128, Code 39, EAN-13, EAN-8 e ITF. */
+@Serializable
+data object BarcodeGeneratorRoute
+
 /** Historial de códigos leídos. */
 @Serializable
 data object CodesHistoryRoute
@@ -267,6 +271,10 @@ data class ImageCompressRoute(val sharedImageUri: String = "")
 @Serializable
 data class ImageHashRoute(val sharedFileUri: String = "")
 
+/** Varias imágenes a PDF: reordenar, tamaño de página, ajuste y calidad. */
+@Serializable
+data object ImagesToPdfRoute
+
 /** Cálculo y medición: índice de calculadoras y medidores. */
 @Serializable
 data object CalcMeasureRoute
@@ -302,6 +310,10 @@ data object ShortcutsWidgetRoute
 /** Historial global de todas las herramientas. */
 @Serializable
 data object GlobalHistoryRoute
+
+/** Analizador de almacenamiento: uso por tipo, grandes y duplicados. */
+@Serializable
+data object StorageAnalyzerRoute
 
 /** Documentos: escáner de PDF y biblioteca local. */
 @Serializable
@@ -594,6 +606,21 @@ data object ClientVisitsRoute
 /** Recordatorios sueltos con fecha y nota. */
 @Serializable
 data object RemindersRoute
+
+/** Presupuestos y recibos: lista, búsqueda y orden por fecha. */
+@Serializable
+data object QuotesRoute
+
+/** Alta o edición de un presupuesto o recibo; -1 crea uno nuevo. */
+@Serializable
+data class QuoteFormRoute(
+    val quoteId: Long = -1L,
+    val type: String = "QUOTE",
+)
+
+/** Detalle de un presupuesto o recibo guardado. */
+@Serializable
+data class QuoteDetailRoute(val quoteId: Long)
 
 /** Alta o edición de un recordatorio; -1 crea uno nuevo. */
 @Serializable

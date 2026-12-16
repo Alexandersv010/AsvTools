@@ -32,6 +32,8 @@ import com.alexandersv010.asvtools.data.local.entity.PrintCostEstimateEntity
 import com.alexandersv010.asvtools.data.local.entity.PrinterEntity
 import com.alexandersv010.asvtools.data.local.entity.QrGeneratedEntity
 import com.alexandersv010.asvtools.data.local.entity.QuickNoteEntity
+import com.alexandersv010.asvtools.data.local.entity.QuoteClientEntity
+import com.alexandersv010.asvtools.data.local.entity.QuoteDocumentEntity
 import com.alexandersv010.asvtools.data.local.entity.ReminderEntity
 import com.alexandersv010.asvtools.data.local.entity.QrScanEntity
 import com.alexandersv010.asvtools.data.local.entity.RouteEntity
@@ -57,6 +59,9 @@ import com.alexandersv010.asvtools.data.local.entity.WorkoutSetEntity
 
 /**
  * Base de datos local de AsvTools.
+ *
+ * Versión 34: añade `quote_documents` (presupuestos y recibos con sus líneas
+ * en JSON y los importes en céntimos) y `quote_clients` (clientes guardados).
  *
  * Versión 33: añade `print_cost_estimates` (cálculos de coste de impresión
  * guardados).
@@ -163,8 +168,10 @@ import com.alexandersv010.asvtools.data.local.entity.WorkoutSetEntity
         WifiHeatPointEntity::class,
         PrinterEntity::class,
         PrintCostEstimateEntity::class,
+        QuoteDocumentEntity::class,
+        QuoteClientEntity::class,
     ],
-    version = 33,
+    version = 34,
     exportSchema = true,
 )
 abstract class AsvToolsDatabase : RoomDatabase() {
@@ -233,12 +240,14 @@ abstract class AsvToolsDatabase : RoomDatabase() {
 
     abstract fun printCostEstimateDao(): PrintCostEstimateDao
 
+    abstract fun quoteDao(): QuoteDao
+
     abstract fun dashboardDao(): DashboardDao
 
     companion object {
         const val DATABASE_NAME = "asvtools.db"
 
         /** Versión actual; la copia de seguridad la usa para validar el archivo. */
-        const val VERSION = 33
+        const val VERSION = 34
     }
 }
