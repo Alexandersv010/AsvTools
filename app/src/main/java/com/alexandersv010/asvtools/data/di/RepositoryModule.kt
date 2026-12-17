@@ -56,8 +56,6 @@ import com.alexandersv010.asvtools.feature.networktools.carrierquality.CarrierQu
 import com.alexandersv010.asvtools.feature.networktools.scheduledspeed.SpeedScheduleRepository
 import com.alexandersv010.asvtools.feature.networktools.wificoverage.WifiCoverageRepository
 import com.alexandersv010.asvtools.feature.networktools.wol.WolRepository
-import com.alexandersv010.asvtools.feature.dashboard.DataStoreDashboardPreferences
-import com.alexandersv010.asvtools.feature.dashboard.DashboardPreferencesRepository
 import com.alexandersv010.asvtools.feature.hub.DataStoreHubPreferences
 import com.alexandersv010.asvtools.feature.hub.HubPreferencesRepository
 import com.alexandersv010.asvtools.feature.speedtest.data.DataStoreSpeedTestNearbyServersRepository
@@ -280,10 +278,4 @@ abstract class RepositoryModule {
     abstract fun bindPrintCostRepository(
         implementation: RoomPrintCostRepository,
     ): PrintCostRepository
-
-    @Binds
-    @Singleton
-    abstract fun bindDashboardPreferencesRepository(
-        implementation: DataStoreDashboardPreferences,
-    ): DashboardPreferencesRepository
 }

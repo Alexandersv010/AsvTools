@@ -630,7 +630,7 @@ data class ReminderFormRoute(val reminderId: Long = -1L)
 @Serializable
 data object UtilitiesRoute
 
-/** Cuadro de mando de inicio: accesos rápidos, red, velocidad y rachas. */
+/** Cuadro de mando: accesos rápidos, red, velocidad y rachas. Se abre desde el hub. */
 @Serializable
 data object DashboardRoute
 

@@ -55,6 +55,7 @@
     <string name="hub_section_intro_health">Deporte, alimentación y mente.</string>
     <string name="hub_section_intro_security">Revisa apps, firmas y enlaces.</string>
     <string name="hub_section_intro_utilities">Cuadro de mando, copias, notas y calor WiFi.</string>
+    <string name="hub_dashboard_hint">Accesos rápidos, red, última velocidad y rachas de salud.</string>
     <string name="hub_section_intro_printers">Controla tu impresora y prepara trabajos.</string>
     <string name="hub_section_intro_stls">Modelos en 3D, sin salir del móvil.</string>
 
@@ -4143,7 +4144,7 @@
     <string name="tool_utilities_title">Utilidades</string>
     <string name="tool_utilities_description">Cuadro de mando, copia de seguridad, notas rápidas y mapa de calor WiFi.</string>
     <string name="tool_dashboard_title">Cuadro de mando</string>
-    <string name="tool_dashboard_description">Accesos rápidos, última velocidad, estado de la red y rachas de salud al abrir.</string>
+    <string name="tool_dashboard_description">Accesos rápidos, última velocidad, estado de la red y rachas de salud.</string>
     <string name="tool_backup_title">Copia de seguridad</string>
     <string name="tool_backup_description">Exporta e importa toda la app en un archivo cifrado con contraseña.</string>
     <string name="tool_notes_title">Notas rápidas</string>
@@ -4154,7 +4155,6 @@
 
     <!-- Cuadro de mando -->
     <string name="dashboard_title">Cuadro de mando</string>
-    <string name="dashboard_skip">Saltar</string>
     <string name="dashboard_loading">Cargando datos… Mientras tanto, la parrilla de siempre.</string>
     <string name="dashboard_sections_hint">Secciones</string>
     <string name="dashboard_quick_title">Accesos rápidos</string>
@@ -4180,8 +4180,6 @@
     <string name="dashboard_health_days">%1$d días</string>
     <string name="dashboard_health_empty">Anota un entrenamiento, una meditación, el ánimo o una pausa para empezar la racha.</string>
     <string name="dashboard_health_open">Abrir Salud</string>
-    <string name="settings_dashboard_title">Cuadro de mando al abrir</string>
-    <string name="settings_dashboard_hint">Apagado, la app abre en la parrilla del hub como siempre.</string>
 
     <!-- Notas rápidas -->
     <string name="notes_title">Notas rápidas</string>

@@ -451,7 +451,6 @@ import com.alexandersv010.asvtools.settings.SettingsViewModel
  */
 @Composable
 fun AsvToolsApp(
-    startAtDashboard: Boolean = false,
     navController: NavHostController = rememberNavController(),
 ) {
     // Un archivo compartido desde otra app abre su herramienta una sola vez:
@@ -492,7 +491,7 @@ fun AsvToolsApp(
 
     NavHost(
         navController = navController,
-        startDestination = if (startAtDashboard) DashboardRoute else HubRoute,
+        startDestination = HubRoute,
         enterTransition = {
             fadeIn(animationSpec = tween(220)) +
                 slideInHorizontally(animationSpec = tween(220)) { width -> width / 12 }
@@ -520,6 +519,7 @@ fun AsvToolsApp(
                 },
                 onMoveSection = viewModel::moveSection,
                 onResetOrder = viewModel::resetOrder,
+                onDashboardClick = { navController.navigate(DashboardRoute) },
                 onSettingsClick = { navController.navigate(SettingsRoute) },
             )
         }
@@ -2410,12 +2410,7 @@ fun AsvToolsApp(
                 onOpenSpeedHistory = { navController.navigate(SpeedTestHistoryRoute) },
                 onOpenHealth = { navController.navigate(HealthRoute) },
                 onOpenSettings = { navController.navigate(SettingsRoute) },
-                onSkip = {
-                    navController.navigate(HubRoute) {
-                        popUpTo<DashboardRoute> { inclusive = true }
-                        launchSingleTop = true
-                    }
-                },
+                onBack = { navController.popBackStack() },
             )
         }
 
@@ -2436,7 +2431,6 @@ fun AsvToolsApp(
             val themeMode by viewModel.themeMode.collectAsStateWithLifecycle()
             val fontScale by viewModel.fontScale.collectAsStateWithLifecycle()
             val cacheBytes by viewModel.cacheBytes.collectAsStateWithLifecycle()
-            val dashboardEnabled by viewModel.dashboardEnabled.collectAsStateWithLifecycle()
             val permissionsState = rememberPermissionsRequest()
 
             SettingsScreen(
@@ -2445,10 +2439,8 @@ fun AsvToolsApp(
                 cacheBytes = cacheBytes,
                 appVersion = BuildConfig.VERSION_NAME,
                 permissionsState = permissionsState,
-                dashboardEnabled = dashboardEnabled != false,
                 onThemeModeSelected = viewModel::onThemeModeSelected,
                 onFontScaleSelected = viewModel::onFontScaleSelected,
-                onDashboardEnabledChange = viewModel::setDashboardEnabled,
                 onResetSectionOrder = viewModel::resetSectionOrder,
                 onClearRecent = viewModel::clearRecent,
                 onClearHistory = viewModel::clearHistory,

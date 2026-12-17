@@ -24,8 +24,10 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.outlined.ArrowDownward
+import androidx.compose.material.icons.outlined.Dashboard
 import androidx.compose.material.icons.outlined.ArrowUpward
 import androidx.compose.material.icons.outlined.DragHandle
 import androidx.compose.material.icons.outlined.Settings
@@ -92,9 +94,10 @@ import kotlinx.coroutines.launch
  * Hub de AsvTools.
  *
  * Cabecera con nombre, subtítulo y acceso a Ajustes. Debajo, buscador,
- * favoritas, recientes y las secciones en tarjetas de dos columnas con su
- * color. Tocar una tarjeta abre la pantalla de la sección. El modo «Ordenar»
- * permite arrastrar o mover con flechas y guarda el orden.
+ * acceso destacado al cuadro de mando, favoritas, recientes y las secciones en
+ * tarjetas de dos columnas con su color. Tocar una tarjeta abre la pantalla de
+ * la sección. El modo «Ordenar» permite arrastrar o mover con flechas y guarda
+ * el orden.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -106,6 +109,7 @@ fun HubScreen(
     onRecentClick: (HubRecent) -> Unit,
     onMoveSection: (ToolId, Int) -> Unit,
     onResetOrder: () -> Unit,
+    onDashboardClick: () -> Unit,
     onSettingsClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -225,6 +229,7 @@ fun HubScreen(
                     onSectionClick = onSectionClick,
                     onToolClick = onToolClick,
                     onRecentClick = onRecentClick,
+                    onDashboardClick = onDashboardClick,
                 )
             }
         }
@@ -238,6 +243,7 @@ private fun HubContent(
     onSectionClick: (ToolId) -> Unit,
     onToolClick: (HubTool) -> Unit,
     onRecentClick: (HubRecent) -> Unit,
+    onDashboardClick: () -> Unit,
 ) {
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
@@ -248,6 +254,10 @@ private fun HubContent(
         ),
         verticalArrangement = Arrangement.spacedBy(Spacing.md),
     ) {
+        item(key = "dashboard") {
+            DashboardEntryCard(onClick = onDashboardClick)
+        }
+
         item(key = "favorites") {
             FavoritesBlock(
                 favorites = uiState.favorites,
@@ -329,6 +339,69 @@ private fun HubContent(
                 hasAnyData = uiState.hasAnyData,
                 totalTools = uiState.totalTools,
                 sectionCount = uiState.sections.size,
+            )
+        }
+    }
+}
+
+/** Acceso destacado al cuadro de mando, con el color de Utilidades. */
+@Composable
+private fun DashboardEntryCard(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val accent = sectionAccent(ToolId.UTILITIES)
+    val shape = RoundedCornerShape(Radius.group)
+    Card(
+        shape = shape,
+        colors = CardDefaults.cardColors(
+            containerColor = accent.copy(alpha = 0.12f),
+        ),
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
+        modifier = modifier
+            .fillMaxWidth()
+            .clip(shape)
+            .clickable(onClick = onClick),
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(Spacing.md),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(44.dp)
+                    .clip(RoundedCornerShape(Radius.small))
+                    .background(accent.copy(alpha = 0.20f)),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    imageVector = Icons.Outlined.Dashboard,
+                    contentDescription = null,
+                    tint = accent,
+                    modifier = Modifier.size(24.dp),
+                )
+            }
+            Spacer(modifier = Modifier.width(Spacing.md))
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = stringResource(id = R.string.tool_dashboard_title),
+                    style = MaterialTheme.typography.titleSmall,
+                )
+                Text(
+                    text = stringResource(id = R.string.hub_dashboard_hint),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+            Icon(
+                imageVector = Icons.AutoMirrored.Outlined.KeyboardArrowRight,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.size(22.dp),
             )
         }
     }

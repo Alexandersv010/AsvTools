@@ -13,8 +13,10 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.AssistChip
+import androidx.compose.material3.IconButton
 import com.alexandersv010.asvtools.core.ui.components.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -23,7 +25,6 @@ import androidx.compose.material3.MaterialTheme
 import com.alexandersv010.asvtools.core.ui.components.OutlinedButton
 import com.alexandersv010.asvtools.core.ui.components.Scaffold
 import androidx.compose.material3.Text
-import com.alexandersv010.asvtools.core.ui.components.TextButton
 import com.alexandersv010.asvtools.core.ui.components.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -52,7 +53,7 @@ fun DashboardRouteScreen(
     onOpenSpeedHistory: () -> Unit,
     onOpenHealth: () -> Unit,
     onOpenSettings: () -> Unit,
-    onSkip: () -> Unit,
+    onBack: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: DashboardViewModel = hiltViewModel(),
 ) {
@@ -64,7 +65,7 @@ fun DashboardRouteScreen(
         onOpenSpeedHistory = onOpenSpeedHistory,
         onOpenHealth = onOpenHealth,
         onOpenSettings = onOpenSettings,
-        onSkip = onSkip,
+        onBack = onBack,
         modifier = modifier,
     )
 }
@@ -85,7 +86,7 @@ fun DashboardScreen(
     onOpenSpeedHistory: () -> Unit,
     onOpenHealth: () -> Unit,
     onOpenSettings: () -> Unit,
-    onSkip: () -> Unit,
+    onBack: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Scaffold(
@@ -93,10 +94,15 @@ fun DashboardScreen(
         topBar = {
             TopAppBar(
                 title = { Text(text = stringResource(id = R.string.dashboard_title)) },
-                actions = {
-                    TextButton(onClick = onSkip) {
-                        Text(text = stringResource(id = R.string.dashboard_skip))
+                navigationIcon = {
+                    IconButton(onClick = onBack) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
+                            contentDescription = stringResource(id = R.string.action_back),
+                        )
                     }
+                },
+                actions = {
                     IconAction(
                         icon = Icons.Outlined.Settings,
                         description = stringResource(id = R.string.hub_settings_content_description),

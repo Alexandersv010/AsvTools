@@ -6,13 +6,8 @@ import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
@@ -56,10 +51,6 @@ class MainActivity : ComponentActivity() {
             val settingsViewModel: SettingsViewModel = hiltViewModel()
             val themeMode by settingsViewModel.themeMode.collectAsStateWithLifecycle()
             val fontScale by settingsViewModel.fontScale.collectAsStateWithLifecycle()
-            // null mientras DataStore responde: evita abrir el hub y saltar
-            // después al cuadro de mando (o al revés).
-            val dashboardEnabled by settingsViewModel.dashboardEnabled
-                .collectAsStateWithLifecycle()
 
             val density = LocalDensity.current
             CompositionLocalProvider(
@@ -69,16 +60,7 @@ class MainActivity : ComponentActivity() {
                 ),
             ) {
                 AsvToolsTheme(themeMode = themeMode) {
-                    val startAtDashboard = dashboardEnabled
-                    if (startAtDashboard == null) {
-                        Box(
-                            modifier = Modifier
-                                .fillMaxSize()
-                                .background(MaterialTheme.colorScheme.background),
-                        )
-                    } else {
-                        AsvToolsApp(startAtDashboard = startAtDashboard)
-                    }
+                    AsvToolsApp()
                 }
             }
         }

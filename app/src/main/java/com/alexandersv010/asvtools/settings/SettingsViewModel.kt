@@ -6,7 +6,6 @@ import androidx.lifecycle.viewModelScope
 import com.alexandersv010.asvtools.core.theme.ThemeMode
 import com.alexandersv010.asvtools.data.local.ToolHistoryDao
 import com.alexandersv010.asvtools.data.repository.GlobalHistoryRepository
-import com.alexandersv010.asvtools.feature.dashboard.DashboardPreferencesRepository
 import com.alexandersv010.asvtools.feature.hub.HubPreferencesRepository
 import com.alexandersv010.asvtools.settings.data.ThemeRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -33,7 +32,6 @@ import java.io.File
 class SettingsViewModel @Inject constructor(
     private val themeRepository: ThemeRepository,
     private val hubPreferences: HubPreferencesRepository,
-    private val dashboardPreferences: DashboardPreferencesRepository,
     private val globalHistory: GlobalHistoryRepository,
     private val toolHistoryDao: ToolHistoryDao,
     @ApplicationContext private val context: Context,
@@ -51,16 +49,6 @@ class SettingsViewModel @Inject constructor(
         initialValue = SettingsMath.MIN_FONT_SCALE,
     )
 
-    /**
-     * Si el cuadro de mando abre al arrancar. Empieza en null para que la
-     * navegación espere el valor guardado y no enseñe la pantalla equivocada.
-     */
-    val dashboardEnabled: StateFlow<Boolean?> = dashboardPreferences.enabled.stateIn(
-        scope = viewModelScope,
-        started = SharingStarted.Eagerly,
-        initialValue = null,
-    )
-
     private val _cacheBytes = MutableStateFlow(0L)
     val cacheBytes: StateFlow<Long> = _cacheBytes.asStateFlow()
 
@@ -74,11 +62,6 @@ class SettingsViewModel @Inject constructor(
 
     fun onFontScaleSelected(scale: Float) {
         viewModelScope.launch { themeRepository.setFontScale(scale) }
-    }
-
-    /** Activa o desactiva el cuadro de mando como pantalla de inicio. */
-    fun setDashboardEnabled(enabled: Boolean) {
-        viewModelScope.launch { dashboardPreferences.setEnabled(enabled) }
     }
 
     /** Devuelve el orden de las secciones del hub al de fábrica. */
