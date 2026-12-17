@@ -24,9 +24,9 @@ data class UtilityTool(
 /**
  * Catálogo de «Utilidades»: las cuatro herramientas de esta versión.
  *
- * El cuadro de mando se abre desde el hub, la copia de seguridad cifra todo en
- * un archivo local, las notas guardan texto con etiquetas y el mapa de calor
- * pinta la señal medida en una cuadrícula.
+ * El cuadro de mando se abre desde el botón de la barra del hub, la copia de
+ * seguridad cifra todo en un archivo local, las notas guardan texto con
+ * etiquetas y el mapa de calor pinta la señal medida en una cuadrícula.
  */
 object UtilitiesCatalog {
 

@@ -1,5 +1,22 @@
 # Registro de cambios de AsvTools
 
+## [1.24.4] — 2026-12-17
+
+**Acceso al cuadro de mando junto a Ajustes.** `versionCode` pasa a **35** y
+`versionName` a **1.24.4**; Room sigue en **34**, con **20 secciones** y **123
+herramientas**. Sin herramientas nuevas, sin dependencias nuevas y sin cambios
+en el escaneo, los permisos ni los datos guardados. Sin pruebas nuevas: siguen
+**1230 en total**, sin fallos.
+
+### Hub
+
+- Se quita la tarjeta destacada «Cuadro de mando» de la parte superior del hub.
+- El cuadro de mando se abre con un botón de icono en la barra superior, justo
+  al lado de Ajustes, con el mismo estilo, tamaño y alineación, y descripción
+  accesible «Cuadro de mando».
+- El acceso desde Utilidades → Cuadro de mando se mantiene. La app sigue
+  abriendo siempre en el hub y sin opción «Cuadro de mando al abrir».
+
 ## [1.24.3] — 2026-12-17
 
 **El hub abre siempre; el cuadro de mando se elige.** `versionCode` pasa a **34**

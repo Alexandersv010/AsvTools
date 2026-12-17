@@ -116,7 +116,7 @@ Widget del escritorio flexible: el tamaño que quieras, con una herramienta gran
 
 ## Utilidades
 
-- Cuadro de mando: accesos rápidos con tus favoritas y lo más usado, estado de la red (SSID y conexión), última velocidad medida y rachas de salud. Se abre desde un acceso destacado en el hub o desde Utilidades; la app siempre arranca en el hub.
+- Cuadro de mando: accesos rápidos con tus favoritas y lo más usado, estado de la red (SSID y conexión), última velocidad medida y rachas de salud. Se abre con el botón de la barra superior del hub, junto a Ajustes, o desde Utilidades; la app siempre arranca en el hub.
 - Copia de seguridad completa: todas las tablas y los ajustes en un archivo cifrado con contraseña, con el selector de archivos de Android y sin nube. Al importar avisa antes de reemplazar los datos; una contraseña incorrecta o un archivo dañado no cambian nada.
 - Notas rápidas: título, texto, etiquetas, buscador y fijadas arriba, sin sincronización.
 - Mapa de calor WiFi: elige una celda de una cuadrícula simple, mide la señal ahí y pinta el punto con su color; con leyenda, media y resumen de zonas flojas.
@@ -130,12 +130,12 @@ Widget del escritorio flexible: el tamaño que quieras, con una herramienta gran
 - Huella SHA-256 de un archivo, sin subirlo, y comparación con un hash pegado.
 - Historial de análisis y ajustes con la clave opcional de VirusTotal.
 
-## APK publicada (1.24.3)
+## APK publicada (1.24.4)
 
-- **Archivo:** `AsvTools-1.24.3.apk` · [Release v1.24.3](https://github.com/Alexandersv010/AsvTools/releases/tag/v1.24.3)
-- **Versión:** `versionName` 1.24.3 · `versionCode` 34 · Android 8.0 o superior
-- **Tamaño:** 7.356.733 bytes (≈ 7,02 MiB)
-- **SHA-256:** `d0b8c775474aaa4be1b5e054d9013e26786156ffd5a70f078d1ea180ce4d81ef`
+- **Archivo:** `AsvTools-1.24.4.apk` · [Release v1.24.4](https://github.com/Alexandersv010/AsvTools/releases/tag/v1.24.4)
+- **Versión:** `versionName` 1.24.4 · `versionCode` 35 · Android 8.0 o superior
+- **Tamaño:** pendiente de la Release
+- **SHA-256:** pendiente de la Release
 
 ## Compilar
 
@@ -153,6 +153,7 @@ El segundo número es la versión de las herramientas y el tercero la de la part
 
 | Versión | Fecha | Novedad |
 | --- | --- | --- |
+| 1.24.4 | 2026-12-17 | Cuadro de mando con botón junto a Ajustes en la barra del hub |
 | 1.24.3 | 2026-12-17 | El hub abre siempre; el cuadro de mando se abre desde el hub |
 | 1.24.2 | 2026-12-16 | WiFi: red conectada plegable y marca del router desde su MAC/BSSID |
 | 1.24.1 | 2026-12-16 | Herramientas a juego con el hub: mismo armazón, tarjetas, botones, campos y hojas en todas las pantallas |

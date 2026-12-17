@@ -55,7 +55,6 @@
     <string name="hub_section_intro_health">Deporte, alimentación y mente.</string>
     <string name="hub_section_intro_security">Revisa apps, firmas y enlaces.</string>
     <string name="hub_section_intro_utilities">Cuadro de mando, copias, notas y calor WiFi.</string>
-    <string name="hub_dashboard_hint">Accesos rápidos, red, última velocidad y rachas de salud.</string>
     <string name="hub_section_intro_printers">Controla tu impresora y prepara trabajos.</string>
     <string name="hub_section_intro_stls">Modelos en 3D, sin salir del móvil.</string>
 
