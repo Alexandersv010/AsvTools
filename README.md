@@ -1,6 +1,6 @@
 # 🧰 AsvTools
 
-Ciento veintitrés herramientas de red, impresoras 3D, STL, sensores, imágenes, texto, documentos, clientes, salud, utilidades y seguridad en una app Android. Sin cuentas, sin anuncios y sin telemetría: todo se queda en el dispositivo.
+Ciento veinticuatro herramientas de red, impresoras 3D, STL, sensores, imágenes, texto, documentos, clientes, salud, utilidades y seguridad en una app Android. Sin cuentas, sin anuncios y sin telemetría: todo se queda en el dispositivo.
 
 [⬇️ Descargar la última APK](https://github.com/Alexandersv010/AsvTools/releases/latest) · [Cambios](CHANGELOG.md)
 
@@ -14,7 +14,7 @@ El hub muestra buscador, favoritas y recientes, y las 20 secciones como tarjetas
 | --- | --- | --- |
 | ❤️ Salud | 19 | Deporte, alimentación y mente |
 | 📶 Red | 24 | WiFi, velocidad, DNS, whois, traceroute, WoL, informe y diagnóstico |
-| 🔤 Texto | 8 | Base64, hashes, JWT, JSON, contraseñas, UUID, lorem y contador |
+| 🔤 Texto | 9 | Base64, hashes, JWT, JSON, contraseñas, UUID, lorem, contador y conversor |
 | 🔧 Diagnóstico | 6 | Sensores, batería, hardware, audio, benchmark y apps |
 | 🛡️ Seguridad | 6 | Auditoría de apps, firmas, enlaces, huellas e historial |
 | 🔵 Bluetooth | 5 | Escáner, detector, buscador, GATT y beacon |
@@ -37,6 +37,7 @@ Widget del escritorio flexible: el tamaño que quieras, con una herramienta gran
 
 ## Utilidades de verdad
 
+- **Conversor de texto**: pasa cualquier texto a MAYÚSCULAS, minúsculas, tipo título, tipo oración, alternar may/min o invertido; quita espacios duplicados y tildes. Funciona con ñ, acentos, signos y emoji, permite encadenar conversiones y editar el resultado antes de copiar o compartir.
 - **Generador de códigos de barras**: Code 128, Code 39, EAN-13, EAN-8 e ITF, con validación clara, vista previa, texto opcional, tamaño, PNG y compartir.
 - **Analizador de almacenamiento**: uso por tipo con barras, archivos más grandes y duplicados por tamaño y SHA-256; borrar siempre con confirmación del sistema y sin acceso total.
 - **Imágenes a PDF**: varias imágenes con orden y vista previa, A4 o carta, encajar o rellenar, calidad y hasta 50 páginas; guardar en Descargas o compartir.
@@ -133,13 +134,13 @@ Widget del escritorio flexible: el tamaño que quieras, con una herramienta gran
 - Huella SHA-256 de un archivo, sin subirlo, y comparación con un hash pegado.
 - Historial de análisis y ajustes con la clave opcional de VirusTotal.
 
-## APK local pendiente de publicar (1.24.5)
+## APK local pendiente de publicar (1.25.0)
 
-- **Archivo:** `AsvTools-1.24.5.apk` (en la raíz del proyecto, firmada)
-- **Versión:** `versionName` 1.24.5 · `versionCode` 36 · Android 8.0 o superior
-- **Estado:** pendiente de publicar en GitHub como Release v1.24.5
-- **Tamaño:** 7.363.745 bytes (≈ 7,02 MiB)
-- **SHA-256:** `d6eea80463c5a9393f4f654f57b175a766f3eafbf024ad496f8374c5646c81c4`
+- **Archivo:** `AsvTools-1.25.0.apk` (en la raíz del proyecto, firmada)
+- **Versión:** `versionName` 1.25.0 · `versionCode` 37 · Android 8.0 o superior
+- **Estado:** pendiente de publicar en GitHub como Release v1.25.0
+- **Tamaño:** 7.386.685 bytes (≈ 7,04 MiB)
+- **SHA-256:** `39333d1505e3dd436cd7112c03995b411d18aa346c524e6bc1a4e6f5cb35fe31`
 - **Firma:** SHA-256 `e1ceef6ae9092b6fda2bc0f64a994680825dc13631358e0a3dc6c03a39bd02f1`
 
 ## APK publicada (1.24.4)
@@ -165,6 +166,7 @@ El segundo número es la versión de las herramientas y el tercero la de la part
 
 | Versión | Fecha | Novedad |
 | --- | --- | --- |
+| 1.25.0 | 2026-12-18 | Conversor de texto: mayúsculas, minúsculas, título, oración, alternar e invertir con Unicode |
 | 1.24.5 | 2026-12-18 | Calculadoras: tallas escritas a mano con comparación cercana, barra y diámetro personalizables |
 | 1.24.4 | 2026-12-17 | Cuadro de mando con botón junto a Ajustes en la barra del hub |
 | 1.24.3 | 2026-12-17 | El hub abre siempre; el cuadro de mando se abre desde el hub |

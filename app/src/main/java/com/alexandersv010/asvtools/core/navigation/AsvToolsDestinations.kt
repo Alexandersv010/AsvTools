@@ -229,6 +229,10 @@ data object TextLoremRoute
 @Serializable
 data object TextCounterRoute
 
+/** Conversor de texto: mayúsculas, minúsculas, título, oración y más. */
+@Serializable
+data object TextConverterRoute
+
 /** Brújula y ruta: índice de orientación y recorridos. */
 @Serializable
 data object CompassToolsRoute

@@ -1674,9 +1674,9 @@
 
     <!-- Texto y datos -->
     <string name="tool_text_tools_title">Texto y datos</string>
-    <string name="tool_text_tools_description">Base64, hashes, JWT, JSON, contraseñas, UUID, Lorem ipsum y contador de texto.</string>
+    <string name="tool_text_tools_description">Base64, hashes, JWT, JSON, contraseñas, UUID, Lorem ipsum, contador y conversor de texto.</string>
     <string name="text_tools_title">Texto y datos</string>
-    <string name="text_tools_intro">Ocho utilidades de texto que funcionan sin conexión y sin permisos. Todo se procesa en el dispositivo.</string>
+    <string name="text_tools_intro">Nueve utilidades de texto que funcionan sin conexión y sin permisos. Todo se procesa en el dispositivo.</string>
     <string name="text_tools_copy">Copiar</string>
     <string name="text_tools_copied">Copiado al portapapeles</string>
     <string name="text_tools_output_empty">El resultado aparecerá aquí.</string>
@@ -1782,6 +1782,22 @@
     <string name="text_tools_reading_empty">—</string>
     <string name="text_tools_reading_under_min">Menos de 1 min</string>
     <string name="text_tools_reading_time">%1$d min %2$d s</string>
+
+    <string name="text_tools_converter_title">Conversor de texto</string>
+    <string name="text_tools_converter_description">Mayúsculas, minúsculas, tipo título, tipo oración, alternar, invertir, espacios extra y quitar tildes.</string>
+    <string name="text_tools_converter_intro">Escribe o pega un texto y toca una conversión. Puedes encadenar varias seguidas y editar el resultado antes de copiar o compartir.</string>
+    <string name="text_tools_converter_input">Texto original</string>
+    <string name="text_tools_converter_actions">Conversiones</string>
+    <string name="text_tools_converter_output">Resultado (editable)</string>
+    <string name="text_tools_converter_uppercase">MAYÚSCULAS</string>
+    <string name="text_tools_converter_lowercase">minúsculas</string>
+    <string name="text_tools_converter_title_case">Tipo título</string>
+    <string name="text_tools_converter_sentence_case">Tipo oración</string>
+    <string name="text_tools_converter_alternating">Alternar may/min</string>
+    <string name="text_tools_converter_reverse">Invertir texto</string>
+    <string name="text_tools_converter_collapse_spaces">Espacios extra</string>
+    <string name="text_tools_converter_remove_accents">Quitar tildes</string>
+    <string name="text_tools_converter_share_chooser">Compartir texto</string>
 
     <!-- 1.4.0 Bluetooth -->
     <string name="tool_bluetooth_title">Bluetooth</string>

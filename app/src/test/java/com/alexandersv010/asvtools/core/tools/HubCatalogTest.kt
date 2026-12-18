@@ -21,13 +21,24 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** Recuento del hub: 20 secciones y 123 herramientas en la 1.24.0. */
+/** Recuento del hub: 20 secciones y 124 herramientas en la 1.25.0. */
 class HubCatalogTest {
 
     @Test
-    fun `el hub tiene veinte secciones y ciento veintitres herramientas`() {
+    fun `el hub tiene veinte secciones y ciento veinticuatro herramientas`() {
         assertEquals(20, HubCatalog.sections.size)
-        assertEquals(123, HubCatalog.totalTools)
+        assertEquals(124, HubCatalog.totalTools)
+    }
+
+    @Test
+    fun `la seccion de texto anade el conversor de texto`() {
+        val section = HubCatalog.byId.getValue(ToolId.TEXT_TOOLS)
+        assertEquals(9, section.toolCount)
+        assertTrue(
+            section.tools.any { tool ->
+                tool.route == com.alexandersv010.asvtools.core.navigation.TextConverterRoute
+            },
+        )
     }
 
     @Test
@@ -89,10 +100,10 @@ class HubCatalogTest {
     }
 
     @Test
-    fun `el indice por clave cubre las ciento veintitres herramientas`() {
-        assertEquals(123, HubCatalog.allKeys.size)
-        assertEquals(123, HubCatalog.allKeys.distinct().size)
-        assertEquals(123, HubCatalog.byKey.size)
+    fun `el indice por clave cubre las ciento veinticuatro herramientas`() {
+        assertEquals(124, HubCatalog.allKeys.size)
+        assertEquals(124, HubCatalog.allKeys.distinct().size)
+        assertEquals(124, HubCatalog.byKey.size)
         HubCatalog.byKey.forEach { (key, ref) ->
             assertEquals(key, ref.tool.key)
         }

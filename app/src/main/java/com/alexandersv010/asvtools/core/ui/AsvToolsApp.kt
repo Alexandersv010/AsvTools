@@ -161,6 +161,7 @@ import com.alexandersv010.asvtools.core.navigation.StabilityDetailRoute
 import com.alexandersv010.asvtools.core.navigation.StabilityHistoryRoute
 import com.alexandersv010.asvtools.core.navigation.StabilityRoute
 import com.alexandersv010.asvtools.core.navigation.TextCodecRoute
+import com.alexandersv010.asvtools.core.navigation.TextConverterRoute
 import com.alexandersv010.asvtools.core.navigation.TextCounterRoute
 import com.alexandersv010.asvtools.core.navigation.TextHashRoute
 import com.alexandersv010.asvtools.core.navigation.TextJsonRoute
@@ -298,6 +299,7 @@ import com.alexandersv010.asvtools.feature.codes.barcode.BarcodeGeneratorScreen
 import com.alexandersv010.asvtools.feature.codes.generator.QrGeneratorScreen
 import com.alexandersv010.asvtools.feature.codes.generator.QrGeneratorViewModel
 import com.alexandersv010.asvtools.feature.texttools.TextToolsScreen
+import com.alexandersv010.asvtools.feature.texttools.converter.TextConverterScreen
 import com.alexandersv010.asvtools.feature.utilities.UtilitiesScreen
 import com.alexandersv010.asvtools.feature.printers.PrintersScreen
 import com.alexandersv010.asvtools.feature.printers.PrinterListScreen
@@ -1295,6 +1297,10 @@ fun AsvToolsApp(
 
         composable<TextCounterRoute> {
             TextCounterScreen(onBack = { navController.popBackStack() })
+        }
+
+        composable<TextConverterRoute> {
+            TextConverterScreen(onBack = { navController.popBackStack() })
         }
 
         composable<ImagesToolsRoute> {

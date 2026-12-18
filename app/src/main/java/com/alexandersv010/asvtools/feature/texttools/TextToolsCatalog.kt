@@ -3,6 +3,7 @@ package com.alexandersv010.asvtools.feature.texttools
 import androidx.annotation.StringRes
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Article
+import androidx.compose.material.icons.outlined.AutoFixHigh
 import androidx.compose.material.icons.outlined.DataObject
 import androidx.compose.material.icons.outlined.Fingerprint
 import androidx.compose.material.icons.outlined.Key
@@ -14,6 +15,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import com.alexandersv010.asvtools.R
 import com.alexandersv010.asvtools.core.tools.CatalogTool
 import com.alexandersv010.asvtools.core.navigation.TextCodecRoute
+import com.alexandersv010.asvtools.core.navigation.TextConverterRoute
 import com.alexandersv010.asvtools.core.navigation.TextCounterRoute
 import com.alexandersv010.asvtools.core.navigation.TextHashRoute
 import com.alexandersv010.asvtools.core.navigation.TextJsonRoute
@@ -31,6 +33,7 @@ enum class TextToolId {
     UUID,
     LOREM,
     COUNTER,
+    CONVERTER,
 }
 
 data class TextTool(
@@ -41,7 +44,7 @@ data class TextTool(
     override val route: Any,
 ) : CatalogTool
 
-/** Catálogo de «Texto y datos»: ocho utilidades locales, sin permisos. */
+/** Catálogo de «Texto y datos»: nueve utilidades locales, sin permisos. */
 object TextToolsCatalog {
 
     val tools: List<TextTool> = listOf(
@@ -100,6 +103,13 @@ object TextToolsCatalog {
             descriptionRes = R.string.text_tools_counter_description,
             icon = Icons.Outlined.Numbers,
             route = TextCounterRoute,
+        ),
+        TextTool(
+            id = TextToolId.CONVERTER,
+            titleRes = R.string.text_tools_converter_title,
+            descriptionRes = R.string.text_tools_converter_description,
+            icon = Icons.Outlined.AutoFixHigh,
+            route = TextConverterRoute,
         ),
     )
 }

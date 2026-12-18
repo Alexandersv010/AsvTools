@@ -1,5 +1,34 @@
 # Registro de cambios de AsvTools
 
+## [1.25.0] — 2026-12-18
+
+**Conversor de texto.** `versionCode` pasa a **37** y `versionName` a **1.25.0**;
+Room sigue en **34**, con **20 secciones** y **124 herramientas**. Sin
+dependencias nuevas y sin cambios en el escaneo, los permisos ni los datos
+guardados. Pendiente de publicar en GitHub; el commit y la APK firmada quedan
+en local.
+
+### Texto y datos
+
+- Nueva herramienta **Conversor de texto** en la sección «Texto y datos». Tiene
+  un campo multilínea para escribir o pegar y una caja de resultado editable con
+  botón de copiar y de compartir.
+- Conversiones: MAYÚSCULAS, minúsculas, tipo título, tipo oración, alternar
+  may/min (vIcEvErSa), invertir texto, quitar espacios duplicados y recortar
+  extremos, y quitar acentos y tildes.
+- Funciona con Unicode: acentos, ñ/Ñ, ü/Ü, ç, ¿ ¡, emoji, banderas, emoji
+  compuestos y otros alfabetos. Invertir respeta puntos de código y grupos
+  visibles; mayúsculas y minúsculas usan Locale.ROOT.
+- Se pueden encadenar varias conversiones seguidas, editar el resultado antes
+  de copiar y compartir con el selector de Android. El texto vacío o solo de
+  espacios no falla.
+
+### Pruebas
+
+- 10 pruebas JVM nuevas del conversor (mayúsculas, minúsculas, título, oración,
+  alternar, invertir con emoji y compuestos, espacios, tildes, vacío y
+  encadenado) y 1 de catálogo. Total: **1249 pruebas**.
+
 ## [1.24.5] — 2026-12-18
 
 **Calculadoras con datos limitados: escribe el número y compara.** `versionCode`

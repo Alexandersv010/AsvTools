@@ -6,7 +6,7 @@ import com.alexandersv010.asvtools.R
 /**
  * Relaciona la ruta visible de una pantalla con su sección del hub.
  *
- * El catálogo es la fuente de verdad para las 123 herramientas y las 20
+ * El catálogo es la fuente de verdad para las 124 herramientas y las 20
  * secciones. Las pantallas auxiliares (detalles, formularios, historiales) se
  * asignan por el nombre de su ruta. Así el armazón común sabe qué color, icono
  * y frase de sección enseñar sin tocar la navegación de cada herramienta.
