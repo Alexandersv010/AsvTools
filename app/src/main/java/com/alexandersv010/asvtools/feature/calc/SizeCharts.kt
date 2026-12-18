@@ -5,8 +5,8 @@ import kotlin.math.abs
 /**
  * Tablas de tallas con equivalencias publicadas.
  *
- * Cada fila es una talla real: si una combinación no aparece en la tabla se
- * devuelve null y la pantalla lo dice, en vez de inventar un número.
+ * Cada fila es una talla real: no se inventan valores. Si lo escrito no está
+ * en la tabla, se compara con las tallas vecinas o con la más cercana.
  */
 
 enum class SizeKind { CLOTHING, SHOES }
@@ -27,6 +27,35 @@ data class SizeRow(
         SizeUnit.UK -> uk
         SizeUnit.CM -> formatNumber(cm, 1)
     }
+}
+
+/** Motivo por el que el texto escrito no se puede comparar con la tabla. */
+enum class SizeInvalid { EMPTY, NOT_NUMBER }
+
+/** Resultado de comparar lo que escribe el usuario con la tabla de tallas. */
+sealed interface SizeComparison {
+    /** Coincide con una fila de la tabla. */
+    data class Exact(val row: SizeRow) : SizeComparison
+
+    /** Cae entre dos filas: la inferior y la superior, con su diferencia. */
+    data class Between(
+        val lower: SizeRow,
+        val upper: SizeRow,
+        val lowerDiff: Double,
+        val upperDiff: Double,
+        val unit: SizeUnit,
+    ) : SizeComparison
+
+    /** Queda fuera del rango de la tabla; se da la fila más cercana. */
+    data class OutOfRange(
+        val nearest: SizeRow,
+        val diff: Double,
+        val above: Boolean,
+        val unit: SizeUnit,
+    ) : SizeComparison
+
+    /** Texto vacío o que no es un número ni una talla de la tabla. */
+    data class Invalid(val reason: SizeInvalid) : SizeComparison
 }
 
 object SizeCharts {
@@ -124,18 +153,85 @@ object SizeCharts {
         audience: SizeAudience,
         unit: SizeUnit,
         value: String,
-    ): SizeRow? {
+    ): SizeRow? = (compare(kind, audience, unit, value) as? SizeComparison.Exact)?.row
+
+    /**
+     * Compara el texto escrito con la tabla.
+     *
+     * Acepta coma o punto decimal y, en US/UK, valores como «2T» o «3-4». Si
+     * no hay coincidencia exacta, devuelve las filas vecinas o la más cercana
+     * cuando queda fuera de rango.
+     */
+    fun compare(
+        kind: SizeKind,
+        audience: SizeAudience,
+        unit: SizeUnit,
+        value: String,
+    ): SizeComparison {
         val needle = value.trim()
-        if (needle.isEmpty()) return null
+        if (needle.isEmpty()) return SizeComparison.Invalid(SizeInvalid.EMPTY)
         val table = rows(kind, audience)
+        val normalized = normalize(needle)
+        val target = parseNumber(needle)
+
         if (unit == SizeUnit.CM) {
-            val target = parseNumber(needle) ?: return null
-            return table.firstOrNull { row -> abs(row.cm - target) < 0.05 }
+            if (target == null) return SizeComparison.Invalid(SizeInvalid.NOT_NUMBER)
+            return compareNumbers(table, unit, target) { row -> row.cm }
         }
-        return table.firstOrNull { row ->
-            row.value(unit)?.equals(needle, ignoreCase = true) == true
+
+        val exact = table.firstOrNull { row ->
+            val cell = row.value(unit) ?: return@firstOrNull false
+            normalize(cell) == normalized ||
+                (target != null && parseNumber(cell)?.let { number -> abs(number - target) < 0.001 } == true)
+        }
+        if (exact != null) return SizeComparison.Exact(exact)
+        if (target == null) return SizeComparison.Invalid(SizeInvalid.NOT_NUMBER)
+        return compareNumbers(table, unit, target) { row -> row.value(unit)?.let(::parseNumber) }
+    }
+
+    private fun compareNumbers(
+        table: List<SizeRow>,
+        unit: SizeUnit,
+        target: Double,
+        numberFor: (SizeRow) -> Double?,
+    ): SizeComparison {
+        val candidates = table
+            .mapNotNull { row -> numberFor(row)?.let { number -> row to number } }
+            .sortedBy { pair -> pair.second }
+        if (candidates.isEmpty()) return SizeComparison.Invalid(SizeInvalid.NOT_NUMBER)
+
+        val equal = candidates.firstOrNull { pair -> abs(pair.second - target) < 0.001 }
+        if (equal != null) return SizeComparison.Exact(equal.first)
+
+        val lower = candidates.lastOrNull { pair -> pair.second < target }
+        val upper = candidates.firstOrNull { pair -> pair.second > target }
+        return when {
+            lower != null && upper != null -> SizeComparison.Between(
+                lower = lower.first,
+                upper = upper.first,
+                lowerDiff = target - lower.second,
+                upperDiff = upper.second - target,
+                unit = unit,
+            )
+
+            lower != null -> SizeComparison.OutOfRange(
+                nearest = lower.first,
+                diff = target - lower.second,
+                above = true,
+                unit = unit,
+            )
+
+            else -> SizeComparison.OutOfRange(
+                nearest = upper!!.first,
+                diff = upper.second - target,
+                above = false,
+                unit = unit,
+            )
         }
     }
+
+    private fun normalize(text: String): String =
+        text.trim().lowercase().replace(',', '.')
 
     /** Unidades que tienen equivalencia en esta fila. */
     fun missingUnits(row: SizeRow): List<SizeUnit> = SizeUnit.entries.filter { unit ->

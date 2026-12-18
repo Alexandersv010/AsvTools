@@ -10,6 +10,7 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import com.alexandersv010.asvtools.feature.printers.gcode.FilamentMaterial
 import com.alexandersv010.asvtools.feature.printers.gcode.PrinterVolume
 import com.alexandersv010.asvtools.settings.data.settingsDataStore
+import kotlin.math.abs
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -46,7 +47,7 @@ class PrinterPreferences @Inject constructor(
 
     val analyzerDiameter: Flow<Double> = context.settingsDataStore.data
         .map { prefs ->
-            (prefs[ANALYZER_DIAMETER] ?: DEFAULT_DIAMETER).takeIf { it in ALLOWED_DIAMETERS }
+            (prefs[ANALYZER_DIAMETER] ?: DEFAULT_DIAMETER).takeIf(::isValidDiameter)
                 ?: DEFAULT_DIAMETER
         }
         .distinctUntilChanged()
@@ -97,7 +98,7 @@ class PrinterPreferences @Inject constructor(
     }
 
     suspend fun setAnalyzerDiameter(diameterMm: Double) {
-        val safe = if (diameterMm in ALLOWED_DIAMETERS) diameterMm else DEFAULT_DIAMETER
+        val safe = if (isValidDiameter(diameterMm)) diameterMm else DEFAULT_DIAMETER
         context.settingsDataStore.edit { prefs -> prefs[ANALYZER_DIAMETER] = safe }
     }
 
@@ -142,6 +143,15 @@ class PrinterPreferences @Inject constructor(
         const val DEFAULT_INTERVAL = 5
         val ALLOWED_DIAMETERS = listOf(1.75, 2.85)
         const val DEFAULT_DIAMETER = 1.75
+        const val MIN_DIAMETER = 0.1
+        const val MAX_DIAMETER = 10.0
+
+        fun isValidDiameter(value: Double): Boolean =
+            value.isFinite() && value in MIN_DIAMETER..MAX_DIAMETER
+
+        /** Diámetro estándar más cercano a un valor escrito a mano. */
+        fun nearestAllowedDiameter(value: Double): Double =
+            ALLOWED_DIAMETERS.minByOrNull { option -> abs(option - value) } ?: DEFAULT_DIAMETER
         val DEFAULT_VOLUME = PrinterVolume()
         private val POLL_INTERVAL = intPreferencesKey("printer_poll_interval_seconds")
         private val WATCHED_PRINTER = longPreferencesKey("printer_watched_id")

@@ -1,5 +1,42 @@
 # Registro de cambios de AsvTools
 
+## [1.24.5] — 2026-12-18
+
+**Calculadoras con datos limitados: escribe el número y compara.** `versionCode`
+pasa a **36** y `versionName` a **1.24.5**; Room sigue en **34**, con **20
+secciones** y **123 herramientas**. Sin herramientas nuevas, sin dependencias
+nuevas y sin cambios en el escaneo, los permisos ni los datos guardados.
+Pendiente de publicar en GitHub; el commit y la APK firmada quedan en local.
+
+### Calculadora multiuso: Tallas
+
+- La talla ya no se elige en un desplegable: se escribe en un campo de texto,
+  en la unidad elegida (EU, US, UK o cm). Los chips de tipo, público y unidad
+  se mantienen.
+- Si coincide con una fila de la tabla, se ven sus equivalencias como antes.
+- Si no coincide, se muestran la talla inmediatamente inferior y la superior
+  con su diferencia; si queda fuera del rango, se indica la más cercana.
+- Acepta coma y punto decimal (26,5 y 26.5) y valores de US/UK como «2T» o
+  «3-4». El texto vacío o no numérico se avisa con un mensaje claro.
+
+### Otras calculadoras revisadas
+
+- **Calculadora de fuerza**: el peso de la barra se puede escribir a mano
+  (además de los chips) y se sugiere la barra estándar más cercana. Si el peso
+  objetivo no se puede montar exacto con los discos, se muestran el peso
+  montable más cercano por abajo y por arriba con sus discos.
+- **Analizador de G-code y STL**: el diámetro de filamento se escribe a mano
+  (acepta coma o punto) y se sugiere el estándar más cercano (1,75 o 2,85 mm).
+  El material sigue siendo un selector de categorías.
+- Los selectores de categorías reales (tipo, unidad, público, sexo,
+  actividad, material) se mantienen. El resto de campos numéricos ya se
+  escribían a mano.
+
+### Pruebas
+
+- 8 pruebas JVM nuevas de tallas, coma/punto decimal, valores no numéricos y
+  fuerza (barra y pesos montables más cercanos). Total: **1238 pruebas**.
+
 ## [1.24.4] — 2026-12-17
 
 **Acceso al cuadro de mando junto a Ajustes.** `versionCode` pasa a **35** y

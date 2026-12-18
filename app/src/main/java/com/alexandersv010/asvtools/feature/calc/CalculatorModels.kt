@@ -54,23 +54,11 @@ data class CalculatorUiState(
     val sizeKind: SizeKind = SizeKind.CLOTHING,
     val sizeAudience: SizeAudience = SizeAudience.MEN,
     val sizeUnit: SizeUnit = SizeUnit.EU,
-    val sizeValue: String = SizeCharts.values(
-        SizeKind.CLOTHING,
-        SizeAudience.MEN,
-        SizeUnit.EU,
-    ).firstOrNull().orEmpty(),
-    val sizeMatch: SizeRow? = SizeCharts.find(
-        SizeKind.CLOTHING,
-        SizeAudience.MEN,
-        SizeUnit.EU,
-        SizeCharts.values(SizeKind.CLOTHING, SizeAudience.MEN, SizeUnit.EU)
-            .firstOrNull().orEmpty(),
-    ),
+    val sizeValue: String = "",
+    val sizeComparison: SizeComparison = SizeComparison.Invalid(SizeInvalid.EMPTY),
 ) {
     val unitFromDef: UnitDef get() = unitCategory.unitFor(unitFrom)
     val unitToDef: UnitDef get() = unitCategory.unitFor(unitTo)
-    val sizeValues: List<String>
-        get() = SizeCharts.values(sizeKind, sizeAudience, sizeUnit)
 
     /** false si el valor escrito no tiene equivalente en la unidad de origen. */
     val unitValueIsValid: Boolean

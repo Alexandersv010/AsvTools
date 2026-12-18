@@ -642,71 +642,91 @@ private fun SizesTab(
         onSelected = { index -> onUnitChanged(SizeUnit.entries[index]) },
     )
 
-    DropdownField(
-        label = stringResource(id = R.string.calc_sizes_value),
-        selected = uiState.sizeValue.ifBlank { "—" },
-        options = uiState.sizeValues,
-        optionLabel = { value -> value },
-        onSelected = onValueChanged,
+    OutlinedTextField(
+        value = uiState.sizeValue,
+        onValueChange = onValueChanged,
+        label = { Text(text = stringResource(id = R.string.calc_sizes_value)) },
+        placeholder = { Text(text = stringResource(id = R.string.calc_sizes_placeholder)) },
+        singleLine = true,
+        keyboardOptions = KeyboardOptions(
+            keyboardType = if (uiState.sizeUnit == SizeUnit.EU || uiState.sizeUnit == SizeUnit.CM) {
+                KeyboardType.Decimal
+            } else {
+                KeyboardType.Text
+            },
+        ),
+        modifier = Modifier.fillMaxWidth(),
     )
 
-    val match = uiState.sizeMatch
-    if (match == null) {
-        ErrorCard(message = stringResource(id = R.string.calc_sizes_no_match))
-    } else {
-        val lines = SizeUnit.entries.map { unit ->
-            unit.label() to (match.value(unit) ?: "—")
-        }
-        val joined = lines.joinToString(separator = " · ") { (label, value) -> "$label $value" }
-        Card(modifier = Modifier.fillMaxWidth()) {
-            Column(modifier = Modifier.padding(16.dp)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        text = stringResource(id = R.string.calc_sizes_equivalences),
-                        style = MaterialTheme.typography.titleSmall,
-                        color = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.weight(1f),
-                    )
-                    IconButton(onClick = { copy(joined) }) {
-                        Icon(
-                            imageVector = Icons.Outlined.ContentCopy,
-                            contentDescription = stringResource(id = R.string.calc_copy),
-                        )
-                    }
-                }
-                lines.forEach { (label, value) ->
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(vertical = 4.dp),
-                    ) {
-                        Text(
-                            text = label,
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.weight(1f),
-                        )
-                        SelectionContainer {
-                            Text(
-                                text = value,
-                                style = MaterialTheme.typography.titleMedium,
-                                fontWeight = FontWeight.SemiBold,
-                            )
-                        }
-                    }
-                }
+    when (val comparison = uiState.sizeComparison) {
+        is SizeComparison.Exact -> {
+            SizeRowCard(row = comparison.row, copy = copy)
+            val missing = SizeCharts.missingUnits(comparison.row).map { unit -> unit.label() }
+            if (missing.isNotEmpty()) {
+                Text(
+                    text = stringResource(
+                        id = R.string.calc_sizes_missing_units,
+                        missing.joinToString(separator = ", "),
+                    ),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.secondary,
+                )
             }
         }
 
-        val missing = SizeCharts.missingUnits(match).map { unit -> unit.label() }
-        if (missing.isNotEmpty()) {
+        is SizeComparison.Between -> {
             Text(
                 text = stringResource(
-                    id = R.string.calc_sizes_missing_units,
-                    missing.joinToString(separator = ", "),
+                    id = R.string.calc_sizes_between,
+                    uiState.sizeValue.trim(),
                 ),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.secondary,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            SizeRowCard(
+                row = comparison.lower,
+                heading = stringResource(id = R.string.calc_sizes_lower),
+                supporting = differenceText(comparison.lowerDiff, comparison.unit),
+                copy = copy,
+            )
+            SizeRowCard(
+                row = comparison.upper,
+                heading = stringResource(id = R.string.calc_sizes_upper),
+                supporting = differenceText(comparison.upperDiff, comparison.unit),
+                copy = copy,
+            )
+        }
+
+        is SizeComparison.OutOfRange -> {
+            Text(
+                text = stringResource(
+                    id = if (comparison.above) {
+                        R.string.calc_sizes_above_range
+                    } else {
+                        R.string.calc_sizes_below_range
+                    },
+                    uiState.sizeValue.trim(),
+                ),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            SizeRowCard(
+                row = comparison.nearest,
+                heading = stringResource(id = R.string.calc_sizes_nearest),
+                supporting = differenceText(comparison.diff, comparison.unit),
+                copy = copy,
+            )
+        }
+
+        is SizeComparison.Invalid -> when (comparison.reason) {
+            SizeInvalid.EMPTY -> Text(
+                text = stringResource(id = R.string.calc_sizes_empty),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+
+            SizeInvalid.NOT_NUMBER -> ErrorCard(
+                message = stringResource(id = R.string.calc_sizes_invalid),
             )
         }
     }
@@ -716,6 +736,73 @@ private fun SizesTab(
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
+}
+
+@Composable
+private fun differenceText(diff: Double, unit: SizeUnit): String = stringResource(
+    id = R.string.calc_sizes_diff,
+    formatNumber(diff, 2),
+    unit.label(),
+)
+
+@Composable
+private fun SizeRowCard(
+    row: SizeRow,
+    copy: (String) -> Unit,
+    heading: String? = null,
+    supporting: String? = null,
+) {
+    val lines = SizeUnit.entries.map { unit ->
+        unit.label() to (row.value(unit) ?: "—")
+    }
+    val joined = lines.joinToString(separator = " · ") { (label, value) -> "$label $value" }
+    Card(modifier = Modifier.fillMaxWidth()) {
+        Column(modifier = Modifier.padding(16.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = heading ?: stringResource(id = R.string.calc_sizes_equivalences),
+                        style = MaterialTheme.typography.titleSmall,
+                        color = MaterialTheme.colorScheme.primary,
+                    )
+                    if (supporting != null) {
+                        Text(
+                            text = supporting,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
+                IconButton(onClick = { copy(joined) }) {
+                    Icon(
+                        imageVector = Icons.Outlined.ContentCopy,
+                        contentDescription = stringResource(id = R.string.calc_copy),
+                    )
+                }
+            }
+            lines.forEach { (label, value) ->
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(vertical = 4.dp),
+                ) {
+                    Text(
+                        text = label,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.weight(1f),
+                    )
+                    SelectionContainer {
+                        Text(
+                            text = value,
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.SemiBold,
+                        )
+                    }
+                }
+            }
+        }
+    }
 }
 
 // --- Piezas comunes ---------------------------------------------------------

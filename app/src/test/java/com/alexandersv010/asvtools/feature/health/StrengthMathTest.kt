@@ -65,6 +65,30 @@ class StrengthMathTest {
     }
 
     @Test
+    fun `la barra escrita a mano sugiere la estandar mas cercana`() {
+        assertEquals(20.0, StrengthMath.nearestBar(18.0), 0.0)
+        assertEquals(15.0, StrengthMath.nearestBar(13.0), 0.0)
+        assertEquals(5.0, StrengthMath.nearestBar(4.0), 0.0)
+        assertEquals(20.0, StrengthMath.nearestBar(20.0), 0.0)
+    }
+
+    @Test
+    fun `pesos montables mas cercanos cuando el objetivo no es exacto`() {
+        val bounds = StrengthMath.nearestLoads(100.3, 20.0)!!
+        assertEquals(100.0, bounds.first, 0.000001)
+        assertEquals(102.5, bounds.second, 0.000001)
+        assertTrue(StrengthMath.platesPerSide(bounds.first, 20.0) != null)
+        assertTrue(StrengthMath.platesPerSide(bounds.second, 20.0) != null)
+
+        val exact = StrengthMath.nearestLoads(100.0, 20.0)!!
+        assertEquals(100.0, exact.first, 0.000001)
+        assertEquals(100.0, exact.second, 0.000001)
+
+        assertNull(StrengthMath.nearestLoads(20.0, 20.0))
+        assertNull(StrengthMath.nearestLoads(15.0, 20.0))
+    }
+
+    @Test
     fun `los discos se escriben con coma`() {
         assertEquals("25 + 15 + 2,5", StrengthMath.formatPlates(listOf(25.0, 15.0, 2.5)))
     }

@@ -210,11 +210,16 @@ class CalculatorViewModel @Inject constructor(
         updateSizes { state -> state.copy(sizeUnit = unit) }
     }
 
-    fun onSizeValueChanged(value: String) {
+    fun onSizeValueChanged(raw: String) {
+        val value = raw
+            .filter { char ->
+                char.isDigit() || char.isLetter() || char == ',' || char == '.' || char == '-'
+            }
+            .take(8)
         _uiState.update { state ->
             state.copy(
                 sizeValue = value,
-                sizeMatch = SizeCharts.find(
+                sizeComparison = SizeCharts.compare(
                     state.sizeKind,
                     state.sizeAudience,
                     state.sizeUnit,
@@ -405,15 +410,12 @@ class CalculatorViewModel @Inject constructor(
     private fun updateSizes(transform: (CalculatorUiState) -> CalculatorUiState) {
         _uiState.update { state ->
             val next = transform(state)
-            val values = SizeCharts.values(next.sizeKind, next.sizeAudience, next.sizeUnit)
-            val value = next.sizeValue.takeIf { it in values } ?: values.firstOrNull().orEmpty()
             next.copy(
-                sizeValue = value,
-                sizeMatch = SizeCharts.find(
+                sizeComparison = SizeCharts.compare(
                     next.sizeKind,
                     next.sizeAudience,
                     next.sizeUnit,
-                    value,
+                    next.sizeValue,
                 ),
             )
         }
@@ -443,16 +445,13 @@ class CalculatorViewModel @Inject constructor(
             sizeAudience = prefs.sizeAudience,
             sizeUnit = prefs.sizeUnit,
         )
-        val values = SizeCharts.values(next.sizeKind, next.sizeAudience, next.sizeUnit)
-        val value = next.sizeValue.takeIf { it in values } ?: values.firstOrNull().orEmpty()
         return next
             .copy(
-                sizeValue = value,
-                sizeMatch = SizeCharts.find(
+                sizeComparison = SizeCharts.compare(
                     next.sizeKind,
                     next.sizeAudience,
                     next.sizeUnit,
-                    value,
+                    next.sizeValue,
                 ),
             )
             .recalcTip()

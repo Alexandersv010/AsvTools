@@ -56,6 +56,13 @@ fun GcodeAnalyzerSettingsSheet(
     }
     var checked by rememberSaveable(checkVolume) { mutableStateOf(checkVolume) }
     var error by rememberSaveable { mutableStateOf(false) }
+    var diameterText by rememberSaveable {
+        mutableStateOf(GcodeAnalyzer.formatNumber(diameterMm))
+    }
+    val parsedDiameter = parseMeasure(diameterText)?.takeIf { value ->
+        PrinterPreferences.isValidDiameter(value)
+    }
+    val diameterInvalid = diameterText.isNotBlank() && parsedDiameter == null
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -98,17 +105,37 @@ fun GcodeAnalyzerSettingsSheet(
                 color = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.padding(start = Spacing.xs),
             )
-            SettingsGroupCard {
-                PrinterPreferences.ALLOWED_DIAMETERS.forEach { option ->
-                    SettingsChoiceRow(
-                        title = stringResource(
-                            id = R.string.gcode_settings_diameter_value,
-                            GcodeAnalyzer.formatNumber(option),
+            OutlinedTextField(
+                value = diameterText,
+                onValueChange = { value ->
+                    diameterText = value
+                    parseMeasure(value)
+                        ?.takeIf { parsed -> PrinterPreferences.isValidDiameter(parsed) }
+                        ?.let(onDiameter)
+                },
+                label = { Text(text = stringResource(id = R.string.filament_diameter_label)) },
+                singleLine = true,
+                isError = diameterInvalid,
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                modifier = Modifier.fillMaxWidth(),
+            )
+            if (diameterInvalid) {
+                Text(
+                    text = stringResource(id = R.string.filament_diameter_invalid),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.error,
+                )
+            } else if (parsedDiameter != null && parsedDiameter !in PrinterPreferences.ALLOWED_DIAMETERS) {
+                Text(
+                    text = stringResource(
+                        id = R.string.filament_diameter_nearest,
+                        GcodeAnalyzer.formatNumber(
+                            PrinterPreferences.nearestAllowedDiameter(parsedDiameter),
                         ),
-                        selected = option == diameterMm,
-                        onClick = { onDiameter(option) },
-                    )
-                }
+                    ),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
             }
             Text(
                 text = stringResource(id = R.string.gcode_settings_volume),

@@ -298,6 +298,178 @@ class CalculatorMathTest {
     }
 
     @Test
+    fun `busqueda exacta escrita a mano`() {
+        val exact = SizeCharts.compare(
+            SizeKind.CLOTHING,
+            SizeAudience.MEN,
+            SizeUnit.EU,
+            "48",
+        ) as SizeComparison.Exact
+        assertEquals("48", exact.row.eu)
+        assertEquals(96.0, exact.row.cm, 0.000001)
+
+        val decimal = SizeCharts.compare(
+            SizeKind.SHOES,
+            SizeAudience.MEN,
+            SizeUnit.US,
+            "10.5",
+        ) as SizeComparison.Exact
+        assertEquals("44", decimal.row.eu)
+    }
+
+    @Test
+    fun `talla entre dos filas muestra inferior y superior con su diferencia`() {
+        val between = SizeCharts.compare(
+            SizeKind.CLOTHING,
+            SizeAudience.MEN,
+            SizeUnit.EU,
+            "47",
+        ) as SizeComparison.Between
+        assertEquals("46", between.lower.eu)
+        assertEquals("48", between.upper.eu)
+        assertEquals(1.0, between.lowerDiff, 0.000001)
+        assertEquals(1.0, between.upperDiff, 0.000001)
+        assertEquals(SizeUnit.EU, between.unit)
+    }
+
+    @Test
+    fun `coma y punto decimal dan la misma comparacion en centimetros`() {
+        val comma = SizeCharts.compare(
+            SizeKind.SHOES,
+            SizeAudience.MEN,
+            SizeUnit.CM,
+            "26,2",
+        ) as SizeComparison.Between
+        val point = SizeCharts.compare(
+            SizeKind.SHOES,
+            SizeAudience.MEN,
+            SizeUnit.CM,
+            "26.2",
+        ) as SizeComparison.Between
+        assertEquals("41", comma.lower.eu)
+        assertEquals("42", comma.upper.eu)
+        assertEquals(0.7, comma.lowerDiff, 0.000001)
+        assertEquals(0.3, comma.upperDiff, 0.000001)
+        assertEquals(comma.lower, point.lower)
+        assertEquals(comma.upper, point.upper)
+        assertEquals(comma.lowerDiff, point.lowerDiff, 0.000001)
+
+        val exact = SizeCharts.compare(
+            SizeKind.SHOES,
+            SizeAudience.MEN,
+            SizeUnit.CM,
+            "26,5",
+        ) as SizeComparison.Exact
+        assertEquals("42", exact.row.eu)
+    }
+
+    @Test
+    fun `fuera de rango indica la talla mas cercana`() {
+        val below = SizeCharts.compare(
+            SizeKind.CLOTHING,
+            SizeAudience.MEN,
+            SizeUnit.EU,
+            "40",
+        ) as SizeComparison.OutOfRange
+        assertEquals("44", below.nearest.eu)
+        assertEquals(4.0, below.diff, 0.000001)
+        assertEquals(false, below.above)
+
+        val above = SizeCharts.compare(
+            SizeKind.CLOTHING,
+            SizeAudience.MEN,
+            SizeUnit.EU,
+            "60",
+        ) as SizeComparison.OutOfRange
+        assertEquals("56", above.nearest.eu)
+        assertEquals(4.0, above.diff, 0.000001)
+        assertEquals(true, above.above)
+
+        val cmBelow = SizeCharts.compare(
+            SizeKind.SHOES,
+            SizeAudience.MEN,
+            SizeUnit.CM,
+            "10",
+        ) as SizeComparison.OutOfRange
+        assertEquals("39", cmBelow.nearest.eu)
+        assertEquals(14.5, cmBelow.diff, 0.000001)
+
+        val cmAbove = SizeCharts.compare(
+            SizeKind.SHOES,
+            SizeAudience.MEN,
+            SizeUnit.CM,
+            "40",
+        ) as SizeComparison.OutOfRange
+        assertEquals("46", cmAbove.nearest.eu)
+        assertEquals(11.0, cmAbove.diff, 0.000001)
+    }
+
+    @Test
+    fun `valida vacio y texto no numerico`() {
+        val empty = SizeCharts.compare(
+            SizeKind.CLOTHING,
+            SizeAudience.MEN,
+            SizeUnit.EU,
+            "  ",
+        ) as SizeComparison.Invalid
+        assertEquals(SizeInvalid.EMPTY, empty.reason)
+
+        val letters = SizeCharts.compare(
+            SizeKind.CLOTHING,
+            SizeAudience.MEN,
+            SizeUnit.EU,
+            "abc",
+        ) as SizeComparison.Invalid
+        assertEquals(SizeInvalid.NOT_NUMBER, letters.reason)
+
+        val badUs = SizeCharts.compare(
+            SizeKind.CLOTHING,
+            SizeAudience.CHILD,
+            SizeUnit.US,
+            "2X",
+        ) as SizeComparison.Invalid
+        assertEquals(SizeInvalid.NOT_NUMBER, badUs.reason)
+    }
+
+    @Test
+    fun `tallas de US y UK con letra o decimal se escriben tal cual`() {
+        val childUs = SizeCharts.compare(
+            SizeKind.CLOTHING,
+            SizeAudience.CHILD,
+            SizeUnit.US,
+            "2t",
+        ) as SizeComparison.Exact
+        assertEquals("92", childUs.row.eu)
+
+        val childUk = SizeCharts.compare(
+            SizeKind.CLOTHING,
+            SizeAudience.CHILD,
+            SizeUnit.UK,
+            "3-4",
+        ) as SizeComparison.Exact
+        assertEquals("98", childUk.row.eu)
+
+        val shoesComma = SizeCharts.compare(
+            SizeKind.SHOES,
+            SizeAudience.MEN,
+            SizeUnit.US,
+            "6,5",
+        ) as SizeComparison.Exact
+        assertEquals("39", shoesComma.row.eu)
+
+        val shoesBetween = SizeCharts.compare(
+            SizeKind.SHOES,
+            SizeAudience.MEN,
+            SizeUnit.US,
+            "9",
+        ) as SizeComparison.Between
+        assertEquals("42", shoesBetween.lower.eu)
+        assertEquals("43", shoesBetween.upper.eu)
+        assertEquals(0.5, shoesBetween.lowerDiff, 0.000001)
+        assertEquals(0.5, shoesBetween.upperDiff, 0.000001)
+    }
+
+    @Test
     fun `ninguna fila inventada se queda sin centímetros`() {
         SizeKind.entries.forEach { kind ->
             SizeAudience.entries.forEach { audience ->

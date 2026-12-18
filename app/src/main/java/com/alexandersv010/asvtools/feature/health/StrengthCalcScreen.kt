@@ -55,9 +55,11 @@ fun StrengthCalcScreen(
 
     val weightKg = weight.replace(',', '.').toDoubleOrNull() ?: 0.0
     val repsValue = reps.toIntOrNull() ?: 0
-    val bar = barText.toDoubleOrNull() ?: 20.0
+    val parsedBar = barText.replace(',', '.').toDoubleOrNull()?.takeIf { value -> value > 0.0 }
+    val bar = parsedBar ?: 20.0
     val oneRepMax = StrengthMath.averageEstimate(weightKg, repsValue)
     val plates = StrengthMath.platesPerSide(oneRepMax, bar)
+    val nearestLoads = if (plates == null) StrengthMath.nearestLoads(oneRepMax, bar) else null
     val targetWeight = StrengthMath.weightForReps(oneRepMax, targetReps.toIntOrNull() ?: 0)
 
     Scaffold(
@@ -145,12 +147,37 @@ fun StrengthCalcScreen(
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             StrengthMath.BAR_WEIGHTS.forEach { candidate ->
                                 FilterChip(
-                                    selected = bar == candidate,
+                                    selected = parsedBar == candidate,
                                     onClick = { barText = candidate.toInt().toString() },
                                     label = { Text(text = "${candidate.toInt()} kg") },
                                 )
                             }
                         }
+                        OutlinedTextField(
+                            value = barText,
+                            onValueChange = { text -> barText = decimal(text) },
+                            label = { Text(text = stringResource(id = R.string.health_strength_bar_input)) },
+                            singleLine = true,
+                            isError = barText.isNotBlank() && parsedBar == null,
+                            supportingText = {
+                                when {
+                                    barText.isNotBlank() && parsedBar == null -> Text(
+                                        text = stringResource(id = R.string.health_strength_bar_invalid),
+                                    )
+
+                                    parsedBar != null && parsedBar !in StrengthMath.BAR_WEIGHTS -> Text(
+                                        text = stringResource(
+                                            id = R.string.health_strength_bar_nearest,
+                                            WorkoutMath.formatKg(StrengthMath.nearestBar(parsedBar)),
+                                        ),
+                                    )
+
+                                    else -> {}
+                                }
+                            },
+                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                            modifier = Modifier.fillMaxWidth(),
+                        )
                     }
                 }
 
@@ -161,17 +188,49 @@ fun StrengthCalcScreen(
                                 text = stringResource(id = R.string.health_strength_plates),
                                 style = MaterialTheme.typography.titleSmall,
                             )
-                            Text(
-                                text = if (plates == null) {
-                                    stringResource(id = R.string.health_strength_plates_none)
-                                } else if (plates.isEmpty()) {
-                                    stringResource(id = R.string.health_strength_plates_bar)
-                                } else {
-                                    StrengthMath.formatPlates(plates) + " kg"
-                                },
-                                style = MaterialTheme.typography.bodyLarge,
-                                fontFamily = FontFamily.Monospace,
-                            )
+                            if (plates == null) {
+                                Text(
+                                    text = stringResource(id = R.string.health_strength_plates_none),
+                                    style = MaterialTheme.typography.bodyLarge,
+                                )
+                                val nearest = nearestLoads
+                                if (nearest != null) {
+                                    val lowerPlates = StrengthMath.platesPerSide(nearest.first, bar)
+                                    val upperPlates = StrengthMath.platesPerSide(nearest.second, bar)
+                                    if (lowerPlates != null) {
+                                        Text(
+                                            text = stringResource(
+                                                id = R.string.health_strength_plates_below,
+                                                WorkoutMath.formatKg(nearest.first),
+                                                StrengthMath.formatPlates(lowerPlates),
+                                            ),
+                                            style = MaterialTheme.typography.bodyMedium,
+                                            fontFamily = FontFamily.Monospace,
+                                        )
+                                    }
+                                    if (upperPlates != null) {
+                                        Text(
+                                            text = stringResource(
+                                                id = R.string.health_strength_plates_above,
+                                                WorkoutMath.formatKg(nearest.second),
+                                                StrengthMath.formatPlates(upperPlates),
+                                            ),
+                                            style = MaterialTheme.typography.bodyMedium,
+                                            fontFamily = FontFamily.Monospace,
+                                        )
+                                    }
+                                }
+                            } else {
+                                Text(
+                                    text = if (plates.isEmpty()) {
+                                        stringResource(id = R.string.health_strength_plates_bar)
+                                    } else {
+                                        StrengthMath.formatPlates(plates) + " kg"
+                                    },
+                                    style = MaterialTheme.typography.bodyLarge,
+                                    fontFamily = FontFamily.Monospace,
+                                )
+                            }
                         }
                     }
                 }

@@ -117,6 +117,9 @@ Widget del escritorio flexible: el tamaño que quieras, con una herramienta gran
 ## Utilidades
 
 - Cuadro de mando: accesos rápidos con tus favoritas y lo más usado, estado de la red (SSID y conexión), última velocidad medida y rachas de salud. Se abre con el botón de la barra superior del hub, junto a Ajustes, o desde Utilidades; la app siempre arranca en el hub.
+- Calculadora multiuso: propina, porcentajes, regla de tres, unidades y tallas. En Tallas se escribe el número y se compara con la tabla: si no coincide, muestra la talla inferior y superior más cercanas o la más próxima fuera de rango.
+- Calculadora de fuerza: barra escrita a mano con la estándar más cercana y pesos montables cercanos cuando el objetivo no cuadra con los discos.
+- Diámetro de filamento en G-code y STL: se escribe a mano y sugiere el estándar más cercano.
 - Copia de seguridad completa: todas las tablas y los ajustes en un archivo cifrado con contraseña, con el selector de archivos de Android y sin nube. Al importar avisa antes de reemplazar los datos; una contraseña incorrecta o un archivo dañado no cambian nada.
 - Notas rápidas: título, texto, etiquetas, buscador y fijadas arriba, sin sincronización.
 - Mapa de calor WiFi: elige una celda de una cuadrícula simple, mide la señal ahí y pinta el punto con su color; con leyenda, media y resumen de zonas flojas.
@@ -129,6 +132,15 @@ Widget del escritorio flexible: el tamaño que quieras, con una herramienta gran
 - Analizar enlaces sin abrirlos, con avisos locales y reputación opcional.
 - Huella SHA-256 de un archivo, sin subirlo, y comparación con un hash pegado.
 - Historial de análisis y ajustes con la clave opcional de VirusTotal.
+
+## APK local pendiente de publicar (1.24.5)
+
+- **Archivo:** `AsvTools-1.24.5.apk` (en la raíz del proyecto, firmada)
+- **Versión:** `versionName` 1.24.5 · `versionCode` 36 · Android 8.0 o superior
+- **Estado:** pendiente de publicar en GitHub como Release v1.24.5
+- **Tamaño:** 7.363.745 bytes (≈ 7,02 MiB)
+- **SHA-256:** `d6eea80463c5a9393f4f654f57b175a766f3eafbf024ad496f8374c5646c81c4`
+- **Firma:** SHA-256 `e1ceef6ae9092b6fda2bc0f64a994680825dc13631358e0a3dc6c03a39bd02f1`
 
 ## APK publicada (1.24.4)
 
@@ -153,6 +165,7 @@ El segundo número es la versión de las herramientas y el tercero la de la part
 
 | Versión | Fecha | Novedad |
 | --- | --- | --- |
+| 1.24.5 | 2026-12-18 | Calculadoras: tallas escritas a mano con comparación cercana, barra y diámetro personalizables |
 | 1.24.4 | 2026-12-17 | Cuadro de mando con botón junto a Ajustes en la barra del hub |
 | 1.24.3 | 2026-12-17 | El hub abre siempre; el cuadro de mando se abre desde el hub |
 | 1.24.2 | 2026-12-16 | WiFi: red conectada plegable y marca del router desde su MAC/BSSID |

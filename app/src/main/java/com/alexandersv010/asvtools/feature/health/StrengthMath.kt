@@ -1,5 +1,7 @@
 package com.alexandersv010.asvtools.feature.health
 
+import kotlin.math.abs
+import kotlin.math.floor
 import kotlin.math.roundToInt
 
 /** Una fila de la tabla de porcentajes. */
@@ -74,6 +76,24 @@ object StrengthMath {
         val safeReps = reps.coerceIn(MIN_REPS, MAX_REPS)
         if (oneRepMaxKg <= 0) return 0.0
         return oneRepMaxKg / (1 + safeReps / 30.0)
+    }
+
+    /** Barra estándar más cercana a un peso escrito a mano. */
+    fun nearestBar(barKg: Double): Double =
+        BAR_WEIGHTS.minByOrNull { candidate -> abs(candidate - barKg) } ?: barKg
+
+    /**
+     * Pesos montables más cercanos por abajo y por arriba cuando el objetivo
+     * no se puede montar exacto. Cada disco suma 2,5 kg entre los dos lados.
+     */
+    fun nearestLoads(targetKg: Double, barKg: Double): Pair<Double, Double>? {
+        if (targetKg <= barKg) return null
+        val step = 2.0 * (PLATES.minOrNull() ?: 1.25)
+        val steps = (targetKg - barKg) / step
+        val lowerSteps = floor(steps)
+        val lower = barKg + lowerSteps * step
+        val upper = if (abs(lower - targetKg) < 0.001) lower else lower + step
+        return lower to upper
     }
 
     /** Texto corto de los discos: «20 + 10 + 2,5». */
