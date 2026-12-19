@@ -40,6 +40,11 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 import com.alexandersv010.asvtools.R
 import com.alexandersv010.asvtools.core.permissions.AsvToolsPermissions
 import com.alexandersv010.asvtools.core.permissions.rememberPermissionsRequest
+import com.alexandersv010.asvtools.core.tools.ToolId
+import com.alexandersv010.asvtools.core.ui.components.AsvModeChips
+import com.alexandersv010.asvtools.core.ui.components.AsvPanelScaffold
+import com.alexandersv010.asvtools.core.ui.components.hubToolKey
+import com.alexandersv010.asvtools.core.ui.components.panelAccent
 
 /**
  * «Morse con luz y sonido».
@@ -53,6 +58,7 @@ import com.alexandersv010.asvtools.core.permissions.rememberPermissionsRequest
 fun MorseScreen(
     uiState: MorseUiState,
     onBack: () -> Unit,
+    onOpenSettings: () -> Unit = {},
     onTextChanged: (String) -> Unit,
     onModeSelected: (MorseMode) -> Unit,
     onWpmChanged: (Int) -> Unit,
@@ -73,30 +79,32 @@ fun MorseScreen(
         onScreenHidden()
     }
 
-    Scaffold(
+    val accent = panelAccent(ToolId.AUDIO)
+    AsvPanelScaffold(
+        toolId = ToolId.AUDIO,
+        title = stringResource(id = R.string.morse_title),
+        onBack = onBack,
+        onOpenSettings = onOpenSettings,
+        favoriteKey = hubToolKey(ToolId.AUDIO, R.string.audio_tool_morse_title),
         modifier = modifier,
-        topBar = {
-            TopAppBar(
-                title = { Text(text = stringResource(id = R.string.morse_title)) },
-                navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
-                            contentDescription = stringResource(id = R.string.action_back),
-                        )
-                    }
-                },
-            )
-        },
     ) { innerPadding ->
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
                 .verticalScroll(rememberScrollState())
-                .padding(start = 16.dp, top = 16.dp, end = 16.dp, bottom = 24.dp),
+                .padding(start = 16.dp, top = 8.dp, end = 16.dp, bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
+            AsvModeChips(
+                labels = MorseMode.entries.map { mode -> stringResource(id = mode.labelRes()) },
+                selectedIndex = uiState.mode.ordinal,
+                accent = accent,
+                enabled = !uiState.isPlaying,
+                edgePadding = 0.dp,
+                onSelected = { index -> onModeSelected(MorseMode.entries[index]) },
+            )
+
             Text(
                 text = stringResource(id = R.string.morse_intro),
                 style = MaterialTheme.typography.bodyMedium,
@@ -125,24 +133,6 @@ fun MorseScreen(
                     style = MaterialTheme.typography.bodyLarge,
                     fontFamily = FontFamily.Monospace,
                 )
-            }
-
-            Text(
-                text = stringResource(id = R.string.morse_mode_label),
-                style = MaterialTheme.typography.titleSmall,
-            )
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                MorseMode.entries.forEach { mode ->
-                    FilterChip(
-                        selected = uiState.mode == mode,
-                        onClick = { onModeSelected(mode) },
-                        enabled = !uiState.isPlaying,
-                        label = { Text(text = stringResource(id = mode.labelRes())) },
-                    )
-                }
             }
 
             Text(

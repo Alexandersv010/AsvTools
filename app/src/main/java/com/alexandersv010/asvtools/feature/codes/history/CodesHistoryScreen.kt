@@ -52,6 +52,10 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.alexandersv010.asvtools.R
+import com.alexandersv010.asvtools.core.tools.ToolId
+import com.alexandersv010.asvtools.core.ui.components.AsvModeChips
+import com.alexandersv010.asvtools.core.ui.components.AsvPanelScaffold
+import com.alexandersv010.asvtools.core.ui.components.panelAccent
 import com.alexandersv010.asvtools.core.export.CsvExportEffects
 import com.alexandersv010.asvtools.core.export.CsvExportUiState
 import com.alexandersv010.asvtools.data.local.entity.QrGeneratedEntity
@@ -77,6 +81,7 @@ fun CodesHistoryScreen(
     exportState: CsvExportUiState,
     shareState: QrGeneratedShareState,
     onBack: () -> Unit,
+    onOpenSettings: () -> Unit = {},
     onFilterSelected: (QrContentType?) -> Unit,
     onOpenGenerated: (Long) -> Unit,
     onShareGenerated: (QrGeneratedEntity) -> Unit,
@@ -113,47 +118,40 @@ fun CodesHistoryScreen(
         onShareHandled()
     }
 
-    Scaffold(
+    val accent = panelAccent(ToolId.CODES)
+    AsvPanelScaffold(
+        toolId = ToolId.CODES,
+        title = stringResource(id = R.string.codes_history_title),
+        onBack = onBack,
+        onOpenSettings = onOpenSettings,
+        favoriteKey = null,
         modifier = modifier,
         snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
-        topBar = {
-            TopAppBar(
-                title = { Text(text = stringResource(id = R.string.codes_history_title)) },
-                navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
-                            contentDescription = stringResource(id = R.string.action_back),
-                        )
-                    }
-                },
-                actions = {
-                    if (selectedTab == 0) {
-                        IconButton(
-                            onClick = onExportCsv,
-                            enabled = !exportState.isExporting && uiState.totalCount > 0,
-                        ) {
-                            Icon(
-                                imageVector = Icons.Outlined.FileDownload,
-                                contentDescription = stringResource(
-                                    id = R.string.codes_history_export,
-                                ),
-                            )
-                        }
-                        IconButton(
-                            onClick = { showDeleteAllDialog = true },
-                            enabled = uiState.totalCount > 0,
-                        ) {
-                            Icon(
-                                imageVector = Icons.Outlined.Delete,
-                                contentDescription = stringResource(
-                                    id = R.string.codes_history_delete_all,
-                                ),
-                            )
-                        }
-                    }
-                },
-            )
+        actions = {
+            if (selectedTab == 0) {
+                IconButton(
+                    onClick = onExportCsv,
+                    enabled = !exportState.isExporting && uiState.totalCount > 0,
+                ) {
+                    Icon(
+                        imageVector = Icons.Outlined.FileDownload,
+                        contentDescription = stringResource(
+                            id = R.string.codes_history_export,
+                        ),
+                    )
+                }
+                IconButton(
+                    onClick = { showDeleteAllDialog = true },
+                    enabled = uiState.totalCount > 0,
+                ) {
+                    Icon(
+                        imageVector = Icons.Outlined.Delete,
+                        contentDescription = stringResource(
+                            id = R.string.codes_history_delete_all,
+                        ),
+                    )
+                }
+            }
         },
     ) { innerPadding ->
         Column(
@@ -161,18 +159,15 @@ fun CodesHistoryScreen(
                 .fillMaxSize()
                 .padding(innerPadding),
         ) {
-            TabRow(selectedTabIndex = selectedTab) {
-                Tab(
-                    selected = selectedTab == 0,
-                    onClick = { selectedTab = 0 },
-                    text = { Text(stringResource(id = R.string.codes_history_tab_scanned)) },
-                )
-                Tab(
-                    selected = selectedTab == 1,
-                    onClick = { selectedTab = 1 },
-                    text = { Text(stringResource(id = R.string.codes_history_tab_generated)) },
-                )
-            }
+            AsvModeChips(
+                labels = listOf(
+                    stringResource(id = R.string.codes_history_tab_scanned),
+                    stringResource(id = R.string.codes_history_tab_generated),
+                ),
+                selectedIndex = selectedTab,
+                accent = accent,
+                onSelected = { index -> selectedTab = index },
+            )
 
             if (selectedTab == 0) {
                 ScannedContent(

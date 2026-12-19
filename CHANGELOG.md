@@ -1,5 +1,46 @@
 # Registro de cambios de AsvTools
 
+## [1.25.1] — 2026-12-19
+
+**Panel único con modos.** `versionCode` pasa a **38** y `versionName` a
+**1.25.1**; Room sigue en **34**, con **20 secciones** y **124 herramientas**.
+Sin dependencias nuevas y sin cambios en el escaneo, los permisos, la lógica de
+negocio ni los datos guardados. Pendiente de publicar en GitHub; el commit y la
+APK firmada quedan en local.
+
+### Rediseño de herramientas individuales (prototipo 4)
+
+- Cabecera nueva: volver, punto del color de la sección junto al título,
+  estrella de favorita (las mismas favoritas del hub) y engranaje de ajustes.
+- Fila de modos deslizable con chips redondeados: el modo activo usa el color
+  de la sección y texto oscuro; los demás van en gris oscuro con borde.
+- Panel de trabajo único con etiqueta ENTRADA o CUENTA, separador, etiqueta
+  RESULTADO o TOTAL A PAGAR en el color de la sección, resultado grande,
+  separador y acciones: Copiar relleno, compartir y limpiar.
+- Tarjeta aparte de opciones con interruptores. En «Texto y datos» se usa
+  #9C8CFF y en «Cálculo y medida» #48C6E8; los demás modos conservan su color
+  de sección. Se mantiene el tema claro y oscuro.
+- Conversor de texto: chips para MAYÚSCULAS, minúsculas, Título, Oración,
+  Alternar e Invertir; interruptores «Quitar tildes» y «Quitar espacios
+  extra»; se mantienen las 8 conversiones, el encadenado y la edición del
+  resultado.
+- Calculadora multiuso: los modos Propina, Porcentajes, Regla de tres,
+  Unidades y Tallas pasan a ser chips; cada calculadora conserva campos,
+  teclados, resultados, copiar y compartir. Se añade «Redondear a céntimos» en
+  Propina y Porcentajes (descuento y aumento); se mantienen el redondeo por
+  persona, el IVA y la regla inversa como interruptores.
+- Mismo patrón extendido a Generador de tonos (Tono, Ruido, Barrido), Conversor
+  de coordenadas (5 modos), Morse (3 modos), Historial de códigos (2 pestañas;
+  sin estrella porque no es herramienta del catálogo) y Apps y permisos
+  (2 pestañas). Analizador de red, Test de velocidad, Sensores, Impresoras 3D
+  y Texto y datos no tienen pestañas ni modos, así que se quedan como estaban.
+
+### Pruebas
+
+- 3 pruebas JVM nuevas: opciones del panel en el conversor (tildes, espacios,
+  vacío y emoji) y claves de favorita de las herramientas con panel. Total:
+  **1252 pruebas**.
+
 ## [1.25.0] — 2026-12-18
 
 **Conversor de texto.** `versionCode` pasa a **37** y `versionName` a **1.25.0**;

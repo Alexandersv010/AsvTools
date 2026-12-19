@@ -1,7 +1,12 @@
 package com.alexandersv010.asvtools.core.tools
 
 import com.alexandersv010.asvtools.core.navigation.BarcodeGeneratorRoute
+import com.alexandersv010.asvtools.core.navigation.CalculatorRoute
+import com.alexandersv010.asvtools.core.navigation.CoordinateConverterRoute
 import com.alexandersv010.asvtools.core.navigation.GcodeAnalyzerRoute
+import com.alexandersv010.asvtools.core.navigation.PackagesRoute
+import com.alexandersv010.asvtools.core.navigation.TextConverterRoute
+import com.alexandersv010.asvtools.core.navigation.ToneGeneratorRoute
 import com.alexandersv010.asvtools.core.navigation.ImagesToPdfRoute
 import com.alexandersv010.asvtools.core.navigation.PrintCostRoute
 import com.alexandersv010.asvtools.core.navigation.QuotesRoute
@@ -28,6 +33,20 @@ class HubCatalogTest {
     fun `el hub tiene veinte secciones y ciento veinticuatro herramientas`() {
         assertEquals(20, HubCatalog.sections.size)
         assertEquals(124, HubCatalog.totalTools)
+    }
+
+    @Test
+    fun `las herramientas con panel tienen clave de favorita en el hub`() {
+        val routes = listOf(
+            TextConverterRoute,
+            CalculatorRoute,
+            ToneGeneratorRoute,
+            CoordinateConverterRoute,
+            PackagesRoute,
+        )
+        val catalogRoutes = HubCatalog.sections.flatMap { section -> section.tools }
+            .mapNotNull { tool -> tool.route }
+        routes.forEach { route -> assertTrue(route in catalogRoutes) }
     }
 
     @Test

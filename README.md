@@ -37,6 +37,7 @@ Widget del escritorio flexible: el tamaño que quieras, con una herramienta gran
 
 ## Utilidades de verdad
 
+- **Panel único con modos**: Conversor de texto y Calculadora multiuso (y Generador de tonos, Conversor de coordenadas, Morse, Historial de códigos y Apps y permisos) usan cabecera con punto de color, estrella de favorita y ajustes, chips de modo, un panel de trabajo con entrada, resultado, copiar, compartir y limpiar, y una tarjeta de opciones con interruptores.
 - **Conversor de texto**: pasa cualquier texto a MAYÚSCULAS, minúsculas, tipo título, tipo oración, alternar may/min o invertido; quita espacios duplicados y tildes. Funciona con ñ, acentos, signos y emoji, permite encadenar conversiones y editar el resultado antes de copiar o compartir.
 - **Generador de códigos de barras**: Code 128, Code 39, EAN-13, EAN-8 e ITF, con validación clara, vista previa, texto opcional, tamaño, PNG y compartir.
 - **Analizador de almacenamiento**: uso por tipo con barras, archivos más grandes y duplicados por tamaño y SHA-256; borrar siempre con confirmación del sistema y sin acceso total.
@@ -134,6 +135,15 @@ Widget del escritorio flexible: el tamaño que quieras, con una herramienta gran
 - Huella SHA-256 de un archivo, sin subirlo, y comparación con un hash pegado.
 - Historial de análisis y ajustes con la clave opcional de VirusTotal.
 
+## APK local pendiente de publicar (1.25.1)
+
+- **Archivo:** `AsvTools-1.25.1.apk` (en la raíz del proyecto, firmada)
+- **Versión:** `versionName` 1.25.1 · `versionCode` 38 · Android 8.0 o superior
+- **Estado:** pendiente de publicar en GitHub como Release v1.25.1
+- **Tamaño:** 7.389.985 bytes (≈ 7,05 MiB)
+- **SHA-256:** `fc5d7f80f1227cc74b4c7652eaa9a65bc83401d56091674bc92d83d3642e69b7`
+- **Firma:** SHA-256 `e1ceef6ae9092b6fda2bc0f64a994680825dc13631358e0a3dc6c03a39bd02f1`
+
 ## APK local pendiente de publicar (1.25.0)
 
 - **Archivo:** `AsvTools-1.25.0.apk` (en la raíz del proyecto, firmada)
@@ -166,6 +176,7 @@ El segundo número es la versión de las herramientas y el tercero la de la part
 
 | Versión | Fecha | Novedad |
 | --- | --- | --- |
+| 1.25.1 | 2026-12-19 | Panel único con modos en Conversor de texto y Calculadora, extendido a las demás herramientas con pestañas o modos |
 | 1.25.0 | 2026-12-18 | Conversor de texto: mayúsculas, minúsculas, título, oración, alternar e invertir con Unicode |
 | 1.24.5 | 2026-12-18 | Calculadoras: tallas escritas a mano con comparación cercana, barra y diámetro personalizables |
 | 1.24.4 | 2026-12-17 | Cuadro de mando con botón junto a Ajustes en la barra del hub |

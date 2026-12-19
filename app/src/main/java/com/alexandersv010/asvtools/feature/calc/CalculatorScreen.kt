@@ -1,69 +1,82 @@
 package com.alexandersv010.asvtools.feature.calc
 
+import android.content.Context
+import android.content.Intent
 import androidx.annotation.StringRes
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.outlined.ContentCopy
-import com.alexandersv010.asvtools.core.ui.components.Card
+import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.ExposedDropdownMenuDefaults
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MenuAnchorType
 import androidx.compose.material3.OutlinedTextField
-import com.alexandersv010.asvtools.core.ui.components.Scaffold
-import androidx.compose.material3.ScrollableTabRow
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.Switch
-import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
-import com.alexandersv010.asvtools.core.ui.components.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.alexandersv010.asvtools.R
+import com.alexandersv010.asvtools.core.tools.ToolId
+import com.alexandersv010.asvtools.core.ui.components.AsvModeChips
+import com.alexandersv010.asvtools.core.ui.components.AsvOptionsCard
+import com.alexandersv010.asvtools.core.ui.components.AsvPanelActions
+import com.alexandersv010.asvtools.core.ui.components.AsvPanelCard
+import com.alexandersv010.asvtools.core.ui.components.AsvPanelDivider
+import com.alexandersv010.asvtools.core.ui.components.AsvPanelLabel
+import com.alexandersv010.asvtools.core.ui.components.AsvPanelScaffold
+import com.alexandersv010.asvtools.core.ui.components.AsvQuickChips
+import com.alexandersv010.asvtools.core.ui.components.AsvSwitchRow
+import com.alexandersv010.asvtools.core.ui.components.Card
+import com.alexandersv010.asvtools.core.ui.components.hubToolKey
+import com.alexandersv010.asvtools.core.ui.components.panelAccent
 import kotlinx.coroutines.launch
 
 /**
- * Calculadora multiuso: propina, porcentajes, regla de tres, unidades y tallas.
+ * Calculadora multiuso: panel único con chips de modo para propina,
+ * porcentajes, regla de tres, unidades y tallas.
  *
- * Una sola pantalla con pestañas. Los composables solo pintan el estado que
- * calcula [CalculatorViewModel]; aquí no hay aritmética.
+ * Los composables solo pintan el estado que calcula [CalculatorViewModel];
+ * aquí no hay aritmética.
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CalculatorScreen(
     uiState: CalculatorUiState,
     onBack: () -> Unit,
+    onOpenSettings: () -> Unit = {},
     onTabSelected: (CalculatorTab) -> Unit,
     onTipAmountChanged: (String) -> Unit,
     onTipPercentChanged: (String) -> Unit,
@@ -91,30 +104,77 @@ fun CalculatorScreen(
     modifier: Modifier = Modifier,
 ) {
     val clipboard = LocalClipboardManager.current
+    val context = LocalContext.current
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
     val copiedMessage = stringResource(id = R.string.calc_copied)
+    val shareChooserTitle = stringResource(id = R.string.calc_share_chooser)
+    val accent = panelAccent(ToolId.CALC_MEASURE)
+    var roundToCents by rememberSaveable { mutableStateOf(true) }
 
     val copy: (String) -> Unit = { value ->
         clipboard.setText(AnnotatedString(value))
         scope.launch { snackbarHostState.showSnackbar(copiedMessage) }
     }
 
-    Scaffold(
+    val primaryCopy: String? = when (uiState.tab) {
+        CalculatorTab.TIP -> uiState.tipResult?.let { result ->
+            tipMoney(result.total, roundToCents)
+        }
+
+        CalculatorTab.PERCENT -> uiState.percentResult?.let { result ->
+            percentPrimaryText(uiState.percentMode, result.primary, roundToCents)
+        }
+
+        CalculatorTab.RULE_OF_THREE -> uiState.ruleResult?.let { value -> formatNumber(value, 6) }
+
+        CalculatorTab.UNITS -> uiState.unitToText.takeIf { text -> text.isNotBlank() }
+
+        CalculatorTab.SIZES -> sizePrimaryRow(uiState.sizeComparison)?.let { row -> sizeRowCopy(row) }
+    }
+
+    val shareValue: String? = when (uiState.tab) {
+        CalculatorTab.UNITS -> uiState.unitToText
+            .takeIf { text -> text.isNotBlank() }
+            ?.let { text -> "$text ${uiState.unitToDef.symbol}" }
+
+        else -> primaryCopy
+    }
+
+    val clearCurrent: () -> Unit = {
+        when (uiState.tab) {
+            CalculatorTab.TIP -> {
+                onTipAmountChanged("")
+                onTipPercentChanged("10")
+                onTipPeopleChanged("1")
+                onTipRoundUpChanged(false)
+            }
+
+            CalculatorTab.PERCENT -> {
+                onPercentAChanged("")
+                onPercentBChanged("")
+                onVatCustomChanged("")
+                onVatEnabledChanged(false)
+            }
+
+            CalculatorTab.RULE_OF_THREE -> {
+                onRuleAChanged("")
+                onRuleBChanged("")
+                onRuleCChanged("")
+            }
+
+            CalculatorTab.UNITS -> onUnitFromTextChanged("")
+            CalculatorTab.SIZES -> onSizeValueChanged("")
+        }
+    }
+
+    AsvPanelScaffold(
+        toolId = ToolId.CALC_MEASURE,
+        title = stringResource(id = R.string.calc_title),
+        onBack = onBack,
+        onOpenSettings = onOpenSettings,
+        favoriteKey = hubToolKey(ToolId.CALC_MEASURE, R.string.calc_tool_calculator_title),
         modifier = modifier,
-        topBar = {
-            TopAppBar(
-                title = { Text(text = stringResource(id = R.string.calc_title)) },
-                navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
-                            contentDescription = stringResource(id = R.string.action_back),
-                        )
-                    }
-                },
-            )
-        },
         snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
     ) { innerPadding ->
         Column(
@@ -122,86 +182,132 @@ fun CalculatorScreen(
                 .fillMaxSize()
                 .padding(innerPadding),
         ) {
-            ScrollableTabRow(
-                selectedTabIndex = uiState.tab.ordinal,
-                edgePadding = 0.dp,
-            ) {
-                CalculatorTab.entries.forEach { tab ->
-                    Tab(
-                        selected = uiState.tab == tab,
-                        onClick = { onTabSelected(tab) },
-                        text = {
-                            Text(
-                                text = stringResource(id = tab.labelRes()),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                        },
-                    )
-                }
-            }
+            AsvModeChips(
+                labels = CalculatorTab.entries.map { tab -> stringResource(id = tab.labelRes()) },
+                selectedIndex = uiState.tab.ordinal,
+                accent = accent,
+                onSelected = { index -> onTabSelected(CalculatorTab.entries[index]) },
+            )
 
             Column(
                 modifier = Modifier
                     .fillMaxSize()
                     .verticalScroll(rememberScrollState())
-                    .padding(start = 16.dp, top = 16.dp, end = 16.dp, bottom = 24.dp),
+                    .padding(start = 16.dp, top = 4.dp, end = 16.dp, bottom = 24.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                Text(
-                    text = stringResource(id = R.string.calc_intro),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
+                AsvPanelCard {
+                    when (uiState.tab) {
+                        CalculatorTab.TIP -> TipPanel(
+                            uiState = uiState,
+                            copy = copy,
+                            roundToCents = roundToCents,
+                            accent = accent,
+                            onAmountChanged = onTipAmountChanged,
+                            onPercentChanged = onTipPercentChanged,
+                            onPeopleChanged = onTipPeopleChanged,
+                        )
+
+                        CalculatorTab.PERCENT -> PercentPanel(
+                            uiState = uiState,
+                            copy = copy,
+                            roundToCents = roundToCents,
+                            accent = accent,
+                            onModeChanged = onPercentModeChanged,
+                            onAChanged = onPercentAChanged,
+                            onBChanged = onPercentBChanged,
+                            onVatRateChanged = onVatRateChanged,
+                            onVatCustomChanged = onVatCustomChanged,
+                        )
+
+                        CalculatorTab.RULE_OF_THREE -> RulePanel(
+                            uiState = uiState,
+                            accent = accent,
+                            onAChanged = onRuleAChanged,
+                            onBChanged = onRuleBChanged,
+                            onCChanged = onRuleCChanged,
+                        )
+
+                        CalculatorTab.UNITS -> UnitsPanel(
+                            uiState = uiState,
+                            accent = accent,
+                            onCategoryChanged = onUnitCategoryChanged,
+                            onFromChanged = onUnitFromChanged,
+                            onToChanged = onUnitToChanged,
+                            onFromTextChanged = onUnitFromTextChanged,
+                            onToTextChanged = onUnitToTextChanged,
+                        )
+
+                        CalculatorTab.SIZES -> SizesPanel(
+                            uiState = uiState,
+                            copy = copy,
+                            accent = accent,
+                            onKindChanged = onSizeKindChanged,
+                            onAudienceChanged = onSizeAudienceChanged,
+                            onUnitChanged = onSizeUnitChanged,
+                            onValueChanged = onSizeValueChanged,
+                        )
+                    }
+
+                    AsvPanelDivider()
+                    AsvPanelActions(
+                        copyText = primaryCopy.orEmpty(),
+                        onClear = clearCurrent,
+                        onShare = shareValue?.let { value ->
+                            { shareText(context, value, shareChooserTitle) }
+                        },
+                        accent = accent,
+                        copiedMessage = copiedMessage,
+                        copyEnabled = primaryCopy != null,
+                    )
+                }
 
                 when (uiState.tab) {
-                    CalculatorTab.TIP -> TipTab(
-                        uiState = uiState,
-                        copy = copy,
-                        onAmountChanged = onTipAmountChanged,
-                        onPercentChanged = onTipPercentChanged,
-                        onPeopleChanged = onTipPeopleChanged,
-                        onRoundUpChanged = onTipRoundUpChanged,
-                    )
+                    CalculatorTab.TIP -> AsvOptionsCard {
+                        AsvSwitchRow(
+                            label = stringResource(id = R.string.calc_round_to_cents),
+                            checked = roundToCents,
+                            onCheckedChange = { checked -> roundToCents = checked },
+                            accent = accent,
+                        )
+                        AsvSwitchRow(
+                            label = stringResource(id = R.string.calc_tip_round_up),
+                            checked = uiState.tipRoundUp,
+                            onCheckedChange = onTipRoundUpChanged,
+                            accent = accent,
+                        )
+                    }
 
-                    CalculatorTab.PERCENT -> PercentTab(
-                        uiState = uiState,
-                        copy = copy,
-                        onModeChanged = onPercentModeChanged,
-                        onAChanged = onPercentAChanged,
-                        onBChanged = onPercentBChanged,
-                        onVatEnabledChanged = onVatEnabledChanged,
-                        onVatRateChanged = onVatRateChanged,
-                        onVatCustomChanged = onVatCustomChanged,
-                    )
+                    CalculatorTab.PERCENT -> if (
+                        uiState.percentMode == PercentMode.DISCOUNT ||
+                        uiState.percentMode == PercentMode.INCREASE
+                    ) {
+                        AsvOptionsCard {
+                            AsvSwitchRow(
+                                label = stringResource(id = R.string.calc_round_to_cents),
+                                checked = roundToCents,
+                                onCheckedChange = { checked -> roundToCents = checked },
+                                accent = accent,
+                            )
+                            AsvSwitchRow(
+                                label = stringResource(id = R.string.calc_vat_enable),
+                                checked = uiState.vatEnabled,
+                                onCheckedChange = onVatEnabledChanged,
+                                accent = accent,
+                            )
+                        }
+                    }
 
-                    CalculatorTab.RULE_OF_THREE -> RuleTab(
-                        uiState = uiState,
-                        copy = copy,
-                        onInverseChanged = onRuleInverseChanged,
-                        onAChanged = onRuleAChanged,
-                        onBChanged = onRuleBChanged,
-                        onCChanged = onRuleCChanged,
-                    )
+                    CalculatorTab.RULE_OF_THREE -> AsvOptionsCard {
+                        AsvSwitchRow(
+                            label = stringResource(id = R.string.calc_rule_inverse_option),
+                            checked = uiState.ruleInverse,
+                            onCheckedChange = onRuleInverseChanged,
+                            accent = accent,
+                        )
+                    }
 
-                    CalculatorTab.UNITS -> UnitsTab(
-                        uiState = uiState,
-                        copy = copy,
-                        onCategoryChanged = onUnitCategoryChanged,
-                        onFromChanged = onUnitFromChanged,
-                        onToChanged = onUnitToChanged,
-                        onFromTextChanged = onUnitFromTextChanged,
-                        onToTextChanged = onUnitToTextChanged,
-                    )
-
-                    CalculatorTab.SIZES -> SizesTab(
-                        uiState = uiState,
-                        copy = copy,
-                        onKindChanged = onSizeKindChanged,
-                        onAudienceChanged = onSizeAudienceChanged,
-                        onUnitChanged = onSizeUnitChanged,
-                        onValueChanged = onSizeValueChanged,
-                    )
+                    CalculatorTab.UNITS, CalculatorTab.SIZES -> Unit
                 }
             }
         }
@@ -211,44 +317,59 @@ fun CalculatorScreen(
 // --- Propina ----------------------------------------------------------------
 
 @Composable
-private fun TipTab(
+private fun TipPanel(
     uiState: CalculatorUiState,
     copy: (String) -> Unit,
+    roundToCents: Boolean,
+    accent: Color,
     onAmountChanged: (String) -> Unit,
     onPercentChanged: (String) -> Unit,
     onPeopleChanged: (String) -> Unit,
-    onRoundUpChanged: (Boolean) -> Unit,
 ) {
-    NumberField(
-        label = stringResource(id = R.string.calc_tip_amount),
-        value = uiState.tipAmount,
-        onValueChange = onAmountChanged,
-    )
-
-    Text(
-        text = stringResource(id = R.string.calc_tip_percent_shortcuts),
-        style = MaterialTheme.typography.bodySmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-    )
-    Row(
-        modifier = Modifier.horizontalScroll(rememberScrollState()),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        listOf("5", "10", "15", "20").forEach { shortcut ->
-            FilterChip(
-                selected = uiState.tipPercent == shortcut,
-                onClick = { onPercentChanged(shortcut) },
-                label = { Text(text = "$shortcut %") },
+    val amountFocus = remember { FocusRequester() }
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        AsvPanelLabel(
+            text = stringResource(id = R.string.panel_bill),
+            modifier = Modifier.weight(1f),
+        )
+        IconButton(
+            onClick = { amountFocus.requestFocus() },
+            modifier = Modifier.size(36.dp),
+        ) {
+            Icon(
+                imageVector = Icons.Outlined.Edit,
+                contentDescription = stringResource(id = R.string.panel_edit_input),
+                tint = accent,
+                modifier = Modifier.size(18.dp),
             )
         }
     }
+
+    OutlinedTextField(
+        value = uiState.tipAmount,
+        onValueChange = onAmountChanged,
+        label = { Text(text = stringResource(id = R.string.calc_tip_amount)) },
+        singleLine = true,
+        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+        textStyle = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.SemiBold),
+        modifier = Modifier
+            .fillMaxWidth()
+            .focusRequester(amountFocus),
+    )
+
+    val shortcuts = listOf("5", "10", "15", "20")
+    AsvQuickChips(
+        labels = shortcuts.map { shortcut -> "$shortcut %" },
+        selectedIndex = shortcuts.indexOf(uiState.tipPercent),
+        accent = accent,
+        onSelected = { index -> onPercentChanged(shortcuts[index]) },
+    )
 
     NumberField(
         label = stringResource(id = R.string.calc_tip_percent),
         value = uiState.tipPercent,
         onValueChange = onPercentChanged,
     )
-
     NumberField(
         label = stringResource(id = R.string.calc_tip_people),
         value = uiState.tipPeople,
@@ -256,38 +377,54 @@ private fun TipTab(
         keyboardType = KeyboardType.Number,
     )
 
-    SwitchRow(
-        label = stringResource(id = R.string.calc_tip_round_up),
-        checked = uiState.tipRoundUp,
-        onCheckedChange = onRoundUpChanged,
-    )
-
     uiState.tipError?.let { error -> ErrorCard(message = errorMessage(error)) }
 
-    uiState.tipResult?.let { result ->
-        ResultBlock(
-            title = stringResource(id = R.string.calc_tip_tip),
-            value = formatMoney(result.tip),
-            onCopy = { copy(formatMoney(result.tip)) },
-        )
-        ResultBlock(
-            title = stringResource(id = R.string.calc_tip_total),
-            value = formatMoney(result.total),
-            onCopy = { copy(formatMoney(result.total)) },
-            supporting = stringResource(
-                id = R.string.calc_tip_people_count,
-                result.people,
-            ),
-        )
-        ResultBlock(
-            title = stringResource(id = R.string.calc_tip_per_person),
-            value = formatMoney(result.perPerson),
-            onCopy = { copy(formatMoney(result.perPerson)) },
-            supporting = if (result.roundedUp) {
-                stringResource(id = R.string.calc_tip_rounded_hint)
+    AsvPanelDivider()
+    AsvPanelLabel(
+        text = stringResource(id = R.string.panel_total_to_pay),
+        accent = accent,
+    )
+
+    val result = uiState.tipResult
+    SelectionContainer {
+        Text(
+            text = result?.let { value -> tipMoney(value.total, roundToCents) } ?: "—",
+            style = MaterialTheme.typography.headlineLarge,
+            fontWeight = FontWeight.Bold,
+            color = if (result != null) {
+                MaterialTheme.colorScheme.onSurface
             } else {
-                null
+                MaterialTheme.colorScheme.onSurfaceVariant
             },
+        )
+    }
+
+    if (result != null) {
+        Text(
+            text = stringResource(
+                id = R.string.calc_tip_summary,
+                tipMoney(result.tip, roundToCents),
+                tipMoney(result.perPerson, roundToCents),
+            ),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        if (result.roundedUp) {
+            Text(
+                text = stringResource(id = R.string.calc_tip_rounded_hint),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        PanelResultLine(
+            label = stringResource(id = R.string.calc_tip_tip),
+            value = tipMoney(result.tip, roundToCents),
+            copy = copy,
+        )
+        PanelResultLine(
+            label = stringResource(id = R.string.calc_tip_per_person),
+            value = tipMoney(result.perPerson, roundToCents),
+            copy = copy,
         )
     }
 }
@@ -295,20 +432,25 @@ private fun TipTab(
 // --- Porcentajes ------------------------------------------------------------
 
 @Composable
-private fun PercentTab(
+private fun PercentPanel(
     uiState: CalculatorUiState,
     copy: (String) -> Unit,
+    roundToCents: Boolean,
+    accent: Color,
     onModeChanged: (PercentMode) -> Unit,
     onAChanged: (String) -> Unit,
     onBChanged: (String) -> Unit,
-    onVatEnabledChanged: (Boolean) -> Unit,
     onVatRateChanged: (String) -> Unit,
     onVatCustomChanged: (String) -> Unit,
 ) {
-    ChoiceChips(
-        labels = PercentMode.entries.map { mode -> stringResource(id = mode.labelRes()) },
+    AsvPanelLabel(text = stringResource(id = R.string.panel_input))
+
+    val modes = PercentMode.entries
+    AsvQuickChips(
+        labels = modes.map { mode -> stringResource(id = mode.labelRes()) },
         selectedIndex = uiState.percentMode.ordinal,
-        onSelected = { index -> onModeChanged(PercentMode.entries[index]) },
+        accent = accent,
+        onSelected = { index -> onModeChanged(modes[index]) },
     )
 
     when (uiState.percentMode) {
@@ -378,76 +520,70 @@ private fun PercentTab(
         }
     }
 
-    if (uiState.percentMode == PercentMode.DISCOUNT ||
+    val money = uiState.percentMode == PercentMode.DISCOUNT ||
         uiState.percentMode == PercentMode.INCREASE
-    ) {
-        SwitchRow(
-            label = stringResource(id = R.string.calc_vat_enable),
-            checked = uiState.vatEnabled,
-            onCheckedChange = onVatEnabledChanged,
+    if (money && uiState.vatEnabled) {
+        val rates = listOf("21", "10", "4")
+        val selectedRate = rates.indexOf(uiState.vatRate).let { index ->
+            if (index >= 0) index else rates.size
+        }
+        AsvQuickChips(
+            labels = rates.map { rate -> "$rate %" } + stringResource(
+                id = R.string.calc_vat_custom_option,
+            ),
+            selectedIndex = selectedRate,
+            accent = accent,
+            onSelected = { index ->
+                onVatRateChanged(if (index < rates.size) rates[index] else "")
+            },
         )
-        if (uiState.vatEnabled) {
-            Row(
-                modifier = Modifier.horizontalScroll(rememberScrollState()),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                listOf("21", "10", "4").forEach { rate ->
-                    FilterChip(
-                        selected = uiState.vatRate == rate,
-                        onClick = { onVatRateChanged(rate) },
-                        label = { Text(text = "$rate %") },
-                    )
-                }
-                FilterChip(
-                    selected = uiState.vatRate.isBlank(),
-                    onClick = { onVatRateChanged("") },
-                    label = { Text(text = stringResource(id = R.string.calc_vat_custom_option)) },
-                )
-            }
-            if (uiState.vatRate.isBlank()) {
-                NumberField(
-                    label = stringResource(id = R.string.calc_vat_custom_amount),
-                    value = uiState.vatCustom,
-                    onValueChange = onVatCustomChanged,
-                )
-            }
+        if (uiState.vatRate.isBlank()) {
+            NumberField(
+                label = stringResource(id = R.string.calc_vat_custom_amount),
+                value = uiState.vatCustom,
+                onValueChange = onVatCustomChanged,
+            )
         }
     }
 
     uiState.percentError?.let { error -> ErrorCard(message = errorMessage(error)) }
 
-    uiState.percentResult?.let { result ->
-        val money = uiState.percentMode == PercentMode.DISCOUNT ||
-            uiState.percentMode == PercentMode.INCREASE
-        val primary = when {
-            uiState.percentMode == PercentMode.CHANGE -> formatSignedPercent(result.primary)
-            money -> formatMoney(result.primary)
-            else -> formatNumber(result.primary, 4)
-        }
-        ResultBlock(
-            title = stringResource(id = primaryLabelRes(uiState.percentMode)),
-            value = primary,
-            onCopy = { copy(primary) },
-        )
+    AsvPanelDivider()
+    AsvPanelLabel(
+        text = stringResource(id = primaryLabelRes(uiState.percentMode)),
+        accent = accent,
+    )
 
+    val result = uiState.percentResult
+    val primary = result?.let { value ->
+        percentPrimaryText(uiState.percentMode, value.primary, roundToCents)
+    } ?: "—"
+    SelectionContainer {
+        Text(
+            text = primary,
+            style = MaterialTheme.typography.headlineLarge,
+            fontWeight = FontWeight.Bold,
+            color = if (result != null) {
+                MaterialTheme.colorScheme.onSurface
+            } else {
+                MaterialTheme.colorScheme.onSurfaceVariant
+            },
+        )
+    }
+
+    if (result != null) {
         result.secondary?.let { secondary ->
-            val secondaryValue = when (uiState.percentMode) {
-                PercentMode.CHANGE -> formatNumber(secondary, 4)
-                else -> formatMoney(secondary)
-            }
-            ResultBlock(
-                title = stringResource(id = secondaryLabelRes(uiState.percentMode)),
-                value = secondaryValue,
-                onCopy = { copy(secondaryValue) },
+            PanelResultLine(
+                label = stringResource(id = secondaryLabelRes(uiState.percentMode)),
+                value = percentSecondaryText(uiState.percentMode, secondary, roundToCents),
+                copy = copy,
             )
         }
-
         result.tax?.let { tax ->
-            val taxValue = formatMoney(tax)
-            ResultBlock(
-                title = stringResource(id = R.string.calc_vat_line),
-                value = taxValue,
-                onCopy = { copy(taxValue) },
+            PanelResultLine(
+                label = stringResource(id = R.string.calc_vat_line),
+                value = percentMoney(tax, roundToCents),
+                copy = copy,
             )
         }
     }
@@ -456,23 +592,14 @@ private fun PercentTab(
 // --- Regla de tres ----------------------------------------------------------
 
 @Composable
-private fun RuleTab(
+private fun RulePanel(
     uiState: CalculatorUiState,
-    copy: (String) -> Unit,
-    onInverseChanged: (Boolean) -> Unit,
+    accent: Color,
     onAChanged: (String) -> Unit,
     onBChanged: (String) -> Unit,
     onCChanged: (String) -> Unit,
 ) {
-    ChoiceChips(
-        labels = listOf(
-            stringResource(id = R.string.calc_rule_direct),
-            stringResource(id = R.string.calc_rule_inverse_option),
-        ),
-        selectedIndex = if (uiState.ruleInverse) 1 else 0,
-        onSelected = { index -> onInverseChanged(index == 1) },
-    )
-
+    AsvPanelLabel(text = stringResource(id = R.string.panel_input))
     Text(
         text = stringResource(
             id = if (uiState.ruleInverse) {
@@ -503,28 +630,42 @@ private fun RuleTab(
 
     uiState.ruleError?.let { error -> ErrorCard(message = errorMessage(error)) }
 
-    uiState.ruleResult?.let { result ->
-        val value = formatNumber(result, 6)
-        ResultBlock(
-            title = stringResource(id = R.string.calc_rule_result),
-            value = value,
-            onCopy = { copy(value) },
+    AsvPanelDivider()
+    AsvPanelLabel(
+        text = stringResource(id = R.string.calc_rule_result),
+        accent = accent,
+    )
+
+    val value = uiState.ruleResult
+    SelectionContainer {
+        Text(
+            text = value?.let { result -> formatNumber(result, 6) } ?: "—",
+            style = MaterialTheme.typography.headlineLarge,
+            fontWeight = FontWeight.Bold,
+            color = if (value != null) {
+                MaterialTheme.colorScheme.onSurface
+            } else {
+                MaterialTheme.colorScheme.onSurfaceVariant
+            },
         )
     }
 }
 
 // --- Unidades ---------------------------------------------------------------
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun UnitsTab(
+private fun UnitsPanel(
     uiState: CalculatorUiState,
-    copy: (String) -> Unit,
+    accent: Color,
     onCategoryChanged: (UnitCategory) -> Unit,
     onFromChanged: (String) -> Unit,
     onToChanged: (String) -> Unit,
     onFromTextChanged: (String) -> Unit,
     onToTextChanged: (String) -> Unit,
 ) {
+    AsvPanelLabel(text = stringResource(id = R.string.panel_input))
+
     DropdownField(
         label = stringResource(id = R.string.calc_units_category),
         selected = stringResource(id = uiState.unitCategory.labelRes()),
@@ -583,12 +724,27 @@ private fun UnitsTab(
 
     uiState.unitError?.let { error -> ErrorCard(message = errorMessage(error)) }
 
-    if (uiState.unitToText.isNotBlank()) {
-        val result = "${uiState.unitToText} ${uiState.unitToDef.symbol}"
-        ResultBlock(
-            title = stringResource(id = R.string.calc_units_result),
-            value = result,
-            onCopy = { copy(uiState.unitToText) },
+    AsvPanelDivider()
+    AsvPanelLabel(
+        text = stringResource(id = R.string.calc_units_result),
+        accent = accent,
+    )
+
+    val hasResult = uiState.unitToText.isNotBlank()
+    SelectionContainer {
+        Text(
+            text = if (hasResult) {
+                "${uiState.unitToText} ${uiState.unitToDef.symbol}"
+            } else {
+                "—"
+            },
+            style = MaterialTheme.typography.headlineLarge,
+            fontWeight = FontWeight.Bold,
+            color = if (hasResult) {
+                MaterialTheme.colorScheme.onSurface
+            } else {
+                MaterialTheme.colorScheme.onSurfaceVariant
+            },
         )
     }
 }
@@ -596,25 +752,29 @@ private fun UnitsTab(
 // --- Tallas -----------------------------------------------------------------
 
 @Composable
-private fun SizesTab(
+private fun SizesPanel(
     uiState: CalculatorUiState,
     copy: (String) -> Unit,
+    accent: Color,
     onKindChanged: (SizeKind) -> Unit,
     onAudienceChanged: (SizeAudience) -> Unit,
     onUnitChanged: (SizeUnit) -> Unit,
     onValueChanged: (String) -> Unit,
 ) {
+    AsvPanelLabel(text = stringResource(id = R.string.panel_input))
+
     Text(
         text = stringResource(id = R.string.calc_sizes_kind),
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
-    ChoiceChips(
+    AsvQuickChips(
         labels = listOf(
             stringResource(id = R.string.calc_sizes_kind_clothing),
             stringResource(id = R.string.calc_sizes_kind_shoes),
         ),
         selectedIndex = uiState.sizeKind.ordinal,
+        accent = accent,
         onSelected = { index -> onKindChanged(SizeKind.entries[index]) },
     )
 
@@ -623,11 +783,12 @@ private fun SizesTab(
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
-    ChoiceChips(
+    AsvQuickChips(
         labels = SizeAudience.entries.map { audience ->
             stringResource(id = audience.labelRes())
         },
         selectedIndex = uiState.sizeAudience.ordinal,
+        accent = accent,
         onSelected = { index -> onAudienceChanged(SizeAudience.entries[index]) },
     )
 
@@ -636,9 +797,10 @@ private fun SizesTab(
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
-    ChoiceChips(
+    AsvQuickChips(
         labels = SizeUnit.entries.map { unit -> unit.label() },
         selectedIndex = uiState.sizeUnit.ordinal,
+        accent = accent,
         onSelected = { index -> onUnitChanged(SizeUnit.entries[index]) },
     )
 
@@ -656,6 +818,12 @@ private fun SizesTab(
             },
         ),
         modifier = Modifier.fillMaxWidth(),
+    )
+
+    AsvPanelDivider()
+    AsvPanelLabel(
+        text = stringResource(id = R.string.panel_result),
+        accent = accent,
     )
 
     when (val comparison = uiState.sizeComparison) {
@@ -808,6 +976,39 @@ private fun SizeRowCard(
 // --- Piezas comunes ---------------------------------------------------------
 
 @Composable
+private fun PanelResultLine(
+    label: String,
+    value: String,
+    copy: (String) -> Unit,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = label,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            SelectionContainer {
+                Text(
+                    text = value,
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.SemiBold,
+                )
+            }
+        }
+        IconButton(onClick = { copy(value) }) {
+            Icon(
+                imageVector = Icons.Outlined.ContentCopy,
+                contentDescription = stringResource(id = R.string.calc_copy),
+            )
+        }
+    }
+}
+
+@Composable
 private fun NumberField(
     label: String,
     value: String,
@@ -823,85 +1024,6 @@ private fun NumberField(
         keyboardOptions = KeyboardOptions(keyboardType = keyboardType),
         modifier = modifier.fillMaxWidth(),
     )
-}
-
-@Composable
-private fun ResultBlock(
-    title: String,
-    value: String,
-    onCopy: () -> Unit,
-    supporting: String? = null,
-) {
-    Card(modifier = Modifier.fillMaxWidth()) {
-        Column(modifier = Modifier.padding(16.dp)) {
-            Text(
-                text = title,
-                style = MaterialTheme.typography.titleSmall,
-                color = MaterialTheme.colorScheme.primary,
-            )
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                SelectionContainer(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = value,
-                        style = MaterialTheme.typography.headlineMedium,
-                        fontWeight = FontWeight.SemiBold,
-                    )
-                }
-                IconButton(onClick = onCopy) {
-                    Icon(
-                        imageVector = Icons.Outlined.ContentCopy,
-                        contentDescription = stringResource(id = R.string.calc_copy),
-                    )
-                }
-            }
-            if (supporting != null) {
-                Text(
-                    text = supporting,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun SwitchRow(
-    label: String,
-    checked: Boolean,
-    onCheckedChange: (Boolean) -> Unit,
-) {
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Text(
-            text = label,
-            style = MaterialTheme.typography.bodyMedium,
-            modifier = Modifier.weight(1f),
-        )
-        Switch(checked = checked, onCheckedChange = onCheckedChange)
-    }
-}
-
-@Composable
-private fun ChoiceChips(
-    labels: List<String>,
-    selectedIndex: Int,
-    onSelected: (Int) -> Unit,
-) {
-    Row(
-        modifier = Modifier.horizontalScroll(rememberScrollState()),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        labels.forEachIndexed { index, label ->
-            FilterChip(
-                selected = index == selectedIndex,
-                onClick = { onSelected(index) },
-                label = { Text(text = label) },
-            )
-        }
-    }
 }
 
 @Composable
@@ -963,6 +1085,52 @@ private fun <T> DropdownField(
                 )
             }
         }
+    }
+}
+
+private fun tipMoney(value: Double, roundToCents: Boolean): String =
+    if (roundToCents) formatMoney(value) else formatNumber(value, 4)
+
+private fun percentMoney(value: Double, roundToCents: Boolean): String =
+    if (roundToCents) formatMoney(value) else formatNumber(value, 4)
+
+private fun percentPrimaryText(
+    mode: PercentMode,
+    primary: Double,
+    roundToCents: Boolean,
+): String = when (mode) {
+    PercentMode.CHANGE -> formatSignedPercent(primary)
+    PercentMode.DISCOUNT, PercentMode.INCREASE -> percentMoney(primary, roundToCents)
+    else -> formatNumber(primary, 4)
+}
+
+private fun percentSecondaryText(
+    mode: PercentMode,
+    secondary: Double,
+    roundToCents: Boolean,
+): String = when (mode) {
+    PercentMode.CHANGE -> formatNumber(secondary, 4)
+    else -> percentMoney(secondary, roundToCents)
+}
+
+private fun sizePrimaryRow(comparison: SizeComparison): SizeRow? = when (comparison) {
+    is SizeComparison.Exact -> comparison.row
+    is SizeComparison.Between -> comparison.lower
+    is SizeComparison.OutOfRange -> comparison.nearest
+    is SizeComparison.Invalid -> null
+}
+
+private fun sizeRowCopy(row: SizeRow): String = SizeUnit.entries.joinToString(separator = " · ") { unit ->
+    "${unit.label()} ${row.value(unit) ?: "—"}"
+}
+
+private fun shareText(context: Context, text: String, chooserTitle: String) {
+    val send = Intent(Intent.ACTION_SEND).apply {
+        type = "text/plain"
+        putExtra(Intent.EXTRA_TEXT, text)
+    }
+    runCatching {
+        context.startActivity(Intent.createChooser(send, chooserTitle))
     }
 }
 

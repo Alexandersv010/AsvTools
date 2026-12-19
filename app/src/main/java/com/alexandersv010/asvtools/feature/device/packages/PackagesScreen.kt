@@ -50,6 +50,11 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.alexandersv010.asvtools.R
+import com.alexandersv010.asvtools.core.tools.ToolId
+import com.alexandersv010.asvtools.core.ui.components.AsvModeChips
+import com.alexandersv010.asvtools.core.ui.components.AsvPanelScaffold
+import com.alexandersv010.asvtools.core.ui.components.hubToolKey
+import com.alexandersv010.asvtools.core.ui.components.panelAccent
 import com.alexandersv010.asvtools.feature.device.DeviceNotice
 import com.alexandersv010.asvtools.feature.device.DeviceSection
 
@@ -65,6 +70,7 @@ import com.alexandersv010.asvtools.feature.device.DeviceSection
 fun PackagesScreen(
     uiState: PackagesUiState,
     onBack: () -> Unit,
+    onOpenGlobalSettings: () -> Unit = {},
     onTab: (PackagesTab) -> Unit,
     onQuery: (String) -> Unit,
     onPermissionQuery: (String) -> Unit,
@@ -107,22 +113,15 @@ fun PackagesScreen(
         uiState.pendingExport?.let { row -> createDocument.launch(row.fileName) }
     }
 
-    Scaffold(
+    val accent = panelAccent(ToolId.DEVICE)
+    AsvPanelScaffold(
+        toolId = ToolId.DEVICE,
+        title = stringResource(id = R.string.device_packages_title),
+        onBack = onBack,
+        onOpenSettings = onOpenGlobalSettings,
+        favoriteKey = hubToolKey(ToolId.DEVICE, R.string.device_tool_packages_title),
         modifier = modifier,
         snackbarHost = { SnackbarHost(snackbarHostState) },
-        topBar = {
-            TopAppBar(
-                title = { Text(text = stringResource(id = R.string.device_packages_title)) },
-                navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = stringResource(id = R.string.action_back),
-                        )
-                    }
-                },
-            )
-        },
     ) { innerPadding ->
         Column(
             modifier = Modifier
@@ -130,20 +129,18 @@ fun PackagesScreen(
                 .padding(innerPadding)
                 .padding(horizontal = 16.dp),
         ) {
-            TabRow(
-                selectedTabIndex = if (uiState.tab == PackagesTab.APPS) 0 else 1,
-            ) {
-                Tab(
-                    selected = uiState.tab == PackagesTab.APPS,
-                    onClick = { onTab(PackagesTab.APPS) },
-                    text = { Text(stringResource(id = R.string.device_packages_tab_apps)) },
-                )
-                Tab(
-                    selected = uiState.tab == PackagesTab.PERMISSIONS,
-                    onClick = { onTab(PackagesTab.PERMISSIONS) },
-                    text = { Text(stringResource(id = R.string.device_packages_tab_permissions)) },
-                )
-            }
+            AsvModeChips(
+                labels = listOf(
+                    stringResource(id = R.string.device_packages_tab_apps),
+                    stringResource(id = R.string.device_packages_tab_permissions),
+                ),
+                selectedIndex = if (uiState.tab == PackagesTab.APPS) 0 else 1,
+                accent = accent,
+                edgePadding = 0.dp,
+                onSelected = { index ->
+                    onTab(if (index == 0) PackagesTab.APPS else PackagesTab.PERMISSIONS)
+                },
+            )
 
             if (uiState.tab == PackagesTab.APPS) {
                 OutlinedTextField(

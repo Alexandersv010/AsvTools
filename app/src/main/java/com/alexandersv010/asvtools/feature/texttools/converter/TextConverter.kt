@@ -27,6 +27,14 @@ object TextConverter {
 
     private val horizontalSpaces = Regex("[\\p{Zs}\\t]+")
 
+    /** Aplica las opciones del panel después de una conversión. */
+    fun applyOptions(text: String, stripAccents: Boolean, collapseSpaces: Boolean): String {
+        var out = text
+        if (stripAccents) out = removeAccents(out)
+        if (collapseSpaces) out = this.collapseSpaces(out)
+        return out
+    }
+
     fun convert(text: String, conversion: TextConversion): String = when (conversion) {
         TextConversion.UPPERCASE -> uppercase(text)
         TextConversion.LOWERCASE -> lowercase(text)

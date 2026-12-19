@@ -1791,13 +1791,21 @@
     <string name="text_tools_converter_output">Resultado (editable)</string>
     <string name="text_tools_converter_uppercase">MAYÚSCULAS</string>
     <string name="text_tools_converter_lowercase">minúsculas</string>
-    <string name="text_tools_converter_title_case">Tipo título</string>
-    <string name="text_tools_converter_sentence_case">Tipo oración</string>
-    <string name="text_tools_converter_alternating">Alternar may/min</string>
-    <string name="text_tools_converter_reverse">Invertir texto</string>
+    <string name="text_tools_converter_title_case">Título</string>
+    <string name="text_tools_converter_sentence_case">Oración</string>
+    <string name="text_tools_converter_alternating">Alternar</string>
+    <string name="text_tools_converter_reverse">Invertir</string>
     <string name="text_tools_converter_collapse_spaces">Espacios extra</string>
     <string name="text_tools_converter_remove_accents">Quitar tildes</string>
+    <string name="text_tools_converter_remove_extra_spaces">Quitar espacios extra</string>
     <string name="text_tools_converter_share_chooser">Compartir texto</string>
+
+    <!-- Panel único con modos -->
+    <string name="panel_input">ENTRADA</string>
+    <string name="panel_result">RESULTADO</string>
+    <string name="panel_bill">CUENTA</string>
+    <string name="panel_total_to_pay">TOTAL A PAGAR</string>
+    <string name="panel_edit_input">Editar entrada</string>
 
     <!-- 1.4.0 Bluetooth -->
     <string name="tool_bluetooth_title">Bluetooth</string>
@@ -2598,7 +2606,10 @@
     <string name="calc_tip_total">Total</string>
     <string name="calc_tip_people_count">Entre %1$d personas</string>
     <string name="calc_tip_per_person">Por persona</string>
+    <string name="calc_tip_summary">Propina %1$s · %2$s por persona</string>
     <string name="calc_tip_rounded_hint">El total y la propina se ajustan para que cada parte sea exacta.</string>
+    <string name="calc_round_to_cents">Redondear a céntimos</string>
+    <string name="calc_share_chooser">Compartir resultado</string>
 
     <string name="calc_percent_mode_of">X % de Y</string>
     <string name="calc_percent_mode_what">Qué % es X de Y</string>

@@ -1247,6 +1247,7 @@ fun AsvToolsApp(
                 exportState = exportState,
                 shareState = shareState,
                 onBack = { navController.popBackStack() },
+                onOpenSettings = { navController.navigate(SettingsRoute) },
                 onFilterSelected = viewModel::onFilterSelected,
                 onOpenGenerated = { id ->
                     navController.navigate(CodesGeneratorRoute(generatedId = id))
@@ -1300,7 +1301,10 @@ fun AsvToolsApp(
         }
 
         composable<TextConverterRoute> {
-            TextConverterScreen(onBack = { navController.popBackStack() })
+            TextConverterScreen(
+                onBack = { navController.popBackStack() },
+                onOpenSettings = { navController.navigate(SettingsRoute) },
+            )
         }
 
         composable<ImagesToolsRoute> {
@@ -1494,6 +1498,7 @@ fun AsvToolsApp(
             CoordinateConverterScreen(
                 uiState = uiState,
                 onBack = { navController.popBackStack() },
+                onOpenSettings = { navController.navigate(SettingsRoute) },
                 onModeSelected = viewModel::onModeSelected,
                 onDecimalLatChanged = viewModel::onDecimalLatChanged,
                 onDecimalLonChanged = viewModel::onDecimalLonChanged,
@@ -1604,6 +1609,7 @@ fun AsvToolsApp(
             CalculatorScreen(
                 uiState = uiState,
                 onBack = { navController.popBackStack() },
+                onOpenSettings = { navController.navigate(SettingsRoute) },
                 onTabSelected = viewModel::onTabSelected,
                 onTipAmountChanged = viewModel::onTipAmountChanged,
                 onTipPercentChanged = viewModel::onTipPercentChanged,
@@ -1666,6 +1672,7 @@ fun AsvToolsApp(
             ToneScreen(
                 uiState = uiState,
                 onBack = { navController.popBackStack() },
+                onOpenSettings = { navController.navigate(SettingsRoute) },
                 onTabSelected = viewModel::onTabSelected,
                 onStartStop = viewModel::onStartStop,
                 onFrequencyTextChanged = viewModel::onFrequencyTextChanged,
@@ -1706,6 +1713,7 @@ fun AsvToolsApp(
             MorseScreen(
                 uiState = uiState,
                 onBack = { navController.popBackStack() },
+                onOpenSettings = { navController.navigate(SettingsRoute) },
                 onTextChanged = viewModel::onTextChanged,
                 onModeSelected = viewModel::onModeSelected,
                 onWpmChanged = viewModel::onWpmChanged,
@@ -1938,6 +1946,7 @@ fun AsvToolsApp(
             PackagesScreen(
                 uiState = uiState,
                 onBack = { navController.popBackStack() },
+                onOpenGlobalSettings = { navController.navigate(SettingsRoute) },
                 onTab = viewModel::setTab,
                 onQuery = viewModel::setQuery,
                 onPermissionQuery = viewModel::setPermissionQuery,

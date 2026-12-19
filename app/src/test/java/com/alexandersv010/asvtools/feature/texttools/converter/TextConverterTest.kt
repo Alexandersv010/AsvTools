@@ -102,4 +102,30 @@ class TextConverterTest {
         assertEquals("cAnCiÓn ÑaNdÚ", alternated)
         assertEquals("cAnCiOn NaNdU", plain)
     }
+
+    @Test
+    fun `las opciones del panel quitan tildes y espacios extra tras convertir`() {
+        val upper = TextConverter.convert("  canción   ñandú  ", TextConversion.UPPERCASE)
+        assertEquals(
+            "CANCION NANDU",
+            TextConverter.applyOptions(upper, stripAccents = true, collapseSpaces = true),
+        )
+        assertEquals(
+            "  CANCIÓN   ÑANDÚ  ",
+            TextConverter.applyOptions(upper, stripAccents = false, collapseSpaces = false),
+        )
+        assertEquals(
+            "Canción ñandú",
+            TextConverter.applyOptions("  Canción   ñandú  ", false, true),
+        )
+    }
+
+    @Test
+    fun `las opciones no rompen texto vacio ni emoji`() {
+        assertEquals("", TextConverter.applyOptions("", stripAccents = true, collapseSpaces = true))
+        assertEquals(
+            "😀 ¡Hola!",
+            TextConverter.applyOptions("  😀   ¡Hola!  ", stripAccents = true, collapseSpaces = true),
+        )
+    }
 }

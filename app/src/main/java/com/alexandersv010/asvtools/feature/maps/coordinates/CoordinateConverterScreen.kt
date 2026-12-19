@@ -42,6 +42,11 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.alexandersv010.asvtools.R
+import com.alexandersv010.asvtools.core.tools.ToolId
+import com.alexandersv010.asvtools.core.ui.components.AsvModeChips
+import com.alexandersv010.asvtools.core.ui.components.AsvPanelScaffold
+import com.alexandersv010.asvtools.core.ui.components.hubToolKey
+import com.alexandersv010.asvtools.core.ui.components.panelAccent
 import kotlinx.coroutines.launch
 
 /**
@@ -55,6 +60,7 @@ import kotlinx.coroutines.launch
 fun CoordinateConverterScreen(
     uiState: CoordinateUiState,
     onBack: () -> Unit,
+    onOpenSettings: () -> Unit = {},
     onModeSelected: (CoordinateMode) -> Unit,
     onDecimalLatChanged: (String) -> Unit,
     onDecimalLonChanged: (String) -> Unit,
@@ -79,21 +85,14 @@ fun CoordinateConverterScreen(
         scope.launch { snackbarHostState.showSnackbar(copiedMessage) }
     }
 
-    Scaffold(
+    val accent = panelAccent(ToolId.MAPS_GPS)
+    AsvPanelScaffold(
+        toolId = ToolId.MAPS_GPS,
+        title = stringResource(id = R.string.coord_title),
+        onBack = onBack,
+        onOpenSettings = onOpenSettings,
+        favoriteKey = hubToolKey(ToolId.MAPS_GPS, R.string.maps_tool_coordinates_title),
         modifier = modifier,
-        topBar = {
-            TopAppBar(
-                title = { Text(text = stringResource(id = R.string.coord_title)) },
-                navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
-                            contentDescription = stringResource(id = R.string.action_back),
-                        )
-                    }
-                },
-            )
-        },
         snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
     ) { innerPadding ->
         Column(
@@ -101,24 +100,14 @@ fun CoordinateConverterScreen(
                 .fillMaxSize()
                 .padding(innerPadding),
         ) {
-            ScrollableTabRow(
-                selectedTabIndex = uiState.mode.ordinal,
-                edgePadding = 0.dp,
-            ) {
-                CoordinateMode.entries.forEach { mode ->
-                    Tab(
-                        selected = uiState.mode == mode,
-                        onClick = { onModeSelected(mode) },
-                        text = {
-                            Text(
-                                text = stringResource(id = mode.labelRes()),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                        },
-                    )
-                }
-            }
+            AsvModeChips(
+                labels = CoordinateMode.entries.map { mode ->
+                    stringResource(id = mode.labelRes())
+                },
+                selectedIndex = uiState.mode.ordinal,
+                accent = accent,
+                onSelected = { index -> onModeSelected(CoordinateMode.entries[index]) },
+            )
 
             Column(
                 modifier = Modifier

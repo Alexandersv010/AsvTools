@@ -43,6 +43,11 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import com.alexandersv010.asvtools.R
+import com.alexandersv010.asvtools.core.tools.ToolId
+import com.alexandersv010.asvtools.core.ui.components.AsvModeChips
+import com.alexandersv010.asvtools.core.ui.components.AsvPanelScaffold
+import com.alexandersv010.asvtools.core.ui.components.hubToolKey
+import com.alexandersv010.asvtools.core.ui.components.panelAccent
 import kotlin.math.abs
 import kotlin.math.roundToInt
 
@@ -58,6 +63,7 @@ import kotlin.math.roundToInt
 fun ToneScreen(
     uiState: ToneUiState,
     onBack: () -> Unit,
+    onOpenSettings: () -> Unit = {},
     onTabSelected: (ToneTab) -> Unit,
     onStartStop: () -> Unit,
     onFrequencyTextChanged: (String) -> Unit,
@@ -83,45 +89,26 @@ fun ToneScreen(
         onDispose { onScreenHidden() }
     }
 
-    Scaffold(
+    val accent = panelAccent(ToolId.AUDIO)
+    AsvPanelScaffold(
+        toolId = ToolId.AUDIO,
+        title = stringResource(id = R.string.tone_title),
+        onBack = onBack,
+        onOpenSettings = onOpenSettings,
+        favoriteKey = hubToolKey(ToolId.AUDIO, R.string.audio_tool_tone_title),
         modifier = modifier,
-        topBar = {
-            TopAppBar(
-                title = { Text(text = stringResource(id = R.string.tone_title)) },
-                navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
-                            contentDescription = stringResource(id = R.string.action_back),
-                        )
-                    }
-                },
-            )
-        },
     ) { innerPadding ->
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding),
         ) {
-            ScrollableTabRow(
-                selectedTabIndex = uiState.tab.ordinal,
-                edgePadding = 0.dp,
-            ) {
-                ToneTab.entries.forEach { tab ->
-                    Tab(
-                        selected = uiState.tab == tab,
-                        onClick = { onTabSelected(tab) },
-                        text = {
-                            Text(
-                                text = stringResource(id = tab.labelRes()),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                        },
-                    )
-                }
-            }
+            AsvModeChips(
+                labels = ToneTab.entries.map { tab -> stringResource(id = tab.labelRes()) },
+                selectedIndex = uiState.tab.ordinal,
+                accent = accent,
+                onSelected = { index -> onTabSelected(ToneTab.entries[index]) },
+            )
 
             Column(
                 modifier = Modifier
