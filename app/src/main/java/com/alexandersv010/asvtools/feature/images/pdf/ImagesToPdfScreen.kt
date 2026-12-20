@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.outlined.ArrowDownward
@@ -32,6 +33,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import com.alexandersv010.asvtools.core.ui.components.OutlinedButton
 import com.alexandersv010.asvtools.core.ui.components.Scaffold
 import androidx.compose.material3.SnackbarHost
@@ -48,6 +50,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -200,6 +203,8 @@ fun ImagesToPdfScreen(
                         uiState = uiState,
                         enabled = !uiState.isGenerating,
                         onPageFormat = viewModel::setPageFormat,
+                        onCustomWidth = viewModel::setCustomPageWidth,
+                        onCustomHeight = viewModel::setCustomPageHeight,
                         onFit = viewModel::setFit,
                         onQuality = viewModel::setQuality,
                     )
@@ -360,6 +365,8 @@ private fun PdfSettingsCard(
     uiState: ImagesToPdfUiState,
     enabled: Boolean,
     onPageFormat: (PdfPageFormat) -> Unit,
+    onCustomWidth: (String) -> Unit,
+    onCustomHeight: (String) -> Unit,
     onFit: (PdfImageFit) -> Unit,
     onQuality: (PdfImageQuality) -> Unit,
 ) {
@@ -372,7 +379,7 @@ private fun PdfSettingsCard(
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             PdfPageFormat.entries.forEach { format ->
                 FilterChip(
-                    selected = uiState.pageFormat == format,
+                    selected = uiState.customPageSize == null && uiState.pageFormat == format,
                     onClick = { onPageFormat(format) },
                     enabled = enabled,
                     label = {
@@ -386,6 +393,44 @@ private fun PdfSettingsCard(
                 )
             }
         }
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            OutlinedTextField(
+                value = uiState.customWidthText,
+                onValueChange = onCustomWidth,
+                label = { Text(text = stringResource(id = R.string.images_pdf_custom_width)) },
+                singleLine = true,
+                enabled = enabled,
+                isError = uiState.customSizeInvalid,
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                modifier = Modifier.weight(1f),
+            )
+            OutlinedTextField(
+                value = uiState.customHeightText,
+                onValueChange = onCustomHeight,
+                label = { Text(text = stringResource(id = R.string.images_pdf_custom_height)) },
+                singleLine = true,
+                enabled = enabled,
+                isError = uiState.customSizeInvalid,
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                modifier = Modifier.weight(1f),
+            )
+        }
+        Text(
+            text = if (uiState.customSizeInvalid) {
+                stringResource(id = R.string.free_value_pdf_size)
+            } else {
+                stringResource(id = R.string.images_pdf_custom_hint)
+            },
+            style = MaterialTheme.typography.bodySmall,
+            color = if (uiState.customSizeInvalid) {
+                MaterialTheme.colorScheme.error
+            } else {
+                MaterialTheme.colorScheme.onSurfaceVariant
+            },
+        )
 
         Text(
             text = stringResource(id = R.string.images_pdf_fit_label),

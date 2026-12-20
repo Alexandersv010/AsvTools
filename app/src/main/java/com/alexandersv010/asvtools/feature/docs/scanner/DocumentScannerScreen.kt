@@ -37,6 +37,7 @@ import androidx.compose.material.icons.outlined.RestartAlt
 import androidx.compose.material.icons.outlined.Save
 import com.alexandersv010.asvtools.core.ui.components.Button
 import com.alexandersv010.asvtools.core.ui.components.Card
+import com.alexandersv010.asvtools.core.ui.components.FreeValueField
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
@@ -78,6 +79,7 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import com.alexandersv010.asvtools.R
 import com.alexandersv010.asvtools.feature.docs.ScanResolution
+import com.alexandersv010.asvtools.feature.docs.ScanResolutionRules
 import kotlin.math.min
 
 /**
@@ -108,6 +110,7 @@ fun DocumentScannerScreen(
     onMovePage: (Long, Int) -> Unit,
     onName: (String) -> Unit,
     onResolution: (ScanResolution) -> Unit,
+    onCustomResolutionChanged: (String) -> Unit,
     onSave: () -> Unit,
     onNoticeShown: () -> Unit,
     modifier: Modifier = Modifier,
@@ -217,6 +220,7 @@ fun DocumentScannerScreen(
                     onMovePage = onMovePage,
                     onName = onName,
                     onResolution = onResolution,
+                    onCustomResolutionChanged = onCustomResolutionChanged,
                     onSave = onSave,
                 )
             }
@@ -538,6 +542,7 @@ private fun PagesStep(
     onMovePage: (Long, Int) -> Unit,
     onName: (String) -> Unit,
     onResolution: (ScanResolution) -> Unit,
+    onCustomResolutionChanged: (String) -> Unit,
     onSave: () -> Unit,
 ) {
     Column(modifier = Modifier.fillMaxSize().padding(16.dp)) {
@@ -626,12 +631,27 @@ private fun PagesStep(
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             ScanResolution.entries.forEach { resolution ->
                 FilterChip(
-                    selected = uiState.resolution == resolution,
+                    selected = uiState.customResolutionPx == null &&
+                        uiState.resolution == resolution,
                     onClick = { onResolution(resolution) },
                     label = { Text(text = "${resolution.widthPx} px") },
                 )
             }
         }
+        FreeValueField(
+            value = uiState.customResolutionText,
+            onValueChange = onCustomResolutionChanged,
+            label = stringResource(id = R.string.free_scan_resolution_label),
+            errorText = if (uiState.customResolutionInvalid) {
+                stringResource(
+                    id = R.string.free_value_integer_range,
+                    ScanResolutionRules.MIN_WIDTH_PX,
+                    ScanResolutionRules.MAX_WIDTH_PX,
+                )
+            } else {
+                null
+            },
+        )
 
         Text(
             text = stringResource(id = R.string.docs_scanner_size_warning),

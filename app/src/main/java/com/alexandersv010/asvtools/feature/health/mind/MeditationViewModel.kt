@@ -54,8 +54,12 @@ class MeditationViewModel @Inject constructor(
 
     fun setMinutes(minutes: Int) {
         if (timer.value.running) return
+        val safeMinutes = minutes.coerceIn(
+            MindRules.MIN_MEDITATION_MINUTES,
+            MindRules.MAX_MEDITATION_MINUTES,
+        )
         timer.update { state ->
-            state.copy(minutes = minutes, remaining = minutes * 60, finished = false)
+            state.copy(minutes = safeMinutes, remaining = safeMinutes * 60, finished = false)
         }
     }
 

@@ -3,6 +3,7 @@ package com.alexandersv010.asvtools.feature.texttools.json
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import com.alexandersv010.asvtools.core.ui.components.Button
+import com.alexandersv010.asvtools.core.ui.components.FreeValueField
 import androidx.compose.material3.MaterialTheme
 import com.alexandersv010.asvtools.core.ui.components.OutlinedButton
 import androidx.compose.material3.Text
@@ -28,6 +29,7 @@ import com.alexandersv010.asvtools.feature.texttools.ToolIntro
 fun JsonScreen(onBack: () -> Unit) {
     var input by rememberSaveable { mutableStateOf("") }
     var indent by rememberSaveable { mutableStateOf(2) }
+    var indentText by rememberSaveable { mutableStateOf("2") }
     var output by rememberSaveable { mutableStateOf("") }
     var message by rememberSaveable { mutableStateOf<String?>(null) }
     var messageIsError by rememberSaveable { mutableStateOf(false) }
@@ -68,19 +70,47 @@ fun JsonScreen(onBack: () -> Unit) {
         SectionLabel(stringResource(id = R.string.text_tools_json_indent))
         ChoiceChips(
             labels = listOf("2", "4"),
-            selectedIndex = if (indent == 2) 0 else 1,
-            onSelected = { index -> indent = if (index == 0) 2 else 4 },
+            selectedIndex = when (indent) {
+                2 -> 0
+                4 -> 1
+                else -> -1
+            },
+            onSelected = { index ->
+                indent = if (index == 0) 2 else 4
+                indentText = indent.toString()
+            },
+        )
+        FreeValueField(
+            value = indentText,
+            onValueChange = { text ->
+                indentText = text
+                JsonTools.parseIndent(text)?.let { indent = it }
+            },
+            label = stringResource(id = R.string.free_json_indent_label),
+            errorText = if (
+                indentText.isNotBlank() && JsonTools.parseIndent(indentText) == null
+            ) {
+                stringResource(
+                    id = R.string.free_value_integer_range,
+                    JsonTools.MIN_INDENT,
+                    JsonTools.MAX_INDENT,
+                )
+            } else {
+                null
+            },
         )
 
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Button(
                 onClick = {
                     apply(
-                        action = { json -> JsonTools.pretty(json, indent) },
+                        action = { json ->
+                            JsonTools.pretty(json, JsonTools.parseIndent(indentText) ?: indent)
+                        },
                         success = "JSON formateado.",
                     )
                 },
-                enabled = input.isNotBlank(),
+                enabled = input.isNotBlank() && JsonTools.parseIndent(indentText) != null,
             ) {
                 Text(text = stringResource(id = R.string.text_tools_json_format))
             }

@@ -48,7 +48,10 @@ object MindReminders {
 
     fun scheduleBreaks(context: Context, intervalMinutes: Int) {
         val request = PeriodicWorkRequestBuilder<ActiveBreakWorker>(
-            intervalMinutes.coerceIn(30, 120).toLong(),
+            intervalMinutes.coerceIn(
+                MindRules.MIN_BREAK_INTERVAL,
+                MindRules.MAX_BREAK_INTERVAL,
+            ).toLong(),
             TimeUnit.MINUTES,
         ).build()
         WorkManager.getInstance(context).enqueueUniquePeriodicWork(

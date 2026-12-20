@@ -19,7 +19,7 @@ import kotlinx.coroutines.flow.first
 /**
  * Recordatorios de agua con WorkManager.
  *
- * Un trabajo periódico cada 1, 2 o 3 horas; al sonar, comprueba que la hora
+ * Un trabajo periódico cada 1 a 24 horas; al sonar, comprueba que la hora
  * actual está dentro de la franja y publica una notificación normal. No usa
  * alarmas exactas ni permisos especiales.
  */
@@ -29,7 +29,10 @@ object WaterReminders {
 
     fun schedule(context: Context, intervalHours: Int) {
         val request = PeriodicWorkRequestBuilder<WaterReminderWorker>(
-            intervalHours.coerceIn(1, 3).toLong(),
+            intervalHours.coerceIn(
+                WaterMath.MIN_INTERVAL_HOURS,
+                WaterMath.MAX_INTERVAL_HOURS,
+            ).toLong(),
             TimeUnit.HOURS,
         ).build()
         WorkManager.getInstance(context).enqueueUniquePeriodicWork(

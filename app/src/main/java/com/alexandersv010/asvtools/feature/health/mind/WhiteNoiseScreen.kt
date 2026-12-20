@@ -13,6 +13,7 @@ import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material3.AssistChip
 import com.alexandersv010.asvtools.core.ui.components.Button
 import com.alexandersv010.asvtools.core.ui.components.Card
+import com.alexandersv010.asvtools.core.ui.components.FreeValueField
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -28,6 +29,7 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -47,6 +49,7 @@ fun WhiteNoiseScreen(
     var type by remember { mutableStateOf(NoiseType.WHITE) }
     var volume by remember { mutableFloatStateOf(0.5f) }
     var minutes by remember { mutableIntStateOf(30) }
+    var customMinutesText by rememberSaveable { mutableStateOf("") }
     var playing by remember { mutableStateOf(false) }
 
     Scaffold(
@@ -122,7 +125,10 @@ fun WhiteNoiseScreen(
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         listOf(15, 30, 60, 0).forEach { option ->
                             AssistChip(
-                                onClick = { minutes = option },
+                                onClick = {
+                                    minutes = option
+                                    customMinutesText = if (option == 0) "" else option.toString()
+                                },
                                 label = {
                                     Text(
                                         text = if (option == 0) {
@@ -140,6 +146,28 @@ fun WhiteNoiseScreen(
                             )
                         }
                     }
+                    FreeValueField(
+                        value = customMinutesText,
+                        onValueChange = { text ->
+                            customMinutesText = text
+                            MindRules.parseNoiseTimerMinutes(text)?.let { parsed ->
+                                minutes = parsed
+                            }
+                        },
+                        label = stringResource(id = R.string.free_noise_timer_label),
+                        errorText = if (
+                            customMinutesText.isNotBlank() &&
+                            MindRules.parseNoiseTimerMinutes(customMinutesText) == null
+                        ) {
+                            stringResource(
+                                id = R.string.free_value_integer_range,
+                                MindRules.MIN_NOISE_TIMER_MINUTES,
+                                MindRules.MAX_NOISE_TIMER_MINUTES,
+                            )
+                        } else {
+                            null
+                        },
+                    )
                 }
             }
             item(key = "actions") {

@@ -10,6 +10,7 @@ import com.alexandersv010.asvtools.data.local.entity.ScannedDocumentEntity
 import com.alexandersv010.asvtools.data.repository.DocumentRepository
 import com.alexandersv010.asvtools.data.repository.GlobalHistoryRepository
 import com.alexandersv010.asvtools.feature.docs.ScanResolution
+import com.alexandersv010.asvtools.feature.docs.ScanResolutionRules
 import com.alexandersv010.asvtools.feature.docs.formatDocumentSize
 import com.alexandersv010.asvtools.feature.docs.sanitizeDocumentName
 import com.alexandersv010.asvtools.feature.docs.suggestedDocumentName
@@ -67,10 +68,17 @@ data class DocumentScannerUiState(
     val pages: List<ScannerPage> = emptyList(),
     val name: String = suggestedDocumentName(),
     val resolution: ScanResolution = ScanResolution.SMALL,
+    val customResolutionText: String = "",
+    val customResolutionPx: Int? = null,
     val isBusy: Boolean = false,
     val notice: ScannerNotice? = null,
     val savedDocument: StoredDocument? = null,
-)
+) {
+    val effectiveResolutionPx: Int get() = customResolutionPx ?: resolution.widthPx
+
+    val customResolutionInvalid: Boolean
+        get() = customResolutionText.isNotBlank() && customResolutionPx == null
+}
 
 /**
  * Lógica del escáner: captura, esquinas, vista previa, páginas y PDF.
@@ -255,7 +263,7 @@ class DocumentScannerViewModel @Inject constructor(
             val full = withContext(Dispatchers.IO) {
                 val uri = state.sourceUri
                 if (uri != null) {
-                    DocImageProcessor.decode(context, uri, state.resolution.widthPx)
+                    DocImageProcessor.decode(context, uri, state.effectiveResolutionPx)
                 } else {
                     null
                 }
@@ -265,7 +273,7 @@ class DocumentScannerViewModel @Inject constructor(
                 DocImageProcessor.warp(
                     source = full,
                     corners = state.corners,
-                    targetWidth = state.resolution.widthPx,
+                    targetWidth = state.effectiveResolutionPx,
                     grayscale = state.grayscale,
                     contrast = state.contrast,
                 )
@@ -339,7 +347,22 @@ class DocumentScannerViewModel @Inject constructor(
     }
 
     fun setResolution(resolution: ScanResolution) {
-        mutableUiState.update { state -> state.copy(resolution = resolution) }
+        mutableUiState.update { state ->
+            state.copy(
+                resolution = resolution,
+                customResolutionText = "",
+                customResolutionPx = null,
+            )
+        }
+    }
+
+    fun onCustomResolutionChanged(raw: String) {
+        mutableUiState.update { state ->
+            state.copy(
+                customResolutionText = raw,
+                customResolutionPx = ScanResolutionRules.parseWidthPx(raw),
+            )
+        }
     }
 
     fun save() {

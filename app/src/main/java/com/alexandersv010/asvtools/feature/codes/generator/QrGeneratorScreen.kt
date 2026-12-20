@@ -72,6 +72,7 @@ fun QrGeneratorScreen(
     onDraftChanged: (QrDraft) -> Unit,
     onErrorCorrectionChanged: (QrErrorCorrection) -> Unit,
     onImageSizeChanged: (QrImageSize) -> Unit,
+    onCustomImageSizeChanged: (String) -> Unit,
     onSave: () -> Unit,
     onShare: () -> Unit,
     onShareHandled: () -> Unit,
@@ -90,7 +91,7 @@ fun QrGeneratorScreen(
     var preview by remember { mutableStateOf<ImageBitmap?>(null) }
     var tooLarge by remember { mutableStateOf(false) }
 
-    LaunchedEffect(uiState.payload, uiState.errorCorrection, uiState.imageSize) {
+    LaunchedEffect(uiState.payload, uiState.errorCorrection, uiState.imageSizePx) {
         val payload = uiState.payload
         preview = null
         tooLarge = false
@@ -193,8 +194,12 @@ fun QrGeneratorScreen(
                 QrSettingsSection(
                     errorCorrection = uiState.errorCorrection,
                     imageSize = uiState.imageSize,
+                    customImageSizeText = uiState.customImageSizeText,
+                    customImageSizePx = uiState.customImageSizePx,
+                    customImageSizeInvalid = uiState.customImageSizeInvalid,
                     onErrorCorrectionChanged = onErrorCorrectionChanged,
                     onImageSizeChanged = onImageSizeChanged,
+                    onCustomImageSizeChanged = onCustomImageSizeChanged,
                 )
             }
 
@@ -206,7 +211,7 @@ fun QrGeneratorScreen(
                     payload = uiState.payload,
                     label = uiState.label,
                     errorCorrection = uiState.errorCorrection,
-                    imageSize = uiState.imageSize,
+                    imageSizePx = uiState.imageSizePx,
                 )
             }
 

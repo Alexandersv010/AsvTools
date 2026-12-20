@@ -21,6 +21,7 @@ import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material3.AssistChip
 import com.alexandersv010.asvtools.core.ui.components.Button
 import com.alexandersv010.asvtools.core.ui.components.Card
+import com.alexandersv010.asvtools.core.ui.components.FreeValueField
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -34,6 +35,9 @@ import com.alexandersv010.asvtools.core.ui.components.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -57,6 +61,10 @@ fun WaterScreen(
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
+    var goalText by rememberSaveable(uiState.goal) { mutableStateOf(uiState.goal.toString()) }
+    var intervalText by rememberSaveable(uiState.interval) {
+        mutableStateOf(uiState.interval.toString())
+    }
 
     LaunchedEffect(uiState.reminders, uiState.interval) {
         if (uiState.reminders) {
@@ -153,7 +161,10 @@ fun WaterScreen(
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             listOf(6, 8, 10, 12).forEach { goal ->
                                 AssistChip(
-                                    onClick = { viewModel.setGoal(goal) },
+                                    onClick = {
+                                        goalText = goal.toString()
+                                        viewModel.setGoal(goal)
+                                    },
                                     label = { Text(text = "$goal") },
                                     leadingIcon = if (uiState.goal == goal) {
                                         { Text(text = "✓") }
@@ -163,6 +174,25 @@ fun WaterScreen(
                                 )
                             }
                         }
+                        FreeValueField(
+                            value = goalText,
+                            onValueChange = { text ->
+                                goalText = text
+                                WaterMath.parseGoal(text)?.let(viewModel::setGoal)
+                            },
+                            label = stringResource(id = R.string.free_water_goal_label),
+                            errorText = if (
+                                goalText.isNotBlank() && WaterMath.parseGoal(goalText) == null
+                            ) {
+                                stringResource(
+                                    id = R.string.free_value_integer_range,
+                                    WaterMath.MIN_GOAL,
+                                    WaterMath.MAX_GOAL,
+                                )
+                            } else {
+                                null
+                            },
+                        )
                     }
                 }
             }
@@ -193,7 +223,10 @@ fun WaterScreen(
                             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 listOf(1, 2, 3).forEach { hours ->
                                     AssistChip(
-                                        onClick = { viewModel.setInterval(hours) },
+                                        onClick = {
+                                            intervalText = hours.toString()
+                                            viewModel.setInterval(hours)
+                                        },
                                         label = {
                                             Text(
                                                 text = stringResource(
@@ -210,6 +243,26 @@ fun WaterScreen(
                                     )
                                 }
                             }
+                            FreeValueField(
+                                value = intervalText,
+                                onValueChange = { text ->
+                                    intervalText = text
+                                    WaterMath.parseIntervalHours(text)?.let(viewModel::setInterval)
+                                },
+                                label = stringResource(id = R.string.free_water_interval_label),
+                                errorText = if (
+                                    intervalText.isNotBlank() &&
+                                    WaterMath.parseIntervalHours(intervalText) == null
+                                ) {
+                                    stringResource(
+                                        id = R.string.free_value_integer_range,
+                                        WaterMath.MIN_INTERVAL_HOURS,
+                                        WaterMath.MAX_INTERVAL_HOURS,
+                                    )
+                                } else {
+                                    null
+                                },
+                            )
                             androidx.compose.foundation.layout.Spacer(
                                 modifier = Modifier.height(4.dp),
                             )

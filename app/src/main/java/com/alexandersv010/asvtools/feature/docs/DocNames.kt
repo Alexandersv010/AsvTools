@@ -12,6 +12,19 @@ enum class ScanResolution(val widthPx: Int) {
     LARGE(2_480),
 }
 
+/** Límites y lectura del ancho libre de escaneo. */
+object ScanResolutionRules {
+    const val MIN_WIDTH_PX = 400
+    const val MAX_WIDTH_PX = 6_000
+
+    fun parseWidthPx(raw: String): Int? =
+        com.alexandersv010.asvtools.core.ui.components.FreeValueRules.parseInteger(
+            raw,
+            MIN_WIDTH_PX,
+            MAX_WIDTH_PX,
+        )
+}
+
 /** Primer nombre propuesto al crear un documento. */
 fun suggestedDocumentName(
     timestamp: Long = System.currentTimeMillis(),

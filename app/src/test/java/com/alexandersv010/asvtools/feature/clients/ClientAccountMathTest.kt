@@ -123,9 +123,10 @@ class ClientAccountMathTest {
 
     @Test
     fun `el numero de palabras se queda entre dos y cuatro`() {
-        assertEquals(2, ClientAccountMath.sanitizeWords(0))
-        assertEquals(4, ClientAccountMath.sanitizeWords(9))
+        assertEquals(1, ClientAccountMath.sanitizeWords(0))
+        assertEquals(8, ClientAccountMath.sanitizeWords(9))
         assertEquals(3, ClientAccountMath.sanitizeWords(3))
+        assertEquals(6, ClientAccountMath.sanitizeWords(6))
     }
 
     @Test

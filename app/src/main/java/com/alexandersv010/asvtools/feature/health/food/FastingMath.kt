@@ -43,6 +43,14 @@ object FastingMath {
     /** Horas objetivo saneadas entre 4 y 48. */
     fun sanitizeHours(hours: Int): Int = hours.coerceIn(MIN_HOURS, MAX_HOURS)
 
+    /** Lee las horas escritas a mano (4 a 48); null si no valen. */
+    fun parseHours(raw: String): Int? =
+        com.alexandersv010.asvtools.core.ui.components.FreeValueRules.parseInteger(
+            raw,
+            MIN_HOURS,
+            MAX_HOURS,
+        )
+
     /** Ayunos completados seguidos, del más reciente al más antiguo. */
     fun streak(sessions: List<FastingSession>): Int = sessions
         .sortedByDescending { session -> session.inicio }

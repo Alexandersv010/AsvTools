@@ -14,6 +14,7 @@ import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material3.AssistChip
 import com.alexandersv010.asvtools.core.ui.components.Button
 import com.alexandersv010.asvtools.core.ui.components.Card
+import com.alexandersv010.asvtools.core.ui.components.FreeValueField
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -25,6 +26,9 @@ import androidx.compose.material3.Text
 import com.alexandersv010.asvtools.core.ui.components.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -46,6 +50,9 @@ fun FastingScreen(
     viewModel: FastingViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    var hoursText by rememberSaveable(uiState.targetHours) {
+        mutableStateOf(uiState.targetHours.toString())
+    }
 
     Scaffold(
         modifier = modifier,
@@ -124,7 +131,10 @@ fun FastingScreen(
                             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 FastingMath.plans.forEach { plan ->
                                     AssistChip(
-                                        onClick = { viewModel.setHours(plan.hours) },
+                                        onClick = {
+                                            hoursText = plan.hours.toString()
+                                            viewModel.setHours(plan.hours)
+                                        },
                                         label = { Text(text = plan.label) },
                                         leadingIcon = if (uiState.targetHours == plan.hours) {
                                             { Text(text = "✓") }
@@ -134,10 +144,35 @@ fun FastingScreen(
                                     )
                                 }
                                 AssistChip(
-                                    onClick = { viewModel.setHours(uiState.targetHours + 2) },
+                                    onClick = {
+                                        val next = (uiState.targetHours + 2)
+                                            .coerceAtMost(FastingMath.MAX_HOURS)
+                                        hoursText = next.toString()
+                                        viewModel.setHours(next)
+                                    },
                                     label = { Text(text = "+2 h") },
                                 )
                             }
+                            FreeValueField(
+                                value = hoursText,
+                                onValueChange = { text ->
+                                    hoursText = text
+                                    FastingMath.parseHours(text)?.let(viewModel::setHours)
+                                },
+                                label = stringResource(id = R.string.free_fasting_hours_label),
+                                errorText = if (
+                                    hoursText.isNotBlank() &&
+                                    FastingMath.parseHours(hoursText) == null
+                                ) {
+                                    stringResource(
+                                        id = R.string.free_value_integer_range,
+                                        FastingMath.MIN_HOURS,
+                                        FastingMath.MAX_HOURS,
+                                    )
+                                } else {
+                                    null
+                                },
+                            )
                         }
                     }
                 }

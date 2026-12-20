@@ -73,7 +73,13 @@ class ActiveBreaksViewModel @Inject constructor(
 
     fun setMinutes(minutes: Int) {
         if (timer.value.running) return
-        timer.value = timer.value.copy(minutes = minutes.coerceIn(1, 3), finished = false)
+        timer.value = timer.value.copy(
+            minutes = minutes.coerceIn(
+                MindRules.MIN_BREAK_MINUTES,
+                MindRules.MAX_BREAK_MINUTES,
+            ),
+            finished = false,
+        )
     }
 
     fun start() {

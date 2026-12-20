@@ -18,6 +18,7 @@ import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material3.AssistChip
 import com.alexandersv010.asvtools.core.ui.components.Button
 import com.alexandersv010.asvtools.core.ui.components.Card
+import com.alexandersv010.asvtools.core.ui.components.FreeValueField
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -28,6 +29,9 @@ import androidx.compose.material3.Text
 import com.alexandersv010.asvtools.core.ui.components.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -47,6 +51,9 @@ fun MeditationScreen(
     viewModel: MeditationViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    var minutesText by rememberSaveable(uiState.minutes) {
+        mutableStateOf(uiState.minutes.toString())
+    }
     val remaining = uiState.remaining
     val clock = "%02d:%02d".format(remaining / 60, remaining % 60)
 
@@ -85,7 +92,10 @@ fun MeditationScreen(
                         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                             listOf(3, 5, 10, 15, 30).forEach { minutes ->
                                 AssistChip(
-                                    onClick = { viewModel.setMinutes(minutes) },
+                                    onClick = {
+                                        minutesText = minutes.toString()
+                                        viewModel.setMinutes(minutes)
+                                    },
                                     label = { Text(text = "$minutes min") },
                                     leadingIcon = if (uiState.minutes == minutes) {
                                         { Text(text = "✓") }
@@ -95,6 +105,27 @@ fun MeditationScreen(
                                 )
                             }
                         }
+                        FreeValueField(
+                            value = minutesText,
+                            onValueChange = { text ->
+                                minutesText = text
+                                MindRules.parseMeditationMinutes(text)?.let(viewModel::setMinutes)
+                            },
+                            label = stringResource(id = R.string.free_meditation_minutes_label),
+                            errorText = if (
+                                minutesText.isNotBlank() &&
+                                MindRules.parseMeditationMinutes(minutesText) == null
+                            ) {
+                                stringResource(
+                                    id = R.string.free_value_integer_range,
+                                    MindRules.MIN_MEDITATION_MINUTES,
+                                    MindRules.MAX_MEDITATION_MINUTES,
+                                )
+                            } else {
+                                null
+                            },
+                            enabled = !uiState.running,
+                        )
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             Button(
                                 onClick = viewModel::start,

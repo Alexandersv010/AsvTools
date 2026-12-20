@@ -664,6 +664,7 @@ fun AsvToolsApp(
                 onDeviceSelected = viewModel::onDeviceSelected,
                 onAllCommonPortsToggled = viewModel::onAllCommonPortsToggled,
                 onPortToggled = viewModel::onPortToggled,
+                onCustomPortsChanged = viewModel::onCustomPortsChanged,
                 onScan = viewModel::startScan,
                 onCancel = viewModel::cancelScan,
             )
@@ -1224,6 +1225,7 @@ fun AsvToolsApp(
                 onDraftChanged = viewModel::updateDraft,
                 onErrorCorrectionChanged = viewModel::setErrorCorrection,
                 onImageSizeChanged = viewModel::setImageSize,
+                onCustomImageSizeChanged = viewModel::onCustomImageSizeChanged,
                 onSave = viewModel::savePng,
                 onShare = viewModel::share,
                 onShareHandled = viewModel::onShareHandled,
@@ -1840,6 +1842,7 @@ fun AsvToolsApp(
                 onMovePage = viewModel::movePage,
                 onName = viewModel::setName,
                 onResolution = viewModel::setResolution,
+                onCustomResolutionChanged = viewModel::onCustomResolutionChanged,
                 onSave = viewModel::save,
                 onNoticeShown = viewModel::onNoticeShown,
             )

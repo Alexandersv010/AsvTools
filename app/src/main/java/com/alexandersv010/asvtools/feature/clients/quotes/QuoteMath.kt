@@ -19,6 +19,16 @@ import java.util.Locale
 object QuoteMath {
 
     val vatOptions: List<Int> = listOf(21, 10, 4, 0)
+    const val MIN_VAT_PERCENT = 0
+    const val MAX_VAT_PERCENT = 100
+
+    /** Lee un IVA entero escrito a mano (0 a 100); null si no vale. */
+    fun parseVatPercent(raw: String): Int? =
+        com.alexandersv010.asvtools.core.ui.components.FreeValueRules.parseInteger(
+            raw,
+            MIN_VAT_PERCENT,
+            MAX_VAT_PERCENT,
+        )
 
     private val decimalPattern = Regex("^\\d+(\\.\\d{1,2})?$")
     private val quantityPattern = Regex("^\\d+(\\.\\d{1,3})?$")

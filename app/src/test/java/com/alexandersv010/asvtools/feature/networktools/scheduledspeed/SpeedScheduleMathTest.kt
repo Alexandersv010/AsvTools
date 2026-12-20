@@ -9,11 +9,23 @@ import org.junit.Test
 class SpeedScheduleMathTest {
 
     @Test
-    fun `las horas permitidas son 1 2 3 6 12 y 24`() {
+    fun `los atajos son 1 2 3 6 12 y 24 y vale cualquier hora de 1 a 24`() {
         assertEquals(listOf(1, 2, 3, 6, 12, 24), SpeedScheduleMath.INTERVAL_OPTIONS)
         assertTrue(SpeedScheduleMath.isValidInterval(6))
-        assertFalse(SpeedScheduleMath.isValidInterval(5))
+        assertTrue(SpeedScheduleMath.isValidInterval(5))
+        assertTrue(SpeedScheduleMath.isValidInterval(24))
+        assertFalse(SpeedScheduleMath.isValidInterval(25))
         assertFalse(SpeedScheduleMath.isValidInterval(0))
+    }
+
+    @Test
+    fun `las horas libres se leen y se limitan a 1 24`() {
+        assertEquals(5, SpeedScheduleMath.parseIntervalHours("5"))
+        assertEquals(24, SpeedScheduleMath.parseIntervalHours(" 24 "))
+        assertNull(SpeedScheduleMath.parseIntervalHours("0"))
+        assertNull(SpeedScheduleMath.parseIntervalHours("25"))
+        assertNull(SpeedScheduleMath.parseIntervalHours("abc"))
+        assertNull(SpeedScheduleMath.parseIntervalHours(""))
     }
 
     @Test
@@ -55,7 +67,7 @@ class SpeedScheduleMathTest {
     fun `un intervalo raro no vale`() {
         val validation = SpeedScheduleMath.validate(
             mode = ScheduleMode.INTERVAL,
-            intervalHours = 5,
+            intervalHours = 25,
             hour = 0,
             minute = 0,
             thresholds = SpeedThresholds(),

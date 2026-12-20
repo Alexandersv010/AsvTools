@@ -34,6 +34,10 @@ data class ThresholdBreach(
  */
 object SpeedScheduleMath {
 
+    const val MIN_INTERVAL_HOURS = 1
+    const val MAX_INTERVAL_HOURS = 24
+
+    /** Atajos de intervalo; cualquier entero entre 1 y 24 también vale. */
     val INTERVAL_OPTIONS = listOf(1, 2, 3, 6, 12, 24)
     const val MIN_HOUR = 0
     const val MAX_HOUR = 23
@@ -42,7 +46,15 @@ object SpeedScheduleMath {
     const val MAX_MBPS = 10_000.0
     const val MAX_PING_MS = 10_000L
 
-    fun isValidInterval(hours: Int): Boolean = hours in INTERVAL_OPTIONS
+    fun isValidInterval(hours: Int): Boolean = hours in MIN_INTERVAL_HOURS..MAX_INTERVAL_HOURS
+
+    /** Lee las horas escritas a mano (1 a 24); null si no valen. */
+    fun parseIntervalHours(raw: String): Int? =
+        com.alexandersv010.asvtools.core.ui.components.FreeValueRules.parseInteger(
+            raw,
+            MIN_INTERVAL_HOURS,
+            MAX_INTERVAL_HOURS,
+        )
 
     fun isValidHour(hour: Int): Boolean = hour in MIN_HOUR..MAX_HOUR
 

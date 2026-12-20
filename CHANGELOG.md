@@ -1,5 +1,50 @@
 # Registro de cambios de AsvTools
 
+## [1.26.0] — 2026-12-20
+
+**Valores libres en todas las listas cerradas.** `versionCode` pasa a **39** y
+`versionName` a **1.26.0**; Room sigue en **34**, con **20 secciones** y
+**124 herramientas**. Sin dependencias nuevas ni cambios en los datos guardados.
+Cada lista de opciones sigue como atajo y se añade un campo para escribir otro
+valor, con validación y aviso claro si el formato o el rango no valen.
+
+### Herramientas ampliadas
+
+- **Agua:** objetivo de 1 a 40 vasos e intervalo de 1 a 24 horas.
+- **Pausas activas:** duración de 1 a 60 minutos e intervalo de 5 a 240 minutos.
+- **Ruido blanco:** temporizador de 1 a 480 minutos.
+- **Meditación:** duración de 1 a 180 minutos; **Respiración:** de 1 a 60 minutos.
+- **Ayuno:** duración de 4 a 48 horas.
+- **Escáner de puertos:** puertos propios sueltos, con comas o rangos, de 1 a
+  65535 y hasta 2048 puertos.
+- **Estabilidad:** intervalo de 1 a 60 segundos.
+- **Velocidad programada:** intervalo de 1 a 24 horas (cualquier hora, no solo
+  1, 2, 3, 6, 12 y 24).
+- **Comprimir imagen:** porcentaje de 1 a 100.
+- **Imágenes a PDF:** ancho y alto propios de 10 a 2000 mm, con decimales.
+- **QR y código de barras:** tamaño de imagen de 128 a 4096 px.
+- **Escáner de documentos:** ancho propio de 400 a 6000 px.
+- **Presupuestos:** IVA entero de 0 a 100.
+- **UUID:** cantidad de 1 a 100.
+- **JSON:** sangrado de 0 a 8 espacios.
+- **Cuentas de cliente:** palabras de la contraseña de 1 a 8.
+
+### Fuera de alcance
+
+- Se quedan sin valor libre las listas que identifican algo real o del sistema
+  (redes WiFi, dispositivos Bluetooth, contactos, apps instaladas, archivos y
+  códigos escaneados) y los catálogos cerrados por definición (tipos de QR o
+  código de barras, protocolos, materiales y formatos).
+- **Test de pantalla** mantiene los colores primarios fijos porque sirve para
+  detectar píxeles muertos y uniformidad; un color libre no aporta diagnóstico.
+
+### Pruebas
+
+- 14 pruebas JVM nuevas: reglas de los campos libres, agua, mente, ayuno,
+  puertos, estabilidad, IVA, JSON, QR, escáner y PDF; se ajustan las de
+  velocidad programada y palabras de cuentas de cliente. Total: **1266
+  pruebas**.
+
 ## [1.25.1] — 2026-12-19
 
 **Panel único con modos.** `versionCode` pasa a **38** y `versionName` a

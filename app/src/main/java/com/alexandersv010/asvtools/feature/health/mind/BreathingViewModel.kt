@@ -48,8 +48,12 @@ class BreathingViewModel @Inject constructor(
 
     fun setMinutes(minutes: Int) {
         stop()
+        val safeMinutes = minutes.coerceIn(
+            MindRules.MIN_BREATHING_MINUTES,
+            MindRules.MAX_BREATHING_MINUTES,
+        )
         _uiState.update { state ->
-            state.copy(minutes = minutes, elapsed = 0, breaths = 0, finished = false)
+            state.copy(minutes = safeMinutes, elapsed = 0, breaths = 0, finished = false)
         }
     }
 

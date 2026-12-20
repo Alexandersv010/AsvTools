@@ -44,7 +44,10 @@ class NutritionPreferences @Inject constructor(
     }
 
     val waterReminderInterval: Flow<Int> = context.settingsDataStore.data.map { preferences ->
-        (preferences[WATER_INTERVAL] ?: 2).coerceIn(1, 3)
+        (preferences[WATER_INTERVAL] ?: 2).coerceIn(
+            WaterMath.MIN_INTERVAL_HOURS,
+            WaterMath.MAX_INTERVAL_HOURS,
+        )
     }
 
     val waterReminderWindow: Flow<Pair<Int, Int>> = context.settingsDataStore.data.map { preferences ->
@@ -87,7 +90,10 @@ class NutritionPreferences @Inject constructor(
 
     suspend fun saveWaterReminderInterval(hours: Int) {
         context.settingsDataStore.edit { preferences ->
-            preferences[WATER_INTERVAL] = hours.coerceIn(1, 3)
+            preferences[WATER_INTERVAL] = hours.coerceIn(
+                WaterMath.MIN_INTERVAL_HOURS,
+                WaterMath.MAX_INTERVAL_HOURS,
+            )
         }
     }
 

@@ -34,7 +34,10 @@ class MindPreferences @Inject constructor(
     }
 
     val breakInterval: Flow<Int> = context.settingsDataStore.data.map { preferences ->
-        (preferences[BREAK_INTERVAL] ?: 60).coerceIn(30, 120)
+        (preferences[BREAK_INTERVAL] ?: 60).coerceIn(
+            MindRules.MIN_BREAK_INTERVAL,
+            MindRules.MAX_BREAK_INTERVAL,
+        )
     }
 
     val breakWindow: Flow<Pair<Int, Int>> = context.settingsDataStore.data.map { preferences ->
@@ -57,7 +60,10 @@ class MindPreferences @Inject constructor(
 
     suspend fun setBreakInterval(minutes: Int) {
         context.settingsDataStore.edit { preferences ->
-            preferences[BREAK_INTERVAL] = minutes.coerceIn(30, 120)
+            preferences[BREAK_INTERVAL] = minutes.coerceIn(
+                MindRules.MIN_BREAK_INTERVAL,
+                MindRules.MAX_BREAK_INTERVAL,
+            )
         }
     }
 

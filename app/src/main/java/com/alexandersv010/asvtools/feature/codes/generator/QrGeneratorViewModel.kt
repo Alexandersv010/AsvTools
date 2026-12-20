@@ -53,7 +53,21 @@ class QrGeneratorViewModel @Inject constructor(
     }
 
     fun setImageSize(size: QrImageSize) {
-        mutableUiState.update { state -> state.copy(imageSize = size, notice = null) }
+        mutableUiState.update { state ->
+            state.copy(
+                imageSize = size,
+                customImageSizeText = "",
+                customImageSizePx = null,
+                notice = null,
+            )
+        }
+    }
+
+    fun onCustomImageSizeChanged(raw: String) {
+        val parsed = QrImageSizeRules.parse(raw)
+        mutableUiState.update { state ->
+            state.copy(customImageSizeText = raw, customImageSizePx = parsed, notice = null)
+        }
     }
 
     fun savePng() {
@@ -64,7 +78,7 @@ class QrGeneratorViewModel @Inject constructor(
         mutableUiState.update { current -> current.copy(isSaving = true, notice = null) }
         viewModelScope.launch {
             val fileName = QrContentBuilder.fileName(state.label)
-            val bitmap = render(payload, state.errorCorrection, state.imageSize.pixels)
+            val bitmap = render(payload, state.errorCorrection, state.imageSizePx)
             if (bitmap == null) {
                 mutableUiState.update { current ->
                     current.copy(isSaving = false, notice = QrGeneratorNotice.TOO_LARGE)
@@ -96,7 +110,7 @@ class QrGeneratorViewModel @Inject constructor(
         mutableUiState.update { current -> current.copy(isSharing = true, notice = null) }
         viewModelScope.launch {
             val fileName = QrContentBuilder.fileName(state.label)
-            val bitmap = render(payload, state.errorCorrection, state.imageSize.pixels)
+            val bitmap = render(payload, state.errorCorrection, state.imageSizePx)
             if (bitmap == null) {
                 mutableUiState.update { current ->
                     current.copy(isSharing = false, notice = QrGeneratorNotice.TOO_LARGE)

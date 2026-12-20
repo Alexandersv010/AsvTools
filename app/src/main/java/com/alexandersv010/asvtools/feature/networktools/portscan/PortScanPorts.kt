@@ -40,3 +40,50 @@ object PortScanPorts {
     /** Servicio estimado; si el puerto no está en la lista, se muestra TCP. */
     fun serviceFor(port: Int): String = serviceByPort[port] ?: "TCP"
 }
+
+/**
+ * Lee puertos escritos a mano: sueltos o rangos, separados por comas o espacios.
+ *
+ * Ejemplos: «8000», «8000, 8081», «8000-8010». Devuelve null si algún valor
+ * no es un puerto válido, si un rango va al revés o si se supera el tope.
+ */
+object PortScanCustomPorts {
+    const val MIN_PORT = 1
+    const val MAX_PORT = 65_535
+    const val MAX_PORTS = 2_048
+
+    fun parse(raw: String): List<Int>? {
+        val text = raw.trim()
+        if (text.isEmpty()) return emptyList()
+        val tokens = text.split(Regex("[\\s,;]+")).filter { token -> token.isNotEmpty() }
+        if (tokens.isEmpty()) return emptyList()
+        val ports = sortedSetOf<Int>()
+        tokens.forEach { token ->
+            val parts = token.split("-")
+            when (parts.size) {
+                1 -> {
+                    val port = parsePort(parts[0]) ?: return null
+                    ports.add(port)
+                }
+                2 -> {
+                    val start = parsePort(parts[0]) ?: return null
+                    val end = parsePort(parts[1]) ?: return null
+                    if (start > end) return null
+                    if (end - start + 1 > MAX_PORTS - ports.size) return null
+                    for (port in start..end) {
+                        ports.add(port)
+                    }
+                }
+                else -> return null
+            }
+            if (ports.size > MAX_PORTS) return null
+        }
+        return ports.toList()
+    }
+
+    private fun parsePort(text: String): Int? {
+        if (text.isEmpty() || text.any { char -> !char.isDigit() }) return null
+        val port = text.toIntOrNull() ?: return null
+        return port.takeIf { it in MIN_PORT..MAX_PORT }
+    }
+}

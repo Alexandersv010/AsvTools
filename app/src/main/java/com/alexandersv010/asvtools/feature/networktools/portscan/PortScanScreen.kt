@@ -19,6 +19,7 @@ import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.outlined.Search
 import com.alexandersv010.asvtools.core.ui.components.Button
 import com.alexandersv010.asvtools.core.ui.components.Card
+import com.alexandersv010.asvtools.core.ui.components.FreeValueField
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -64,6 +65,7 @@ fun PortScanScreen(
     onDeviceSelected: (String) -> Unit,
     onAllCommonPortsToggled: () -> Unit,
     onPortToggled: (Int) -> Unit,
+    onCustomPortsChanged: (String) -> Unit,
     onScan: () -> Unit,
     onCancel: () -> Unit,
     modifier: Modifier = Modifier,
@@ -110,6 +112,7 @@ fun PortScanScreen(
                     uiState = uiState,
                     onAllCommonPortsToggled = onAllCommonPortsToggled,
                     onPortToggled = onPortToggled,
+                    onCustomPortsChanged = onCustomPortsChanged,
                 )
             }
 
@@ -253,6 +256,7 @@ private fun PortsCard(
     uiState: PortScanUiState,
     onAllCommonPortsToggled: () -> Unit,
     onPortToggled: (Int) -> Unit,
+    onCustomPortsChanged: (String) -> Unit,
 ) {
     val allDescription = stringResource(id = R.string.port_scan_all_common_a11y)
 
@@ -315,21 +319,33 @@ private fun PortsCard(
 
             Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) {
                 Text(
-                    text = if (uiState.selectedPorts.isEmpty()) {
+                    text = if (uiState.totalSelectedPorts == 0) {
                         stringResource(id = R.string.port_scan_no_ports)
                     } else {
                         stringResource(
-                            id = R.string.port_scan_selected_count,
-                            uiState.selectedPorts.size,
-                            PortScanPorts.common.size,
+                            id = R.string.port_scan_selected_count_free,
+                            uiState.totalSelectedPorts,
                         )
                     },
                     style = MaterialTheme.typography.bodySmall,
-                    color = if (uiState.selectedPorts.isEmpty()) {
+                    color = if (uiState.totalSelectedPorts == 0) {
                         MaterialTheme.colorScheme.error
                     } else {
                         MaterialTheme.colorScheme.onSurfaceVariant
                     },
+                )
+                Spacer(modifier = Modifier.height(8.dp))
+                FreeValueField(
+                    value = uiState.customPortsText,
+                    onValueChange = onCustomPortsChanged,
+                    label = stringResource(id = R.string.free_port_scan_label),
+                    errorText = if (uiState.showCustomPortsError) {
+                        stringResource(id = R.string.free_value_ports)
+                    } else {
+                        null
+                    },
+                    enabled = !uiState.isScanning,
+                    modifier = Modifier.padding(horizontal = 16.dp),
                 )
             }
         }

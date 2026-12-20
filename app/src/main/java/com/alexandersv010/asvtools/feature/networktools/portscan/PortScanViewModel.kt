@@ -130,13 +130,30 @@ class PortScanViewModel @Inject constructor(
         }
     }
 
+    /** Lee puertos libres o rangos escritos a mano; conserva los atajos. */
+    fun onCustomPortsChanged(raw: String) {
+        if (mutableUiState.value.isScanning) return
+        val parsed = PortScanCustomPorts.parse(raw)
+        mutableUiState.update { state ->
+            state.copy(
+                customPortsText = raw,
+                customPorts = parsed?.toSet() ?: emptySet(),
+                customPortsInvalid = parsed == null,
+                phase = PortScanPhase.IDLE,
+                progress = PortScanProgress(),
+                results = emptyList(),
+                notice = null,
+            )
+        }
+    }
+
     /** Lanza el escaneo del host y los puertos elegidos. */
     fun startScan() {
         val state = mutableUiState.value
         if (state.isScanning || !state.canScan) return
 
         val host = PortScanValidator.normalize(state.host)
-        val ports = state.selectedPorts.sorted()
+        val ports = (state.selectedPorts + state.customPorts).sorted()
         val generation = ++scanGeneration
         scanJob?.cancel()
 

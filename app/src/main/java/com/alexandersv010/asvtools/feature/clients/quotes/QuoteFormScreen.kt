@@ -20,6 +20,7 @@ import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material3.AlertDialog
 import com.alexandersv010.asvtools.core.ui.components.Button
 import com.alexandersv010.asvtools.core.ui.components.Card
+import com.alexandersv010.asvtools.core.ui.components.FreeValueField
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -71,6 +72,9 @@ fun QuoteFormScreen(
     val snackbarHostState = remember { SnackbarHostState() }
     var showDatePicker by rememberSaveable { mutableStateOf(false) }
     var showClients by rememberSaveable { mutableStateOf(false) }
+    var vatText by rememberSaveable(uiState.vatPercent) {
+        mutableStateOf(uiState.vatPercent.toString())
+    }
 
     LaunchedEffect(uiState.notice) {
         val notice = uiState.notice ?: return@LaunchedEffect
@@ -406,7 +410,10 @@ fun QuoteFormScreen(
                             QuoteMath.vatOptions.forEach { vat ->
                                 FilterChip(
                                     selected = uiState.vatPercent == vat,
-                                    onClick = { viewModel.setVatPercent(vat) },
+                                    onClick = {
+                                        vatText = vat.toString()
+                                        viewModel.setVatPercent(vat)
+                                    },
                                     label = {
                                         Text(
                                             text = if (vat == 0) {
@@ -419,6 +426,25 @@ fun QuoteFormScreen(
                                 )
                             }
                         }
+                        FreeValueField(
+                            value = vatText,
+                            onValueChange = { text ->
+                                vatText = text
+                                QuoteMath.parseVatPercent(text)?.let(viewModel::setVatPercent)
+                            },
+                            label = stringResource(id = R.string.free_quote_vat_label),
+                            errorText = if (
+                                vatText.isNotBlank() && QuoteMath.parseVatPercent(vatText) == null
+                            ) {
+                                stringResource(
+                                    id = R.string.free_value_integer_range,
+                                    QuoteMath.MIN_VAT_PERCENT,
+                                    QuoteMath.MAX_VAT_PERCENT,
+                                )
+                            } else {
+                                null
+                            },
+                        )
                         OutlinedTextField(
                             value = uiState.notes,
                             onValueChange = viewModel::setNotes,

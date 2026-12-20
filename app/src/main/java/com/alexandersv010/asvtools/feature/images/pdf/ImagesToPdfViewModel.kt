@@ -43,6 +43,10 @@ enum class PdfNotice {
 data class ImagesToPdfUiState(
     val pages: List<PdfPageItem> = emptyList(),
     val pageFormat: PdfPageFormat = PdfPageFormat.A4,
+    val customWidthText: String = "",
+    val customHeightText: String = "",
+    val customPageSize: PdfPageSize? = null,
+    val customSizeInvalid: Boolean = false,
     val fit: PdfImageFit = PdfImageFit.FIT,
     val quality: PdfImageQuality = PdfImageQuality.MEDIUM,
     val isAdding: Boolean = false,
@@ -114,7 +118,32 @@ class ImagesToPdfViewModel @Inject constructor(
         updatePages { current -> current.toMutableList().apply { removeAt(index) } }
     }
 
-    fun setPageFormat(format: PdfPageFormat) = updateSettings { it.copy(pageFormat = format) }
+    fun setPageFormat(format: PdfPageFormat) = updateSettings {
+        it.copy(
+            pageFormat = format,
+            customPageSize = null,
+            customSizeInvalid = false,
+        )
+    }
+
+    fun setCustomPageWidth(raw: String) = updateCustomSize(customWidth = raw)
+
+    fun setCustomPageHeight(raw: String) = updateCustomSize(customHeight = raw)
+
+    private fun updateCustomSize(customWidth: String? = null, customHeight: String? = null) {
+        updateSettings { state ->
+            val widthText = customWidth ?: state.customWidthText
+            val heightText = customHeight ?: state.customHeightText
+            val hasInput = widthText.isNotBlank() || heightText.isNotBlank()
+            val size = ImagesToPdfMath.customPageSize(widthText, heightText)
+            state.copy(
+                customWidthText = widthText,
+                customHeightText = heightText,
+                customPageSize = size,
+                customSizeInvalid = hasInput && size == null,
+            )
+        }
+    }
 
     fun setFit(fit: PdfImageFit) = updateSettings { it.copy(fit = fit) }
 
@@ -137,10 +166,13 @@ class ImagesToPdfViewModel @Inject constructor(
                 generated = null,
             )
         }
+        val pageWidthPt = state.customPageSize?.widthPt ?: state.pageFormat.widthPt
+        val pageHeightPt = state.customPageSize?.heightPt ?: state.pageFormat.heightPt
         viewModelScope.launch {
             val pdf = store.generate(
                 pageUris = state.pages.map { page -> page.uriString },
-                format = state.pageFormat,
+                pageWidthPt = pageWidthPt,
+                pageHeightPt = pageHeightPt,
                 fit = state.fit,
                 quality = state.quality,
                 onProgress = { done, total ->

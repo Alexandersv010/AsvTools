@@ -58,8 +58,10 @@ import androidx.core.content.ContextCompat
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.alexandersv010.asvtools.R
+import com.alexandersv010.asvtools.core.ui.components.FreeValueField
 import com.alexandersv010.asvtools.core.ui.components.Notice
 import com.alexandersv010.asvtools.feature.codes.generator.QrImageSize
+import com.alexandersv010.asvtools.feature.codes.generator.QrImageSizeRules
 import com.alexandersv010.asvtools.feature.codes.scanner.QrIntents
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -230,12 +232,27 @@ fun BarcodeGeneratorScreen(
                         ) {
                             QrImageSize.entries.forEach { size ->
                                 FilterChip(
-                                    selected = uiState.imageSize == size,
+                                    selected = uiState.customImageSizePx == null &&
+                                        uiState.imageSize == size,
                                     onClick = { viewModel.setImageSize(size) },
                                     label = { Text("${size.pixels} px") },
                                 )
                             }
                         }
+                        FreeValueField(
+                            value = uiState.customImageSizeText,
+                            onValueChange = viewModel::onCustomImageSizeChanged,
+                            label = stringResource(id = R.string.free_qr_size_label),
+                            errorText = if (uiState.customImageSizeInvalid) {
+                                stringResource(
+                                    id = R.string.free_value_integer_range,
+                                    QrImageSizeRules.MIN_PX,
+                                    QrImageSizeRules.MAX_PX,
+                                )
+                            } else {
+                                null
+                            },
+                        )
                     }
                 }
             }

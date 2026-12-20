@@ -24,6 +24,7 @@ import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material3.AlertDialog
 import com.alexandersv010.asvtools.core.ui.components.Button
 import com.alexandersv010.asvtools.core.ui.components.Card
+import com.alexandersv010.asvtools.core.ui.components.FreeValueField
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
@@ -365,6 +366,9 @@ private fun EditorDialog(
     var label by rememberSaveable(schedule.id) { mutableStateOf(schedule.label) }
     var mode by rememberSaveable(schedule.id) { mutableStateOf(schedule.mode.name) }
     var interval by rememberSaveable(schedule.id) { mutableStateOf(schedule.intervalHours) }
+    var intervalText by rememberSaveable(schedule.id) {
+        mutableStateOf(schedule.intervalHours.toString())
+    }
     var hour by rememberSaveable(schedule.id) { mutableStateOf(schedule.hour.toString()) }
     var minute by rememberSaveable(schedule.id) { mutableStateOf(schedule.minute.toString()) }
     var download by rememberSaveable(schedule.id) {
@@ -421,12 +425,38 @@ private fun EditorDialog(
                     ) {
                         SpeedScheduleMath.INTERVAL_OPTIONS.forEach { option ->
                             FilterChip(
-                                selected = interval == option,
-                                onClick = { interval = option },
+                                selected = interval == option &&
+                                    SpeedScheduleMath.parseIntervalHours(intervalText) == option,
+                                onClick = {
+                                    interval = option
+                                    intervalText = option.toString()
+                                },
                                 label = { Text(text = "$option h") },
                             )
                         }
                     }
+                    FreeValueField(
+                        value = intervalText,
+                        onValueChange = { text ->
+                            intervalText = text
+                            SpeedScheduleMath.parseIntervalHours(text)?.let { parsed ->
+                                interval = parsed
+                            }
+                        },
+                        label = stringResource(id = R.string.free_speed_interval_label),
+                        errorText = if (
+                            intervalText.isNotBlank() &&
+                            SpeedScheduleMath.parseIntervalHours(intervalText) == null
+                        ) {
+                            stringResource(
+                                id = R.string.free_value_integer_range,
+                                SpeedScheduleMath.MIN_INTERVAL_HOURS,
+                                SpeedScheduleMath.MAX_INTERVAL_HOURS,
+                            )
+                        } else {
+                            null
+                        },
+                    )
                 } else {
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         OutlinedTextField(
@@ -501,10 +531,21 @@ private fun EditorDialog(
             }
         },
         confirmButton = {
+            val parsedInterval = SpeedScheduleMath.parseIntervalHours(intervalText)
             TextButton(
                 onClick = {
-                    onSave(label, currentMode, interval, hour, minute, download, upload, ping)
+                    onSave(
+                        label,
+                        currentMode,
+                        parsedInterval ?: interval,
+                        hour,
+                        minute,
+                        download,
+                        upload,
+                        ping,
+                    )
                 },
+                enabled = currentMode != ScheduleMode.INTERVAL || parsedInterval != null,
             ) {
                 Text(text = stringResource(id = R.string.speed_monitor_save))
             }

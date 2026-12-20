@@ -23,6 +23,7 @@ import androidx.compose.material.icons.outlined.History
 import androidx.compose.material3.AlertDialog
 import com.alexandersv010.asvtools.core.ui.components.Button
 import com.alexandersv010.asvtools.core.ui.components.Card
+import com.alexandersv010.asvtools.core.ui.components.FreeValueField
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
@@ -272,6 +273,10 @@ private fun StabilityTargetCard(
     onStartClick: () -> Unit,
     startDescription: String,
 ) {
+    var customIntervalText by rememberSaveable(uiState.intervalMs) {
+        mutableStateOf((uiState.intervalMs / 1_000L).toString())
+    }
+
     Card(modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(16.dp)) {
             OutlinedTextField(
@@ -337,7 +342,10 @@ private fun StabilityTargetCard(
                 ) { interval ->
                     FilterChip(
                         selected = uiState.intervalMs == interval,
-                        onClick = { onIntervalSelected(interval) },
+                        onClick = {
+                            customIntervalText = (interval / 1_000L).toString()
+                            onIntervalSelected(interval)
+                        },
                         enabled = !uiState.isRunning,
                         label = {
                             Text(
@@ -353,6 +361,31 @@ private fun StabilityTargetCard(
                     )
                 }
             }
+
+            FreeValueField(
+                value = customIntervalText,
+                onValueChange = { text ->
+                    customIntervalText = text
+                    StabilityRules.parseIntervalSeconds(text)?.let { seconds ->
+                        onIntervalSelected(StabilityRules.intervalMsFor(seconds))
+                    }
+                },
+                label = stringResource(id = R.string.free_stability_interval_label),
+                errorText = if (
+                    customIntervalText.isNotBlank() &&
+                    StabilityRules.parseIntervalSeconds(customIntervalText) == null
+                ) {
+                    stringResource(
+                        id = R.string.free_value_integer_range,
+                        StabilityRules.MIN_INTERVAL_SECONDS,
+                        StabilityRules.MAX_INTERVAL_SECONDS,
+                    )
+                } else {
+                    null
+                },
+                enabled = !uiState.isRunning,
+                modifier = Modifier.padding(top = 8.dp),
+            )
 
             Spacer(modifier = Modifier.height(12.dp))
 

@@ -135,6 +135,14 @@ Widget del escritorio flexible: el tamaño que quieras, con una herramienta gran
 - Huella SHA-256 de un archivo, sin subirlo, y comparación con un hash pegado.
 - Historial de análisis y ajustes con la clave opcional de VirusTotal.
 
+## APK publicada (1.26.0)
+
+- **Archivo:** `AsvTools-1.26.0.apk` · [Release v1.26.0](https://github.com/Alexandersv010/AsvTools/releases/tag/v1.26.0)
+- **Versión:** `versionName` 1.26.0 · `versionCode` 39 · Android 8.0 o superior
+- **Tamaño:** 7.416.945 bytes (≈ 7,07 MiB)
+- **SHA-256:** `e3c6c5c3ed5cbe6d5e440ce05af5d0d40e97484d60a582f74f3e66d7d6e650a0`
+- **Firma:** SHA-256 `e1ceef6ae9092b6fda2bc0f64a994680825dc13631358e0a3dc6c03a39bd02f1`
+
 ## APK local pendiente de publicar (1.25.1)
 
 - **Archivo:** `AsvTools-1.25.1.apk` (en la raíz del proyecto, firmada)
@@ -176,6 +184,7 @@ El segundo número es la versión de las herramientas y el tercero la de la part
 
 | Versión | Fecha | Novedad |
 | --- | --- | --- |
+| 1.26.0 | 2026-12-20 | Valores libres en todas las listas cerradas: atajos, campo propio y aviso de rango |
 | 1.25.1 | 2026-12-19 | Panel único con modos en Conversor de texto y Calculadora, extendido a las demás herramientas con pestañas o modos |
 | 1.25.0 | 2026-12-18 | Conversor de texto: mayúsculas, minúsculas, título, oración, alternar e invertir con Unicode |
 | 1.24.5 | 2026-12-18 | Calculadoras: tallas escritas a mano con comparación cercana, barra y diámetro personalizables |

@@ -13,6 +13,7 @@ import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material3.AssistChip
 import com.alexandersv010.asvtools.core.ui.components.Button
 import com.alexandersv010.asvtools.core.ui.components.Card
+import com.alexandersv010.asvtools.core.ui.components.FreeValueField
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -26,6 +27,9 @@ import com.alexandersv010.asvtools.core.ui.components.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -49,6 +53,12 @@ fun ActiveBreaksScreen(
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
+    var minutesText by rememberSaveable(uiState.minutes) {
+        mutableStateOf(uiState.minutes.toString())
+    }
+    var intervalText by rememberSaveable(uiState.interval) {
+        mutableStateOf(uiState.interval.toString())
+    }
 
     LaunchedEffect(uiState.enabled, uiState.interval) {
         if (uiState.enabled) {
@@ -153,7 +163,10 @@ fun ActiveBreaksScreen(
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         listOf(1, 2, 3).forEach { minutes ->
                             AssistChip(
-                                onClick = { viewModel.setMinutes(minutes) },
+                                onClick = {
+                                    minutesText = minutes.toString()
+                                    viewModel.setMinutes(minutes)
+                                },
                                 label = { Text(text = "$minutes min") },
                                 leadingIcon = if (uiState.minutes == minutes) {
                                     { Text(text = "✓") }
@@ -163,6 +176,27 @@ fun ActiveBreaksScreen(
                             )
                         }
                     }
+                    FreeValueField(
+                        value = minutesText,
+                        onValueChange = { text ->
+                            minutesText = text
+                            MindRules.parseBreakMinutes(text)?.let(viewModel::setMinutes)
+                        },
+                        label = stringResource(id = R.string.free_break_minutes_label),
+                        errorText = if (
+                            minutesText.isNotBlank() &&
+                            MindRules.parseBreakMinutes(minutesText) == null
+                        ) {
+                            stringResource(
+                                id = R.string.free_value_integer_range,
+                                MindRules.MIN_BREAK_MINUTES,
+                                MindRules.MAX_BREAK_MINUTES,
+                            )
+                        } else {
+                            null
+                        },
+                        enabled = !uiState.running,
+                    )
                 }
             }
             item(key = "settings") {
@@ -184,7 +218,10 @@ fun ActiveBreaksScreen(
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             listOf(45, 60, 90).forEach { minutes ->
                                 AssistChip(
-                                    onClick = { viewModel.setInterval(minutes) },
+                                    onClick = {
+                                        intervalText = minutes.toString()
+                                        viewModel.setInterval(minutes)
+                                    },
                                     label = { Text(text = "$minutes min") },
                                     leadingIcon = if (uiState.interval == minutes) {
                                         { Text(text = "✓") }
@@ -194,6 +231,26 @@ fun ActiveBreaksScreen(
                                 )
                             }
                         }
+                        FreeValueField(
+                            value = intervalText,
+                            onValueChange = { text ->
+                                intervalText = text
+                                MindRules.parseBreakInterval(text)?.let(viewModel::setInterval)
+                            },
+                            label = stringResource(id = R.string.free_break_interval_label),
+                            errorText = if (
+                                intervalText.isNotBlank() &&
+                                MindRules.parseBreakInterval(intervalText) == null
+                            ) {
+                                stringResource(
+                                    id = R.string.free_value_integer_range,
+                                    MindRules.MIN_BREAK_INTERVAL,
+                                    MindRules.MAX_BREAK_INTERVAL,
+                                )
+                            } else {
+                                null
+                            },
+                        )
                     }
                     SettingsHint(
                         text = stringResource(

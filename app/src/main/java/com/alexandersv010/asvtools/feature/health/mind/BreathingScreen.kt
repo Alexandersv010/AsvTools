@@ -19,6 +19,7 @@ import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material3.AssistChip
 import com.alexandersv010.asvtools.core.ui.components.Button
 import com.alexandersv010.asvtools.core.ui.components.Card
+import com.alexandersv010.asvtools.core.ui.components.FreeValueField
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -30,6 +31,9 @@ import androidx.compose.material3.Text
 import com.alexandersv010.asvtools.core.ui.components.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.scale
@@ -51,6 +55,9 @@ fun BreathingScreen(
     viewModel: BreathingViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    var minutesText by rememberSaveable(uiState.minutes) {
+        mutableStateOf(uiState.minutes.toString())
+    }
     val scale by animateFloatAsState(
         targetValue = BreathingMath.circleScale(uiState.pattern, uiState.position),
         animationSpec = tween(durationMillis = 700),
@@ -144,7 +151,10 @@ fun BreathingScreen(
                         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                             listOf(1, 3, 5, 10).forEach { minutes ->
                                 AssistChip(
-                                    onClick = { viewModel.setMinutes(minutes) },
+                                    onClick = {
+                                        minutesText = minutes.toString()
+                                        viewModel.setMinutes(minutes)
+                                    },
                                     label = { Text(text = "$minutes min") },
                                     leadingIcon = if (uiState.minutes == minutes) {
                                         { Text(text = "✓") }
@@ -154,6 +164,27 @@ fun BreathingScreen(
                                 )
                             }
                         }
+                        FreeValueField(
+                            value = minutesText,
+                            onValueChange = { text ->
+                                minutesText = text
+                                MindRules.parseBreathingMinutes(text)?.let(viewModel::setMinutes)
+                            },
+                            label = stringResource(id = R.string.free_breathing_minutes_label),
+                            errorText = if (
+                                minutesText.isNotBlank() &&
+                                MindRules.parseBreathingMinutes(minutesText) == null
+                            ) {
+                                stringResource(
+                                    id = R.string.free_value_integer_range,
+                                    MindRules.MIN_BREATHING_MINUTES,
+                                    MindRules.MAX_BREATHING_MINUTES,
+                                )
+                            } else {
+                                null
+                            },
+                            enabled = !uiState.running,
+                        )
                         SettingsSwitchRow(
                             title = stringResource(id = R.string.mind_breathing_sound),
                             checked = uiState.sound,

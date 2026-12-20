@@ -14,9 +14,20 @@ import kotlinx.serialization.json.JsonPrimitive
  */
 object JsonTools {
 
+    const val MIN_INDENT = 0
+    const val MAX_INDENT = 8
+
+    /** Lee los espacios de sangría escritos a mano (0 a 8); null si no valen. */
+    fun parseIndent(raw: String): Int? =
+        com.alexandersv010.asvtools.core.ui.components.FreeValueRules.parseInteger(
+            raw,
+            MIN_INDENT,
+            MAX_INDENT,
+        )
+
     fun pretty(input: String, indent: Int): String {
         val element = parse(input)
-        return render(element, " ".repeat(indent.coerceIn(2, 4)))
+        return render(element, " ".repeat(indent.coerceIn(MIN_INDENT, MAX_INDENT)))
     }
 
     fun minify(input: String): String = parse(input).toString()

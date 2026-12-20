@@ -32,8 +32,8 @@ object ClientAccountMath {
     const val DEFAULT_DOMAIN = "gmail.com"
 
     /** Número de palabras permitido en la contraseña. */
-    const val MIN_WORDS = 2
-    const val MAX_WORDS = 4
+    const val MIN_WORDS = 1
+    const val MAX_WORDS = 8
 
     /**
      * Nombre del cliente en minúsculas, sin tildes ni espacios.

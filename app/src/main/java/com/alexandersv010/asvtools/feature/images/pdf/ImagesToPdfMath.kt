@@ -1,10 +1,16 @@
 package com.alexandersv010.asvtools.feature.images.pdf
 
+import com.alexandersv010.asvtools.core.ui.components.FreeValueRules
+import kotlin.math.roundToInt
+
 /** Tamaño de página del PDF en puntos (72 por pulgada). */
 enum class PdfPageFormat(val widthPt: Int, val heightPt: Int) {
     A4(595, 842),
     LETTER(612, 792),
 }
+
+/** Tamaño de página libre, ya convertido a puntos. */
+data class PdfPageSize(val widthPt: Int, val heightPt: Int)
 
 /** Cómo se coloca la imagen en la página. */
 enum class PdfImageFit {
@@ -33,6 +39,20 @@ object ImagesToPdfMath {
 
     const val MAX_PAGES = 50
     const val PAGE_MARGIN_PT = 18f
+    const val MIN_PAGE_MM = 10.0
+    const val MAX_PAGE_MM = 2_000.0
+
+    /** Pasa milímetros a puntos del PDF (72 por pulgada). */
+    fun mmToPt(mm: Double): Int = (mm * 72.0 / 25.4).roundToInt().coerceAtLeast(1)
+
+    /** Lee ancho y alto en mm (10 a 2000); null si falta alguno o no vale. */
+    fun customPageSize(widthMmText: String, heightMmText: String): PdfPageSize? {
+        val widthMm = FreeValueRules.parseDecimal(widthMmText, MIN_PAGE_MM, MAX_PAGE_MM)
+            ?: return null
+        val heightMm = FreeValueRules.parseDecimal(heightMmText, MIN_PAGE_MM, MAX_PAGE_MM)
+            ?: return null
+        return PdfPageSize(mmToPt(widthMm), mmToPt(heightMm))
+    }
 
     /** Cuántas imágenes nuevas caben todavía (tope de páginas). */
     fun acceptedCount(currentCount: Int, incomingCount: Int, maxPages: Int = MAX_PAGES): Int =

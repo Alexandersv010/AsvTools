@@ -147,6 +147,8 @@ data class QrGeneratorUiState(
     val draft: QrDraft = QrDraft(),
     val errorCorrection: QrErrorCorrection = QrErrorCorrection.M,
     val imageSize: QrImageSize = QrImageSize.MEDIUM,
+    val customImageSizeText: String = "",
+    val customImageSizePx: Int? = null,
     /** Contenido exacto que se codifica; null mientras no sea válido. */
     val payload: String? = null,
     val label: String = "",
@@ -158,4 +160,10 @@ data class QrGeneratorUiState(
     val shareUri: android.net.Uri? = null,
     /** true si se abrió desde el historial. */
     val fromHistory: Boolean = false,
-)
+) {
+    /** Píxeles efectivos: el tamaño libre válido o el atajo elegido. */
+    val imageSizePx: Int get() = customImageSizePx ?: imageSize.pixels
+
+    val customImageSizeInvalid: Boolean
+        get() = customImageSizeText.isNotBlank() && customImageSizePx == null
+}

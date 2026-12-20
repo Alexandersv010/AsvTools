@@ -50,7 +50,8 @@ class PdfImageStore @Inject constructor(
 
     suspend fun generate(
         pageUris: List<String>,
-        format: PdfPageFormat,
+        pageWidthPt: Int,
+        pageHeightPt: Int,
         fit: PdfImageFit,
         quality: PdfImageQuality,
         onProgress: (done: Int, total: Int) -> Unit,
@@ -77,14 +78,14 @@ class PdfImageStore @Inject constructor(
                     )
                     if (bitmap != null) {
                         val info = PdfDocument.PageInfo.Builder(
-                            format.widthPt,
-                            format.heightPt,
+                            pageWidthPt,
+                            pageHeightPt,
                             index + 1,
                         ).create()
                         val page = pdf.startPage(info)
                         page.canvas.drawColor(Color.WHITE)
-                        val pageW = format.widthPt.toFloat()
-                        val pageH = format.heightPt.toFloat()
+                        val pageW = pageWidthPt.toFloat()
+                        val pageH = pageHeightPt.toFloat()
                         when (fit) {
                             PdfImageFit.FIT -> {
                                 val rect = ImagesToPdfMath.fitRect(

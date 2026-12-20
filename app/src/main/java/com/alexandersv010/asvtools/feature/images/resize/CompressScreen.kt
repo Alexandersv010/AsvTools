@@ -27,6 +27,8 @@ import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.outlined.Image
 import com.alexandersv010.asvtools.core.ui.components.Button
 import com.alexandersv010.asvtools.core.ui.components.Card
+import com.alexandersv010.asvtools.core.ui.components.FreeValueField
+import com.alexandersv010.asvtools.core.ui.components.FreeValueRules
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
@@ -46,7 +48,11 @@ import androidx.compose.material3.Text
 import com.alexandersv010.asvtools.core.ui.components.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -296,6 +302,9 @@ private fun SizeCard(
     modifier: Modifier = Modifier,
 ) {
     val settings = uiState.settings
+    var percentText by rememberSaveable(settings.percent) {
+        mutableStateOf(settings.percent.toString())
+    }
 
     SectionCard(
         title = stringResource(id = R.string.compress_section_size),
@@ -328,11 +337,31 @@ private fun SizeCard(
                     listOf(25, 50, 75).forEach { percent ->
                         FilterChip(
                             selected = settings.percent == percent,
-                            onClick = { onPercentChanged(percent) },
+                            onClick = {
+                                percentText = percent.toString()
+                                onPercentChanged(percent)
+                            },
                             label = { Text(text = "$percent %") },
                         )
                     }
                 }
+                FreeValueField(
+                    value = percentText,
+                    onValueChange = { text ->
+                        percentText = text
+                        FreeValueRules.parseInteger(text, 1, 100)?.let(onPercentChanged)
+                    },
+                    label = stringResource(id = R.string.free_compress_percent_label),
+                    errorText = if (
+                        percentText.isNotBlank() &&
+                        FreeValueRules.parseInteger(percentText, 1, 100) == null
+                    ) {
+                        stringResource(id = R.string.free_value_integer_range, 1, 100)
+                    } else {
+                        null
+                    },
+                    modifier = Modifier.padding(top = 8.dp),
+                )
             }
 
             SizeMode.MAX_WIDTH -> {

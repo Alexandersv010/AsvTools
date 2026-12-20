@@ -5,6 +5,7 @@ import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.alexandersv010.asvtools.feature.codes.generator.QrImageSize
+import com.alexandersv010.asvtools.feature.codes.generator.QrImageSizeRules
 import com.alexandersv010.asvtools.feature.codes.generator.QrImageStore
 import dagger.hilt.android.lifecycle.HiltViewModel
 import java.util.Locale
@@ -31,13 +32,20 @@ data class BarcodeUiState(
     val content: String = "",
     val showText: Boolean = true,
     val imageSize: QrImageSize = QrImageSize.MEDIUM,
+    val customImageSizeText: String = "",
+    val customImageSizePx: Int? = null,
     val validation: BarcodeError? = null,
     val encoded: String? = null,
     val notice: BarcodeNotice? = null,
     val isSaving: Boolean = false,
     val isSharing: Boolean = false,
     val shareUri: Uri? = null,
-)
+) {
+    val imageSizePx: Int get() = customImageSizePx ?: imageSize.pixels
+
+    val customImageSizeInvalid: Boolean
+        get() = customImageSizeText.isNotBlank() && customImageSizePx == null
+}
 
 /** Genera el PNG de un código de barras y lo guarda o lo comparte. */
 @HiltViewModel
@@ -65,7 +73,21 @@ class BarcodeGeneratorViewModel @Inject constructor(
     }
 
     fun setImageSize(size: QrImageSize) {
-        mutableUiState.update { state -> state.copy(imageSize = size, notice = null) }
+        mutableUiState.update { state ->
+            state.copy(
+                imageSize = size,
+                customImageSizeText = "",
+                customImageSizePx = null,
+                notice = null,
+            )
+        }
+    }
+
+    fun onCustomImageSizeChanged(raw: String) {
+        val parsed = QrImageSizeRules.parse(raw)
+        mutableUiState.update { state ->
+            state.copy(customImageSizeText = raw, customImageSizePx = parsed, notice = null)
+        }
     }
 
     fun savePng() {
@@ -139,7 +161,7 @@ class BarcodeGeneratorViewModel @Inject constructor(
                 BarcodeEncoder.bitmap(
                     content = encoded,
                     type = state.type,
-                    widthPx = state.imageSize.pixels,
+                    widthPx = state.imageSizePx,
                     caption = if (state.showText) encoded else null,
                 )
             }.getOrNull()

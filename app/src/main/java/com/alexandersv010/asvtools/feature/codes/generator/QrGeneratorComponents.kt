@@ -18,6 +18,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Visibility
 import androidx.compose.material.icons.outlined.VisibilityOff
 import com.alexandersv010.asvtools.core.ui.components.Card
+import com.alexandersv010.asvtools.core.ui.components.FreeValueField
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -337,8 +338,12 @@ private fun QrLocationForm(
 internal fun QrSettingsSection(
     errorCorrection: QrErrorCorrection,
     imageSize: QrImageSize,
+    customImageSizeText: String,
+    customImageSizePx: Int?,
+    customImageSizeInvalid: Boolean,
     onErrorCorrectionChanged: (QrErrorCorrection) -> Unit,
     onImageSizeChanged: (QrImageSize) -> Unit,
+    onCustomImageSizeChanged: (String) -> Unit,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(
@@ -377,12 +382,26 @@ internal fun QrSettingsSection(
         ) {
             QrImageSize.entries.forEach { size ->
                 FilterChip(
-                    selected = imageSize == size,
+                    selected = customImageSizePx == null && imageSize == size,
                     onClick = { onImageSizeChanged(size) },
                     label = { Text("${size.pixels} px") },
                 )
             }
         }
+        FreeValueField(
+            value = customImageSizeText,
+            onValueChange = onCustomImageSizeChanged,
+            label = stringResource(id = R.string.free_qr_size_label),
+            errorText = if (customImageSizeInvalid) {
+                stringResource(
+                    id = R.string.free_value_integer_range,
+                    QrImageSizeRules.MIN_PX,
+                    QrImageSizeRules.MAX_PX,
+                )
+            } else {
+                null
+            },
+        )
     }
 }
 
@@ -395,7 +414,7 @@ internal fun QrPreviewCard(
     payload: String?,
     label: String,
     errorCorrection: QrErrorCorrection,
-    imageSize: QrImageSize,
+    imageSizePx: Int,
     modifier: Modifier = Modifier,
 ) {
     Card(modifier = modifier.fillMaxWidth()) {
@@ -462,7 +481,7 @@ internal fun QrPreviewCard(
                         id = R.string.codes_generator_preview_meta,
                         label,
                         errorCorrection.name,
-                        imageSize.pixels,
+                        imageSizePx,
                     ),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
