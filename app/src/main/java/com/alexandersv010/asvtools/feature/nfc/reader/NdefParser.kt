@@ -4,7 +4,10 @@ import android.nfc.NdefMessage
 import android.nfc.NdefRecord
 import android.nfc.Tag
 import android.nfc.tech.Ndef
+import android.nfc.tech.NfcA
+import android.nfc.tech.NfcF
 import com.alexandersv010.asvtools.core.content.VCard
+import com.alexandersv010.asvtools.feature.nfc.cards.NfcCardDatabase
 import java.util.Locale
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
@@ -128,8 +131,35 @@ object NdefParser {
             records = content?.records.orEmpty(),
             kind = if (ndef == null) NfcTagKind.NOT_NDEF else (content?.kind ?: NfcTagKind.EMPTY),
             summary = content?.summary.orEmpty(),
+            hardware = readHardware(tag, technologies),
         )
     }
+
+    /**
+     * Lee ATQA, SAK y System Code sin conectar con la etiqueta y busca la
+     * familia probable en la base offline. Son propiedades pasivas del Tag.
+     */
+    private fun readHardware(tag: Tag, technologies: List<String>): NfcHardwareInfo {
+        val nfcA = runCatching { NfcA.get(tag) }.getOrNull()
+        val atqaBytes = runCatching { nfcA?.atqa }.getOrNull()
+        val sakValue = runCatching { nfcA?.sak?.toInt()?.and(0xFF) }.getOrNull()
+        val nfcF = runCatching { NfcF.get(tag) }.getOrNull()
+        val systemCodeBytes = runCatching { nfcF?.systemCode }.getOrNull()
+        val family = NfcCardDatabase.identify(atqaBytes, sakValue, technologies)
+
+        return NfcHardwareInfo(
+            atqa = atqaBytes?.toHexSpaced(),
+            sak = sakValue?.let { value -> String.format(Locale.US, "0x%02X", value) },
+            systemCode = systemCodeBytes?.toHexSpaced(),
+            familyId = family?.id,
+            familyName = family?.name,
+        )
+    }
+
+    private fun ByteArray.toHexSpaced(): String =
+        joinToString(separator = " ") { byte ->
+            String.format(Locale.US, "%02X", byte.toInt() and 0xFF)
+        }
 
     /**
      * Interpreta un [NdefMessage] ya construido.

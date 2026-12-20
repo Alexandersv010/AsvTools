@@ -35,6 +35,13 @@ El hub muestra buscador, favoritas y recientes, y las 20 secciones como tarjetas
 
 Widget del escritorio flexible: el tamaño que quieras, con una herramienta grande o una lista de hasta 8 accesos que abren su herramienta aunque la app esté abierta.
 
+## Novedades de la 1.28.0
+
+- 🔵 **Bluetooth**: el escáner BLE muestra el fabricante por prefijo OUI y pone primero los dispositivos emparejados; el inspector GATT interpreta ritmo cardíaco, temperatura, humedad y presión.
+- 📡 **NFC**: el lector muestra ATQA, SAK, System Code y la familia probable de la tarjeta; el historial tiene buscador por texto, UID o tipo.
+- 📶 **Red**: filtro WiFi «Solo 6 GHz» y certificado TLS con titular, emisor y caducidad en los puertos 443 y 8443.
+- Sin herramientas nuevas, sin permisos nuevos y sin dependencias nuevas.
+
 ## Utilidades de verdad
 
 - **Panel único con modos**: Conversor de texto y Calculadora multiuso (y Generador de tonos, Conversor de coordenadas, Morse, Historial de códigos y Apps y permisos) usan cabecera con punto de color, estrella de favorita y ajustes, chips de modo, un panel de trabajo con entrada, resultado, copiar, compartir y limpiar, y una tarjeta de opciones con interruptores.
@@ -142,12 +149,12 @@ Widget del escritorio flexible: el tamaño que quieras, con una herramienta gran
 - Historial de análisis y ajustes con la clave opcional de VirusTotal.
 - Detección de root: comprueba paquetes de Magisk, KernelSU, APatch, SuperSU u otros, rutas habituales, `su -v` con tope de 1,5 s y firma del sistema; muestra el veredicto, las pruebas y una explicación en lenguaje llano.
 
-## APK publicada (1.27.0)
+## APK publicada (1.28.0)
 
-- **Archivo:** `AsvTools-1.27.0.apk` · [Release v1.27.0](https://github.com/Alexandersv010/AsvTools/releases/tag/v1.27.0)
-- **Versión:** `versionName` 1.27.0 · `versionCode` 40 · Android 8.0 o superior
-- **Tamaño:** 7.537.897 bytes (≈ 7,19 MiB)
-- **SHA-256:** `b697afb2f9d6fdf46be0cebd0989ff972f1d3590552aa26429f4a4e744e4fa7b`
+- **Archivo:** `AsvTools-1.28.0.apk` · [Release v1.28.0](https://github.com/Alexandersv010/AsvTools/releases/tag/v1.28.0)
+- **Versión:** `versionName` 1.28.0 · `versionCode` 41 · Android 8.0 o superior
+- **Tamaño:** 7.543.737 bytes (≈ 7,19 MiB)
+- **SHA-256:** `ce920e6b91fb38af7aa6797ceb6f4b1f07e81b0a79f27883352f9b457bb2ca40`
 - **Firma:** SHA-256 `e1ceef6ae9092b6fda2bc0f64a994680825dc13631358e0a3dc6c03a39bd02f1`
 
 ## APK local pendiente de publicar (1.25.1)
@@ -191,6 +198,7 @@ El segundo número es la versión de las herramientas y el tercero la de la part
 
 | Versión | Fecha | Novedad |
 | --- | --- | --- |
+| 1.28.0 | 2026-12-20 | Mejoras en BLE, GATT, NFC, WiFi y escáner de puertos con código propio |
 | 1.27.0 | 2026-12-20 | Cámaras RTSP/ONVIF, dispositivos DLNA/UPnP con AVTransport, tarjetas NFC/RFID y detección de root |
 | 1.26.0 | 2026-12-20 | Valores libres en todas las listas cerradas: atajos, campo propio y aviso de rango |
 | 1.25.1 | 2026-12-19 | Panel único con modos en Conversor de texto y Calculadora, extendido a las demás herramientas con pestañas o modos |

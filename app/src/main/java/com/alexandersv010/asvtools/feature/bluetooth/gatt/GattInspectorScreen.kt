@@ -1489,6 +1489,22 @@ private fun GattInterpretation.text(): String = when (kind) {
         id = R.string.bt_gatt_interpretation_manufacturer,
         value,
     )
+    GattInterpretationKind.HEART_RATE -> stringResource(
+        id = R.string.bt_gatt_interpretation_heart_rate,
+        value,
+    )
+    GattInterpretationKind.TEMPERATURE -> stringResource(
+        id = R.string.bt_gatt_interpretation_temperature,
+        value,
+    )
+    GattInterpretationKind.HUMIDITY -> stringResource(
+        id = R.string.bt_gatt_interpretation_humidity,
+        value,
+    )
+    GattInterpretationKind.PRESSURE -> stringResource(
+        id = R.string.bt_gatt_interpretation_pressure,
+        value,
+    )
 }
 
 private fun GattLogKind.labelRes(): Int = when (this) {

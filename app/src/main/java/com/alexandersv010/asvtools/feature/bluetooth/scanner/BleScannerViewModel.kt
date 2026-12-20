@@ -19,7 +19,10 @@ import com.alexandersv010.asvtools.feature.bluetooth.BleDeviceSnapshot
 import com.alexandersv010.asvtools.feature.bluetooth.BleScanStore
 import com.alexandersv010.asvtools.feature.bluetooth.BleServices
 import com.alexandersv010.asvtools.feature.bluetooth.SignalTrend
+import com.alexandersv010.asvtools.feature.bluetooth.sortBleDevices
+import com.alexandersv010.asvtools.feature.networkscan.OuiLookup
 import dagger.hilt.android.lifecycle.HiltViewModel
+import java.util.Locale
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import kotlinx.coroutines.Job
@@ -65,6 +68,7 @@ class BleScannerViewModel @Inject constructor(
     @ApplicationContext private val context: Context,
     private val store: BleScanStore,
     private val scanSaver: BleScanSaver,
+    private val ouiLookup: OuiLookup,
 ) : ViewModel() {
 
     private val bluetoothManager = context.getSystemService(BluetoothManager::class.java)
@@ -85,6 +89,7 @@ class BleScannerViewModel @Inject constructor(
     private var scanCallback: ScanCallback? = null
     private var scanTimer: Job? = null
     private var lastUiEmission = 0L
+    private var bondedAddresses: Set<String> = emptySet()
 
     fun refreshBluetoothState() {
         mutableUiState.update { state ->
@@ -110,6 +115,12 @@ class BleScannerViewModel @Inject constructor(
             mutableUiState.update { it.copy(error = BleScannerError.PERMISSION) }
             return
         }
+
+        bondedAddresses = runCatching {
+            bluetoothAdapter.bondedDevices
+                .map { device -> device.address.uppercase(Locale.ROOT) }
+                .toSet()
+        }.getOrDefault(emptySet())
 
         val scanner = runCatching { bluetoothAdapter.bluetoothLeScanner }.getOrNull()
         if (scanner == null) {
@@ -256,6 +267,10 @@ class BleScannerViewModel @Inject constructor(
             manufacturerName = manufacturerId?.let(BleCompanies::nameOf)
                 ?: previous?.manufacturerName,
             manufacturerDataHex = manufacturerData ?: previous?.manufacturerDataHex,
+            vendor = manufacturerId?.let(BleCompanies::nameOf)
+                ?: previous?.vendor
+                ?: ouiLookup.lookup(address),
+            bonded = address.uppercase(Locale.ROOT) in bondedAddresses,
             serviceUuids = (previous?.serviceUuids.orEmpty() + services).distinct(),
             connectable = BleAdvertisementParser.isConnectable(result),
             rawAdvertisementHex = rawAdvertisement ?: previous?.rawAdvertisementHex,
@@ -272,7 +287,7 @@ class BleScannerViewModel @Inject constructor(
     }
 
     private fun publishDevices() {
-        val sorted = devicesByAddress.values.sortedByDescending { device -> device.rssiEma }
+        val sorted = sortBleDevices(devicesByAddress.values.toList())
         store.replace(sorted)
         mutableUiState.update { state -> state.copy(devices = sorted) }
     }

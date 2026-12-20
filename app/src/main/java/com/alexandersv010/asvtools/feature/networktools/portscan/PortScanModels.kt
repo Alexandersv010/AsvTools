@@ -12,6 +12,8 @@ data class OpenPort(
     val service: String,
     /** Primera línea del banner, si el servidor la envió; nunca inventada. */
     val banner: String?,
+    /** Resumen del certificado TLS en puertos HTTPS, si se pudo leer. */
+    val tls: TlsCertificateInfo? = null,
 )
 
 /** Fase del escaneo de puertos. */

@@ -19,6 +19,7 @@ enum class WifiFilter {
     ALL,
     BAND_24,
     BAND_5,
+    BAND_6,
     SECURE,
     OPEN,
 }

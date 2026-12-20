@@ -62,6 +62,10 @@ internal object NfcTagFormatter {
     fun describe(scan: NfcTagScan): String = buildString {
         appendLine("UID: ${scan.uid.ifBlank { "—" }}")
         appendLine("Tecnologías: ${scan.technologies.joinToString(", ").ifBlank { "—" }}")
+        scan.hardware.atqa?.let { appendLine("ATQA: $it") }
+        scan.hardware.sak?.let { appendLine("SAK: $it") }
+        scan.hardware.systemCode?.let { appendLine("System Code: $it") }
+        scan.hardware.familyName?.let { appendLine("Familia probable: $it") }
 
         if (scan.hasNdef) {
             appendLine("Capacidad: ${scan.capacityBytes} bytes")

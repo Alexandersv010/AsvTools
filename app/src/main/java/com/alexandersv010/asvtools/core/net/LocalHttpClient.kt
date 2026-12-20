@@ -27,7 +27,7 @@ object LocalHttpClient {
     private const val CONNECT_TIMEOUT_MS = 900
     private const val READ_TIMEOUT_MS = 1_500
     private const val MAX_BODY_BYTES = 512 * 1024
-    private const val USER_AGENT = "AsvTools/1.27.0"
+    private const val USER_AGENT = "AsvTools/1.28.0"
 
     fun isLocalHost(host: String): Boolean {
         val parts = host.trim().split('.')

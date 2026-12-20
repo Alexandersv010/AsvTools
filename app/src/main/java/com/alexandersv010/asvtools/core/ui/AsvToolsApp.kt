@@ -1002,6 +1002,7 @@ fun AsvToolsApp(
                 onExportCsv = viewModel::exportCsv,
                 onExportHandled = viewModel::onExportHandled,
                 onDeleteAll = viewModel::deleteAll,
+                onQueryChange = viewModel::onQueryChange,
             )
         }
 

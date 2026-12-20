@@ -269,6 +269,7 @@ internal fun filterNetworks(
     WifiFilter.ALL -> networks
     WifiFilter.BAND_24 -> networks.filter { network -> network.band == WifiBand.GHZ_2_4 }
     WifiFilter.BAND_5 -> networks.filter { network -> network.band == WifiBand.GHZ_5 }
+    WifiFilter.BAND_6 -> networks.filter { network -> network.band == WifiBand.GHZ_6 }
     WifiFilter.SECURE -> networks.filter { network -> network.security.isSecure }
     WifiFilter.OPEN -> networks.filter { network -> network.security == WifiSecurity.OPEN }
 }

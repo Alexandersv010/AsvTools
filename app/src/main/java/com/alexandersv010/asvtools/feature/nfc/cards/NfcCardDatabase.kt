@@ -306,6 +306,49 @@ object NfcCardDatabase {
         ),
     )
 
+    /**
+     * Familia probable a partir de los datos pasivos del Tag.
+     *
+     * Si hay ATQA se buscan primero las familias con ese valor (en los dos
+     * órdenes de bytes) y, si hay SAK, se prefiere la que también coincide.
+     * Sin ATQA se usa la tecnología: NfcV, NfcF o NfcB. Nunca inventa una
+     * familia cuando no hay pistas suficientes.
+     */
+    fun identify(
+        atqaBytes: ByteArray?,
+        sak: Int?,
+        technologies: List<String>,
+    ): NfcCardFamily? {
+        if (atqaBytes != null && atqaBytes.isNotEmpty()) {
+            val raw = buildString(atqaBytes.size * 2) {
+                atqaBytes.forEach { byte ->
+                    append(String.format(Locale.ROOT, "%02x", byte.toInt() and 0xFF))
+                }
+            }
+            val variants = if (raw.length == 4) setOf(raw, swapBytes(raw)) else setOf(raw)
+            val candidates = cards.filter { card ->
+                hexTokens(card.atqa).any { token -> token in variants }
+            }
+            if (candidates.isNotEmpty()) {
+                if (sak != null) {
+                    val wantedSak = sak and 0xFF
+                    candidates.firstOrNull { card ->
+                        sakMatches(card, variants, wantedSak)
+                    }?.let { return it }
+                }
+                return candidates.first()
+            }
+        }
+
+        val techs = technologies.map { tech -> tech.lowercase(Locale.ROOT) }.toSet()
+        return when {
+            "nfcf" in techs -> cards.firstOrNull { card -> card.id == "felica" }
+            "nfcv" in techs -> cards.firstOrNull { card -> card.id == "iso15693-generic" }
+            "nfcb" in techs -> cards.firstOrNull { card -> card.id == "iso14443b" }
+            else -> null
+        }
+    }
+
     /** Busca por texto libre; una consulta vacía devuelve todas las familias. */
     fun search(query: String): List<NfcCardFamily> {
         val normalizedQuery = normalize(query)
@@ -349,6 +392,25 @@ object NfcCardDatabase {
         return tokens.flatMap { token ->
             if (token.length == 4) listOf(token, swapBytes(token)) else listOf(token)
         }.joinToString(" ")
+    }
+
+    private fun hexTokens(value: String): List<String> =
+        Regex("0x[0-9a-fA-F]+").findAll(value)
+            .map { match -> match.value.removePrefix("0x").lowercase(Locale.ROOT) }
+            .toList()
+
+    /**
+     * Cuando una ficha tiene varias parejas ATQA/SAK (por ejemplo MIFARE Plus),
+     * el SAK se compara con la misma posición del ATQA que coincidió.
+     */
+    private fun sakMatches(card: NfcCardFamily, atqaVariants: Set<String>, wantedSak: Int): Boolean {
+        val atqas = hexTokens(card.atqa)
+        val saks = hexTokens(card.sak)
+        if (atqas.isEmpty() || saks.isEmpty()) return false
+        val index = atqas.indexOfFirst { token -> token in atqaVariants }
+        if (index < 0) return false
+        val sakToken = saks.getOrNull(index) ?: saks.firstOrNull() ?: return false
+        return sakToken.toIntOrNull(16) == wantedSak
     }
 
     private fun swapBytes(hex: String): String = hex.substring(2, 4) + hex.substring(0, 2)

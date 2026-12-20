@@ -25,7 +25,9 @@ import kotlinx.coroutines.sync.withPermit
  * fallo de un puerto no cancela el resto.
  */
 @Singleton
-class PortScanner @Inject constructor() {
+class PortScanner @Inject constructor(
+    private val tlsCertificateProbe: TlsCertificateProbe,
+) {
 
     suspend fun scan(
         host: String,
@@ -59,10 +61,16 @@ class PortScanner @Inject constructor() {
         return try {
             socket.connect(InetSocketAddress(host, port), SCAN_TIMEOUT_MS)
             val banner = runCatching { readBanner(socket) }.getOrNull()
+            val tls = if (port in TLS_PORTS) {
+                tlsCertificateProbe.probe(host, port)
+            } else {
+                null
+            }
             OpenPort(
                 port = port,
                 service = PortScanPorts.serviceFor(port),
                 banner = banner,
+                tls = tls,
             )
         } catch (_: IOException) {
             null
@@ -90,5 +98,6 @@ class PortScanner @Inject constructor() {
         const val SCAN_TIMEOUT_MS = 1_200
         const val BANNER_TIMEOUT_MS = 350
         const val SCAN_CONCURRENCY = 12
+        val TLS_PORTS = setOf(443, 8443)
     }
 }

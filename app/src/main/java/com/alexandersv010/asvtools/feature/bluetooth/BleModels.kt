@@ -48,6 +48,10 @@ data class BleDeviceSnapshot(
     val rawAdvertisementHex: String?,
     val kind: BleDeviceKind,
     val seenCount: Int,
+    /** Fabricante del anuncio o, si no lo trae, el del OUI de la MAC. */
+    val vendor: String? = null,
+    /** True si el dispositivo ya está emparejado con el móvil. */
+    val bonded: Boolean = false,
 ) {
     val signalLevel: Int
         get() = signalBars(rssiEma)
@@ -55,6 +59,13 @@ data class BleDeviceSnapshot(
     val displayRssi: Int
         get() = rssiEma.roundToInt()
 }
+
+/** Ordena primero los dispositivos emparejados y, dentro de cada grupo, por señal. */
+fun sortBleDevices(devices: List<BleDeviceSnapshot>): List<BleDeviceSnapshot> =
+    devices.sortedWith(
+        compareByDescending<BleDeviceSnapshot> { device -> device.bonded }
+            .thenByDescending { device -> device.rssiEma },
+    )
 
 /** Barras de 0 a 4 según la media exponencial. */
 fun signalBars(rssi: Double): Int = when {

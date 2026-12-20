@@ -15,8 +15,10 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
+import androidx.compose.material.icons.outlined.Clear
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.FileDownload
+import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.AlertDialog
 import com.alexandersv010.asvtools.core.ui.components.Card
 import androidx.compose.material3.CircularProgressIndicator
@@ -24,6 +26,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import com.alexandersv010.asvtools.core.ui.components.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.SnackbarHost
@@ -61,6 +64,7 @@ fun NfcHistoryScreen(
     onExportCsv: () -> Unit,
     onExportHandled: () -> Unit,
     onDeleteAll: () -> Unit,
+    onQueryChange: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
@@ -89,7 +93,7 @@ fun NfcHistoryScreen(
                 actions = {
                     IconButton(
                         onClick = onExportCsv,
-                        enabled = !exportState.isExporting && uiState.tags.isNotEmpty(),
+                        enabled = !exportState.isExporting && uiState.hasAnyTags,
                     ) {
                         Icon(
                             imageVector = Icons.Outlined.FileDownload,
@@ -98,7 +102,7 @@ fun NfcHistoryScreen(
                     }
                     IconButton(
                         onClick = { showDeleteAllDialog = true },
-                        enabled = uiState.tags.isNotEmpty(),
+                        enabled = uiState.hasAnyTags,
                     ) {
                         Icon(
                             imageVector = Icons.Outlined.Delete,
@@ -124,7 +128,7 @@ fun NfcHistoryScreen(
                     hint = null,
                 )
 
-                uiState.tags.isEmpty() -> NfcHistoryEmpty(
+                !uiState.hasAnyTags -> NfcHistoryEmpty(
                     text = stringResource(id = R.string.nfc_history_empty),
                     hint = stringResource(id = R.string.nfc_history_empty_hint),
                 )
@@ -134,14 +138,57 @@ fun NfcHistoryScreen(
                     contentPadding = PaddingValues(16.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    items(
-                        items = uiState.tags,
-                        key = { tag -> tag.id },
-                    ) { tag ->
-                        NfcHistoryRow(
-                            tag = tag,
-                            onClick = { onOpenTag(tag.id) },
+                    item(key = "search") {
+                        OutlinedTextField(
+                            value = uiState.query,
+                            onValueChange = onQueryChange,
+                            modifier = Modifier.fillMaxWidth(),
+                            singleLine = true,
+                            label = {
+                                Text(text = stringResource(id = R.string.nfc_history_search_label))
+                            },
+                            leadingIcon = {
+                                Icon(
+                                    imageVector = Icons.Outlined.Search,
+                                    contentDescription = null,
+                                )
+                            },
+                            trailingIcon = if (uiState.query.isNotEmpty()) {
+                                {
+                                    IconButton(onClick = { onQueryChange("") }) {
+                                        Icon(
+                                            imageVector = Icons.Outlined.Clear,
+                                            contentDescription = stringResource(
+                                                id = R.string.nfc_history_search_clear,
+                                            ),
+                                        )
+                                    }
+                                }
+                            } else {
+                                null
+                            },
                         )
+                    }
+
+                    if (uiState.tags.isEmpty()) {
+                        item(key = "no-results") {
+                            Text(
+                                text = stringResource(id = R.string.nfc_history_no_results),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.padding(vertical = 16.dp),
+                            )
+                        }
+                    } else {
+                        items(
+                            items = uiState.tags,
+                            key = { tag -> tag.id },
+                        ) { tag ->
+                            NfcHistoryRow(
+                                tag = tag,
+                                onClick = { onOpenTag(tag.id) },
+                            )
+                        }
                     }
                 }
             }

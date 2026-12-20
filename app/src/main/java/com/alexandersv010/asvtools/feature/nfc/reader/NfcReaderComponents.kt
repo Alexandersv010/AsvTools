@@ -203,6 +203,30 @@ internal fun NfcTagSummaryCard(scan: NfcTagScan, modifier: Modifier = Modifier) 
                 label = stringResource(id = R.string.nfc_field_technologies),
                 value = scan.technologies.joinToString(separator = ", ").ifBlank { empty },
             )
+            scan.hardware.atqa?.let { atqa ->
+                NfcInfoRow(
+                    label = stringResource(id = R.string.nfc_field_atqa),
+                    value = atqa,
+                )
+            }
+            scan.hardware.sak?.let { sak ->
+                NfcInfoRow(
+                    label = stringResource(id = R.string.nfc_field_sak),
+                    value = sak,
+                )
+            }
+            scan.hardware.systemCode?.let { code ->
+                NfcInfoRow(
+                    label = stringResource(id = R.string.nfc_field_system_code),
+                    value = code,
+                )
+            }
+            scan.hardware.familyName?.let { family ->
+                NfcInfoRow(
+                    label = stringResource(id = R.string.nfc_field_family),
+                    value = family,
+                )
+            }
             NfcInfoRow(
                 label = stringResource(id = R.string.nfc_field_capacity),
                 value = if (scan.hasNdef) {

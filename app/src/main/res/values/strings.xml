@@ -544,6 +544,7 @@
     <string name="port_scan_result_a11y">Puerto %1$d abierto, servicio %2$s</string>
     <string name="port_scan_banner">Banner: %1$s</string>
     <string name="port_scan_no_banner">Sin banner</string>
+    <string name="port_scan_tls">Certificado TLS: %1$s</string>
     <string name="port_scan_public_warning">Es una IP pública: solo funcionará si el host es accesible desde esta red y su firewall lo permite.</string>
     <string name="port_scan_host_unreachable">No se pudo resolver el host. Revisa el nombre o la conexión.</string>
     <string name="port_scan_failed">El escaneo falló. Inténtalo de nuevo.</string>
@@ -659,6 +660,7 @@
     <string name="wifi_filter_all">Todas</string>
     <string name="wifi_filter_24">Solo 2,4 GHz</string>
     <string name="wifi_filter_5">Solo 5 GHz</string>
+    <string name="wifi_filter_6">Solo 6 GHz</string>
     <string name="wifi_filter_secure">Seguras</string>
     <string name="wifi_filter_open">Abiertas</string>
     <string name="wifi_channel_chart_title">Congestión por canal</string>
@@ -1214,6 +1216,10 @@
     <!-- NFC: campos de la etiqueta -->
     <string name="nfc_field_uid">UID</string>
     <string name="nfc_field_technologies">Tecnologías</string>
+    <string name="nfc_field_atqa">ATQA</string>
+    <string name="nfc_field_sak">SAK</string>
+    <string name="nfc_field_system_code">System Code</string>
+    <string name="nfc_field_family">Familia probable</string>
     <string name="nfc_field_capacity">Capacidad</string>
     <string name="nfc_field_writable">Escritura</string>
     <string name="nfc_field_records">Registros</string>
@@ -1268,6 +1274,9 @@
     <string name="nfc_history_empty">Todavía no hay etiquetas guardadas.</string>
     <string name="nfc_history_empty_hint">Lee una etiqueta y pulsa «Guardar en historial».</string>
     <string name="nfc_history_error">No se pudo leer el historial de etiquetas.</string>
+    <string name="nfc_history_search_label">Buscar por texto, UID o tipo</string>
+    <string name="nfc_history_search_clear">Limpiar búsqueda</string>
+    <string name="nfc_history_no_results">Ninguna etiqueta coincide con la búsqueda.</string>
     <string name="nfc_delete">Borrar</string>
     <string name="nfc_cancel">Cancelar</string>
 
@@ -1865,6 +1874,7 @@
     <string name="bt_rssi_value">%1$d dBm</string>
     <string name="bt_services_count">%1$d servicios</string>
     <string name="bt_connectable">Conectable</string>
+    <string name="bt_bonded">Emparejado</string>
     <string name="bt_not_connectable">No conectable</string>
     <string name="bt_trend_up">Señal subiendo</string>
     <string name="bt_trend_down">Señal bajando</string>
@@ -2127,6 +2137,10 @@
     <string name="bt_gatt_interpretation_firmware">Firmware: %1$s</string>
     <string name="bt_gatt_interpretation_hardware">Hardware: %1$s</string>
     <string name="bt_gatt_interpretation_manufacturer">Fabricante: %1$s</string>
+    <string name="bt_gatt_interpretation_heart_rate">Ritmo cardíaco: %1$s lpm</string>
+    <string name="bt_gatt_interpretation_temperature">Temperatura: %1$s °C</string>
+    <string name="bt_gatt_interpretation_humidity">Humedad: %1$s %%</string>
+    <string name="bt_gatt_interpretation_pressure">Presión: %1$s hPa</string>
     <string name="bt_gatt_note">La disponibilidad de servicios, permisos y valores depende del dispositivo y de su firmware. La lectura no cambia el dispositivo; la escritura y las notificaciones pueden consumir batería o dejarlo en mal estado. No se guarda nada en Room.</string>
 
     <!-- Emulador de beacon BLE -->

@@ -13,16 +13,19 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
 /** Estado del historial de etiquetas NFC. */
 data class NfcHistoryUiState(
     val isLoading: Boolean = true,
+    /** Etiquetas que pasan la búsqueda actual. */
     val tags: List<NfcTagEntity> = emptyList(),
     val isError: Boolean = false,
+    val hasAnyTags: Boolean = false,
+    val query: String = "",
 )
 
 /** ViewModel del historial NFC, con exportación CSV y borrado completo. */
@@ -32,8 +35,19 @@ class NfcHistoryViewModel @Inject constructor(
     private val csvShareManager: CsvShareManager,
 ) : ViewModel() {
 
-    val uiState: StateFlow<NfcHistoryUiState> = repository.observeTags()
-        .map { tags -> NfcHistoryUiState(isLoading = false, tags = tags) }
+    private val queryState = MutableStateFlow("")
+
+    val uiState: StateFlow<NfcHistoryUiState> = combine(
+        repository.observeTags(),
+        queryState,
+    ) { tags, query ->
+        NfcHistoryUiState(
+            isLoading = false,
+            tags = filterNfcHistory(tags, query),
+            hasAnyTags = tags.isNotEmpty(),
+            query = query,
+        )
+    }
         .catch { emit(NfcHistoryUiState(isLoading = false, isError = true)) }
         .stateIn(
             scope = viewModelScope,
@@ -43,6 +57,10 @@ class NfcHistoryViewModel @Inject constructor(
 
     private val mutableExportState = MutableStateFlow(CsvExportUiState())
     val exportState: StateFlow<CsvExportUiState> = mutableExportState.asStateFlow()
+
+    fun onQueryChange(value: String) {
+        queryState.value = value
+    }
 
     fun exportCsv() {
         if (mutableExportState.value.isExporting) return

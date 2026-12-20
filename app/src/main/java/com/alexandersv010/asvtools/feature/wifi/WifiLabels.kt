@@ -58,6 +58,7 @@ internal fun WifiFilter.labelRes(): Int = when (this) {
     WifiFilter.ALL -> R.string.wifi_filter_all
     WifiFilter.BAND_24 -> R.string.wifi_filter_24
     WifiFilter.BAND_5 -> R.string.wifi_filter_5
+    WifiFilter.BAND_6 -> R.string.wifi_filter_6
     WifiFilter.SECURE -> R.string.wifi_filter_secure
     WifiFilter.OPEN -> R.string.wifi_filter_open
 }

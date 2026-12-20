@@ -521,12 +521,20 @@ private fun BleDeviceCard(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    device.manufacturerName?.let { manufacturer ->
+                    (device.vendor ?: device.manufacturerName)?.let { vendor ->
                         Text(
-                            text = manufacturer,
+                            text = vendor,
                             style = MaterialTheme.typography.labelSmall,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.weight(1f, fill = false),
+                        )
+                    }
+                    if (device.bonded) {
+                        Text(
+                            text = stringResource(id = R.string.bt_bonded),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.primary,
                         )
                     }
                     if (device.serviceUuids.isNotEmpty()) {

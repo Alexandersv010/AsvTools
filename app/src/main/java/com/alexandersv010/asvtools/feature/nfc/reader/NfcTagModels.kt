@@ -88,6 +88,18 @@ sealed interface NfcRecord {
     ) : NfcRecord
 }
 
+/** Datos de bajo nivel que Android expone sin conectar con la etiqueta. */
+data class NfcHardwareInfo(
+    /** ATQA en bytes separados por espacios, tal como lo devuelve NfcA. */
+    val atqa: String? = null,
+    /** SAK en hexadecimal, por ejemplo 0x08. */
+    val sak: String? = null,
+    /** System Code de NfcF, en bytes separados por espacios. */
+    val systemCode: String? = null,
+    val familyId: String? = null,
+    val familyName: String? = null,
+)
+
 /**
  * Resultado completo de leer una etiqueta.
  *
@@ -103,6 +115,7 @@ data class NfcTagScan(
     val records: List<NfcRecord>,
     val kind: NfcTagKind,
     val summary: String,
+    val hardware: NfcHardwareInfo = NfcHardwareInfo(),
 )
 
 /** Contenido interpretado de un NdefMessage, sin datos de la etiqueta física. */

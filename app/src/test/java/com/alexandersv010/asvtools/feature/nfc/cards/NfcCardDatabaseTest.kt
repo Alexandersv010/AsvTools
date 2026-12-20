@@ -2,6 +2,7 @@ package com.alexandersv010.asvtools.feature.nfc.cards
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -69,5 +70,42 @@ class NfcCardDatabaseTest {
     fun `devuelve vacio si nada coincide`() {
         assertTrue(NfcCardDatabase.search("zzzz-no-existe").isEmpty())
         assertFalse(NfcCardDatabase.search("mifare").isEmpty())
+    }
+
+    @Test
+    fun `identifica la familia por ATQA y SAK en los dos ordenes de bytes`() {
+        // MIFARE Classic 1K: ATQA 0x0004 y SAK 0x08.
+        assertEquals(
+            "mifare-classic-1k",
+            NfcCardDatabase.identify(byteArrayOf(0x04, 0x00), 0x08, listOf("NfcA"))?.id,
+        )
+        assertEquals(
+            "mifare-classic-1k",
+            NfcCardDatabase.identify(byteArrayOf(0x00, 0x04), 0x08, listOf("NfcA"))?.id,
+        )
+        // MIFARE DESFire: ATQA 0x0344 y SAK 0x20.
+        assertEquals(
+            "mifare-desfire",
+            NfcCardDatabase.identify(byteArrayOf(0x44, 0x03), 0x20, listOf("NfcA", "IsoDep"))?.id,
+        )
+        // Ultralight y NTAG comparten ATQA 0x0044 y SAK 0x00.
+        val type2 = NfcCardDatabase.identify(byteArrayOf(0x44, 0x00), 0x00, listOf("NfcA"))
+        assertTrue(type2?.id in setOf("mifare-ultralight", "ntag21x"))
+        // La tarjeta bancaria EMV usa ATQA 0x0004 y SAK 0x20.
+        assertEquals(
+            "emv-payment",
+            NfcCardDatabase.identify(byteArrayOf(0x04, 0x00), 0x20, listOf("NfcA", "IsoDep"))?.id,
+        )
+    }
+
+    @Test
+    fun `identifica por tecnologia cuando no hay ATQA`() {
+        assertEquals("felica", NfcCardDatabase.identify(null, null, listOf("NfcF"))?.id)
+        assertEquals(
+            "iso15693-generic",
+            NfcCardDatabase.identify(null, null, listOf("NfcV"))?.id,
+        )
+        assertEquals("iso14443b", NfcCardDatabase.identify(null, null, listOf("NfcB"))?.id)
+        assertNull(NfcCardDatabase.identify(null, null, listOf("NfcA")))
     }
 }

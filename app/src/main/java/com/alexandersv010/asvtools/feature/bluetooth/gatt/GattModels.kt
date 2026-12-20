@@ -48,6 +48,10 @@ enum class GattInterpretationKind {
     FIRMWARE_REVISION,
     HARDWARE_REVISION,
     MANUFACTURER_NAME,
+    HEART_RATE,
+    TEMPERATURE,
+    HUMIDITY,
+    PRESSURE,
 }
 
 data class GattInterpretation(

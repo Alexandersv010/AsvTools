@@ -1,5 +1,58 @@
 # Registro de cambios de AsvTools
 
+## [1.28.0] — 2026-12-20
+
+**Mejoras en herramientas que ya existían.** Se estudiaron DolphyX y
+Dolphy Enhanced (GPL-3.0) solo como referencia de comportamiento; no se copió
+código, recursos, textos ni listas. Todo se reimplementó con código propio en
+la arquitectura actual. Sin herramientas nuevas, sin rediseño, sin permisos ni
+dependencias nuevas. `versionCode` pasa a **41** y `versionName` a **1.28.0**;
+Room sigue en **34**, con **20 secciones** y **128 herramientas**.
+
+### Bluetooth y BLE
+
+- **Escáner BLE**: muestra el fabricante por prefijo OUI cuando el anuncio no
+  trae datos de empresa, y marca los dispositivos ya emparejados, que aparecen
+  primero y después por señal.
+- **Inspector GATT**: interpreta más características estándar al leer o recibir
+  notificaciones: ritmo cardíaco (8 y 16 bits), temperatura (medición con
+  unidad, ambiental y Celsius/Fahrenheit), humedad y presión. Se suman a
+  batería, nombre, modelo, serie, firmware, hardware y fabricante.
+
+### NFC
+
+- **Lector**: muestra ATQA, SAK y System Code cuando Android los expone (sin
+  conectar con la etiqueta) y propone la familia probable con la base offline
+  de tarjetas, teniendo en cuenta ATQA, SAK y tecnología. Esos datos también
+  quedan en el texto que se guarda y se comparte.
+- **Historial**: buscador por texto, UID (con o sin dos puntos), tipo,
+  tecnologías y contenido, sin distinguir mayúsculas ni tildes y exigiendo que
+  aparezcan todas las palabras.
+
+### WiFi y red
+
+- **WiFi**: nuevo filtro «Solo 6 GHz» junto a 2,4 y 5 GHz en la lista de redes
+  cercanas.
+- **Escáner de puertos**: en los puertos 443 y 8443 lee el certificado TLS y
+  muestra titular, emisor o «autofirmado» y fecha de caducidad. No valida la
+  cadena ni el nombre y no envía datos de aplicación; los tiempos están
+  acotados.
+
+### Fuera de alcance
+
+- No se añadieron herramientas nuevas. Bluetooth clásico no existe como
+  herramienta en AsvTools y añadirlo sería una herramienta nueva.
+- Se dejaron fuera fuerza bruta, wordlists, escritura de tarjetas, cambios en
+  dispositivos ajenos, HID/BLE spam, jammers y plugins. Nada de esos repos se
+  pudo aprovechar como código por la licencia GPL-3.0; solo se usaron ideas de
+  comportamiento.
+
+### Pruebas
+
+- 27 pruebas JVM nuevas: orden de dispositivos BLE emparejados, decodificación
+  GATT, identificación NFC por ATQA/SAK/tecnología, filtro del historial, filtro
+  de 6 GHz y resumen de certificado TLS. Total: **1330 pruebas**.
+
 ## [1.27.0] — 2026-12-20
 
 **Red, NFC y root.** Cuatro herramientas nuevas, reimplementadas desde cero con
