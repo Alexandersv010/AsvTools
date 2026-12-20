@@ -2,12 +2,14 @@ package com.alexandersv010.asvtools.feature.nfc
 
 import androidx.annotation.StringRes
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.CreditCard
 import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.Nfc
 import androidx.compose.material.icons.outlined.Smartphone
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.alexandersv010.asvtools.R
 import com.alexandersv010.asvtools.core.tools.CatalogTool
+import com.alexandersv010.asvtools.core.navigation.NfcCardReferenceRoute
 import com.alexandersv010.asvtools.core.navigation.NfcEmulatorRoute
 import com.alexandersv010.asvtools.core.navigation.NfcReaderRoute
 import com.alexandersv010.asvtools.core.navigation.NfcWriterRoute
@@ -17,6 +19,7 @@ enum class NfcToolId {
     READER,
     WRITER,
     EMULATOR,
+    CARD_REFERENCE,
 }
 
 /**
@@ -63,6 +66,13 @@ object NfcToolsCatalog {
             descriptionRes = R.string.tool_nfc_emulator_description,
             icon = Icons.Outlined.Smartphone,
             route = NfcEmulatorRoute,
+        ),
+        NfcTool(
+            id = NfcToolId.CARD_REFERENCE,
+            titleRes = R.string.tool_nfc_cards_title,
+            descriptionRes = R.string.tool_nfc_cards_description,
+            icon = Icons.Outlined.CreditCard,
+            route = NfcCardReferenceRoute,
         ),
     )
 }

@@ -23,12 +23,16 @@ import androidx.compose.material.icons.outlined.Sensors
 import androidx.compose.material.icons.outlined.SettingsEthernet
 import androidx.compose.material.icons.outlined.Speed
 import androidx.compose.material.icons.outlined.Wifi
+import androidx.compose.material.icons.outlined.Tv
+import androidx.compose.material.icons.outlined.Videocam
 import androidx.compose.material.icons.outlined.WifiFind
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.alexandersv010.asvtools.R
 import com.alexandersv010.asvtools.core.tools.CatalogTool
 import com.alexandersv010.asvtools.core.navigation.BufferbloatRoute
+import com.alexandersv010.asvtools.core.navigation.CameraDiscoveryRoute
 import com.alexandersv010.asvtools.core.navigation.DiscoveryRoute
+import com.alexandersv010.asvtools.core.navigation.DlnaDiscoveryRoute
 import com.alexandersv010.asvtools.core.navigation.DataUsageRoute
 import com.alexandersv010.asvtools.core.navigation.CarrierQualityRoute
 import com.alexandersv010.asvtools.core.navigation.DnsLookupRoute
@@ -78,6 +82,8 @@ enum class NetworkToolId {
     WIFI_COVERAGE,
     SELF_PORTS,
     ROUTER_DIAGNOSIS,
+    CAMERA_DISCOVERY,
+    DLNA_DISCOVERY,
 }
 
 /**
@@ -216,6 +222,20 @@ object NetworkToolsCatalog {
                     descriptionRes = R.string.network_tool_mdns_description,
                     icon = Icons.Outlined.Sensors,
                     route = DiscoveryRoute,
+                ),
+                NetworkTool(
+                    id = NetworkToolId.CAMERA_DISCOVERY,
+                    titleRes = R.string.network_tool_cameras_title,
+                    descriptionRes = R.string.network_tool_cameras_description,
+                    icon = Icons.Outlined.Videocam,
+                    route = CameraDiscoveryRoute,
+                ),
+                NetworkTool(
+                    id = NetworkToolId.DLNA_DISCOVERY,
+                    titleRes = R.string.network_tool_dlna_title,
+                    descriptionRes = R.string.network_tool_dlna_description,
+                    icon = Icons.Outlined.Tv,
+                    route = DlnaDiscoveryRoute,
                 ),
                 NetworkTool(
                     id = NetworkToolId.WOL,

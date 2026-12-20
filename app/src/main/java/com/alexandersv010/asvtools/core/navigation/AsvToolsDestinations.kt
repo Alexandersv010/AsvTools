@@ -38,6 +38,14 @@ data object PortScanRoute
 @Serializable
 data object DiscoveryRoute
 
+/** Cámaras RTSP/ONVIF en la red local. */
+@Serializable
+data object CameraDiscoveryRoute
+
+/** Dispositivos DLNA/UPnP y envío a AVTransport. */
+@Serializable
+data object DlnaDiscoveryRoute
+
 /** Monitor de estabilidad: latencia, jitter, pérdida e historial. */
 @Serializable
 data object StabilityRoute
@@ -172,6 +180,10 @@ data object NfcHistoryRoute
 /** Detalle de una etiqueta NFC guardada. */
 @Serializable
 data class NfcDetailRoute(val tagId: Long)
+
+/** Base offline de familias de tarjetas NFC y RFID. */
+@Serializable
+data object NfcCardReferenceRoute
 
 /** Códigos: lector de QR y de barras, y (más adelante) generador. */
 @Serializable
@@ -390,6 +402,10 @@ data object SecurityHistoryRoute
 /** Ajustes de la sección: clave opcional, reputación y consumo. */
 @Serializable
 data object SecuritySettingsRoute
+
+/** Detección de root: señales, gestor probable y explicación. */
+@Serializable
+data object RootDetectionRoute
 
 /** Audio: índice de tonos, emergencias y morse. */
 @Serializable

@@ -8,11 +8,13 @@ import androidx.compose.material.icons.outlined.History
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.InsertDriveFile
 import androidx.compose.material.icons.outlined.Link
+import androidx.compose.material.icons.outlined.Security
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.alexandersv010.asvtools.R
 import com.alexandersv010.asvtools.core.navigation.AppDetailRoute
 import com.alexandersv010.asvtools.core.navigation.FileHashRoute
 import com.alexandersv010.asvtools.core.navigation.LinkAnalysisRoute
+import com.alexandersv010.asvtools.core.navigation.RootDetectionRoute
 import com.alexandersv010.asvtools.core.navigation.SecurityAuditRoute
 import com.alexandersv010.asvtools.core.navigation.SecurityHistoryRoute
 import com.alexandersv010.asvtools.core.navigation.SecuritySignaturesRoute
@@ -26,6 +28,7 @@ enum class SecurityToolId {
     LINK,
     FILE_HASH,
     HISTORY,
+    ROOT_DETECTION,
 }
 
 /** Una herramienta de la sección. */
@@ -82,6 +85,13 @@ object SecurityCatalog {
             descriptionRes = R.string.security_tool_history_description,
             icon = Icons.Outlined.History,
             route = SecurityHistoryRoute,
+        ),
+        SecurityTool(
+            id = SecurityToolId.ROOT_DETECTION,
+            titleRes = R.string.security_tool_root_title,
+            descriptionRes = R.string.security_tool_root_description,
+            icon = Icons.Outlined.Security,
+            route = RootDetectionRoute,
         ),
     )
 }

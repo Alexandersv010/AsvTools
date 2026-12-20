@@ -1,6 +1,6 @@
 # 🧰 AsvTools
 
-Ciento veinticuatro herramientas de red, impresoras 3D, STL, sensores, imágenes, texto, documentos, clientes, salud, utilidades y seguridad en una app Android. Sin cuentas, sin anuncios y sin telemetría: todo se queda en el dispositivo.
+Ciento veintiocho herramientas de red, impresoras 3D, STL, sensores, imágenes, texto, documentos, clientes, salud, utilidades y seguridad en una app Android. Sin cuentas, sin anuncios y sin telemetría: todo se queda en el dispositivo.
 
 [⬇️ Descargar la última APK](https://github.com/Alexandersv010/AsvTools/releases/latest) · [Cambios](CHANGELOG.md)
 
@@ -13,15 +13,15 @@ El hub muestra buscador, favoritas y recientes, y las 20 secciones como tarjetas
 | Sección | Nº | Qué hace |
 | --- | --- | --- |
 | ❤️ Salud | 19 | Deporte, alimentación y mente |
-| 📶 Red | 24 | WiFi, velocidad, DNS, whois, traceroute, WoL, informe y diagnóstico |
+| 📶 Red | 26 | WiFi, velocidad, DNS, whois, traceroute, WoL, informe, diagnóstico, cámaras y DLNA |
 | 🔤 Texto | 9 | Base64, hashes, JWT, JSON, contraseñas, UUID, lorem, contador y conversor |
 | 🔧 Diagnóstico | 6 | Sensores, batería, hardware, audio, benchmark y apps |
-| 🛡️ Seguridad | 6 | Auditoría de apps, firmas, enlaces, huellas e historial |
+| 🛡️ Seguridad | 7 | Auditoría de apps, firmas, enlaces, huellas, historial y detección de root |
 | 🔵 Bluetooth | 5 | Escáner, detector, buscador, GATT y beacon |
 | 🖼️ Imágenes | 5 | Metadatos, compresión, hashes, 2FA e imágenes a PDF |
 | 📈 Sensores | 4 | Burbuja, altímetro, velocímetro y afinador |
 | 🔋 Sistema | 5 | Carga, pantalla, atajos, widget, historial y almacenamiento |
-| 📡 NFC | 3 | Lee, escribe y emula etiquetas |
+| 📡 NFC | 4 | Lee, escribe, emula y consulta familias de tarjetas NFC/RFID |
 | 🧮 Cálculo | 3 | Calculadora, sonómetro y luxómetro |
 | 🗺️ Mapas | 3 | Coordenadas, waypoints y mapa sin conexión |
 | 🔊 Audio | 3 | Tonos, emergencia y morse |
@@ -110,6 +110,12 @@ Widget del escritorio flexible: el tamaño que quieras, con una herramienta gran
 - Diagnóstico del router: doble NAT, redirecciones UPnP si el router las ofrece y prueba de un puerto hacia fuera, con semáforo y pasos en lenguaje llano.
 - Test de velocidad con servidor cercano: la opción «Cercano» usa una lista propia de servidores verificados (`config/speedtest-servers.json`) que se refresca sin publicar versión; elige el de menor latencia al iniciar y, si falla, vuelve a Cloudflare.
 
+## Cámaras, DLNA y NFC
+
+- **Cámaras en la red**: descubre cámaras RTSP/ONVIF con WS-Discovery, mDNS (`_rtsp._tcp` y `_onvif._tcp`) y sondeo TCP de los puertos 554, 8554 y 80; lee el `Server` de RTSP sin credenciales, propone la URL probable y permite copiarla o abrirla en un reproductor o navegador. Solo lectura y descubrimiento.
+- **Dispositivos DLNA/UPnP**: SSDP para MediaRenderer y MediaServer, ficha con nombre, tipo, IP, puerto, servicios y URL de descripción para copiar o abrir; si hay AVTransport, envía una URL de vídeo, audio o imagen con SetAVTransportURI + Play por SOAP y permite pararla con Stop.
+- **Tarjetas NFC y RFID**: base offline de familias (MIFARE Classic, Ultralight, Plus, DESFire, NTAG, ICODE, ISO 15693, FeliCa, ISO 14443-B, EMV, iCLASS y 125 kHz) con búsqueda por nombre, estándar, frecuencia o ATQA/SAK y ficha con qué es, si el móvil puede leerla y riesgos.
+
 ## Clientes puerta a puerta
 
 - Modo entrega: asistente de cuatro pasos para dejar un Chromecast listo en casa del cliente (red, cuenta de Google, comprobación y explicación), con datos del cliente y resumen final para compartir como texto o QR.
@@ -134,13 +140,14 @@ Widget del escritorio flexible: el tamaño que quieras, con una herramienta gran
 - Analizar enlaces sin abrirlos, con avisos locales y reputación opcional.
 - Huella SHA-256 de un archivo, sin subirlo, y comparación con un hash pegado.
 - Historial de análisis y ajustes con la clave opcional de VirusTotal.
+- Detección de root: comprueba paquetes de Magisk, KernelSU, APatch, SuperSU u otros, rutas habituales, `su -v` con tope de 1,5 s y firma del sistema; muestra el veredicto, las pruebas y una explicación en lenguaje llano.
 
-## APK publicada (1.26.0)
+## APK publicada (1.27.0)
 
-- **Archivo:** `AsvTools-1.26.0.apk` · [Release v1.26.0](https://github.com/Alexandersv010/AsvTools/releases/tag/v1.26.0)
-- **Versión:** `versionName` 1.26.0 · `versionCode` 39 · Android 8.0 o superior
-- **Tamaño:** 7.416.945 bytes (≈ 7,07 MiB)
-- **SHA-256:** `e3c6c5c3ed5cbe6d5e440ce05af5d0d40e97484d60a582f74f3e66d7d6e650a0`
+- **Archivo:** `AsvTools-1.27.0.apk` · [Release v1.27.0](https://github.com/Alexandersv010/AsvTools/releases/tag/v1.27.0)
+- **Versión:** `versionName` 1.27.0 · `versionCode` 40 · Android 8.0 o superior
+- **Tamaño:** 7.537.897 bytes (≈ 7,19 MiB)
+- **SHA-256:** `b697afb2f9d6fdf46be0cebd0989ff972f1d3590552aa26429f4a4e744e4fa7b`
 - **Firma:** SHA-256 `e1ceef6ae9092b6fda2bc0f64a994680825dc13631358e0a3dc6c03a39bd02f1`
 
 ## APK local pendiente de publicar (1.25.1)
@@ -184,6 +191,7 @@ El segundo número es la versión de las herramientas y el tercero la de la part
 
 | Versión | Fecha | Novedad |
 | --- | --- | --- |
+| 1.27.0 | 2026-12-20 | Cámaras RTSP/ONVIF, dispositivos DLNA/UPnP con AVTransport, tarjetas NFC/RFID y detección de root |
 | 1.26.0 | 2026-12-20 | Valores libres en todas las listas cerradas: atajos, campo propio y aviso de rango |
 | 1.25.1 | 2026-12-19 | Panel único con modos en Conversor de texto y Calculadora, extendido a las demás herramientas con pestañas o modos |
 | 1.25.0 | 2026-12-18 | Conversor de texto: mayúsculas, minúsculas, título, oración, alternar e invertir con Unicode |

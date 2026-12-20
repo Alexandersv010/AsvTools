@@ -72,6 +72,7 @@ import com.alexandersv010.asvtools.core.navigation.FileHashRoute
 import com.alexandersv010.asvtools.core.navigation.LinkAnalysisRoute
 import com.alexandersv010.asvtools.core.navigation.SecurityHistoryRoute
 import com.alexandersv010.asvtools.core.navigation.SecuritySettingsRoute
+import com.alexandersv010.asvtools.core.navigation.RootDetectionRoute
 import com.alexandersv010.asvtools.core.navigation.DocumentLibraryRoute
 import com.alexandersv010.asvtools.core.navigation.DocumentScannerRoute
 import com.alexandersv010.asvtools.core.navigation.DocumentsRoute
@@ -108,7 +109,9 @@ import com.alexandersv010.asvtools.core.navigation.CodesScannerRoute
 import com.alexandersv010.asvtools.core.navigation.CompassRoute
 import com.alexandersv010.asvtools.core.navigation.CompassToolsRoute
 import com.alexandersv010.asvtools.core.navigation.CoordinateConverterRoute
+import com.alexandersv010.asvtools.core.navigation.CameraDiscoveryRoute
 import com.alexandersv010.asvtools.core.navigation.DiscoveryRoute
+import com.alexandersv010.asvtools.core.navigation.DlnaDiscoveryRoute
 import com.alexandersv010.asvtools.core.navigation.CarrierQualityRoute
 import com.alexandersv010.asvtools.core.navigation.DnsTestRoute
 import com.alexandersv010.asvtools.core.navigation.SelfPortsRoute
@@ -130,6 +133,7 @@ import com.alexandersv010.asvtools.core.navigation.TotpRoute
 import com.alexandersv010.asvtools.core.navigation.NetworkReportRoute
 import com.alexandersv010.asvtools.core.navigation.NetworkScanRoute
 import com.alexandersv010.asvtools.core.navigation.NetworkToolsRoute
+import com.alexandersv010.asvtools.core.navigation.NfcCardReferenceRoute
 import com.alexandersv010.asvtools.core.navigation.NfcDetailRoute
 import com.alexandersv010.asvtools.core.navigation.NfcEmulatorRoute
 import com.alexandersv010.asvtools.core.navigation.NfcHistoryRoute
@@ -259,6 +263,8 @@ import com.alexandersv010.asvtools.feature.device.sensors.SensorsViewModel
 import com.alexandersv010.asvtools.feature.security.AppDetailScreen
 import com.alexandersv010.asvtools.feature.security.AppDetailViewModel
 import com.alexandersv010.asvtools.feature.security.SecurityAuditScreen
+import com.alexandersv010.asvtools.feature.security.root.RootDetectionScreen
+import com.alexandersv010.asvtools.feature.security.root.RootDetectionViewModel
 import com.alexandersv010.asvtools.feature.security.SecurityAuditViewModel
 import com.alexandersv010.asvtools.feature.security.SecurityScreen
 import com.alexandersv010.asvtools.feature.security.SignaturesScreen
@@ -372,8 +378,12 @@ import com.alexandersv010.asvtools.feature.networktools.bufferbloat.BufferbloatH
 import com.alexandersv010.asvtools.feature.networktools.bufferbloat.BufferbloatHistoryViewModel
 import com.alexandersv010.asvtools.feature.networktools.bufferbloat.BufferbloatScreen
 import com.alexandersv010.asvtools.feature.networktools.bufferbloat.BufferbloatViewModel
+import com.alexandersv010.asvtools.feature.networktools.cameras.CameraDiscoveryScreen
+import com.alexandersv010.asvtools.feature.networktools.cameras.CameraDiscoveryViewModel
 import com.alexandersv010.asvtools.feature.networktools.discovery.DiscoveryScreen
 import com.alexandersv010.asvtools.feature.networktools.discovery.DiscoveryViewModel
+import com.alexandersv010.asvtools.feature.networktools.dlna.DlnaDiscoveryScreen
+import com.alexandersv010.asvtools.feature.networktools.dlna.DlnaViewModel
 import com.alexandersv010.asvtools.feature.networktools.dnstest.DnsTestScreen
 import com.alexandersv010.asvtools.feature.networktools.dnstest.DnsTestViewModel
 import com.alexandersv010.asvtools.feature.networktools.portscan.PortScanScreen
@@ -385,6 +395,7 @@ import com.alexandersv010.asvtools.feature.networktools.stability.StabilityHisto
 import com.alexandersv010.asvtools.feature.networktools.stability.StabilityScreen
 import com.alexandersv010.asvtools.feature.networktools.stability.StabilityViewModel
 import com.alexandersv010.asvtools.feature.nfc.NfcToolsScreen
+import com.alexandersv010.asvtools.feature.nfc.cards.NfcCardReferenceScreen
 import com.alexandersv010.asvtools.feature.nfc.emulator.NfcEmulatorScreen
 import com.alexandersv010.asvtools.feature.nfc.emulator.NfcEmulatorViewModel
 import com.alexandersv010.asvtools.feature.nfc.history.NfcDetailScreen
@@ -682,6 +693,34 @@ fun AsvToolsApp(
             )
         }
 
+        composable<CameraDiscoveryRoute> {
+            val viewModel: CameraDiscoveryViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+            CameraDiscoveryScreen(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onSearch = viewModel::startSearch,
+                onCancel = viewModel::cancelSearch,
+            )
+        }
+
+        composable<DlnaDiscoveryRoute> {
+            val viewModel: DlnaViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+            DlnaDiscoveryScreen(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onSearch = viewModel::startSearch,
+                onCancel = viewModel::cancelSearch,
+                onMediaUrlChange = viewModel::onMediaUrlChange,
+                onSendMedia = viewModel::sendMedia,
+                onStopMedia = viewModel::stopMedia,
+                onNoticeShown = viewModel::onNoticeShown,
+            )
+        }
+
         composable<StabilityRoute> {
             val viewModel: StabilityViewModel = hiltViewModel()
             val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -891,6 +930,12 @@ fun AsvToolsApp(
             NfcToolsScreen(
                 onBack = { navController.popBackStack() },
                 onOpenTool = { route -> navController.navigate(route) },
+            )
+        }
+
+        composable<NfcCardReferenceRoute> {
+            NfcCardReferenceScreen(
+                onBack = { navController.popBackStack() },
             )
         }
 
@@ -1976,6 +2021,17 @@ fun AsvToolsApp(
                 onBack = { navController.popBackStack() },
                 onOpenTool = { route -> navController.navigate(route) },
                 onOpenSettings = { navController.navigate(SecuritySettingsRoute) },
+            )
+        }
+
+        composable<RootDetectionRoute> {
+            val viewModel: RootDetectionViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+            RootDetectionScreen(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onCheckAgain = viewModel::runDetection,
             )
         }
 

@@ -1,5 +1,53 @@
 # Registro de cambios de AsvTools
 
+## [1.27.0] — 2026-12-20
+
+**Red, NFC y root.** Cuatro herramientas nuevas, reimplementadas desde cero con
+código propio a partir de estándares públicos (sin copiar código, recursos ni
+textos de otros proyectos): el hub pasa a **20 secciones** y **128 herramientas**.
+`versionCode` pasa a **40** y `versionName` a **1.27.0**; Room sigue en **34**.
+Sin dependencias nuevas y sin permisos nuevos.
+
+### Red
+
+- **Cámaras en la red**: descubre cámaras RTSP/ONVIF por WS-Discovery
+  (239.255.255.250:3702), mDNS (`_rtsp._tcp` y `_onvif._tcp`) y sondeo TCP de
+  los puertos 554, 8554 y 80 donde tiene sentido. Muestra IP, nombre,
+  fabricante y modelo si el servicio los da, puertos abiertos, fuentes, si RTSP
+  pide credenciales (solo lee el OPTIONS sin autenticar) y URLs RTSP probables
+  que se pueden copiar o abrir en un reproductor o navegador. Solo lectura y
+  descubrimiento: no prueba contraseñas ni modifica nada.
+- **Dispositivos DLNA/UPnP**: SSDP (M-SEARCH en 239.255.255.250:1900) para
+  MediaRenderer y MediaServer, descarga de la descripción por HTTP local y
+  ficha con nombre, tipo (TV, altavoz, reproductor o servidor), IP, puerto,
+  servicios y URL de descripción para copiar o abrir. Si el dispositivo ofrece
+  AVTransport, permite enviar una URL de vídeo, audio o imagen con
+  SetAVTransportURI y Play por SOAP y pararla con Stop.
+
+### NFC
+
+- **Tarjetas NFC y RFID**: consulta offline de 14 familias (MIFARE Classic 1K y
+  4K, Ultralight, Ultralight C, Plus, DESFire, NTAG21x, ICODE SLIX, ISO 15693,
+  FeliCa, ISO 14443-B, EMV, iCLASS y 125 kHz) con búsqueda por nombre, alias,
+  estándar, frecuencia o ATQA/SAK (acepta con o sin `0x` y bytes invertidos).
+  Cada ficha explica qué es, estándar, frecuencia, ATQA/SAK, si el móvil puede
+  leerla (por ejemplo, 125 kHz no) y sus riesgos.
+
+### Seguridad
+
+- **Detección de root**: comprueba paquetes de Magisk, KernelSU, APatch, SuperSU
+  y otros gestores, rutas habituales y `su -v` con un tope de 1,5 segundos para
+  no colgar la app; también mira la firma del sistema. Muestra veredicto, gestor
+  probable, pruebas encontradas y una explicación en lenguaje llano. Aclara que
+  un root oculto puede no aparecer.
+
+### Pruebas
+
+- 37 pruebas JVM nuevas: análisis de respuestas WS-Discovery, mDNS, OPTIONS de
+  RTSP y URLs probables; SSDP, descripción XML, clasificación y SOAP de DLNA;
+  lectura HTTP local; búsqueda en la base de tarjetas; reglas de detección de
+  root; y catálogo del hub. Total: **1303 pruebas**.
+
 ## [1.26.0] — 2026-12-20
 
 **Valores libres en todas las listas cerradas.** `versionCode` pasa a **39** y

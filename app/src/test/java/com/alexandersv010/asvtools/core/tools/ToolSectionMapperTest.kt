@@ -18,7 +18,7 @@ import org.junit.Test
 class ToolSectionMapperTest {
 
     @Test
-    fun `las 124 herramientas del catalogo resuelven su seccion`() {
+    fun `las 128 herramientas del catalogo resuelven su seccion`() {
         var count = 0
         HubCatalog.sections.forEach { section ->
             section.tools.forEach { tool ->
@@ -32,7 +32,7 @@ class ToolSectionMapperTest {
                 count += 1
             }
         }
-        assertEquals(124, count)
+        assertEquals(128, count)
         assertEquals(20, HubCatalog.sections.size)
     }
 
