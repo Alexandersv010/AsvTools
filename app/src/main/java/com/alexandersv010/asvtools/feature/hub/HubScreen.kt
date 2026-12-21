@@ -28,6 +28,7 @@ import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.outlined.ArrowDownward
 import androidx.compose.material.icons.outlined.Dashboard
 import androidx.compose.material.icons.outlined.ArrowUpward
+import androidx.compose.material.icons.outlined.Download
 import androidx.compose.material.icons.outlined.DragHandle
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.StarBorder
@@ -69,6 +70,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import com.alexandersv010.asvtools.BuildConfig
 import com.alexandersv010.asvtools.R
 import com.alexandersv010.asvtools.core.theme.Motion
@@ -87,6 +90,8 @@ import com.alexandersv010.asvtools.core.ui.components.Notice
 import com.alexandersv010.asvtools.core.ui.components.ToolRow
 import com.alexandersv010.asvtools.core.ui.relativeTimeText
 import com.alexandersv010.asvtools.feature.nfc.reader.nfcTagLabel
+import com.alexandersv010.asvtools.feature.updates.UpdatePanel
+import com.alexandersv010.asvtools.feature.updates.UpdateUiState
 import kotlinx.coroutines.launch
 
 /**
@@ -109,10 +114,22 @@ fun HubScreen(
     onResetOrder: () -> Unit,
     onDashboardClick: () -> Unit,
     onSettingsClick: () -> Unit,
+    updateState: UpdateUiState,
+    onUpdateDownload: () -> Unit,
+    onUpdateCancel: () -> Unit,
+    onUpdateInstall: () -> Unit,
+    onUpdateIgnore: () -> Unit,
+    onUpdateOpenInstallSettings: () -> Unit,
+    onUpdateRefreshPermission: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
     val focusManager = LocalFocusManager.current
+
+    // Al volver del instalador o del ajuste de permisos se relee el estado.
+    LifecycleEventEffect(event = Lifecycle.Event.ON_RESUME) {
+        onUpdateRefreshPermission()
+    }
     val focusRequester = remember { FocusRequester() }
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
@@ -229,9 +246,15 @@ fun HubScreen(
 
                 else -> HubContent(
                     uiState = uiState,
+                    updateState = updateState,
                     onSectionClick = onSectionClick,
                     onToolClick = onToolClick,
                     onRecentClick = onRecentClick,
+                    onUpdateDownload = onUpdateDownload,
+                    onUpdateCancel = onUpdateCancel,
+                    onUpdateInstall = onUpdateInstall,
+                    onUpdateIgnore = onUpdateIgnore,
+                    onUpdateOpenInstallSettings = onUpdateOpenInstallSettings,
                 )
             }
         }
@@ -242,9 +265,15 @@ fun HubScreen(
 @Composable
 private fun HubContent(
     uiState: HubUiState,
+    updateState: UpdateUiState,
     onSectionClick: (ToolId) -> Unit,
     onToolClick: (HubTool) -> Unit,
     onRecentClick: (HubRecent) -> Unit,
+    onUpdateDownload: () -> Unit,
+    onUpdateCancel: () -> Unit,
+    onUpdateInstall: () -> Unit,
+    onUpdateIgnore: () -> Unit,
+    onUpdateOpenInstallSettings: () -> Unit,
 ) {
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
@@ -260,6 +289,19 @@ private fun HubContent(
                 favorites = uiState.favorites,
                 onToolClick = onToolClick,
             )
+        }
+
+        if (updateState.available != null) {
+            item(key = "update") {
+                UpdateHubCard(
+                    state = updateState,
+                    onDownload = onUpdateDownload,
+                    onCancel = onUpdateCancel,
+                    onInstall = onUpdateInstall,
+                    onIgnore = onUpdateIgnore,
+                    onOpenInstallSettings = onUpdateOpenInstallSettings,
+                )
+            }
         }
 
         if (uiState.recent.isNotEmpty()) {
@@ -336,6 +378,52 @@ private fun HubContent(
                 hasAnyData = uiState.hasAnyData,
                 totalTools = uiState.totalTools,
                 sectionCount = uiState.sections.size,
+            )
+        }
+    }
+}
+
+/** Tarjeta discreta del hub con la actualización disponible y sus acciones. */
+@Composable
+private fun UpdateHubCard(
+    state: UpdateUiState,
+    onDownload: () -> Unit,
+    onCancel: () -> Unit,
+    onInstall: () -> Unit,
+    onIgnore: () -> Unit,
+    onOpenInstallSettings: () -> Unit,
+) {
+    Card(
+        shape = RoundedCornerShape(Radius.group),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+        ),
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(modifier = Modifier.padding(Spacing.md)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(
+                    imageVector = Icons.Outlined.Download,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.size(20.dp),
+                )
+                Spacer(modifier = Modifier.width(Spacing.sm))
+                Text(
+                    text = stringResource(id = R.string.hub_update_title),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+            }
+            Spacer(modifier = Modifier.height(Spacing.xs))
+            UpdatePanel(
+                state = state,
+                onDownload = onDownload,
+                onCancel = onCancel,
+                onInstall = onInstall,
+                onIgnore = onIgnore,
+                onOpenInstallSettings = onOpenInstallSettings,
             )
         }
     }

@@ -1,5 +1,48 @@
 # Registro de cambios de AsvTools
 
+## [1.29.0] — 2026-12-21
+
+**Actualizaciones desde GitHub.** Nueva mejora de la app (no es una herramienta
+del hub): al abrir AsvTools se consulta en segundo plano la última Release de
+GitHub, como mucho una vez al día. `versionCode` pasa a **42** y `versionName`
+a **1.29.0**; Room sigue en **34**, con **20 secciones** y **128 herramientas**.
+
+### Actualizaciones
+
+- **Comprobación al iniciar**: consulta anónima a la API pública de GitHub
+  (`/releases/latest`), sin tokens ni secretos en el APK. Compara la versión
+  por `versionName` y `versionCode`. Si hay una más nueva, sale una tarjeta
+  discreta en el hub; si no, no interrumpe.
+- **Repositorio privado**: un 404, 401 o 403 se muestra como «no se pudo
+  comprobar» con un texto claro, sin errores ni reintentos en bucle.
+- **Descarga**: botón para bajar el APK de la Release a `files/updates`, con
+  barra de progreso, porcentaje y cancelar. Si ya existe una descarga completa
+  y válida de la misma versión, no se repite. Opción «Solo WiFi» desactivada por
+  defecto; si se activa y hay datos móviles, avisa y no descarga.
+- **Verificación del APK**: tamaño, SHA-256 del `digest` del Release si existe,
+  nombre de paquete y firma con el mismo certificado que la app instalada.
+- **Instalación**: abre el instalador de Android con FileProvider y permiso
+  `REQUEST_INSTALL_PACKAGES`. Si falta el permiso de «instalar apps
+  desconocidas», se explica y se abre el ajuste. Android siempre pide
+  confirmación.
+- **Ajustes**: grupo «Actualizaciones» con interruptor de comprobación al
+  iniciar, «Solo WiFi», último resultado, botón «Buscar actualización ahora»,
+  ignorar la versión y dejar de ignorarla.
+
+### Notas
+
+- Sin dependencias nuevas (`HttpURLConnection` y DataStore ya estaban). Nuevo
+  permiso: `REQUEST_INSTALL_PACKAGES`.
+- La API pública de un repo privado devuelve 404: mientras AsvTools siga
+  privado, la comprobación mostrará «no se pudo comprobar».
+
+### Pruebas
+
+- 27 pruebas JVM nuevas de la lógica pura: comparación de versiones, JSON de
+  GitHub, elección del APK, 404/401/403/429/5xx, red ausente, intervalo diario,
+  versión ignorada, progreso, validación de tamaño/SHA-256/firma/paquete y
+  nombres de archivo. Total: **1357 pruebas**.
+
 ## [1.28.0] — 2026-12-20
 
 **Mejoras en herramientas que ya existían.** Se estudiaron DolphyX y

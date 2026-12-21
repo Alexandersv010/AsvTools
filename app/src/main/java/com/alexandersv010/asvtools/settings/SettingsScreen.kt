@@ -33,12 +33,17 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import com.alexandersv010.asvtools.R
 import com.alexandersv010.asvtools.core.permissions.PermissionRequestCard
 import com.alexandersv010.asvtools.core.permissions.PermissionsRequestState
 import com.alexandersv010.asvtools.core.theme.Spacing
 import com.alexandersv010.asvtools.core.theme.ThemeMode
 import com.alexandersv010.asvtools.feature.system.shortcuts.FavoritesWidgetProvider
+import com.alexandersv010.asvtools.feature.updates.UpdatePanel
+import com.alexandersv010.asvtools.feature.updates.UpdateUiState
+import com.alexandersv010.asvtools.feature.updates.updateLastResultText
 import com.alexandersv010.asvtools.core.ui.components.CollapsibleSettingsGroup
 import com.alexandersv010.asvtools.core.ui.components.SettingsActionRow
 import com.alexandersv010.asvtools.core.ui.components.SettingsBody
@@ -46,6 +51,7 @@ import com.alexandersv010.asvtools.core.ui.components.SettingsChoiceRow
 import com.alexandersv010.asvtools.core.ui.components.SettingsGroupCard
 import com.alexandersv010.asvtools.core.ui.components.SettingsGroupTitle
 import com.alexandersv010.asvtools.core.ui.components.SettingsHint
+import com.alexandersv010.asvtools.core.ui.components.SettingsSwitchRow
 
 /** Acciones que piden confirmación antes de borrar. */
 private enum class ConfirmAction { RECENT, HISTORY, CACHE }
@@ -74,6 +80,17 @@ fun SettingsScreen(
     onClearCache: () -> Unit,
     onOpenHistory: () -> Unit,
     onOpenShortcuts: () -> Unit,
+    updateState: UpdateUiState,
+    onUpdateCheckEnabled: (Boolean) -> Unit,
+    onUpdateWifiOnly: (Boolean) -> Unit,
+    onUpdateCheckNow: () -> Unit,
+    onUpdateDownload: () -> Unit,
+    onUpdateCancel: () -> Unit,
+    onUpdateInstall: () -> Unit,
+    onUpdateIgnore: () -> Unit,
+    onUpdateClearIgnored: () -> Unit,
+    onUpdateOpenInstallSettings: () -> Unit,
+    onUpdateRefreshPermission: () -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -83,7 +100,13 @@ fun SettingsScreen(
     var aspectExpanded by rememberSaveable { mutableStateOf(true) }
     var usageExpanded by rememberSaveable { mutableStateOf(true) }
     var storageExpanded by rememberSaveable { mutableStateOf(true) }
+    var updatesExpanded by rememberSaveable { mutableStateOf(true) }
     var aboutExpanded by rememberSaveable { mutableStateOf(false) }
+
+    // Al volver del instalador o del ajuste de permisos se relee el estado.
+    LifecycleEventEffect(event = Lifecycle.Event.ON_RESUME) {
+        onUpdateRefreshPermission()
+    }
 
     Scaffold(
         modifier = modifier,
@@ -216,6 +239,61 @@ fun SettingsScreen(
             }
             item(key = "permissions") {
                 PermissionRequestCard(state = permissionsState)
+            }
+
+            item(key = "group-updates") {
+                SettingsGroupTitle(text = stringResource(id = R.string.settings_group_updates))
+            }
+            item(key = "updates") {
+                CollapsibleSettingsGroup(
+                    title = stringResource(id = R.string.settings_updates_title),
+                    hint = stringResource(id = R.string.settings_updates_hint),
+                    expanded = updatesExpanded,
+                    onExpandedChange = { updatesExpanded = it },
+                ) {
+                    SettingsSwitchRow(
+                        title = stringResource(id = R.string.settings_updates_check_switch),
+                        subtitle = stringResource(id = R.string.settings_updates_check_hint),
+                        checked = updateState.checkEnabled,
+                        onCheckedChange = onUpdateCheckEnabled,
+                    )
+                    SettingsSwitchRow(
+                        title = stringResource(id = R.string.settings_updates_wifi_only),
+                        subtitle = stringResource(id = R.string.settings_updates_wifi_only_hint),
+                        checked = updateState.wifiOnly,
+                        onCheckedChange = onUpdateWifiOnly,
+                    )
+                    SettingsActionRow(
+                        title = if (updateState.checking) {
+                            stringResource(id = R.string.settings_updates_checking)
+                        } else {
+                            stringResource(id = R.string.settings_updates_check_now)
+                        },
+                        subtitle = updateLastResultText(updateState),
+                        enabled = !updateState.checking,
+                        onClick = onUpdateCheckNow,
+                    )
+                    updateState.ignoredVersion?.let { version ->
+                        SettingsActionRow(
+                            title = stringResource(id = R.string.settings_updates_unignore, version),
+                            subtitle = stringResource(id = R.string.settings_updates_unignore_hint),
+                            onClick = onUpdateClearIgnored,
+                        )
+                    }
+                    if (updateState.available != null) {
+                        Spacer(modifier = Modifier.height(Spacing.xs))
+                        UpdatePanel(
+                            state = updateState,
+                            onDownload = onUpdateDownload,
+                            onCancel = onUpdateCancel,
+                            onInstall = onUpdateInstall,
+                            onIgnore = onUpdateIgnore,
+                            onOpenInstallSettings = onUpdateOpenInstallSettings,
+                            modifier = Modifier.padding(horizontal = Spacing.lg, vertical = Spacing.xs),
+                        )
+                    }
+                    SettingsHint(text = stringResource(id = R.string.settings_updates_no_network_note))
+                }
             }
 
             item(key = "group-about") {

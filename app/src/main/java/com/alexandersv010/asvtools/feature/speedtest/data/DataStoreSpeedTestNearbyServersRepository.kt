@@ -99,6 +99,6 @@ class DataStoreSpeedTestNearbyServersRepository @Inject constructor(
         val UPDATED_AT_KEY = longPreferencesKey("speed_test_nearby_updated_at")
         const val TIMEOUT_MS = 8_000
         const val MAX_BYTES = 256 * 1024
-        const val USER_AGENT = "AsvTools/1.28.0"
+        const val USER_AGENT = "AsvTools/1.29.0"
     }
 }

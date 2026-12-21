@@ -13,6 +13,8 @@ import com.alexandersv010.asvtools.core.tools.ToolId
 import com.alexandersv010.asvtools.data.local.ToolHistoryDao
 import com.alexandersv010.asvtools.data.repository.NfcTagRepository
 import com.alexandersv010.asvtools.data.repository.ScanRepository
+import com.alexandersv010.asvtools.feature.updates.UpdateManager
+import com.alexandersv010.asvtools.feature.updates.UpdateUiState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.flow.SharingStarted
@@ -35,7 +37,18 @@ class HubViewModel @Inject constructor(
     nfcTagRepository: NfcTagRepository,
     private val preferences: HubPreferencesRepository,
     toolHistoryDao: ToolHistoryDao,
+    private val updateManager: UpdateManager,
 ) : ViewModel() {
+
+    /** Estado de la actualización disponible, compartido con Ajustes. */
+    val updateState: StateFlow<UpdateUiState> = updateManager.uiState
+
+    init {
+        // Comprobación en segundo plano: no bloquea el arranque y como mucho
+        // se hace una vez al día.
+        updateManager.checkOnLaunch()
+        updateManager.refreshInstallPermission()
+    }
 
     private val base = combine(
         scanRepository.observeLatestScan(),
@@ -142,6 +155,18 @@ class HubViewModel @Inject constructor(
     fun resetOrder() {
         viewModelScope.launch { preferences.resetOrder() }
     }
+
+    fun downloadUpdate() = updateManager.download()
+
+    fun cancelUpdateDownload() = updateManager.cancelDownload()
+
+    fun installUpdate() = updateManager.install()
+
+    fun ignoreUpdate() = updateManager.ignoreAvailable()
+
+    fun openUpdateInstallSettings() = updateManager.openInstallSettings()
+
+    fun refreshUpdatePermission() = updateManager.refreshInstallPermission()
 
     private fun sectionIcon(id: ToolId) =
         ToolRegistry.tools.firstOrNull { it.id == id }?.icon

@@ -495,7 +495,7 @@ class CameraDiscovery @Inject constructor(
         const val MAX_ONVIF_FETCH = 12
         const val PROBE_PARALLEL = 32
         const val PROBE_TIMEOUT_MS = 180
-        const val USER_AGENT = "AsvTools/1.28.0"
+        const val USER_AGENT = "AsvTools/1.29.0"
 
         const val WS_PROBE_HEAD = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>" +
             "<e:Envelope xmlns:e=\"http://www.w3.org/2003/05/soap-envelope\" " +

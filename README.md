@@ -35,12 +35,13 @@ El hub muestra buscador, favoritas y recientes, y las 20 secciones como tarjetas
 
 Widget del escritorio flexible: el tamaño que quieras, con una herramienta grande o una lista de hasta 8 accesos que abren su herramienta aunque la app esté abierta.
 
-## Novedades de la 1.28.0
+## Novedades de la 1.29.0
 
-- 🔵 **Bluetooth**: el escáner BLE muestra el fabricante por prefijo OUI y pone primero los dispositivos emparejados; el inspector GATT interpreta ritmo cardíaco, temperatura, humedad y presión.
-- 📡 **NFC**: el lector muestra ATQA, SAK, System Code y la familia probable de la tarjeta; el historial tiene buscador por texto, UID o tipo.
-- 📶 **Red**: filtro WiFi «Solo 6 GHz» y certificado TLS con titular, emisor y caducidad en los puertos 443 y 8443.
-- Sin herramientas nuevas, sin permisos nuevos y sin dependencias nuevas.
+- 🔄 **Actualizaciones desde GitHub**: al abrir la app comprueba en segundo plano si hay una versión nueva (como mucho una vez al día) y muestra una tarjeta discreta en el hub.
+- ⬇️ **Descarga con progreso y cancelar**, con comprobación de tamaño, SHA-256 si el Release lo publica y firma del mismo certificado antes de abrir el instalador de Android.
+- ⚙️ **Ajustes**: interruptor de comprobación al iniciar, «Solo WiFi», último resultado, «Buscar actualización ahora» e ignorar una versión.
+- 🔒 Sin cuentas ni tokens en la app. Si el repositorio de GitHub es privado, la API pública no devuelve el Release y la app lo avisa sin errores.
+- Un permiso nuevo (`REQUEST_INSTALL_PACKAGES`), sin dependencias nuevas.
 
 ## Utilidades de verdad
 
@@ -149,6 +150,14 @@ Widget del escritorio flexible: el tamaño que quieras, con una herramienta gran
 - Historial de análisis y ajustes con la clave opcional de VirusTotal.
 - Detección de root: comprueba paquetes de Magisk, KernelSU, APatch, SuperSU u otros, rutas habituales, `su -v` con tope de 1,5 s y firma del sistema; muestra el veredicto, las pruebas y una explicación en lenguaje llano.
 
+## APK publicada (1.29.0)
+
+- **Archivo:** `AsvTools-1.29.0.apk` · [Release v1.29.0](https://github.com/Alexandersv010/AsvTools/releases/tag/v1.29.0)
+- **Versión:** `versionName` 1.29.0 · `versionCode` 42 · Android 8.0 o superior
+- **Tamaño:** 7.582.637 bytes (≈ 7,23 MiB)
+- **SHA-256:** `fdda34046cdf4b6a24fba0bcd469d9c863c5e4a1bc2e5a4910541f62160afa9f`
+- **Firma:** SHA-256 `e1ceef6ae9092b6fda2bc0f64a994680825dc13631358e0a3dc6c03a39bd02f1`
+
 ## APK publicada (1.28.0)
 
 - **Archivo:** `AsvTools-1.28.0.apk` · [Release v1.28.0](https://github.com/Alexandersv010/AsvTools/releases/tag/v1.28.0)
@@ -198,6 +207,7 @@ El segundo número es la versión de las herramientas y el tercero la de la part
 
 | Versión | Fecha | Novedad |
 | --- | --- | --- |
+| 1.29.0 | 2026-12-21 | Comprobación, descarga e instalación de actualizaciones desde GitHub |
 | 1.28.0 | 2026-12-20 | Mejoras en BLE, GATT, NFC, WiFi y escáner de puertos con código propio |
 | 1.27.0 | 2026-12-20 | Cámaras RTSP/ONVIF, dispositivos DLNA/UPnP con AVTransport, tarjetas NFC/RFID y detección de root |
 | 1.26.0 | 2026-12-20 | Valores libres en todas las listas cerradas: atajos, campo propio y aviso de rango |

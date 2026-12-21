@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Solo se comparte la carpeta de exportaciones y los PDF del escáner. -->
+<!-- Solo se comparte la carpeta de exportaciones, los PDF del escáner y el
+     APK de actualización descargado (solo lectura temporal para el instalador). -->
 <paths>
     <cache-path
         name="exports"
@@ -7,4 +8,7 @@
     <files-path
         name="documents"
         path="documents/" />
+    <files-path
+        name="updates"
+        path="updates/" />
 </paths>

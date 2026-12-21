@@ -519,6 +519,7 @@ fun AsvToolsApp(
         composable<HubRoute> {
             val viewModel: HubViewModel = hiltViewModel()
             val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+            val updateState by viewModel.updateState.collectAsStateWithLifecycle()
 
             HubScreen(
                 uiState = uiState,
@@ -534,6 +535,13 @@ fun AsvToolsApp(
                 onResetOrder = viewModel::resetOrder,
                 onDashboardClick = { navController.navigate(DashboardRoute) },
                 onSettingsClick = { navController.navigate(SettingsRoute) },
+                updateState = updateState,
+                onUpdateDownload = viewModel::downloadUpdate,
+                onUpdateCancel = viewModel::cancelUpdateDownload,
+                onUpdateInstall = viewModel::installUpdate,
+                onUpdateIgnore = viewModel::ignoreUpdate,
+                onUpdateOpenInstallSettings = viewModel::openUpdateInstallSettings,
+                onUpdateRefreshPermission = viewModel::refreshUpdatePermission,
             )
         }
 
@@ -2506,6 +2514,7 @@ fun AsvToolsApp(
             val themeMode by viewModel.themeMode.collectAsStateWithLifecycle()
             val fontScale by viewModel.fontScale.collectAsStateWithLifecycle()
             val cacheBytes by viewModel.cacheBytes.collectAsStateWithLifecycle()
+            val updateState by viewModel.updateState.collectAsStateWithLifecycle()
             val permissionsState = rememberPermissionsRequest()
 
             SettingsScreen(
@@ -2522,6 +2531,17 @@ fun AsvToolsApp(
                 onClearCache = viewModel::clearCache,
                 onOpenHistory = { navController.navigate(GlobalHistoryRoute) },
                 onOpenShortcuts = { navController.navigate(ShortcutsWidgetRoute) },
+                updateState = updateState,
+                onUpdateCheckEnabled = viewModel::setUpdateCheckEnabled,
+                onUpdateWifiOnly = viewModel::setUpdateWifiOnly,
+                onUpdateCheckNow = viewModel::checkUpdateNow,
+                onUpdateDownload = viewModel::downloadUpdate,
+                onUpdateCancel = viewModel::cancelUpdateDownload,
+                onUpdateInstall = viewModel::installUpdate,
+                onUpdateIgnore = viewModel::ignoreUpdate,
+                onUpdateClearIgnored = viewModel::clearIgnoredUpdate,
+                onUpdateOpenInstallSettings = viewModel::openUpdateInstallSettings,
+                onUpdateRefreshPermission = viewModel::refreshUpdatePermission,
                 onBack = { navController.popBackStack() },
             )
         }
