@@ -1,5 +1,26 @@
 # Registro de cambios de AsvTools
 
+## [1.40.4] — 2026-12-31
+
+**Baldosas del icono al 95 % del lienzo.** `versionCode` pasa a **59** y
+`versionName` a **1.40.4**. Solo cambia la parte gráfica: sin dependencias
+nuevas, sin tocar herramientas (siguen **160**) y sin cambios en Room ni en
+`.github/workflows/`.
+
+### Icono
+
+- **Trazado nuevo**: el primer plano usa la variante 6 actualizada, con la
+  cuadrícula 2x2 al 95 % del lienzo (de 25,5 a 998,5 px sobre 1024) y los
+  iconos y el texto ASV escalados en la misma proporción. ASV sigue en Poppins
+  Bold convertido a trazados vectoriales.
+- **Icono adaptativo**: el fondo oscuro (#161E2B a #0C1119) se mantiene a
+  sangre y el logo completo se encaja dentro de la zona segura circular de
+  66 dp con el mismo criterio que en 1.40.3. La capa monocroma usa la misma
+  composición y encaje.
+- **Respaldo PNG**: regenerados los mipmaps en mdpi, hdpi, xhdpi, xxhdpi y
+  xxxhdpi. El icono normal muestra la cuadrícula al 95 % sobre el fondo
+  redondeado; el redondeado encaja la cuadrícula dentro del círculo.
+
 ## [1.40.3] — 2026-12-31
 
 **Nuevo icono de la app.** `versionCode` pasa a **58** y `versionName` a

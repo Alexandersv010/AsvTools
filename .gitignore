@@ -5,9 +5,9 @@ build/
 app/build/
 # APK antiguas descargadas; la versión actual se deja visible sin seguimiento
 AsvTools-*.apk
-!AsvTools-1.40.1.apk
 !AsvTools-1.40.2.apk
 !AsvTools-1.40.3.apk
+!AsvTools-1.40.4.apk
 # Los esquemas de Room se generan al compilar
 app/schemas/
 
