@@ -5,41 +5,56 @@ import android.content.ComponentName
 import android.content.Context
 import android.widget.Toast
 import androidx.annotation.StringRes
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.Scaffold
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import com.alexandersv010.asvtools.R
 import com.alexandersv010.asvtools.core.permissions.PermissionRequestCard
 import com.alexandersv010.asvtools.core.permissions.PermissionsRequestState
+import com.alexandersv010.asvtools.core.theme.Radius
 import com.alexandersv010.asvtools.core.theme.Spacing
 import com.alexandersv010.asvtools.core.theme.ThemeMode
+import com.alexandersv010.asvtools.core.theme.themePreviewColors
 import com.alexandersv010.asvtools.feature.system.shortcuts.FavoritesWidgetProvider
 import com.alexandersv010.asvtools.feature.updates.UpdatePanel
 import com.alexandersv010.asvtools.feature.updates.UpdateUiState
@@ -52,6 +67,8 @@ import com.alexandersv010.asvtools.core.ui.components.SettingsGroupCard
 import com.alexandersv010.asvtools.core.ui.components.SettingsGroupTitle
 import com.alexandersv010.asvtools.core.ui.components.SettingsHint
 import com.alexandersv010.asvtools.core.ui.components.SettingsSwitchRow
+import com.alexandersv010.asvtools.core.ui.components.Scaffold
+import com.alexandersv010.asvtools.core.ui.components.TopAppBar
 
 /** Acciones que piden confirmación antes de borrar. */
 private enum class ConfirmAction { RECENT, HISTORY, CACHE }
@@ -146,13 +163,15 @@ fun SettingsScreen(
                     expanded = aspectExpanded,
                     onExpandedChange = { aspectExpanded = it },
                 ) {
-                    ThemeMode.entries.forEach { mode ->
-                        SettingsChoiceRow(
-                            title = stringResource(id = mode.labelRes()),
-                            selected = mode == themeMode,
-                            onClick = { onThemeModeSelected(mode) },
-                        )
-                    }
+                    ThemePicker(
+                        selected = themeMode,
+                        onSelected = onThemeModeSelected,
+                        modifier = Modifier.padding(horizontal = Spacing.lg, vertical = Spacing.sm),
+                    )
+                    SettingsHint(
+                        text = stringResource(id = themeMode.hintRes()),
+                        modifier = Modifier.padding(horizontal = Spacing.lg),
+                    )
                     Spacer(modifier = Modifier.height(Spacing.xs))
                     SettingsHint(text = stringResource(id = R.string.settings_font_size_header))
                     FontScaleOption.entries.forEach { option ->
@@ -371,11 +390,146 @@ private fun addWidget(context: Context) {
     ).show()
 }
 
+/**
+ * Selector de tema con una miniatura de cada dirección visual.
+ *
+ * Tres tarjetas pequeñas (Luz, Cristal y Sereno) con su fondo, su tarjeta o
+ * línea fina y su acento. Al tocar una se aplica al instante.
+ */
+@Composable
+private fun ThemePicker(
+    selected: ThemeMode,
+    onSelected: (ThemeMode) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Row(
+        modifier = modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
+    ) {
+        ThemeMode.entries.forEach { mode ->
+            val preview = themePreviewColors(mode)
+            val isSelected = mode == selected
+            val shape = RoundedCornerShape(Radius.medium)
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .selectable(
+                        selected = isSelected,
+                        onClick = { onSelected(mode) },
+                        role = Role.RadioButton,
+                    )
+                    .padding(vertical = 2.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(74.dp)
+                        .clip(shape)
+                        .background(preview.background)
+                        .border(
+                            width = if (isSelected) 2.dp else 1.dp,
+                            color = if (isSelected) {
+                                MaterialTheme.colorScheme.primary
+                            } else {
+                                preview.outline
+                            },
+                            shape = shape,
+                        )
+                        .padding(10.dp),
+                ) {
+                    Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Box(
+                                modifier = Modifier
+                                    .size(12.dp)
+                                    .clip(CircleShape)
+                                    .background(preview.accent),
+                            )
+                            Spacer(modifier = Modifier.width(5.dp))
+                            Box(
+                                modifier = Modifier
+                                    .width(30.dp)
+                                    .height(4.dp)
+                                    .clip(RoundedCornerShape(2.dp))
+                                    .background(preview.text.copy(alpha = 0.85f)),
+                            )
+                        }
+                        if (mode == ThemeMode.SERENO) {
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(1.dp)
+                                    .background(preview.outline),
+                            )
+                            Box(
+                                modifier = Modifier
+                                    .width(44.dp)
+                                    .height(4.dp)
+                                    .clip(RoundedCornerShape(2.dp))
+                                    .background(preview.secondary.copy(alpha = 0.8f)),
+                            )
+                        } else {
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(20.dp)
+                                    .clip(RoundedCornerShape(7.dp))
+                                    .background(preview.card)
+                                    .border(
+                                        width = 1.dp,
+                                        color = preview.outline,
+                                        shape = RoundedCornerShape(7.dp),
+                                    ),
+                            )
+                            Box(
+                                modifier = Modifier
+                                    .width(44.dp)
+                                    .height(4.dp)
+                                    .clip(RoundedCornerShape(2.dp))
+                                    .background(preview.secondary.copy(alpha = 0.8f)),
+                            )
+                        }
+                    }
+                }
+                Spacer(modifier = Modifier.height(6.dp))
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Box(
+                        modifier = Modifier
+                            .size(6.dp)
+                            .clip(CircleShape)
+                            .background(
+                                if (isSelected) MaterialTheme.colorScheme.primary else Color.Transparent,
+                            ),
+                    )
+                    if (isSelected) Spacer(modifier = Modifier.width(4.dp))
+                    Text(
+                        text = stringResource(id = mode.labelRes()),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = if (isSelected) {
+                            MaterialTheme.colorScheme.primary
+                        } else {
+                            MaterialTheme.colorScheme.onSurface
+                        },
+                    )
+                }
+            }
+        }
+    }
+}
+
 @StringRes
 private fun ThemeMode.labelRes(): Int = when (this) {
-    ThemeMode.SYSTEM -> R.string.settings_theme_system
-    ThemeMode.LIGHT -> R.string.settings_theme_light
-    ThemeMode.DARK -> R.string.settings_theme_dark
+    ThemeMode.LUZ -> R.string.settings_theme_luz
+    ThemeMode.CRISTAL -> R.string.settings_theme_cristal
+    ThemeMode.SERENO -> R.string.settings_theme_sereno
+}
+
+@StringRes
+private fun ThemeMode.hintRes(): Int = when (this) {
+    ThemeMode.LUZ -> R.string.settings_theme_luz_hint
+    ThemeMode.CRISTAL -> R.string.settings_theme_cristal_hint
+    ThemeMode.SERENO -> R.string.settings_theme_sereno_hint
 }
 
 @StringRes

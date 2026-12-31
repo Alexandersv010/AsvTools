@@ -46,6 +46,7 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.alexandersv010.asvtools.R
+import com.alexandersv010.asvtools.core.theme.onColor
 
 /** Chips para elegir el tipo de contenido del QR. */
 @OptIn(ExperimentalLayoutApi::class)
@@ -448,21 +449,21 @@ internal fun QrPreviewCard(
                     tooLarge -> Text(
                         text = stringResource(id = R.string.codes_generator_error_too_large),
                         style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.error,
+                        color = onColor(Color.White),
                         modifier = Modifier.padding(24.dp),
                     )
 
                     validation != null -> Text(
                         text = stringResource(id = validation.messageRes()),
                         style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.error,
+                        color = onColor(Color.White),
                         modifier = Modifier.padding(24.dp),
                     )
 
                     else -> Text(
                         text = stringResource(id = R.string.codes_generator_preview_empty),
                         style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        color = onColor(Color.White).copy(alpha = 0.78f),
                         modifier = Modifier.padding(24.dp),
                     )
                 }

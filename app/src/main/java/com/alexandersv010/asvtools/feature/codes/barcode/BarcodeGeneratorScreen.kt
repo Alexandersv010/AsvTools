@@ -58,6 +58,7 @@ import androidx.core.content.ContextCompat
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.alexandersv010.asvtools.R
+import com.alexandersv010.asvtools.core.theme.onColor
 import com.alexandersv010.asvtools.core.ui.components.FreeValueField
 import com.alexandersv010.asvtools.core.ui.components.Notice
 import com.alexandersv010.asvtools.feature.codes.generator.QrImageSize
@@ -288,7 +289,7 @@ fun BarcodeGeneratorScreen(
                                     if (uiState.showText) {
                                         Text(
                                             text = uiState.encoded.orEmpty(),
-                                            color = Color.Black,
+                                            color = onColor(Color.White),
                                             style = MaterialTheme.typography.titleSmall,
                                             fontFamily = FontFamily.Monospace,
                                             textAlign = TextAlign.Center,
@@ -302,13 +303,13 @@ fun BarcodeGeneratorScreen(
                                         id = uiState.validation?.messageRes()
                                             ?: R.string.barcode_preview_error,
                                     ),
-                                    color = MaterialTheme.colorScheme.error,
+                                    color = onColor(Color.White),
                                     modifier = Modifier.padding(24.dp),
                                 )
 
                                 else -> Text(
                                     text = stringResource(id = R.string.barcode_preview_empty),
-                                    color = Color.DarkGray,
+                                    color = onColor(Color.White).copy(alpha = 0.78f),
                                     modifier = Modifier.padding(24.dp),
                                 )
                             }

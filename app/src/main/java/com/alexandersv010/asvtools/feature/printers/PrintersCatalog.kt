@@ -3,14 +3,14 @@ package com.alexandersv010.asvtools.feature.printers
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Calculate
 import androidx.compose.material.icons.outlined.Description
+import androidx.compose.material.icons.outlined.Inventory2
 import androidx.compose.material.icons.outlined.Print
-import androidx.compose.material.icons.outlined.QrCode2
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.alexandersv010.asvtools.R
+import com.alexandersv010.asvtools.core.navigation.FilamentSpoolsRoute
 import com.alexandersv010.asvtools.core.navigation.GcodeAnalyzerRoute
 import com.alexandersv010.asvtools.core.navigation.PrintCostRoute
 import com.alexandersv010.asvtools.core.navigation.PrinterListRoute
-import com.alexandersv010.asvtools.core.navigation.WifiQrRoute
 import com.alexandersv010.asvtools.core.tools.CatalogTool
 
 /** Una herramienta de la sección «Impresoras 3D». */
@@ -47,10 +47,10 @@ object PrintersCatalog {
             route = PrintCostRoute(),
         ),
         PrinterTool(
-            titleRes = R.string.tool_wifiqr_title,
-            descriptionRes = R.string.tool_wifiqr_description,
-            icon = Icons.Outlined.QrCode2,
-            route = WifiQrRoute,
+            titleRes = R.string.tool_filament_spools_title,
+            descriptionRes = R.string.tool_filament_spools_description,
+            icon = Icons.Outlined.Inventory2,
+            route = FilamentSpoolsRoute,
         ),
     )
 }

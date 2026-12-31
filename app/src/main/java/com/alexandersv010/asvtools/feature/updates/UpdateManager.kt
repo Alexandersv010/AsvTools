@@ -8,6 +8,9 @@ import android.net.Uri
 import android.provider.Settings
 import androidx.core.content.FileProvider
 import com.alexandersv010.asvtools.BuildConfig
+import com.alexandersv010.asvtools.R
+import com.alexandersv010.asvtools.core.tasks.TaskManager
+import com.alexandersv010.asvtools.core.tasks.TaskTool
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.io.File
 import java.io.IOException
@@ -46,6 +49,7 @@ class UpdateManager @Inject constructor(
     private val releaseClient: GithubReleaseClient,
     private val preferences: UpdatePreferences,
     private val verifier: ApkFileVerifier,
+    private val taskManager: TaskManager,
 ) {
 
     private data class Runtime(
@@ -130,23 +134,39 @@ class UpdateManager @Inject constructor(
         val current = runtime.value.download
         if (current is UpdateDownloadState.Downloading || current is UpdateDownloadState.Verifying) return
         if (current is UpdateDownloadState.Ready && current.versionName == release.versionName) return
+        if (taskManager.isActive(UPDATE_TASK_ID)) return
+
+        val downloading = context.getString(R.string.task_phase_downloading)
+        val verifying = context.getString(R.string.task_phase_verifying)
+        val registered = taskManager.registerExternal(
+            id = UPDATE_TASK_ID,
+            toolId = TaskTool.UPDATE.key,
+            title = context.getString(R.string.task_tool_update),
+            phase = downloading,
+            indeterminate = false,
+            onCancel = { downloadJob?.cancel() },
+        )
+        if (!registered) return
 
         downloadJob?.cancel()
         downloadJob = scope.launch {
-            val prefs = preferences.current()
-            if (UpdateLogic.blockedByWifiOnly(prefs.wifiOnly, isNetworkMetered())) {
-                runtime.update { it.copy(download = UpdateDownloadState.Failed(DownloadError.WIFI_ONLY)) }
-                return@launch
-            }
-
-            val directory = updatesDirectory()
-            val target = File(directory, UpdateLogic.safeFileName(asset.name))
-            val part = File(directory, UpdateLogic.safeFileName(asset.name) + ".part")
-            runtime.update {
-                it.copy(download = UpdateDownloadState.Downloading(0L, asset.sizeBytes))
-            }
-
+            var finished = false
             try {
+                val prefs = preferences.current()
+                if (UpdateLogic.blockedByWifiOnly(prefs.wifiOnly, isNetworkMetered())) {
+                    runtime.update { it.copy(download = UpdateDownloadState.Failed(DownloadError.WIFI_ONLY)) }
+                    taskManager.finishExternal(UPDATE_TASK_ID, success = false)
+                    finished = true
+                    return@launch
+                }
+
+                val directory = updatesDirectory()
+                val target = File(directory, UpdateLogic.safeFileName(asset.name))
+                val part = File(directory, UpdateLogic.safeFileName(asset.name) + ".part")
+                runtime.update {
+                    it.copy(download = UpdateDownloadState.Downloading(0L, asset.sizeBytes))
+                }
+
                 downloadToFile(asset, part) { done, total ->
                     runtime.update { state ->
                         state.copy(
@@ -156,19 +176,26 @@ class UpdateManager @Inject constructor(
                             ),
                         )
                     }
+                    val fraction = if (total > 0L) done.toFloat() / total.toFloat() else null
+                    taskManager.update(UPDATE_TASK_ID, fraction, downloading)
                 }
                 currentCoroutineContext().ensureActive()
                 runtime.update { it.copy(download = UpdateDownloadState.Verifying) }
+                taskManager.update(UPDATE_TASK_ID, null, verifying)
                 val error = withContext(Dispatchers.IO) { verifier.verify(asset, part) }
                 if (error != null) {
                     part.delete()
                     runtime.update { it.copy(download = UpdateDownloadState.Failed(error)) }
+                    taskManager.finishExternal(UPDATE_TASK_ID, success = false)
+                    finished = true
                     return@launch
                 }
                 if (target.exists()) target.delete()
                 if (!part.renameTo(target)) {
                     part.delete()
                     runtime.update { it.copy(download = UpdateDownloadState.Failed(DownloadError.IO)) }
+                    taskManager.finishExternal(UPDATE_TASK_ID, success = false)
+                    finished = true
                     return@launch
                 }
                 runtime.update {
@@ -182,22 +209,34 @@ class UpdateManager @Inject constructor(
                         ),
                     )
                 }
+                taskManager.update(UPDATE_TASK_ID, 1f, verifying)
+                taskManager.finishExternal(UPDATE_TASK_ID, success = true)
+                finished = true
             } catch (cancelled: CancellationException) {
-                part.delete()
+                partDeleteSilently(asset)
                 runtime.update { it.copy(download = UpdateDownloadState.Idle) }
                 throw cancelled
             } catch (_: DownloadHttpException) {
-                part.delete()
+                partDeleteSilently(asset)
                 runtime.update { it.copy(download = UpdateDownloadState.Failed(DownloadError.HTTP)) }
+                if (!finished) taskManager.finishExternal(UPDATE_TASK_ID, success = false)
             } catch (_: IOException) {
-                part.delete()
+                partDeleteSilently(asset)
                 runtime.update { it.copy(download = UpdateDownloadState.Failed(DownloadError.NETWORK)) }
+                if (!finished) taskManager.finishExternal(UPDATE_TASK_ID, success = false)
             }
+        }
+    }
+
+    private fun partDeleteSilently(asset: ReleaseAsset) {
+        runCatching {
+            File(updatesDirectory(), UpdateLogic.safeFileName(asset.name) + ".part").delete()
         }
     }
 
     /** Cancela la descarga en curso y borra el archivo parcial. */
     fun cancelDownload() {
+        taskManager.cancel(UPDATE_TASK_ID)
         downloadJob?.cancel()
         downloadJob = null
         runtime.update { state ->
@@ -265,6 +304,7 @@ class UpdateManager @Inject constructor(
         val version = runtime.value.release?.versionName
             ?: (runtime.value.download as? UpdateDownloadState.Ready)?.versionName
             ?: return
+        taskManager.cancel(UPDATE_TASK_ID)
         downloadJob?.cancel()
         downloadJob = null
         runtime.update { it.copy(download = UpdateDownloadState.Idle) }
@@ -424,4 +464,8 @@ class UpdateManager @Inject constructor(
     }.getOrDefault(false)
 
     private class DownloadHttpException(val error: DownloadError) : IOException()
+
+    private companion object {
+        const val UPDATE_TASK_ID = "update"
+    }
 }

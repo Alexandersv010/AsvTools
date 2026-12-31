@@ -46,7 +46,7 @@ class SettingsViewModel @Inject constructor(
     val themeMode: StateFlow<ThemeMode> = themeRepository.themeMode.stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5_000),
-        initialValue = ThemeMode.SYSTEM,
+        initialValue = ThemeMode.DEFAULT,
     )
 
     val fontScale: StateFlow<Float> = themeRepository.fontScale.stateIn(

@@ -22,3 +22,11 @@ interface CatalogTool {
     /** Ruta de navegación; null si la herramienta aún no existe. */
     val route: Any?
 }
+
+/** Grupo de herramientas de una sección, con su título visible. */
+interface CatalogGroup {
+    @get:StringRes
+    val titleRes: Int
+
+    val tools: List<CatalogTool>
+}

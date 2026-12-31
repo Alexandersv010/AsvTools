@@ -21,8 +21,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
 import androidx.compose.material.icons.outlined.ExpandMore
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
@@ -39,9 +38,11 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.alexandersv010.asvtools.R
+import com.alexandersv010.asvtools.core.theme.LocalAppTheme
 import com.alexandersv010.asvtools.core.theme.Motion
 import com.alexandersv010.asvtools.core.theme.Radius
 import com.alexandersv010.asvtools.core.theme.Spacing
+import com.alexandersv010.asvtools.core.theme.ThemeMode
 
 /**
  * Piezas comunes de los ajustes.
@@ -58,18 +59,25 @@ fun SettingsGroupCard(
     modifier: Modifier = Modifier,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    Card(
-        modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(Radius.group),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-        ),
-        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
-    ) {
+    if (LocalAppTheme.current == ThemeMode.SERENO) {
         Column(
-            modifier = Modifier.padding(vertical = Spacing.xs),
-            content = content,
-        )
+            modifier = modifier.fillMaxWidth(),
+        ) {
+            Column(
+                modifier = Modifier.padding(vertical = Spacing.xs),
+                content = content,
+            )
+        }
+    } else {
+        Card(
+            modifier = modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(Radius.group),
+        ) {
+            Column(
+                modifier = Modifier.padding(vertical = Spacing.xs),
+                content = content,
+            )
+        }
     }
 }
 
@@ -82,7 +90,11 @@ fun SettingsGroupTitle(
     Text(
         text = text,
         style = MaterialTheme.typography.labelLarge,
-        color = MaterialTheme.colorScheme.primary,
+        color = if (LocalAppTheme.current == ThemeMode.SERENO) {
+            MaterialTheme.colorScheme.onSurfaceVariant
+        } else {
+            MaterialTheme.colorScheme.primary
+        },
         modifier = modifier.padding(start = Spacing.xs, top = Spacing.sm, bottom = Spacing.xs),
     )
 }
@@ -102,21 +114,16 @@ fun CollapsibleSettingsGroup(
         animationSpec = tween(Motion.NORMAL),
         label = "settings-chevron",
     )
-    Card(
-        modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(Radius.group),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-        ),
-        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
-    ) {
+    val sereno = LocalAppTheme.current == ThemeMode.SERENO
+    val rowPadding = if (sereno) Spacing.xs else Spacing.lg
+    val group: @Composable () -> Unit = {
         Column {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
                     .heightIn(min = 56.dp)
                     .clickable { onExpandedChange(!expanded) }
-                    .padding(horizontal = Spacing.lg, vertical = Spacing.sm),
+                    .padding(horizontal = rowPadding, vertical = Spacing.sm),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Column(modifier = Modifier.weight(1f)) {
@@ -141,6 +148,9 @@ fun CollapsibleSettingsGroup(
                         .rotate(rotation),
                 )
             }
+            if (sereno) {
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            }
             AnimatedVisibility(
                 visible = expanded,
                 enter = expandVertically(animationSpec = tween(Motion.SLOW)),
@@ -151,6 +161,19 @@ fun CollapsibleSettingsGroup(
                     content = content,
                 )
             }
+        }
+    }
+    if (sereno) {
+        Column(modifier = modifier.fillMaxWidth()) {
+            group()
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+        }
+    } else {
+        Card(
+            modifier = modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(Radius.group),
+        ) {
+            group()
         }
     }
 }
@@ -164,6 +187,7 @@ fun SettingsRow(
     onClick: (() -> Unit)? = null,
     trailing: @Composable (() -> Unit)? = null,
 ) {
+    val sereno = LocalAppTheme.current == ThemeMode.SERENO
     val rowModifier = modifier
         .fillMaxWidth()
         .heightIn(min = 56.dp)
@@ -174,24 +198,29 @@ fun SettingsRow(
                 Modifier
             },
         )
-        .padding(horizontal = Spacing.lg, vertical = Spacing.sm)
-    Row(
-        modifier = rowModifier,
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Column(modifier = Modifier.weight(1f)) {
-            Text(text = title, style = MaterialTheme.typography.titleMedium)
-            if (subtitle != null) {
-                Text(
-                    text = subtitle,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
+        .padding(horizontal = if (sereno) Spacing.xs else Spacing.lg, vertical = Spacing.sm)
+    Column(modifier = Modifier.fillMaxWidth()) {
+        Row(
+            modifier = rowModifier,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(text = title, style = MaterialTheme.typography.titleMedium)
+                if (subtitle != null) {
+                    Text(
+                        text = subtitle,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+            if (trailing != null) {
+                Spacer(modifier = Modifier.width(Spacing.md))
+                trailing()
             }
         }
-        if (trailing != null) {
-            Spacer(modifier = Modifier.width(Spacing.md))
-            trailing()
+        if (sereno) {
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
         }
     }
 }

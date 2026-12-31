@@ -28,6 +28,8 @@ import com.alexandersv010.asvtools.core.theme.Spacing
 import com.alexandersv010.asvtools.core.ui.components.SettingsChoiceRow
 import com.alexandersv010.asvtools.core.ui.components.SettingsGroupCard
 import com.alexandersv010.asvtools.core.ui.components.SettingsSwitchRow
+import com.alexandersv010.asvtools.core.ui.components.asvSheetContainerColor
+import com.alexandersv010.asvtools.core.ui.components.asvSheetShape
 import com.alexandersv010.asvtools.feature.printers.PrinterPreferences
 import java.util.Locale
 
@@ -67,6 +69,8 @@ fun GcodeAnalyzerSettingsSheet(
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
+        shape = asvSheetShape(),
+        containerColor = asvSheetContainerColor(),
     ) {
         Column(
             modifier = Modifier

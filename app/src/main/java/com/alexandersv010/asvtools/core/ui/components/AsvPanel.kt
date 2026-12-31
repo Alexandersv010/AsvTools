@@ -46,7 +46,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
@@ -61,6 +60,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.alexandersv010.asvtools.R
 import com.alexandersv010.asvtools.core.theme.Radius
+import com.alexandersv010.asvtools.core.theme.onColor
 import com.alexandersv010.asvtools.core.theme.sectionAccent
 import com.alexandersv010.asvtools.core.tools.ToolId
 import com.alexandersv010.asvtools.feature.hub.HubViewModel
@@ -69,19 +69,15 @@ import com.alexandersv010.asvtools.feature.hub.favoriteNoticeText
 /**
  * Acento de las pantallas con «Panel único con modos».
  *
- * Texto y datos y Cálculo y medida usan los colores de la maqueta; las demás
- * secciones conservan el color de sección del hub.
+ * Usa el mismo token de sección que el hub, ya adaptado a Luz, Cristal y
+ * Sereno, para que las etiquetas y los botones mantengan el contraste.
  */
 @Composable
-fun panelAccent(section: ToolId): Color = when (section) {
-    ToolId.TEXT_TOOLS -> Color(0xFF9C8CFF)
-    ToolId.CALC_MEASURE -> Color(0xFF48C6E8)
-    else -> sectionAccent(section)
-}
+fun panelAccent(section: ToolId): Color = sectionAccent(section)
 
-/** Texto oscuro o blanco según el brillo del acento, para que siempre se lea. */
-fun onPanelAccent(accent: Color): Color =
-    if (accent.luminance() > 0.32f) Color(0xFF12151A) else Color.White
+/** Color de texto con más contraste sobre un acento, usando solo tokens del tema. */
+@Composable
+fun onPanelAccent(accent: Color): Color = onColor(accent)
 
 /** Clave estable del hub para una herramienta de una sección. */
 fun hubToolKey(section: ToolId, titleRes: Int): String = "${section.name}:$titleRes"
@@ -101,93 +97,30 @@ fun AsvPanelScaffold(
     favoriteKey: String? = null,
     snackbarHost: @Composable () -> Unit = {},
     actions: @Composable RowScope.() -> Unit = {},
+    bottomPanel: @Composable () -> Unit = {},
     content: @Composable (PaddingValues) -> Unit,
 ) {
-    val accent = panelAccent(toolId)
-    val favorite = rememberPanelFavorite(favoriteKey)
-    CompositionLocalProvider(
-        LocalAsvToolSection provides toolId,
-        LocalAsvToolHeaderEnabled provides false,
-    ) {
-        Scaffold(
-            modifier = modifier,
-            snackbarHost = snackbarHost,
-            topBar = {
-                TopAppBar(
-                    title = {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Box(
-                                modifier = Modifier
-                                    .size(10.dp)
-                                    .clip(CircleShape)
-                                    .background(accent),
-                            )
-                            Spacer(modifier = Modifier.width(10.dp))
-                            Text(
-                                text = title,
-                                style = MaterialTheme.typography.titleLarge,
-                                fontWeight = FontWeight.SemiBold,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                        }
-                    },
-                    navigationIcon = {
-                        IconButton(onClick = onBack) {
-                            Icon(
-                                imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
-                                contentDescription = stringResource(id = R.string.action_back),
-                            )
-                        }
-                    },
-                    actions = {
-                        actions()
-                        if (favoriteKey != null) {
-                            IconButton(onClick = favorite.onToggle) {
-                                Icon(
-                                    imageVector = if (favorite.isFavorite) {
-                                        Icons.Filled.Star
-                                    } else {
-                                        Icons.Outlined.StarBorder
-                                    },
-                                    contentDescription = stringResource(
-                                        id = if (favorite.isFavorite) {
-                                            R.string.hub_favorite_remove
-                                        } else {
-                                            R.string.hub_favorite_add
-                                        },
-                                    ),
-                                    tint = if (favorite.isFavorite) {
-                                        accent
-                                    } else {
-                                        MaterialTheme.colorScheme.onSurfaceVariant
-                                    },
-                                )
-                            }
-                        }
-                        IconButton(onClick = onOpenSettings) {
-                            Icon(
-                                imageVector = Icons.Outlined.Settings,
-                                contentDescription = stringResource(
-                                    id = R.string.hub_settings_content_description,
-                                ),
-                            )
-                        }
-                    },
-                )
-            },
-            content = content,
-        )
-    }
+    AsvTaskScaffold(
+        toolId = toolId,
+        title = title,
+        onBack = onBack,
+        modifier = modifier,
+        favoriteKey = favoriteKey,
+        onOpenSettings = onOpenSettings,
+        actions = actions,
+        snackbarHost = snackbarHost,
+        bottomPanel = bottomPanel,
+        content = content,
+    )
 }
 
-private data class PanelFavorite(
+internal data class PanelFavorite(
     val isFavorite: Boolean,
     val onToggle: () -> Unit,
 )
 
 @Composable
-private fun rememberPanelFavorite(key: String?): PanelFavorite {
+internal fun rememberPanelFavorite(key: String?): PanelFavorite {
     if (key == null) return PanelFavorite(isFavorite = false, onToggle = {})
     val viewModel: HubViewModel = hiltViewModel()
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -273,7 +206,7 @@ private fun PillChip(
         shape = RoundedCornerShape(50),
         color = if (selected) accent else MaterialTheme.colorScheme.surfaceContainerHigh,
         contentColor = when {
-            !enabled -> MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
+            !enabled -> MaterialTheme.colorScheme.onSurfaceVariant
             selected -> onPanelAccent(accent)
             else -> MaterialTheme.colorScheme.onSurfaceVariant
         },
@@ -379,8 +312,8 @@ fun AsvPanelActions(
             colors = ButtonDefaults.buttonColors(
                 containerColor = accent,
                 contentColor = contentColor,
-                disabledContainerColor = accent.copy(alpha = 0.35f),
-                disabledContentColor = contentColor.copy(alpha = 0.55f),
+                disabledContainerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+                disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
             ),
             contentPadding = PaddingValues(horizontal = 20.dp),
             modifier = Modifier
@@ -430,7 +363,7 @@ fun AsvRoundIconButton(
         contentColor = if (enabled) {
             MaterialTheme.colorScheme.onSurface
         } else {
-            MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
+            MaterialTheme.colorScheme.onSurfaceVariant
         },
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)),
     ) {

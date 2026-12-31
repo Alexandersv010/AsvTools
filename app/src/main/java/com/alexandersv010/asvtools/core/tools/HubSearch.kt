@@ -35,4 +35,45 @@ object HubSearch {
         val haystack = normalize(fields.joinToString(separator = " "))
         return tokens.all { token -> haystack.contains(token) }
     }
+
+    /**
+     * Ordena resultados de búsqueda para la pantalla a pantalla completa.
+     *
+     * Primero el título exacto o que empieza por la consulta; después las
+     * coincidencias en el título, la sección y la descripción. Las iguales
+     * conservan el orden original.
+     */
+    fun rank(query: String, candidates: List<SearchCandidate>): List<SearchCandidate> {
+        val normalizedQuery = normalize(query)
+        if (normalizedQuery.isEmpty()) return emptyList()
+        return candidates
+            .filter { candidate ->
+                matches(
+                    query = query,
+                    fields = listOf(candidate.title, candidate.section, candidate.description),
+                )
+            }
+            .sortedByDescending { candidate -> score(normalizedQuery, candidate) }
+    }
+
+    private fun score(query: String, candidate: SearchCandidate): Int {
+        val title = normalize(candidate.title)
+        val tokens = query.split(spaces).filter { token -> token.isNotEmpty() }
+        var total = 0
+        if (title == query) total += 100
+        if (title.startsWith(query)) total += 60
+        if (tokens.all { token -> title.contains(token) }) total += 40
+        if (title.split(spaces).any { word -> word.startsWith(tokens.first()) }) total += 20
+        if (normalize(candidate.section).contains(query)) total += 10
+        if (normalize(candidate.description).contains(query)) total += 5
+        return total
+    }
 }
+
+/** Candidato mínimo para ordenar la búsqueda sin depender de Android. */
+data class SearchCandidate(
+    val key: String,
+    val title: String,
+    val section: String,
+    val description: String,
+)

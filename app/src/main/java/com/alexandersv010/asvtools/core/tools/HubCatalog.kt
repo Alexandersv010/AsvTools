@@ -4,10 +4,12 @@ import androidx.annotation.StringRes
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.DocumentScanner
 import androidx.compose.material.icons.outlined.FolderOpen
+import androidx.compose.material.icons.outlined.PictureAsPdf
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.alexandersv010.asvtools.R
 import com.alexandersv010.asvtools.core.navigation.DocumentLibraryRoute
 import com.alexandersv010.asvtools.core.navigation.DocumentScannerRoute
+import com.alexandersv010.asvtools.core.navigation.PdfToolsRoute
 import com.alexandersv010.asvtools.feature.audio.AudioCatalog
 import com.alexandersv010.asvtools.feature.bluetooth.BtToolsCatalog
 import com.alexandersv010.asvtools.feature.calc.CalcToolsCatalog
@@ -38,12 +40,25 @@ data class HubTool(
     val route: Any?,
 )
 
-/** Una sección del hub con sus herramientas. */
-data class HubSection(
-    val id: ToolId,
+/** Un grupo plegable dentro de una sección con muchas herramientas. */
+data class HubGroup(
+    val key: String,
+    @StringRes val titleRes: Int,
+    val icon: ImageVector,
     val tools: List<HubTool>,
 ) {
     val toolCount: Int get() = tools.size
+}
+
+/** Una sección del hub con sus herramientas y, si aplica, sus grupos. */
+data class HubSection(
+    val id: ToolId,
+    val tools: List<HubTool>,
+    val groups: List<HubGroup> = emptyList(),
+) {
+    val toolCount: Int get() = tools.size
+    val groupCount: Int get() = groups.size
+    val isGrouped: Boolean get() = groups.isNotEmpty()
 }
 
 /**
@@ -56,10 +71,10 @@ data class HubSection(
 object HubCatalog {
 
     val sections: List<HubSection> = listOf(
-        section(ToolId.NETWORK_TOOLS, NetworkToolsCatalog.groups.flatMap { group -> group.tools }),
-        section(ToolId.NFC, NfcToolsCatalog.tools),
+        groupedSection(ToolId.NETWORK_TOOLS, NetworkToolsCatalog.groups),
+        groupedSection(ToolId.NFC, NfcToolsCatalog.groups),
         section(ToolId.CODES, CodesToolsCatalog.tools),
-        section(ToolId.TEXT_TOOLS, TextToolsCatalog.tools),
+        groupedSection(ToolId.TEXT_TOOLS, TextToolsCatalog.groups),
         section(ToolId.BLUETOOTH, BtToolsCatalog.tools),
         section(ToolId.COMPASS, CompassToolsCatalog.groups.flatMap { group -> group.tools }),
         section(ToolId.IMAGES_PRIVACY, PrivacyToolsCatalog.groups.flatMap { group -> group.tools }),
@@ -67,7 +82,7 @@ object HubCatalog {
         section(ToolId.MAPS_GPS, MapsGpsCatalog.groups.flatMap { group -> group.tools }),
         section(ToolId.SENSORS, SensorsCatalog.groups.flatMap { group -> group.tools }),
         section(ToolId.AUDIO, AudioCatalog.groups.flatMap { group -> group.tools }),
-        section(ToolId.SYSTEM, SystemCatalog.groups.flatMap { group -> group.tools }),
+        groupedSection(ToolId.SYSTEM, SystemCatalog.groups),
         section(
             ToolId.DOCUMENTS,
             listOf(
@@ -83,15 +98,21 @@ object HubCatalog {
                     icon = Icons.Outlined.FolderOpen,
                     route = DocumentLibraryRoute,
                 ),
+                DocsTool(
+                    titleRes = R.string.pdf_tools_title,
+                    descriptionRes = R.string.pdf_tools_description,
+                    icon = Icons.Outlined.PictureAsPdf,
+                    route = PdfToolsRoute,
+                ),
             ),
         ),
         section(ToolId.DEVICE, DeviceCatalog.groups.flatMap { group -> group.tools }),
         section(ToolId.CLIENTS, ClientAccountsCatalog.tools),
-        section(ToolId.HEALTH, HealthCatalog.tools),
-        section(ToolId.SECURITY, SecurityCatalog.tools),
+        groupedSection(ToolId.HEALTH, HealthCatalog.groups),
+        groupedSection(ToolId.SECURITY, SecurityCatalog.groups),
         section(ToolId.UTILITIES, UtilitiesCatalog.tools),
         section(ToolId.PRINTERS, PrintersCatalog.tools),
-        section(ToolId.STLS, StlToolsCatalog.tools),
+        groupedSection(ToolId.STLS, StlToolsCatalog.groups),
     )
 
     /** Número real de herramientas del hub. */
@@ -115,15 +136,32 @@ object HubCatalog {
 
     private fun section(id: ToolId, tools: List<CatalogTool>): HubSection = HubSection(
         id = id,
-        tools = tools.map { tool ->
-            HubTool(
-                key = "${id.name}:${tool.titleRes}",
-                titleRes = tool.titleRes,
-                descriptionRes = tool.descriptionRes,
-                icon = tool.icon,
-                route = tool.route,
+        tools = tools.map { tool -> hubTool(id, tool) },
+    )
+
+    private fun groupedSection(id: ToolId, groups: List<CatalogGroup>): HubSection {
+        val hubGroups = groups.map { group ->
+            val tools = group.tools.map { tool -> hubTool(id, tool) }
+            HubGroup(
+                key = "${id.name}:${group.titleRes}",
+                titleRes = group.titleRes,
+                icon = tools.first().icon,
+                tools = tools,
             )
-        },
+        }
+        return HubSection(
+            id = id,
+            tools = hubGroups.flatMap { group -> group.tools },
+            groups = hubGroups,
+        )
+    }
+
+    private fun hubTool(id: ToolId, tool: CatalogTool): HubTool = HubTool(
+        key = "${id.name}:${tool.titleRes}",
+        titleRes = tool.titleRes,
+        descriptionRes = tool.descriptionRes,
+        icon = tool.icon,
+        route = tool.route,
     )
 
     /** Sección a la que pertenece una herramienta. */

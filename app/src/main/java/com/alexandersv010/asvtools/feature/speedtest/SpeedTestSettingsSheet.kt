@@ -38,6 +38,8 @@ import com.alexandersv010.asvtools.core.ui.components.CollapsibleSettingsGroup
 import com.alexandersv010.asvtools.core.ui.components.SettingsChoiceRow
 import com.alexandersv010.asvtools.core.ui.components.SettingsEmpty
 import com.alexandersv010.asvtools.core.ui.components.SettingsHint
+import com.alexandersv010.asvtools.core.ui.components.asvSheetContainerColor
+import com.alexandersv010.asvtools.core.ui.components.asvSheetShape
 
 /**
  * Hoja de ajustes del test de velocidad.
@@ -75,6 +77,8 @@ fun SpeedTestSettingsSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
         modifier = modifier,
+        shape = asvSheetShape(),
+        containerColor = asvSheetContainerColor(),
     ) {
         Column(
             modifier = Modifier

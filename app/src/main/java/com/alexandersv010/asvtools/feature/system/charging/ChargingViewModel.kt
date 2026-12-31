@@ -19,17 +19,19 @@ import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 
 /**
- * ViewModel del diagnóstico de carga.
+ * ViewModel del diagnóstico de carga y del comprobador de cargador.
  *
  * Lee la batería cada 2 s, corrige el signo de la corriente con la tendencia
  * del nivel y calcula %/hora y tiempo hasta el 100 % con muestras reales. La
  * marca de comparación parte la lista en «antes» y «después» del cambio de
- * cargador o cable.
+ * cargador o cable. El comprobador añade la media de las últimas 10 lecturas,
+ * el pico de la sesión y etiquetas de cargador guardadas en DataStore.
  */
 @HiltViewModel
 class ChargingViewModel @Inject constructor(
     @ApplicationContext context: Context,
     private val historyRepository: GlobalHistoryRepository,
+    private val chargerPreferences: ChargerPreferences,
 ) : ViewModel() {
 
     private val reader = BatteryReader(context)
@@ -38,6 +40,11 @@ class ChargingViewModel @Inject constructor(
     val uiState: StateFlow<ChargingUiState> = _uiState.asStateFlow()
 
     init {
+        viewModelScope.launch {
+            chargerPreferences.records.collect { records ->
+                _uiState.update { state -> state.copy(savedChargers = records) }
+            }
+        }
         viewModelScope.launch(Dispatchers.Default) {
             var lastLevel: Int? = null
             var trend = CurrentTrend.UNKNOWN
@@ -76,6 +83,9 @@ class ChargingViewModel @Inject constructor(
                             null
                         },
                         signCorrected = isSignCorrected(raw.currentMa, correctedMa),
+                        averageCurrentMa = ChargerMath.averageCurrentMa(samples),
+                        averagePowerW = ChargerMath.averagePowerW(samples),
+                        peakPowerW = ChargerMath.sessionPeakPowerW(samples),
                     )
                 }
 
@@ -117,6 +127,53 @@ class ChargingViewModel @Inject constructor(
 
     fun onSavedNoticeShown() {
         _uiState.update { state -> state.copy(savedNotice = false) }
+    }
+
+    fun onChargerLabelChanged(value: String) {
+        _uiState.update { state ->
+            state.copy(
+                chargerLabel = value.take(ChargerMath.MAX_LABEL_LENGTH),
+                chargerLabelError = false,
+                chargerSavedNotice = false,
+            )
+        }
+    }
+
+    /** Guarda la media de las últimas 10 lecturas con la etiqueta escrita. */
+    fun onSaveCharger() {
+        val state = _uiState.value
+        val record = ChargerMath.buildRecord(
+            label = state.chargerLabel,
+            samples = state.samples,
+            timestamp = System.currentTimeMillis(),
+            id = 0L,
+        )
+        if (record == null) {
+            _uiState.update { current ->
+                current.copy(chargerLabelError = true, chargerSavedNotice = false)
+            }
+            return
+        }
+        viewModelScope.launch {
+            chargerPreferences.saveRecord(record)
+            _uiState.update { current ->
+                current.copy(
+                    chargerLabel = "",
+                    chargerLabelError = false,
+                    chargerSavedNotice = true,
+                )
+            }
+        }
+    }
+
+    fun onDeleteCharger(recordId: Long) {
+        viewModelScope.launch { chargerPreferences.deleteRecord(recordId) }
+    }
+
+    fun onChargerNoticeShown() {
+        _uiState.update { state ->
+            state.copy(chargerSavedNotice = false, chargerLabelError = false)
+        }
     }
 
     override fun onCleared() {

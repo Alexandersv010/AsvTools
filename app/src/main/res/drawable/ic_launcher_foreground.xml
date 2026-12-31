@@ -1,37 +1,190 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Símbolo del icono adaptativo: un nodo de red con ondas concéntricas. -->
+<!-- Primer plano del icono adaptativo: cuadrícula 2x2 de baldosas con radar,
+     texto ASV (Poppins Bold convertido a trazados), NFC y Bluetooth.
+     La cuadrícula se escala al 7,2 % y se centra en 54,54 para quedar dentro
+     de la zona segura circular de 66 dp del icono adaptativo. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
+    <group
+        android:translateX="17.136"
+        android:translateY="17.136"
+        android:scaleX="0.072"
+        android:scaleY="0.072">
 
-    <!-- Onda exterior -->
-    <path
-        android:fillColor="#00000000"
-        android:strokeColor="#FFFFFF"
-        android:strokeWidth="2.5"
-        android:strokeAlpha="0.35"
-        android:pathData="M54,54 m-28.5,0 a28.5,28.5 0 1,0 57,0 a28.5,28.5 0 1,0 -57,0" />
+        <!-- Baldosa superior izquierda -->
+        <path android:pathData="M 237 173 L 439 173 A 64 64 0 0 1 503 237 L 503 439 A 64 64 0 0 1 439 503 L 237 503 A 64 64 0 0 1 173 439 L 173 237 A 64 64 0 0 1 237 173 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:type="linear"
+                    android:startX="173"
+                    android:startY="173"
+                    android:endX="173"
+                    android:endY="503">
+                    <item android:color="#31405C" android:offset="0" />
+                    <item android:color="#1C2739" android:offset="1" />
+                </gradient>
+            </aapt:attr>
+        </path>
+        <path
+            android:pathData="M 237 173 L 439 173 A 64 64 0 0 1 503 237 L 503 439 A 64 64 0 0 1 439 503 L 237 503 A 64 64 0 0 1 173 439 L 173 237 A 64 64 0 0 1 237 173 Z"
+            android:fillColor="#00000000"
+            android:strokeColor="#4B6084"
+            android:strokeWidth="6"
+            android:strokeLineJoin="round" />
 
-    <!-- Onda intermedia -->
-    <path
-        android:fillColor="#00000000"
-        android:strokeColor="#FFFFFF"
-        android:strokeWidth="2.5"
-        android:strokeAlpha="0.6"
-        android:pathData="M54,54 m-21,0 a21,21 0 1,0 42,0 a21,21 0 1,0 -42,0" />
+        <!-- Baldosa superior derecha (azul) -->
+        <path android:pathData="M 585 173 L 787 173 A 64 64 0 0 1 851 237 L 851 439 A 64 64 0 0 1 787 503 L 585 503 A 64 64 0 0 1 521 439 L 521 237 A 64 64 0 0 1 585 173 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:type="linear"
+                    android:startX="585"
+                    android:startY="173"
+                    android:endX="585"
+                    android:endY="503">
+                    <item android:color="#7AA5FF" android:offset="0" />
+                    <item android:color="#4877EE" android:offset="1" />
+                </gradient>
+            </aapt:attr>
+        </path>
+        <path
+            android:pathData="M 585 173 L 787 173 A 64 64 0 0 1 851 237 L 851 439 A 64 64 0 0 1 787 503 L 585 503 A 64 64 0 0 1 521 439 L 521 237 A 64 64 0 0 1 585 173 Z"
+            android:fillColor="#00000000"
+            android:strokeColor="#3E6CE0"
+            android:strokeWidth="6"
+            android:strokeLineJoin="round" />
 
-    <!-- Onda interior -->
-    <path
-        android:fillColor="#00000000"
-        android:strokeColor="#FFFFFF"
-        android:strokeWidth="2.5"
-        android:strokeAlpha="0.9"
-        android:pathData="M54,54 m-13.5,0 a13.5,13.5 0 1,0 27,0 a13.5,13.5 0 1,0 -27,0" />
+        <!-- Baldosa inferior derecha -->
+        <path android:pathData="M 585 521 L 787 521 A 64 64 0 0 1 851 585 L 851 787 A 64 64 0 0 1 787 851 L 585 851 A 64 64 0 0 1 521 787 L 521 585 A 64 64 0 0 1 585 521 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:type="linear"
+                    android:startX="585"
+                    android:startY="521"
+                    android:endX="585"
+                    android:endY="851">
+                    <item android:color="#31405C" android:offset="0" />
+                    <item android:color="#1C2739" android:offset="1" />
+                </gradient>
+            </aapt:attr>
+        </path>
+        <path
+            android:pathData="M 585 521 L 787 521 A 64 64 0 0 1 851 585 L 851 787 A 64 64 0 0 1 787 851 L 585 851 A 64 64 0 0 1 521 787 L 521 585 A 64 64 0 0 1 585 521 Z"
+            android:fillColor="#00000000"
+            android:strokeColor="#4B6084"
+            android:strokeWidth="6"
+            android:strokeLineJoin="round" />
 
-    <!-- Nodo central -->
-    <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M54,54 m-6,0 a6,6 0 1,0 12,0 a6,6 0 1,0 -12,0" />
+        <!-- Baldosa inferior izquierda -->
+        <path android:pathData="M 237 521 L 439 521 A 64 64 0 0 1 503 585 L 503 787 A 64 64 0 0 1 439 851 L 237 851 A 64 64 0 0 1 173 787 L 173 585 A 64 64 0 0 1 237 521 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:type="linear"
+                    android:startX="173"
+                    android:startY="521"
+                    android:endX="173"
+                    android:endY="851">
+                    <item android:color="#31405C" android:offset="0" />
+                    <item android:color="#1C2739" android:offset="1" />
+                </gradient>
+            </aapt:attr>
+        </path>
+        <path
+            android:pathData="M 237 521 L 439 521 A 64 64 0 0 1 503 585 L 503 787 A 64 64 0 0 1 439 851 L 237 851 A 64 64 0 0 1 173 787 L 173 585 A 64 64 0 0 1 237 521 Z"
+            android:fillColor="#00000000"
+            android:strokeColor="#4B6084"
+            android:strokeWidth="6"
+            android:strokeLineJoin="round" />
+
+        <!-- Brillos superiores de las baldosas -->
+        <path
+            android:pathData="M 212 178 L 464 178"
+            android:fillColor="#00000000"
+            android:strokeColor="#FFFFFF"
+            android:strokeAlpha="0.10"
+            android:strokeWidth="4" />
+        <path
+            android:pathData="M 560 178 L 812 178"
+            android:fillColor="#00000000"
+            android:strokeColor="#FFFFFF"
+            android:strokeAlpha="0.35"
+            android:strokeWidth="4" />
+        <path
+            android:pathData="M 560 526 L 812 526"
+            android:fillColor="#00000000"
+            android:strokeColor="#FFFFFF"
+            android:strokeAlpha="0.10"
+            android:strokeWidth="4" />
+        <path
+            android:pathData="M 212 526 L 464 526"
+            android:fillColor="#00000000"
+            android:strokeColor="#FFFFFF"
+            android:strokeAlpha="0.10"
+            android:strokeWidth="4" />
+
+        <!-- Radar (superior izquierda) -->
+        <path
+            android:pathData="M 313.81 264.66 A 78 78 0 1 1 257.63 355.88"
+            android:fillColor="#00000000"
+            android:strokeColor="#EEF2F8"
+            android:strokeWidth="14"
+            android:strokeLineCap="round" />
+        <path
+            android:pathData="M 320.54 289.77 A 52 52 0 1 1 282.56 347.63"
+            android:fillColor="#00000000"
+            android:strokeColor="#EEF2F8"
+            android:strokeWidth="14"
+            android:strokeLineCap="round" />
+        <path
+            android:pathData="M 334 340 m -13 0 a 13 13 0 1 0 26 0 a 13 13 0 1 0 -26 0"
+            android:fillColor="#EEF2F8" />
+        <path
+            android:pathData="M 334 340 L 390 284"
+            android:fillColor="#00000000"
+            android:strokeColor="#EEF2F8"
+            android:strokeWidth="13"
+            android:strokeLineCap="round" />
+
+        <!-- ASV (superior derecha): Poppins Bold convertido a trazados -->
+        <path
+            android:pathData="M646.968 360.096H621.816L617.784 372H600.6L624.984 304.608H643.992L668.376 372H651ZM642.744 347.424L634.392 322.752L626.136 347.424Z M674.848 351.84H692.32Q692.704 355.584 694.912 357.552Q697.12 359.52 700.672 359.52Q704.32 359.52 706.432 357.84Q708.544 356.16 708.544 353.184Q708.544 350.688 706.864 349.056Q705.184 347.424 702.736 346.368Q700.288 345.312 695.776 343.968Q689.248 341.952 685.12 339.936Q680.992 337.92 678.016 333.984Q675.04 330.048 675.04 323.712Q675.04 314.304 681.856 308.976Q688.672 303.648 699.616 303.648Q710.752 303.648 717.568 308.976Q724.384 314.304 724.864 323.808H707.104Q706.912 320.544 704.704 318.672Q702.496 316.8 699.04 316.8Q696.064 316.8 694.24 318.384Q692.416 319.968 692.416 322.944Q692.416 326.208 695.488 328.032Q698.56 329.856 705.088 331.968Q711.616 334.176 715.696 336.192Q719.776 338.208 722.752 342.048Q725.728 345.888 725.728 351.936Q725.728 357.696 722.8 362.4Q719.872 367.104 714.304 369.888Q708.736 372.672 701.152 372.672Q693.76 372.672 687.904 370.272Q682.048 367.872 678.544 363.168Q675.04 358.464 674.848 351.84Z M800.072 304.608L776.168 372H755.624L731.72 304.608H749.192L765.896 355.488L782.696 304.608Z"
+            android:fillColor="#FFFFFF" />
+
+        <!-- NFC (inferior izquierda): Material outlined nfc -->
+        <group
+            android:translateX="264"
+            android:translateY="608"
+            android:scaleX="6.15"
+            android:scaleY="6.15">
+            <path
+                android:pathData="M20 2H4c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 18H4V4h16v16zM18 6h-5c-1.1 0-2 .9-2 2v2.28c-.6.35-1 .98-1 1.72 0 1.1.9 2 2 2s2-.9 2-2c0-.74-.4-1.38-1-1.72V8h3v8H8V8h2V6H6v12h12V6z"
+                android:fillColor="#EEF2F8" />
+        </group>
+
+        <!-- Bluetooth (inferior derecha) -->
+        <path
+            android:pathData="M 688 617 L 688 767"
+            android:fillColor="#00000000"
+            android:strokeColor="#EEF2F8"
+            android:strokeWidth="15"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M 688 617 L 728 653 L 647 731"
+            android:fillColor="#00000000"
+            android:strokeColor="#EEF2F8"
+            android:strokeWidth="15"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M 688 767 L 728 731 L 647 653"
+            android:fillColor="#00000000"
+            android:strokeColor="#EEF2F8"
+            android:strokeWidth="15"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+    </group>
 </vector>

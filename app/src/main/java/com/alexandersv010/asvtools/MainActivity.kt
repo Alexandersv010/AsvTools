@@ -15,6 +15,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.alexandersv010.asvtools.core.content.SharedFileInbox
 import com.alexandersv010.asvtools.core.navigation.ToolLaunch
+import com.alexandersv010.asvtools.core.tasks.TaskToolLaunch
 import com.alexandersv010.asvtools.core.theme.AsvToolsTheme
 import com.alexandersv010.asvtools.core.ui.AsvToolsApp
 import com.alexandersv010.asvtools.feature.nfc.writer.NfcWriteDispatcher
@@ -24,9 +25,9 @@ import dagger.hilt.android.AndroidEntryPoint
 /**
  * Única actividad de la app.
  *
- * Aquí se aplica el tema global: el modo (claro/oscuro/sistema) viene de los
- * ajustes persistentes, así que un cambio en Ajustes se refleja en toda la UI
- * sin reiniciar la actividad.
+ * Aquí se aplica el tema global: Luz, Cristal o Sereno viene de los ajustes
+ * persistentes, así que un cambio en Ajustes se refleja en toda la UI sin
+ * reiniciar la actividad.
  */
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
@@ -83,6 +84,7 @@ class MainActivity : ComponentActivity() {
 
     /** Publica la herramienta pedida y avisa si el id ya no existe. */
     private fun notifyUnknownTool(intent: Intent?) {
+        if (TaskToolLaunch.publishFromIntent(intent)) return
         if (ToolLaunch.publishFromIntent(intent)) {
             Toast.makeText(this, R.string.widget_tool_unknown, Toast.LENGTH_SHORT).show()
         }

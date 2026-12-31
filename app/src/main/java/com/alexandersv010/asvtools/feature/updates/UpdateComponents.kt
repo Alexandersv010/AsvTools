@@ -51,6 +51,7 @@ fun UpdatePanel(
         Text(
             text = stringResource(id = R.string.update_hub_title, release.versionName),
             style = MaterialTheme.typography.titleMedium,
+            color = MaterialTheme.colorScheme.onSurface,
         )
         val sizeText = asset?.sizeBytes?.takeIf { it > 0L }?.let { bytes ->
             SettingsMath.formatBytes(bytes)

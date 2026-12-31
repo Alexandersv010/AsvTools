@@ -1,6 +1,6 @@
 package com.alexandersv010.asvtools.feature.system.charging
 
-/** Estado visible del diagnóstico de carga. */
+/** Estado visible del diagnóstico de carga y del comprobador de cargador. */
 data class ChargingUiState(
     val reading: BatteryReading? = null,
     val samples: List<ChargeSample> = emptyList(),
@@ -9,6 +9,13 @@ data class ChargingUiState(
     val comparisonIndex: Int? = null,
     val signCorrected: Boolean = false,
     val savedNotice: Boolean = false,
+    val averageCurrentMa: Double? = null,
+    val averagePowerW: Double? = null,
+    val peakPowerW: Double? = null,
+    val chargerLabel: String = "",
+    val savedChargers: List<ChargerRecord> = emptyList(),
+    val chargerLabelError: Boolean = false,
+    val chargerSavedNotice: Boolean = false,
 ) {
     /** Muestras anteriores al cambio de cargador o cable. */
     val beforeChange: List<ChargeSample>

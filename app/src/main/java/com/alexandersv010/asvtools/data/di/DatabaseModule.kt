@@ -6,10 +6,12 @@ import com.alexandersv010.asvtools.data.local.AsvToolsDatabase
 import com.alexandersv010.asvtools.data.local.BtDao
 import com.alexandersv010.asvtools.data.local.BufferbloatDao
 import com.alexandersv010.asvtools.data.local.CarrierQualityDao
+import com.alexandersv010.asvtools.data.local.ChargingSessionDao
 import com.alexandersv010.asvtools.data.local.ClientAccountDao
 import com.alexandersv010.asvtools.data.local.ClientVisitDao
 import com.alexandersv010.asvtools.data.local.DashboardDao
 import com.alexandersv010.asvtools.data.local.DatabaseMigrations
+import com.alexandersv010.asvtools.data.local.FilamentSpoolDao
 import com.alexandersv010.asvtools.data.local.FoodDao
 import com.alexandersv010.asvtools.data.local.QuickNoteDao
 import com.alexandersv010.asvtools.data.local.WifiHeatPointDao
@@ -97,6 +99,8 @@ object DatabaseModule {
                 DatabaseMigrations.MIGRATION_31_32,
                 DatabaseMigrations.MIGRATION_32_33,
                 DatabaseMigrations.MIGRATION_33_34,
+                DatabaseMigrations.MIGRATION_34_35,
+                DatabaseMigrations.MIGRATION_35_36,
             )
             .build()
 
@@ -219,4 +223,12 @@ object DatabaseModule {
 
     @Provides
     fun provideDashboardDao(database: AsvToolsDatabase): DashboardDao = database.dashboardDao()
+
+    @Provides
+    fun provideFilamentSpoolDao(database: AsvToolsDatabase): FilamentSpoolDao =
+        database.filamentSpoolDao()
+
+    @Provides
+    fun provideChargingSessionDao(database: AsvToolsDatabase): ChargingSessionDao =
+        database.chargingSessionDao()
 }

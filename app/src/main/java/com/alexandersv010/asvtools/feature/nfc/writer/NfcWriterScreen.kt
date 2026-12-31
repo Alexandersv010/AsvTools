@@ -305,7 +305,7 @@ fun NfcWriterScreen(
 
 /** Resumen exacto de lo que se va a escribir, con el aviso de sobrescritura. */
 @Composable
-private fun NfcWriteConfirmation(
+internal fun NfcWriteConfirmation(
     draft: NfcWriteDraft,
     preview: NfcWritePreview,
     lockAfterWrite: Boolean,
@@ -374,7 +374,7 @@ private fun NfcWriteConfirmation(
  * mode del lector.
  */
 @Composable
-private fun NfcWriteForegroundDispatch(
+internal fun NfcWriteForegroundDispatch(
     adapter: NfcAdapter?,
     activity: ComponentActivity?,
     listening: Boolean,

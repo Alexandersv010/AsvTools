@@ -55,6 +55,7 @@ import com.alexandersv010.asvtools.R
 import com.alexandersv010.asvtools.core.permissions.AsvToolsPermissions
 import com.alexandersv010.asvtools.core.permissions.PermissionsExplanationDialog
 import com.alexandersv010.asvtools.core.permissions.rememberPermissionsRequest
+import com.alexandersv010.asvtools.core.theme.warningColor
 import com.alexandersv010.asvtools.feature.calc.StatsSnapshot
 import com.alexandersv010.asvtools.feature.calc.formatNumber
 
@@ -282,12 +283,7 @@ private fun SoundReadingCard(
 ) {
     val level = uiState.levelDb
     val band = level?.let { value -> soundBand(value) }
-    val color = when (band) {
-        SoundBand.QUIET -> QuietColor
-        SoundBand.MODERATE -> ModerateColor
-        SoundBand.LOUD -> LoudColor
-        null -> MaterialTheme.colorScheme.onSurfaceVariant
-    }
+    val color = soundBandColor(band)
     val bandLabel = when (band) {
         SoundBand.QUIET -> stringResource(id = R.string.sound_band_quiet)
         SoundBand.MODERATE -> stringResource(id = R.string.sound_band_moderate)
@@ -354,12 +350,7 @@ private fun SoundChart(
 ) {
     val lineColor = MaterialTheme.colorScheme.primary
     val gridColor = MaterialTheme.colorScheme.outlineVariant
-    val dotColor = when (samples.lastOrNull()?.let { value -> soundBand(value) }) {
-        SoundBand.QUIET -> QuietColor
-        SoundBand.MODERATE -> ModerateColor
-        SoundBand.LOUD -> LoudColor
-        null -> lineColor
-    }
+    val dotColor = soundBandColor(samples.lastOrNull()?.let { value -> soundBand(value) })
 
     Canvas(
         modifier = modifier
@@ -549,6 +540,10 @@ private fun openAppSettings(context: Context) {
     runCatching { context.startActivity(intent) }
 }
 
-private val QuietColor = Color(0xFF2E7D32)
-private val ModerateColor = Color(0xFFEF6C00)
-private val LoudColor = Color(0xFFC62828)
+@Composable
+private fun soundBandColor(band: SoundBand?): Color = when (band) {
+    SoundBand.QUIET -> MaterialTheme.colorScheme.tertiary
+    SoundBand.MODERATE -> warningColor()
+    SoundBand.LOUD -> MaterialTheme.colorScheme.error
+    null -> MaterialTheme.colorScheme.onSurfaceVariant
+}

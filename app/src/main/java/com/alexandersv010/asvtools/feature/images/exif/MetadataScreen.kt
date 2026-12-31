@@ -279,6 +279,7 @@ private fun MetadataCard(
     val date = formatExifDate(snapshot.dateTimeOriginal)
     val exposure = snapshot.exposureTime?.let { value -> "$value s" }
     val focal = snapshot.focalLength?.let { value -> "$value mm" }
+    val aperture = formatAperture(snapshot.aperture)
     val mapUrl = snapshot.openStreetMapUrl()
 
     SectionCard(
@@ -292,6 +293,7 @@ private fun MetadataCard(
             snapshot.iso,
             exposure,
             focal,
+            aperture,
         ).isNotEmpty()
 
         if (!hasAny) {
@@ -322,6 +324,9 @@ private fun MetadataCard(
         }
         focal?.let {
             DetailRow(label = stringResource(id = R.string.metadata_label_focal), value = it)
+        }
+        aperture?.let {
+            DetailRow(label = stringResource(id = R.string.metadata_label_aperture), value = it)
         }
         DetailRow(
             label = stringResource(id = R.string.metadata_label_location),

@@ -6,10 +6,15 @@ import android.os.Build
 import android.provider.MediaStore
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.alexandersv010.asvtools.R
+import com.alexandersv010.asvtools.core.tasks.TaskManager
+import com.alexandersv010.asvtools.core.tasks.TaskReporter
+import com.alexandersv010.asvtools.core.tasks.TaskTool
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import android.content.Context
 import javax.inject.Inject
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -72,12 +77,12 @@ data class StorageUiState(
 class StorageAnalyzerViewModel @Inject constructor(
     @ApplicationContext private val context: Context,
     private val scanner: StorageScanner,
+    private val taskManager: TaskManager,
 ) : ViewModel() {
 
-    private val mutableUiState = MutableStateFlow(StorageUiState())
-    val uiState: StateFlow<StorageUiState> = mutableUiState.asStateFlow()
+    private val mutableUiState: MutableStateFlow<StorageUiState> get() = sharedState
+    val uiState: StateFlow<StorageUiState> = sharedState.asStateFlow()
 
-    private var duplicateJob: Job? = null
     private var deleteRequestCounter = 0L
 
     init {
@@ -95,7 +100,8 @@ class StorageAnalyzerViewModel @Inject constructor(
     }
 
     fun refresh(keepNotice: Boolean = false) {
-        duplicateJob?.cancel()
+        if (taskManager.isActive(DUP_TASK_ID) && keepNotice) return
+        if (!keepNotice) taskManager.cancel(DUP_TASK_ID)
         quickHashes.clear()
         val mediaAccess = scanner.hasMediaAccess()
         val usageAccess = scanner.hasUsageAccess()
@@ -113,27 +119,45 @@ class StorageAnalyzerViewModel @Inject constructor(
                 selectedDuplicateIds = emptySet(),
             )
         }
-        viewModelScope.launch {
-            val result = scanner.scan()
-            val files = result.files
-            val categories = buildCategories(
-                files = files,
-                appsBytes = result.appsBytes,
-                appsCount = result.appsCount,
-            )
-            mutableUiState.update { state ->
-                state.copy(
-                    isLoading = false,
-                    hasMediaAccess = mediaAccess,
-                    hasUsageAccess = usageAccess,
-                    totalBytes = result.totalBytes,
-                    freeBytes = result.freeBytes,
+        if (taskManager.isActive(SCAN_TASK_ID)) return
+        val title = context.getString(R.string.task_tool_storage)
+        val phase = context.getString(R.string.task_phase_analyzing)
+        taskManager.launch(
+            id = SCAN_TASK_ID,
+            toolId = TaskTool.STORAGE.key,
+            title = title,
+            phase = phase,
+            indeterminate = true,
+        ) {
+            try {
+                val result = scanner.scan()
+                val files = result.files
+                val categories = buildCategories(
                     files = files,
-                    categories = categories,
-                    largest = StorageMath.largest(files, LARGEST_LIMIT),
                     appsBytes = result.appsBytes,
                     appsCount = result.appsCount,
                 )
+                mutableUiState.update { state ->
+                    state.copy(
+                        isLoading = false,
+                        hasMediaAccess = mediaAccess,
+                        hasUsageAccess = usageAccess,
+                        totalBytes = result.totalBytes,
+                        freeBytes = result.freeBytes,
+                        files = files,
+                        categories = categories,
+                        largest = StorageMath.largest(files, LARGEST_LIMIT),
+                        appsBytes = result.appsBytes,
+                        appsCount = result.appsCount,
+                    )
+                }
+                update(1f, phase)
+            } catch (cancelled: CancellationException) {
+                mutableUiState.update { state -> state.copy(isLoading = false) }
+                throw cancelled
+            } catch (error: Exception) {
+                mutableUiState.update { state -> state.copy(isLoading = false) }
+                throw error
             }
         }
     }
@@ -166,6 +190,8 @@ class StorageAnalyzerViewModel @Inject constructor(
             return
         }
 
+        if (taskManager.isActive(DUP_TASK_ID)) return
+        val hashingPhase = context.getString(R.string.task_phase_hashing)
         mutableUiState.update { state ->
             state.copy(
                 isScanningDuplicates = true,
@@ -177,8 +203,22 @@ class StorageAnalyzerViewModel @Inject constructor(
                 notice = null,
             )
         }
-        duplicateJob = viewModelScope.launch {
-            val entries = mutableListOf<DuplicateEntry>()
+        taskManager.launch(
+            id = DUP_TASK_ID,
+            toolId = TaskTool.STORAGE.key,
+            title = context.getString(R.string.task_tool_storage),
+            phase = hashingPhase,
+        ) {
+            runDuplicateScan(candidates, hashingPhase)
+        }
+    }
+
+    private suspend fun TaskReporter.runDuplicateScan(
+        candidates: List<StorageFileInfo>,
+        hashingPhase: String,
+    ) {
+        val entries = mutableListOf<DuplicateEntry>()
+        try {
             var processed = 0
             candidates.forEach { file ->
                 val quick = scanner.quickHash(file.uri)
@@ -191,6 +231,8 @@ class StorageAnalyzerViewModel @Inject constructor(
                 processed += 1
                 if (processed % PROGRESS_EVERY == 0) {
                     mutableUiState.update { state -> state.copy(duplicateProgress = processed) }
+                    val fraction = processed.toFloat() / candidates.size.toFloat().coerceAtLeast(1f)
+                    update(fraction * 0.3f, hashingPhase)
                 }
             }
 
@@ -214,6 +256,12 @@ class StorageAnalyzerViewModel @Inject constructor(
                 fullDone += 1
                 if (fullDone % PROGRESS_EVERY == 0 || fullDone == fullTotal) {
                     mutableUiState.update { state -> state.copy(duplicateProgress = fullDone) }
+                    val fraction = if (fullTotal > 0) {
+                        fullDone.toFloat() / fullTotal.toFloat()
+                    } else {
+                        1f
+                    }
+                    update(0.3f + fraction * 0.7f, hashingPhase)
                 }
             }
             val groups = StorageMath.groupDuplicates(entries)
@@ -228,13 +276,35 @@ class StorageAnalyzerViewModel @Inject constructor(
                     notice = if (truncated) StorageNotice.HASH_LIMIT else state.notice,
                 )
             }
+            update(1f, hashingPhase)
+        } catch (cancelled: CancellationException) {
+            quickHashes.clear()
+            mutableUiState.update { state ->
+                state.copy(
+                    isScanningDuplicates = false,
+                    duplicateProgress = 0,
+                    duplicateTotal = 0,
+                    duplicatesScanned = false,
+                    duplicates = emptyList(),
+                    selectedDuplicateIds = emptySet(),
+                )
+            }
+            throw cancelled
+        } catch (error: Exception) {
+            quickHashes.clear()
+            mutableUiState.update { state ->
+                state.copy(
+                    isScanningDuplicates = false,
+                    duplicateProgress = 0,
+                    duplicateTotal = 0,
+                )
+            }
+            throw error
         }
     }
 
     fun cancelDuplicateScan() {
-        duplicateJob?.cancel()
-        duplicateJob = null
-        quickHashes.clear()
+        taskManager.cancel(DUP_TASK_ID)
         mutableUiState.update { state ->
             state.copy(
                 isScanningDuplicates = false,
@@ -394,5 +464,8 @@ class StorageAnalyzerViewModel @Inject constructor(
         const val LARGEST_LIMIT = 25
         const val MAX_HASH_FILES = 4_000
         const val PROGRESS_EVERY = 8
+        const val SCAN_TASK_ID = "storage_scan"
+        const val DUP_TASK_ID = "storage_duplicates"
+        val sharedState = MutableStateFlow(StorageUiState())
     }
 }

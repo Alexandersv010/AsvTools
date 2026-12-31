@@ -2,14 +2,18 @@ package com.alexandersv010.asvtools.feature.audio
 
 import androidx.annotation.StringRes
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.ShowChart
 import androidx.compose.material.icons.outlined.GraphicEq
+import androidx.compose.material.icons.outlined.Hearing
 import androidx.compose.material.icons.outlined.MusicNote
 import androidx.compose.material.icons.outlined.NotificationsActive
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.alexandersv010.asvtools.R
 import com.alexandersv010.asvtools.core.tools.CatalogTool
 import com.alexandersv010.asvtools.core.navigation.AudioEmergencyRoute
+import com.alexandersv010.asvtools.core.navigation.HearingRangeRoute
 import com.alexandersv010.asvtools.core.navigation.MorseRoute
+import com.alexandersv010.asvtools.core.navigation.SpectrumRoute
 import com.alexandersv010.asvtools.core.navigation.ToneGeneratorRoute
 
 /** Identidad estable de cada herramienta de la sección. */
@@ -17,6 +21,8 @@ enum class AudioToolId {
     TONE_GENERATOR,
     EMERGENCY,
     MORSE,
+    SPECTRUM,
+    HEARING_RANGE,
 }
 
 /** Una herramienta de «Audio»; [route] null la pinta como «Próximamente». */
@@ -74,6 +80,20 @@ object AudioCatalog {
                     descriptionRes = R.string.audio_tool_morse_description,
                     icon = Icons.Outlined.GraphicEq,
                     route = MorseRoute,
+                ),
+                AudioTool(
+                    id = AudioToolId.SPECTRUM,
+                    titleRes = R.string.audio_tool_spectrum_title,
+                    descriptionRes = R.string.audio_tool_spectrum_description,
+                    icon = Icons.AutoMirrored.Outlined.ShowChart,
+                    route = SpectrumRoute,
+                ),
+                AudioTool(
+                    id = AudioToolId.HEARING_RANGE,
+                    titleRes = R.string.audio_tool_hearing_title,
+                    descriptionRes = R.string.audio_tool_hearing_description,
+                    icon = Icons.Outlined.Hearing,
+                    route = HearingRangeRoute,
                 ),
             ),
         ),

@@ -62,6 +62,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.alexandersv010.asvtools.R
+import com.alexandersv010.asvtools.core.theme.onColor
 import com.alexandersv010.asvtools.feature.nfc.reader.NfcMessageCard
 import com.google.accompanist.permissions.ExperimentalPermissionsApi
 import com.google.accompanist.permissions.PermissionStatus
@@ -362,7 +363,7 @@ private fun CameraWithGuide(
         Text(
             text = stringResource(id = R.string.codes_guide_hint),
             style = MaterialTheme.typography.labelMedium,
-            color = Color.White,
+            color = onColor(Color.Black),
             modifier = Modifier
                 .align(Alignment.BottomCenter)
                 .padding(12.dp)

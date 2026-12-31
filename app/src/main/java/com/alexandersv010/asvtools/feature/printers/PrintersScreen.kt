@@ -74,11 +74,6 @@ fun PrintersScreen(
             items(items = PrintersCatalog.tools, key = { tool -> tool.titleRes }) { tool ->
                 Card(
                     modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(Radius.group),
-                    colors = CardDefaults.cardColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-                    ),
-                    elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
                 ) {
                     Column(modifier = Modifier.padding(horizontal = Spacing.md, vertical = Spacing.xs)) {
                         ToolRow(

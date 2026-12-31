@@ -18,21 +18,29 @@ import org.junit.Test
 class ToolSectionMapperTest {
 
     @Test
-    fun `las 128 herramientas del catalogo resuelven su seccion`() {
+    fun `las 160 entradas del catalogo resuelven su seccion`() {
+        val sectionsByRoute = mutableMapOf<String, MutableSet<ToolId>>()
+        HubCatalog.sections.forEach { section ->
+            section.tools.forEach { tool ->
+                val route = tool.route ?: return@forEach
+                val routeName = route::class.qualifiedName ?: return@forEach
+                sectionsByRoute.getOrPut(routeName) { mutableSetOf() } += section.id
+            }
+        }
         var count = 0
         HubCatalog.sections.forEach { section ->
             section.tools.forEach { tool ->
                 val route = tool.route ?: return@forEach
                 val routeName = route::class.qualifiedName
-                assertEquals(
+                val resolved = ToolSectionMapper.sectionForRoute(routeName)
+                assertTrue(
                     "Sección incorrecta para ${tool.key}",
-                    section.id,
-                    ToolSectionMapper.sectionForRoute(routeName),
+                    resolved in sectionsByRoute[routeName].orEmpty(),
                 )
                 count += 1
             }
         }
-        assertEquals(128, count)
+        assertEquals(160, count)
         assertEquals(20, HubCatalog.sections.size)
     }
 

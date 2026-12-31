@@ -1,8 +1,13 @@
 package com.alexandersv010.asvtools.feature.networktools.stability
 
+import android.content.Context
+import com.alexandersv010.asvtools.R
+import com.alexandersv010.asvtools.core.tasks.TaskManager
+import com.alexandersv010.asvtools.core.tasks.TaskTool
 import com.alexandersv010.asvtools.data.local.entity.StabilitySampleEntity
 import com.alexandersv010.asvtools.data.local.entity.StabilitySessionEntity
 import com.alexandersv010.asvtools.data.repository.StabilityRepository
+import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.CoroutineScope
@@ -29,6 +34,8 @@ import kotlinx.coroutines.launch
 class StabilityMonitor @Inject constructor(
     private val repository: StabilityRepository,
     private val probe: StabilityProbe,
+    private val taskManager: TaskManager,
+    @ApplicationContext private val appContext: Context,
 ) {
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
@@ -73,6 +80,14 @@ class StabilityMonitor @Inject constructor(
             sessionId = null,
         )
 
+        taskManager.registerExternal(
+            id = TASK_ID,
+            toolId = TaskTool.STABILITY.key,
+            title = appContext.getString(R.string.task_tool_stability),
+            phase = appContext.getString(R.string.task_phase_testing),
+            onCancel = { stopAndSave() },
+        )
+
         val generation = runId
         job = scope.launch { runMonitoring(generation) }
     }
@@ -90,6 +105,7 @@ class StabilityMonitor @Inject constructor(
         job = null
         acceptingSamples = false
         activeJob.cancel()
+        taskManager.finishExternal(TASK_ID, success = true)
 
         val snapshot = synchronized(samples) { samples.toList() }
         val snapshotHost = activeHost
@@ -218,5 +234,9 @@ class StabilityMonitor @Inject constructor(
                 )
             }
         }
+    }
+
+    private companion object {
+        const val TASK_ID = "stability"
     }
 }

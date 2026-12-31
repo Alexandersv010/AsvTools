@@ -4,13 +4,12 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Settings
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.alexandersv010.asvtools.core.tasks.RunningTask
+import com.alexandersv010.asvtools.core.tasks.TaskManager
 import com.alexandersv010.asvtools.core.tools.HubCatalog
 import com.alexandersv010.asvtools.core.tools.HubOrder
-import com.alexandersv010.asvtools.core.tools.HubRecentMath
-import com.alexandersv010.asvtools.core.tools.HubRecentSource
 import com.alexandersv010.asvtools.core.tools.ToolRegistry
 import com.alexandersv010.asvtools.core.tools.ToolId
-import com.alexandersv010.asvtools.data.local.ToolHistoryDao
 import com.alexandersv010.asvtools.data.repository.NfcTagRepository
 import com.alexandersv010.asvtools.data.repository.ScanRepository
 import com.alexandersv010.asvtools.feature.updates.UpdateManager
@@ -36,12 +35,15 @@ class HubViewModel @Inject constructor(
     scanRepository: ScanRepository,
     nfcTagRepository: NfcTagRepository,
     private val preferences: HubPreferencesRepository,
-    toolHistoryDao: ToolHistoryDao,
     private val updateManager: UpdateManager,
+    private val taskManager: TaskManager,
 ) : ViewModel() {
 
     /** Estado de la actualización disponible, compartido con Ajustes. */
     val updateState: StateFlow<UpdateUiState> = updateManager.uiState
+
+    /** Tareas largas en curso, visibles como tarjetas arriba del hub. */
+    val tasks: StateFlow<List<RunningTask>> = taskManager.tasks
 
     init {
         // Comprobación en segundo plano: no bloquea el arranque y como mucho
@@ -80,8 +82,8 @@ class HubViewModel @Inject constructor(
         base,
         preferences.sectionOrder,
         preferences.favoriteTools,
-        toolHistoryDao.observeRecent(limit = 60),
-    ) { statuses, storedOrder, favoriteKeys, history ->
+        preferences.recentTools,
+    ) { statuses, storedOrder, favoriteKeys, recentTools ->
         val order = HubOrder.sanitize(storedOrder.map { id -> id.name })
         val sections = order.mapNotNull { id ->
             val section = HubCatalog.byId[id] ?: return@mapNotNull null
@@ -89,22 +91,19 @@ class HubViewModel @Inject constructor(
             HubSectionUi(section = section, tool = tool)
         }
 
-        val validSections = HubCatalog.sections.map { section -> section.id.name }.toSet()
-        val recent = HubRecentMath.pick(
-            entries = history.map { entity ->
-                HubRecentSource(
-                    title = entity.title,
-                    sectionName = entity.toolId.orEmpty(),
-                )
-            },
-            validSections = validSections,
-        ).mapNotNull { item ->
-            val sectionId = ToolId.entries.firstOrNull { id -> id.name == item.sectionName }
+        val recent = recentTools.mapNotNull { entry ->
+            val ref = HubCatalog.byKey[entry.key] ?: return@mapNotNull null
+            val sectionTitleRes = ToolRegistry.tools
+                .firstOrNull { tool -> tool.id == ref.sectionId }
+                ?.titleRes
                 ?: return@mapNotNull null
             HubRecent(
-                title = item.title,
-                icon = sectionIcon(sectionId),
-                route = sectionRoute(sectionId),
+                key = entry.key,
+                titleRes = ref.tool.titleRes,
+                sectionTitleRes = sectionTitleRes,
+                icon = ref.tool.icon,
+                route = ref.tool.route,
+                openedAt = entry.openedAt,
             )
         }
 
@@ -144,6 +143,11 @@ class HubViewModel @Inject constructor(
         viewModelScope.launch { preferences.toggleFavoriteTool(key) }
     }
 
+    /** Guarda una herramienta como última abierta para «Sigue donde lo dejaste». */
+    fun recordToolOpen(key: String) {
+        viewModelScope.launch { preferences.recordRecentTool(key) }
+    }
+
     /** Mueve una sección una posición y guarda el orden. */
     fun moveSection(id: ToolId, offset: Int) {
         viewModelScope.launch {
@@ -168,11 +172,8 @@ class HubViewModel @Inject constructor(
 
     fun refreshUpdatePermission() = updateManager.refreshInstallPermission()
 
-    private fun sectionIcon(id: ToolId) =
-        ToolRegistry.tools.firstOrNull { it.id == id }?.icon
-            ?: HubCatalog.byId[id]?.tools?.firstOrNull()?.icon
-            ?: Icons.Outlined.Settings
+    fun cancelTask(taskId: String) {
+        taskManager.cancel(taskId)
+    }
 
-    private fun sectionRoute(id: ToolId): Any? =
-        ToolRegistry.tools.firstOrNull { it.id == id }?.route
 }

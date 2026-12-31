@@ -4,15 +4,18 @@ import androidx.annotation.StringRes
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Explore
 import androidx.compose.material.icons.outlined.Route
+import androidx.compose.material.icons.outlined.WbSunny
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.alexandersv010.asvtools.R
 import com.alexandersv010.asvtools.core.tools.CatalogTool
 import com.alexandersv010.asvtools.core.navigation.CompassRoute
 import com.alexandersv010.asvtools.core.navigation.RouteTrackerRoute
+import com.alexandersv010.asvtools.core.navigation.SunMoonRoute
 
 /** Identidad estable de cada herramienta de la sección Brújula y ruta. */
 enum class CompassToolId {
     COMPASS,
+    SUN_MOON,
     ROUTE_TRACKER,
 }
 
@@ -55,6 +58,13 @@ object CompassToolsCatalog {
                     descriptionRes = R.string.compass_tool_compass_description,
                     icon = Icons.Outlined.Explore,
                     route = CompassRoute,
+                ),
+                CompassTool(
+                    id = CompassToolId.SUN_MOON,
+                    titleRes = R.string.compass_tool_sunmoon_title,
+                    descriptionRes = R.string.compass_tool_sunmoon_description,
+                    icon = Icons.Outlined.WbSunny,
+                    route = SunMoonRoute,
                 ),
             ),
         ),

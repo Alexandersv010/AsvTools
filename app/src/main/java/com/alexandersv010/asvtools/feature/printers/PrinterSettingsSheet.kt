@@ -18,6 +18,8 @@ import com.alexandersv010.asvtools.core.theme.Spacing
 import com.alexandersv010.asvtools.core.ui.components.SettingsChoiceRow
 import com.alexandersv010.asvtools.core.ui.components.SettingsGroupCard
 import com.alexandersv010.asvtools.core.ui.components.SettingsHint
+import com.alexandersv010.asvtools.core.ui.components.asvSheetContainerColor
+import com.alexandersv010.asvtools.core.ui.components.asvSheetShape
 
 /** Hoja de ajustes de la sección Impresoras 3D. */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -31,6 +33,8 @@ fun PrinterSettingsSheet(
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
+        shape = asvSheetShape(),
+        containerColor = asvSheetContainerColor(),
     ) {
         Column(
             modifier = Modifier

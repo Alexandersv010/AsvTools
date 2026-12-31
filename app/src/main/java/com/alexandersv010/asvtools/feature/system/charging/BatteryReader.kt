@@ -15,6 +15,7 @@ data class BatteryReading(
     val plugged: Boolean,
     val powerW: Double,
     val supported: Boolean,
+    val plugType: PlugType = PlugType.NONE,
 )
 
 /**
@@ -68,6 +69,15 @@ class BatteryReader(private val context: Context) {
             plugged = pluggedValue != 0,
             powerW = powerWatts(currentMa, voltageV),
             supported = supported,
+            plugType = plugTypeOf(pluggedValue),
         )
+    }
+
+    private fun plugTypeOf(pluggedValue: Int): PlugType = when (pluggedValue) {
+        BatteryManager.BATTERY_PLUGGED_AC -> PlugType.AC
+        BatteryManager.BATTERY_PLUGGED_USB -> PlugType.USB
+        BatteryManager.BATTERY_PLUGGED_WIRELESS -> PlugType.WIRELESS
+        0 -> PlugType.NONE
+        else -> PlugType.OTHER
     }
 }

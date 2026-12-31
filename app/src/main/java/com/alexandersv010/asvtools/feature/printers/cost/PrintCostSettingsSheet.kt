@@ -24,6 +24,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import com.alexandersv010.asvtools.R
 import com.alexandersv010.asvtools.core.theme.Spacing
+import com.alexandersv010.asvtools.core.ui.components.asvSheetContainerColor
+import com.alexandersv010.asvtools.core.ui.components.asvSheetShape
 import com.alexandersv010.asvtools.feature.printers.PrintCostDefaults
 
 /** Hoja de ajustes de la calculadora: valores por defecto guardados. */
@@ -58,6 +60,8 @@ fun PrintCostSettingsSheet(
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
+        shape = asvSheetShape(),
+        containerColor = asvSheetContainerColor(),
     ) {
         Column(
             modifier = Modifier

@@ -2,6 +2,8 @@ package com.alexandersv010.asvtools.feature.system
 
 import androidx.annotation.StringRes
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.BatteryAlert
+import androidx.compose.material.icons.outlined.BarChart
 import androidx.compose.material.icons.outlined.BatteryChargingFull
 import androidx.compose.material.icons.outlined.History
 import androidx.compose.material.icons.outlined.PhoneAndroid
@@ -9,8 +11,11 @@ import androidx.compose.material.icons.outlined.Star
 import androidx.compose.material.icons.outlined.Storage
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.alexandersv010.asvtools.R
+import com.alexandersv010.asvtools.core.tools.CatalogGroup
 import com.alexandersv010.asvtools.core.tools.CatalogTool
+import com.alexandersv010.asvtools.core.navigation.BatteryAlertsRoute
 import com.alexandersv010.asvtools.core.navigation.ChargingDiagnosticRoute
+import com.alexandersv010.asvtools.core.navigation.ChargingHistoryRoute
 import com.alexandersv010.asvtools.core.navigation.GlobalHistoryRoute
 import com.alexandersv010.asvtools.core.navigation.ScreenTestRoute
 import com.alexandersv010.asvtools.core.navigation.ShortcutsWidgetRoute
@@ -19,6 +24,8 @@ import com.alexandersv010.asvtools.core.navigation.StorageAnalyzerRoute
 /** Identidad estable de cada herramienta de la sección. */
 enum class SystemToolId {
     CHARGING,
+    CHARGING_HISTORY,
+    BATTERY_ALERTS,
     SCREEN_TEST,
     STORAGE,
     SHORTCUTS,
@@ -38,9 +45,9 @@ data class SystemTool(
 
 /** Grupo de herramientas con su título visible. */
 data class SystemToolGroup(
-    @StringRes val titleRes: Int,
-    val tools: List<SystemTool>,
-)
+    @StringRes override val titleRes: Int,
+    override val tools: List<SystemTool>,
+) : CatalogGroup
 
 /**
  * Catálogo de «Batería y sistema».
@@ -62,6 +69,25 @@ object SystemCatalog {
                     route = ChargingDiagnosticRoute,
                 ),
                 SystemTool(
+                    id = SystemToolId.CHARGING_HISTORY,
+                    titleRes = R.string.tool_charging_history_title,
+                    descriptionRes = R.string.tool_charging_history_description,
+                    icon = Icons.Outlined.BarChart,
+                    route = ChargingHistoryRoute,
+                ),
+                SystemTool(
+                    id = SystemToolId.BATTERY_ALERTS,
+                    titleRes = R.string.tool_battery_alerts_title,
+                    descriptionRes = R.string.tool_battery_alerts_description,
+                    icon = Icons.Outlined.BatteryAlert,
+                    route = BatteryAlertsRoute,
+                ),
+            ),
+        ),
+        SystemToolGroup(
+            titleRes = R.string.system_tools_group_access,
+            tools = listOf(
+                SystemTool(
                     id = SystemToolId.SCREEN_TEST,
                     titleRes = R.string.system_tool_screen_test_title,
                     descriptionRes = R.string.system_tool_screen_test_description,
@@ -75,11 +101,6 @@ object SystemCatalog {
                     icon = Icons.Outlined.Storage,
                     route = StorageAnalyzerRoute,
                 ),
-            ),
-        ),
-        SystemToolGroup(
-            titleRes = R.string.system_tools_group_access,
-            tools = listOf(
                 SystemTool(
                     id = SystemToolId.SHORTCUTS,
                     titleRes = R.string.system_tool_shortcuts_title,

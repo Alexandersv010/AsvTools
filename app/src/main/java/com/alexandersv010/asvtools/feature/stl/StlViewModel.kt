@@ -6,6 +6,8 @@ import android.provider.OpenableColumns
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.alexandersv010.asvtools.R
+import com.alexandersv010.asvtools.core.tasks.TaskManager
+import com.alexandersv010.asvtools.core.tasks.TaskTool
 import com.alexandersv010.asvtools.feature.printers.PrinterPreferences
 import com.alexandersv010.asvtools.feature.printers.gcode.FilamentMaterial
 import com.alexandersv010.asvtools.feature.printers.gcode.PrinterVolume
@@ -106,16 +108,17 @@ data class StlUiState(
 class StlViewModel @Inject constructor(
     @ApplicationContext private val appContext: Context,
     private val preferences: PrinterPreferences,
+    private val taskManager: TaskManager,
 ) : ViewModel() {
 
-    private val _uiState = MutableStateFlow(StlUiState())
-    val uiState = _uiState.asStateFlow()
+    private val _uiState: MutableStateFlow<StlUiState> get() = sharedState
+    val uiState = sharedState.asStateFlow()
 
     private var loadJob: Job? = null
-    private var repairJob: Job? = null
     private var transformJob: Job? = null
     private var cutJob: Job? = null
     private var nextExportId = 1L
+    private var pendingSaveTool: TaskTool = TaskTool.STL_CONVERT
 
     init {
         viewModelScope.launch {
@@ -226,7 +229,6 @@ class StlViewModel @Inject constructor(
 
     fun loadFromUri(uri: Uri) {
         loadJob?.cancel()
-        repairJob?.cancel()
         transformJob?.cancel()
         cutJob?.cancel()
         loadJob = viewModelScope.launch {
@@ -418,10 +420,16 @@ class StlViewModel @Inject constructor(
 
     fun runRepair() {
         val mesh = _uiState.value.mesh ?: return
-        if (_uiState.value.repairing) return
-        repairJob?.cancel()
+        if (_uiState.value.repairing || taskManager.isActive(REPAIR_TASK_ID)) return
+        val phase = appContext.getString(R.string.task_phase_repairing)
         _uiState.update { state -> state.copy(repairing = true, repairReport = null, repairMesh = null) }
-        repairJob = viewModelScope.launch {
+        taskManager.launch(
+            id = REPAIR_TASK_ID,
+            toolId = TaskTool.STL_REPAIR.key,
+            title = appContext.getString(R.string.task_tool_stl_repair),
+            phase = phase,
+            indeterminate = true,
+        ) {
             try {
                 val result = withContext(Dispatchers.Default) {
                     val repaired = MeshRepair.repair(mesh)
@@ -438,13 +446,15 @@ class StlViewModel @Inject constructor(
                         repairPreview = result.third,
                     )
                 }
+                update(1f, phase)
             } catch (e: CancellationException) {
                 _uiState.update { state -> state.copy(repairing = false) }
                 throw e
-            } catch (_: Exception) {
+            } catch (error: Exception) {
                 _uiState.update { state ->
                     state.copy(repairing = false, notice = appContext.getString(R.string.stl_error_repair))
                 }
+                throw error
             }
         }
     }
@@ -718,6 +728,7 @@ class StlViewModel @Inject constructor(
         val state = _uiState.value
         val mesh = state.repairMesh ?: return
         if (state.exportQueue.isNotEmpty() || state.saving) return
+        pendingSaveTool = TaskTool.STL_REPAIR
         queueExports(listOf(baseName() + "_reparado.stl" to { out: OutputStream -> StlCodec.writeBinary(mesh, out) }))
     }
 
@@ -726,6 +737,7 @@ class StlViewModel @Inject constructor(
         if (state.mesh == null || state.transformError != null || state.transformPreview == null) return
         val mesh = lastTransformMesh ?: return
         if (state.exportQueue.isNotEmpty() || state.saving) return
+        pendingSaveTool = TaskTool.STL_TRANSFORM
         queueExports(listOf(baseName() + "_transformado.stl" to { out: OutputStream -> StlCodec.writeBinary(mesh, out) }))
     }
 
@@ -746,6 +758,7 @@ class StlViewModel @Inject constructor(
             }
         }
         if (outputs.isEmpty()) return
+        pendingSaveTool = TaskTool.STL_CUT
         queueExports(outputs)
     }
 
@@ -767,6 +780,7 @@ class StlViewModel @Inject constructor(
             val base = baseName() + "_convertido"
             outputs += base + "." + format.extension to writerFor(mesh, format, base)
         }
+        pendingSaveTool = TaskTool.STL_CONVERT
         queueExports(outputs)
     }
 
@@ -799,8 +813,17 @@ class StlViewModel @Inject constructor(
         }
         val pending = _uiState.value.exportQueue.firstOrNull() ?: return
         if (_uiState.value.saving) return
+        val tool = pendingSaveTool
+        val taskId = tool.key.lowercase()
+        val savingPhase = appContext.getString(R.string.task_phase_saving)
         _uiState.update { state -> state.copy(saving = true) }
-        viewModelScope.launch {
+        taskManager.launch(
+            id = taskId,
+            toolId = tool.key,
+            title = appContext.getString(tool.titleRes),
+            phase = savingPhase,
+            indeterminate = true,
+        ) {
             try {
                 withContext(Dispatchers.IO) {
                     val output = appContext.contentResolver.openOutputStream(uri, "wt")
@@ -819,7 +842,11 @@ class StlViewModel @Inject constructor(
                         },
                     )
                 }
-            } catch (_: Exception) {
+                update(1f, savingPhase)
+            } catch (cancelled: CancellationException) {
+                _uiState.update { state -> state.copy(saving = false) }
+                throw cancelled
+            } catch (error: Exception) {
                 _uiState.update { state ->
                     state.copy(
                         saving = false,
@@ -827,6 +854,7 @@ class StlViewModel @Inject constructor(
                         notice = appContext.getString(R.string.stl_error_save),
                     )
                 }
+                throw error
             }
         }
     }
@@ -859,9 +887,13 @@ class StlViewModel @Inject constructor(
 
     override fun onCleared() {
         loadJob?.cancel()
-        repairJob?.cancel()
         transformJob?.cancel()
         cutJob?.cancel()
         super.onCleared()
+    }
+
+    private companion object {
+        const val REPAIR_TASK_ID = "stl_repair"
+        val sharedState = MutableStateFlow(StlUiState())
     }
 }

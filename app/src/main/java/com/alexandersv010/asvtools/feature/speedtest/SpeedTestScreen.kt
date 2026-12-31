@@ -37,7 +37,9 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MenuAnchorType
 import androidx.compose.material3.OutlinedTextField
-import com.alexandersv010.asvtools.core.ui.components.Scaffold
+import com.alexandersv010.asvtools.core.ui.components.AsvResultPanel
+import com.alexandersv010.asvtools.core.ui.components.AsvTaskScaffold
+import com.alexandersv010.asvtools.core.tools.ToolId
 import androidx.compose.material3.Text
 import com.alexandersv010.asvtools.core.ui.components.TextButton
 import com.alexandersv010.asvtools.core.ui.components.TopAppBar
@@ -99,32 +101,55 @@ fun SpeedTestScreen(
         label = "speedGauge",
     )
 
-    Scaffold(
+    val actionLabel = stringResource(
+        id = when {
+            uiState.isRunning -> R.string.speed_test_cancel_action
+            uiState.phase == SpeedTestPhase.FINISHED -> R.string.speed_test_repeat_action
+            else -> R.string.speed_test_start_action
+        },
+    )
+    val resultValue = when {
+        uiState.hasResult -> uiState.downloadMbps?.let { value -> formatMbps(value) }.orEmpty()
+        uiState.isRunning -> formatMbps(uiState.instantMbps)
+        else -> ""
+    }
+
+    AsvTaskScaffold(
+        toolId = ToolId.NETWORK_TOOLS,
+        title = stringResource(id = R.string.tool_speed_test_title),
+        onBack = onBack,
         modifier = modifier,
-        topBar = {
-            TopAppBar(
-                title = { Text(text = stringResource(id = R.string.tool_speed_test_title)) },
-                navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
-                            contentDescription = stringResource(id = R.string.action_back),
-                        )
-                    }
+        actions = {
+            IconButton(onClick = { showSettings = true }) {
+                Icon(
+                    imageVector = Icons.Outlined.Settings,
+                    contentDescription = stringResource(id = R.string.speed_test_settings_title),
+                )
+            }
+            IconButton(onClick = onOpenHistory) {
+                Icon(
+                    imageVector = Icons.Outlined.History,
+                    contentDescription = stringResource(id = R.string.speed_test_history_action),
+                )
+            }
+        },
+        bottomPanel = {
+            AsvResultPanel(
+                label = stringResource(id = R.string.panel_result),
+                value = resultValue,
+                unit = if (resultValue.isNotBlank()) "Mbps" else null,
+                accent = if (uiState.isRunning) {
+                    MaterialTheme.colorScheme.error
+                } else {
+                    MaterialTheme.colorScheme.primary
                 },
-                actions = {
-                    IconButton(onClick = { showSettings = true }) {
-                        Icon(
-                            imageVector = Icons.Outlined.Settings,
-                            contentDescription = stringResource(id = R.string.speed_test_settings_title),
-                        )
-                    }
-                    IconButton(onClick = onOpenHistory) {
-                        Icon(
-                            imageVector = Icons.Outlined.History,
-                            contentDescription = stringResource(id = R.string.speed_test_history_action),
-                        )
-                    }
+                primaryLabel = actionLabel,
+                onPrimary = if (uiState.isRunning) onCancelTest else onStartTest,
+                primaryEnabled = uiState.isRunning || serverSelection.effectiveServer != null,
+                primaryIcon = if (uiState.isRunning) {
+                    Icons.Outlined.Close
+                } else {
+                    Icons.Outlined.PlayArrow
                 },
             )
         },
@@ -233,42 +258,6 @@ fun SpeedTestScreen(
             }
 
             Spacer(modifier = Modifier.height(16.dp))
-
-            val actionLabel = stringResource(
-                id = when {
-                    uiState.isRunning -> R.string.speed_test_cancel_action
-                    uiState.phase == SpeedTestPhase.FINISHED -> R.string.speed_test_repeat_action
-                    else -> R.string.speed_test_start_action
-                },
-            )
-
-            Button(
-                onClick = if (uiState.isRunning) onCancelTest else onStartTest,
-                enabled = uiState.isRunning || serverSelection.effectiveServer != null,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(56.dp),
-                colors = if (uiState.isRunning) {
-                    ButtonDefaults.buttonColors(
-                        containerColor = MaterialTheme.colorScheme.error,
-                        contentColor = MaterialTheme.colorScheme.onError,
-                    )
-                } else {
-                    ButtonDefaults.buttonColors()
-                },
-            ) {
-                Icon(
-                    imageVector = if (uiState.isRunning) {
-                        Icons.Outlined.Close
-                    } else {
-                        Icons.Outlined.PlayArrow
-                    },
-                    contentDescription = actionLabel,
-                    modifier = Modifier.size(20.dp),
-                )
-                Spacer(modifier = Modifier.width(8.dp))
-                Text(text = actionLabel)
-            }
 
             if (uiState.phase == SpeedTestPhase.IDLE) {
                 Spacer(modifier = Modifier.height(16.dp))

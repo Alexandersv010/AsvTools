@@ -2,21 +2,39 @@ package com.alexandersv010.asvtools.feature.calc
 
 import androidx.annotation.StringRes
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.BarChart
+import androidx.compose.material.icons.outlined.Build
 import androidx.compose.material.icons.outlined.Calculate
 import androidx.compose.material.icons.outlined.GraphicEq
 import androidx.compose.material.icons.outlined.LightMode
+import androidx.compose.material.icons.outlined.Memory
+import androidx.compose.material.icons.outlined.Savings
+import androidx.compose.material.icons.outlined.Science
+import androidx.compose.material.icons.outlined.Straighten
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.alexandersv010.asvtools.R
 import com.alexandersv010.asvtools.core.tools.CatalogTool
 import com.alexandersv010.asvtools.core.navigation.CalculatorRoute
+import com.alexandersv010.asvtools.core.navigation.FinanceCalcRoute
 import com.alexandersv010.asvtools.core.navigation.LightMeterRoute
+import com.alexandersv010.asvtools.core.navigation.MaterialsCalcRoute
+import com.alexandersv010.asvtools.core.navigation.PeriodicTableRoute
+import com.alexandersv010.asvtools.core.navigation.RfCalcRoute
+import com.alexandersv010.asvtools.core.navigation.RulerRoute
 import com.alexandersv010.asvtools.core.navigation.SoundMeterRoute
+import com.alexandersv010.asvtools.core.navigation.StatisticsRoute
 
 /** Identidad estable de cada herramienta de la sección. */
 enum class CalcToolId {
     CALCULATOR,
+    FINANCE,
+    RF_CALC,
+    MATERIALS,
+    PERIODIC_TABLE,
+    STATISTICS,
     SOUND_LEVEL,
     LIGHT_METER,
+    RULER,
 }
 
 /**
@@ -60,6 +78,41 @@ object CalcToolsCatalog {
                     icon = Icons.Outlined.Calculate,
                     route = CalculatorRoute,
                 ),
+                CalcTool(
+                    id = CalcToolId.FINANCE,
+                    titleRes = R.string.tool_finance_title,
+                    descriptionRes = R.string.tool_finance_description,
+                    icon = Icons.Outlined.Savings,
+                    route = FinanceCalcRoute,
+                ),
+                CalcTool(
+                    id = CalcToolId.RF_CALC,
+                    titleRes = R.string.tool_rf_calc_title,
+                    descriptionRes = R.string.tool_rf_calc_description,
+                    icon = Icons.Outlined.Memory,
+                    route = RfCalcRoute,
+                ),
+                CalcTool(
+                    id = CalcToolId.MATERIALS,
+                    titleRes = R.string.tool_materials_title,
+                    descriptionRes = R.string.tool_materials_description,
+                    icon = Icons.Outlined.Build,
+                    route = MaterialsCalcRoute,
+                ),
+                CalcTool(
+                    id = CalcToolId.PERIODIC_TABLE,
+                    titleRes = R.string.tool_periodic_title,
+                    descriptionRes = R.string.tool_periodic_description,
+                    icon = Icons.Outlined.Science,
+                    route = PeriodicTableRoute,
+                ),
+                CalcTool(
+                    id = CalcToolId.STATISTICS,
+                    titleRes = R.string.tool_statistics_title,
+                    descriptionRes = R.string.tool_statistics_description,
+                    icon = Icons.Outlined.BarChart,
+                    route = StatisticsRoute,
+                ),
             ),
         ),
         CalcToolsGroup(
@@ -78,6 +131,13 @@ object CalcToolsCatalog {
                     descriptionRes = R.string.calc_tool_light_meter_description,
                     icon = Icons.Outlined.LightMode,
                     route = LightMeterRoute,
+                ),
+                CalcTool(
+                    id = CalcToolId.RULER,
+                    titleRes = R.string.calc_tool_ruler_title,
+                    descriptionRes = R.string.calc_tool_ruler_description,
+                    icon = Icons.Outlined.Straighten,
+                    route = RulerRoute,
                 ),
             ),
         ),

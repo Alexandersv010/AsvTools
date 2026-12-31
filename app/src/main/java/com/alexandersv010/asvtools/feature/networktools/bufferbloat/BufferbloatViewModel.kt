@@ -1,7 +1,11 @@
 package com.alexandersv010.asvtools.feature.networktools.bufferbloat
 
+import android.content.Context
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.viewModelScope
+import com.alexandersv010.asvtools.R
+import com.alexandersv010.asvtools.core.tasks.TaskManager
+import com.alexandersv010.asvtools.core.tasks.TaskReporter
+import com.alexandersv010.asvtools.core.tasks.TaskTool
 import com.alexandersv010.asvtools.data.local.entity.BufferbloatResultEntity
 import com.alexandersv010.asvtools.data.repository.BufferbloatRepository
 import com.alexandersv010.asvtools.feature.networkscan.NetworkInfoProvider
@@ -12,6 +16,7 @@ import com.alexandersv010.asvtools.feature.speedtest.SpeedTestServerCatalog
 import com.alexandersv010.asvtools.feature.speedtest.SpeedTestTargets
 import com.alexandersv010.asvtools.feature.speedtest.data.SpeedTestTargetsRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import java.util.concurrent.atomic.AtomicLong
 import kotlinx.coroutines.CancellationException
@@ -42,17 +47,19 @@ class BufferbloatViewModel @Inject constructor(
     private val stabilityMonitor: StabilityMonitor,
     private val networkInfoProvider: NetworkInfoProvider,
     private val targetsRepository: SpeedTestTargetsRepository,
+    private val taskManager: TaskManager,
+    @ApplicationContext private val context: Context,
 ) : ViewModel() {
 
-    private val mutableUiState = MutableStateFlow(BufferbloatUiState())
-    val uiState: StateFlow<BufferbloatUiState> = mutableUiState.asStateFlow()
-
-    private var testJob: Job? = null
+    private val mutableUiState: MutableStateFlow<BufferbloatUiState> get() = sharedState
+    val uiState: StateFlow<BufferbloatUiState> = sharedState.asStateFlow()
 
     fun startTest() {
-        if (testJob?.isActive == true) return
+        if (taskManager.isActive(TASK_ID) || mutableUiState.value.isRunning) return
 
         val startedAt = System.currentTimeMillis()
+        val title = context.getString(R.string.task_tool_bufferbloat)
+        val initialPhase = context.getString(R.string.bufferbloat_phase_baseline)
         mutableUiState.value = BufferbloatUiState(
             phase = BufferbloatPhase.BASELINE,
             progress = BufferbloatProgress(
@@ -62,7 +69,18 @@ class BufferbloatViewModel @Inject constructor(
             ),
         )
 
-        testJob = viewModelScope.launch {
+        taskManager.launch(
+            id = TASK_ID,
+            toolId = TaskTool.BUFFERBLOAT.key,
+            title = title,
+            phase = initialPhase,
+            onCancel = { engine.cancel() },
+        ) {
+            runTest(startedAt)
+        }
+    }
+
+    private suspend fun TaskReporter.runTest(startedAt: Long) {
             val savedId = AtomicLong(0L)
             try {
                 val targets = targetsRepository.targets.first()
@@ -101,6 +119,18 @@ class BufferbloatViewModel @Inject constructor(
                             loadedMs = progress.loadedMs ?: state.loadedMs,
                         )
                     }
+                    val base = when (progress.phase) {
+                        BufferbloatPhase.LOAD -> 1f
+                        BufferbloatPhase.RECOVERY -> 2f
+                        else -> 0f
+                    }
+                    val label = when (progress.phase) {
+                        BufferbloatPhase.BASELINE -> context.getString(R.string.bufferbloat_phase_baseline)
+                        BufferbloatPhase.LOAD -> context.getString(R.string.bufferbloat_phase_load)
+                        BufferbloatPhase.RECOVERY -> context.getString(R.string.bufferbloat_phase_recovery)
+                        else -> context.getString(R.string.bufferbloat_phase_baseline)
+                    }
+                    update(((base + progress.fraction.coerceIn(0f, 1f)) / 3f), label)
                 }
 
                 val result = BufferbloatResultEntity(
@@ -164,6 +194,9 @@ class BufferbloatViewModel @Inject constructor(
                 if (mutableUiState.value.phase == BufferbloatPhase.CANCELLED) {
                     deleteSavedResult(resultId = resultId)
                 }
+                if (mutableUiState.value.phase != BufferbloatPhase.CANCELLED) {
+                    update(1f, context.getString(R.string.bufferbloat_phase_finished))
+                }
             } catch (cancelled: CancellationException) {
                 deleteSavedResult(resultId = savedId.get())
                 mutableUiState.update { state ->
@@ -182,19 +215,19 @@ class BufferbloatViewModel @Inject constructor(
                 mutableUiState.update { state ->
                     state.copy(phase = BufferbloatPhase.FAILED, error = error.error)
                 }
-            } catch (_: Exception) {
+                throw error
+            } catch (error: Exception) {
                 mutableUiState.update { state ->
                     state.copy(phase = BufferbloatPhase.FAILED, error = BufferbloatError.UNEXPECTED)
                 }
+                throw error
             }
-        }
     }
 
     /** Cancela y descarta el resultado: no se guarda nada en Room. */
     fun cancelTest() {
         if (!mutableUiState.value.isRunning) return
 
-        testJob?.cancel()
         engine.cancel()
         mutableUiState.update { state ->
             state.copy(
@@ -207,6 +240,7 @@ class BufferbloatViewModel @Inject constructor(
                 ),
             )
         }
+        taskManager.cancel(TASK_ID)
     }
 
     private suspend fun deleteSavedResult(resultId: Long) {
@@ -230,5 +264,10 @@ class BufferbloatViewModel @Inject constructor(
                 .firstOrNull { server -> server.id == selectedId }
                 ?: fallback
         }
+    }
+
+    private companion object {
+        const val TASK_ID = "bufferbloat"
+        val sharedState = MutableStateFlow(BufferbloatUiState())
     }
 }

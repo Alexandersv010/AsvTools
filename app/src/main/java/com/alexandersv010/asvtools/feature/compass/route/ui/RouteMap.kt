@@ -27,6 +27,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.alexandersv010.asvtools.R
+import com.alexandersv010.asvtools.core.theme.onColor
 import com.alexandersv010.asvtools.feature.compass.route.RouteMapPoint
 import org.osmdroid.config.Configuration
 import org.osmdroid.tileprovider.tilesource.TileSourceFactory
@@ -196,7 +197,7 @@ fun RouteMap(
                 .background(Color.Black.copy(alpha = 0.62f))
                 .padding(horizontal = 6.dp, vertical = 2.dp),
             style = MaterialTheme.typography.labelSmall,
-            color = Color.White,
+            color = onColor(Color.Black),
         )
     }
 }

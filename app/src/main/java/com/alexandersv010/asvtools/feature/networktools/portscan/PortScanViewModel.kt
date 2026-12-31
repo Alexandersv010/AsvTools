@@ -1,9 +1,16 @@
 package com.alexandersv010.asvtools.feature.networktools.portscan
 
+import android.content.Context
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.alexandersv010.asvtools.R
+import com.alexandersv010.asvtools.core.tasks.TaskManager
+import com.alexandersv010.asvtools.core.tasks.TaskReporter
+import com.alexandersv010.asvtools.core.tasks.TaskTool
 import com.alexandersv010.asvtools.data.repository.ScanRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import java.io.IOException
 import java.net.InetAddress
 import javax.inject.Inject
@@ -29,16 +36,25 @@ import kotlinx.coroutines.withContext
 class PortScanViewModel @Inject constructor(
     scanRepository: ScanRepository,
     private val scanner: PortScanner,
+    savedStateHandle: SavedStateHandle,
+    private val taskManager: TaskManager,
+    @ApplicationContext private val context: Context,
 ) : ViewModel() {
 
-    private val mutableUiState = MutableStateFlow(PortScanUiState())
-    val uiState: StateFlow<PortScanUiState> = mutableUiState.asStateFlow()
+    private val initialHost: String = savedStateHandle.get<String>("host").orEmpty()
 
-    private var scanJob: Job? = null
-    private var scanGeneration = 0
+    private val mutableUiState: MutableStateFlow<PortScanUiState> get() = sharedState
+    val uiState: StateFlow<PortScanUiState> = sharedState.asStateFlow()
+
     private var hasLoadedHost = false
 
     init {
+        if (initialHost.isNotBlank() && sharedState.value.host.isBlank()) {
+            sharedState.value = PortScanUiState(
+                host = initialHost,
+                isPublicHost = PortScanValidator.isPublicIp(initialHost),
+            )
+        }
         viewModelScope.launch {
             scanRepository.observeScans().collect { scans ->
                 val latest = scans.firstOrNull() ?: return@collect
@@ -154,10 +170,32 @@ class PortScanViewModel @Inject constructor(
 
         val host = PortScanValidator.normalize(state.host)
         val ports = (state.selectedPorts + state.customPorts).sorted()
-        val generation = ++scanGeneration
-        scanJob?.cancel()
+        val title = context.getString(R.string.task_tool_port_scan)
+        val scanningPhase = context.getString(R.string.task_phase_scanning)
 
-        val job = viewModelScope.launch(start = CoroutineStart.LAZY) {
+        mutableUiState.update { current ->
+            current.copy(
+                phase = PortScanPhase.SCANNING,
+                progress = PortScanProgress(completed = 0, total = ports.size),
+                results = emptyList(),
+                notice = null,
+            )
+        }
+
+        taskManager.launch(
+            id = TASK_ID,
+            toolId = TaskTool.PORT_SCAN.key,
+            title = title,
+            phase = scanningPhase,
+        ) { reportScan(host, ports, scanningPhase) }
+    }
+
+    private suspend fun TaskReporter.reportScan(
+        host: String,
+        ports: List<Int>,
+        scanningPhase: String,
+    ) {
+        try {
             val addresses = try {
                 withContext(Dispatchers.IO) { InetAddress.getAllByName(host) }
             } catch (_: IOException) {
@@ -165,92 +203,75 @@ class PortScanViewModel @Inject constructor(
             }
 
             if (addresses.isEmpty()) {
-                if (scanGeneration == generation) {
-                    mutableUiState.update { current ->
-                        current.copy(
-                            phase = PortScanPhase.FAILED,
-                            notice = PortScanNotice.HOST_UNREACHABLE,
-                            progress = PortScanProgress(),
-                        )
-                    }
+                mutableUiState.update { current ->
+                    current.copy(
+                        phase = PortScanPhase.FAILED,
+                        notice = PortScanNotice.HOST_UNREACHABLE,
+                        progress = PortScanProgress(),
+                    )
                 }
-                return@launch
+                throw IllegalStateException("host unreachable")
             }
 
             val isPublic = addresses.any { address ->
                 !PortScanValidator.isPrivateAddress(address)
             }
+            mutableUiState.update { current ->
+                current.copy(isPublicHost = isPublic)
+            }
 
-            if (scanGeneration != generation) return@launch
+            val results = scanner.scan(host = host, ports = ports) { progress ->
+                mutableUiState.update { current ->
+                    if (current.phase == PortScanPhase.SCANNING) {
+                        current.copy(progress = progress)
+                    } else {
+                        current
+                    }
+                }
+                val fraction = if (progress.total > 0) {
+                    progress.completed.toFloat() / progress.total.toFloat()
+                } else {
+                    null
+                }
+                update(fraction, scanningPhase)
+            }
 
             mutableUiState.update { current ->
                 current.copy(
-                    phase = PortScanPhase.SCANNING,
-                    progress = PortScanProgress(completed = 0, total = ports.size),
-                    results = emptyList(),
+                    phase = PortScanPhase.FINISHED,
+                    progress = PortScanProgress(completed = ports.size, total = ports.size),
+                    results = results,
                     notice = null,
-                    isPublicHost = isPublic,
                 )
             }
-
-            try {
-                val results = scanner.scan(host = host, ports = ports) { progress ->
-                    if (scanGeneration == generation) {
-                        mutableUiState.update { current ->
-                            if (current.phase == PortScanPhase.SCANNING) {
-                                current.copy(progress = progress)
-                            } else {
-                                current
-                            }
-                        }
-                    }
-                }
-
-                if (scanGeneration == generation) {
-                    mutableUiState.update { current ->
-                        current.copy(
-                            phase = PortScanPhase.FINISHED,
-                            progress = PortScanProgress(completed = ports.size, total = ports.size),
-                            results = results,
-                            notice = null,
-                        )
-                    }
-                }
-            } catch (cancelled: CancellationException) {
-                if (scanGeneration == generation) {
-                    mutableUiState.update { current ->
-                        current.copy(phase = PortScanPhase.CANCELLED)
-                    }
-                }
-                throw cancelled
-            } catch (_: Exception) {
-                if (scanGeneration == generation) {
-                    mutableUiState.update { current ->
-                        current.copy(
-                            phase = PortScanPhase.FAILED,
-                            notice = PortScanNotice.FAILED,
-                        )
-                    }
+            update(1f, scanningPhase)
+        } catch (cancelled: CancellationException) {
+            mutableUiState.update { current -> current.copy(phase = PortScanPhase.CANCELLED) }
+            throw cancelled
+        } catch (error: Exception) {
+            mutableUiState.update { current ->
+                if (current.phase == PortScanPhase.FAILED) {
+                    current
+                } else {
+                    current.copy(phase = PortScanPhase.FAILED, notice = PortScanNotice.FAILED)
                 }
             }
+            throw error
         }
-
-        scanJob = job
-        job.invokeOnCompletion { if (scanJob === job) scanJob = null }
-        job.start()
     }
 
     /** Cancela el escaneo en curso; los resultados a medias se descartan. */
     fun cancelScan() {
-        scanGeneration++
-        scanJob?.cancel()
-        scanJob = null
-        mutableUiState.update { state ->
-            if (state.phase == PortScanPhase.SCANNING) {
-                state.copy(phase = PortScanPhase.CANCELLED)
-            } else {
-                state
-            }
+        if (mutableUiState.value.phase == PortScanPhase.SCANNING) {
+            mutableUiState.update { state -> state.copy(phase = PortScanPhase.CANCELLED) }
+            taskManager.cancel(TASK_ID)
         }
+    }
+
+    private companion object {
+        const val TASK_ID = "port_scan"
+        val sharedState = MutableStateFlow(
+            PortScanUiState(host = "", isPublicHost = false),
+        )
     }
 }

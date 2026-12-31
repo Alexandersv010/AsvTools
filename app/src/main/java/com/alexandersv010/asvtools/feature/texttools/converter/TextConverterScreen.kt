@@ -45,6 +45,7 @@ import com.alexandersv010.asvtools.core.ui.components.AsvPanelCard
 import com.alexandersv010.asvtools.core.ui.components.AsvPanelDivider
 import com.alexandersv010.asvtools.core.ui.components.AsvPanelLabel
 import com.alexandersv010.asvtools.core.ui.components.AsvPanelScaffold
+import com.alexandersv010.asvtools.core.ui.components.AsvResultPanel
 import com.alexandersv010.asvtools.core.ui.components.AsvSwitchRow
 import com.alexandersv010.asvtools.core.ui.components.hubToolKey
 import com.alexandersv010.asvtools.core.ui.components.panelAccent
@@ -80,6 +81,24 @@ fun TextConverterScreen(
         onBack = onBack,
         onOpenSettings = onOpenSettings,
         favoriteKey = hubToolKey(ToolId.TEXT_TOOLS, R.string.text_tools_converter_title),
+        bottomPanel = {
+            AsvResultPanel(
+                label = stringResource(id = R.string.panel_result),
+                value = result,
+                accent = accent,
+                copyText = result,
+                onClear = {
+                    input = ""
+                    result = ""
+                    activeIndex = -1
+                    stripAccents = false
+                    collapseExtraSpaces = false
+                },
+                onShare = {
+                    shareText(context, result, shareTitle)
+                },
+            )
+        },
     ) { innerPadding ->
         Column(
             modifier = Modifier
@@ -188,21 +207,6 @@ fun TextConverterScreen(
                                 inner()
                             }
                         },
-                    )
-                    AsvPanelDivider()
-                    AsvPanelActions(
-                        copyText = result,
-                        onClear = {
-                            input = ""
-                            result = ""
-                            activeIndex = -1
-                            stripAccents = false
-                            collapseExtraSpaces = false
-                        },
-                        onShare = {
-                            shareText(context, result, shareTitle)
-                        },
-                        accent = accent,
                     )
                 }
 

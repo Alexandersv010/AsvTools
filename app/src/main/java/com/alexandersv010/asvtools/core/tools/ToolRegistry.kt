@@ -153,7 +153,7 @@ object ToolRegistry {
         ),
         Tool(
             id = ToolId.CLIENTS,
-            titleRes = R.string.tool_clients_title,
+            titleRes = R.string.section_clients_title,
             descriptionRes = R.string.tool_clients_description,
             icon = Icons.Outlined.ManageAccounts,
             route = ClientsRoute,

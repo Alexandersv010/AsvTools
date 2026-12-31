@@ -1,5 +1,6 @@
 package com.alexandersv010.asvtools.feature.networktools.wol
 
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.alexandersv010.asvtools.feature.networkscan.NetworkInfoProvider
@@ -41,7 +42,12 @@ class WolViewModel @Inject constructor(
     private val repository: WolRepository,
     private val sender: WolSender,
     private val networkInfoProvider: NetworkInfoProvider,
+    savedStateHandle: SavedStateHandle,
 ) : ViewModel() {
+
+    private val prefillName: String = savedStateHandle.get<String>("name").orEmpty().trim()
+    private val prefillMac: String? = WolMath.normalizeMac(savedStateHandle.get<String>("mac"))
+    private var prefillHandled = false
 
     private val local = MutableStateFlow(WolUiState())
 
@@ -74,6 +80,26 @@ class WolViewModel @Inject constructor(
                 }
             }
             local.update { state -> state.copy(suggestedBroadcast = broadcast) }
+            openPrefillIfNeeded()
+        }
+    }
+
+    /** Abre el editor con el equipo del mapa de topología una sola vez. */
+    private fun openPrefillIfNeeded() {
+        if (prefillHandled) return
+        val mac = prefillMac ?: return
+        prefillHandled = true
+        local.update { state ->
+            state.copy(
+                showEditor = true,
+                editing = WolDevice(
+                    id = 0L,
+                    name = prefillName.ifBlank { mac },
+                    mac = mac,
+                    broadcast = state.suggestedBroadcast,
+                    port = WolMath.DEFAULT_PORT,
+                ),
+            )
         }
     }
 

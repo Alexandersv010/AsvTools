@@ -1,5 +1,731 @@
 # Registro de cambios de AsvTools
 
+## [1.40.3] — 2026-12-31
+
+**Nuevo icono de la app.** `versionCode` pasa a **58** y `versionName` a
+**1.40.3**. Solo cambia la parte gráfica: sin dependencias nuevas, sin
+tocar herramientas (siguen **160**) y sin cambios en Room ni en
+`.github/workflows/`.
+
+### Icono
+
+- **Icono adaptativo**: fondo oscuro a sangre con degradado radial (#161E2B a
+  #0C1119), primer plano con la cuadrícula 2x2 de baldosas (tres oscuras y la
+  superior derecha azul) y capa monocroma para los iconos temáticos de
+  Android 13+.
+- **Interior de las baldosas**: radar blanco, texto ASV en Poppins Bold
+  convertido a trazados vectoriales, icono NFC de Material outlined y
+  Bluetooth blanco. La cuadrícula queda dentro de la zona segura circular de
+  66 dp del icono adaptativo.
+- **Respaldo PNG**: mipmaps en mdpi, hdpi, xhdpi, xxhdpi y xxxhdpi para
+  `ic_launcher` (fondo redondeado) e `ic_launcher_round` (fondo circular).
+- **Splash y atajos**: el color de fondo del splash pasa a #0C1119 para
+  acompañar al icono, y los atajos de favoritas usan el nuevo icono de
+  lanzador. No había otros logos propios en la interfaz.
+
+## [1.40.2] — 2026-12-31
+
+**Textos del inicio e interfaz legibles en Cristal y Sereno.** `versionCode`
+pasa a **57** y `versionName` a **1.40.2**. Sin dependencias nuevas, sin
+herramientas nuevas (siguen **160**) y sin cambios en Room ni en
+`.github/workflows/`.
+
+### Causa y corrección
+
+- **Color de contenido global**: `MaterialTheme` no define `LocalContentColor`
+  y los textos sin color explícito heredaban el negro por defecto de Compose.
+  `AsvToolsTheme` proporciona ahora `onBackground` como color de contenido, así
+  que cualquier texto sin color usa el token del tema activo en Luz, Cristal y
+  Sereno.
+- **Inicio (HubScreen)**: títulos de página, títulos de bloque («Sigue donde lo
+  dejaste», «Favoritos», grupos de intención), índice de secciones con los
+  nombres de cada fila, resultados de búsqueda, lista de orden y pie usan
+  explícitamente `onBackground`, `onSurface`, `onSurfaceVariant` o `primary`.
+- **Componentes reutilizables**: títulos de `HubSectionHeader`, `ToolRow`,
+  `DataRow`, cabeceras de sección/grupo, tarjetas de herramienta, bloque de
+  tareas, panel de actualización y placeholder del buscador con tokens del
+  tema.
+- **Tipografía**: revisados todos los estilos de `AsvToolsTypography`,
+  `AsvDesign.kt` y `AsvComponents.kt`; ninguno define color fijo.
+- **Prueba ampliada**: `ThemeContrastTest` comprueba que la tipografía no fija
+  color, que el tema proporcione `LocalContentColor`, que ningún `TextStyle`,
+  `SpanStyle`, `Typography` ni `contentColor` use colores fijos, que todos los
+  `Text` del hub tengan token explícito y que los estilos de encabezado y pie
+  lleguen a 4,5:1 en los tres temas.
+
+## [1.40.1] — 2026-12-31
+
+**Corrección de visibilidad en Cristal y Sereno.** `versionCode` pasa a **56**
+y `versionName` a **1.40.1**. Sin dependencias nuevas, sin herramientas nuevas
+(siguen **160**) y sin cambios en Room ni en `.github/workflows/`.
+
+### Colores de texto y contraste
+
+- **Botones «Copiar» y acciones deshabilitadas**: en Cristal y Sereno usaban
+  texto casi negro sobre un fondo oscuro translúcido. Ahora usan los tokens de
+  superficie y texto secundario del tema, legibles en los tres temas.
+- **Acentos de panel**: `Texto y datos` y `Cálculo y medida` usaban colores
+  fijos claros (`#9C8CFF` y `#48C6E8`) también en Luz. Ahora usan el acento de
+  sección adaptado a cada tema.
+- **Texto sobre acentos, muestras y fondos forzados**: se añade el token
+  `onColor` (extremos claro/oscuro del tema) para elegir el texto con más
+  contraste; se aplica a botones de resultado, chips, interruptores, panel de
+  reacción, vista previa de códigos QR y de barras, obturador de cámara, mira
+  del cuentagotas, mapa de calor Wi-Fi, topología, test de píxeles y test de
+  pantalla.
+- **Estados y etiquetas**: los avisos y estados de semáforo del sonómetro,
+  diagnóstico del router, detección de root y familias NFC usan ahora tokens
+  del tema (`tertiary`, `error` y el nuevo aviso ámbar legible) en lugar de
+  verdes, naranjas y amarillos fijos.
+- **Tokens ajustados**: en Luz se oscurecen `primary`, `tertiary`,
+  `onSurfaceVariant` y los acentos de sección; en Cristal se aclara
+  `onSurfaceVariant`; en Cristal y Sereno se oscurece `inversePrimary` para el
+  texto de acción de los avisos. Todos superan **4,5:1** sobre las superficies
+  de su tema.
+- **Widget**: revisados los colores de texto de `widget_favorites.xml`; todos
+  salen de recursos con variante clara y nocturna y mantienen el contraste.
+- **Prueba nueva**: `ThemeContrastTest` comprueba los contrastes de tokens,
+  acentos y avisos de los tres temas, la elección de texto sobre fondos
+  ajenos, que no haya colores de texto fijos oscuros fuera de tokens y que el
+  widget use colores de recursos.
+
+## [1.40.0] — 2027-01-01
+
+**Nueve herramientas nuevas y el QR de Wi-Fi ampliado.** `versionCode` pasa a
+**55** y `versionName` a **1.40.0**; el hub tiene **160 herramientas** en **20
+secciones**. Sin dependencias nuevas y sin cambios en Room (sigue en 36).
+
+### Herramientas nuevas
+
+- **Área por GPS** (Mapas): grabación de puntos GPS mientras se recorre el
+  perímetro, con precisión de cada punto, «Añadir punto actual», «Deshacer
+  último punto» y «Borrar todos». Calcula superficie (m², hectáreas y acres) y
+  perímetro con el último punto unido al primero, muestra aviso en parcelas
+  pequeñas con precisión mala o pocos puntos y permite copiar el resultado.
+  Lógica pura en `GpsAreaMath` y pantalla `GpsAreaScreen`.
+- **Rango auditivo** (Audio): barrido de tono en hercios con búsqueda binaria
+  entre 20 Hz y 20 kHz, botones «Lo oigo» y «No lo oigo», volumen limitado al
+  40 %, aviso de seguridad y resultado con copiar. Usa el `AudioOutput`
+  existente para generar el tono senoidal. Lógica pura en `HearingMath`.
+- **Test de reacción** (Salud): espera con retardo aleatorio, toque en cuanto
+  cambie la pantalla, detección de adelantarse, media, mejor marca, último
+  intento y valoración orientativa. Lógica pura en `ReactionMath`.
+- **Materiales de obra** (Cálculo): cuatro modos con campos editables e
+  inmediatos: pintura (m², manos, rendimiento y botes), baldosas (tamaño,
+  merma y piezas por caja), suelo (rendimiento por caja y merma) y hormigón
+  (largo, ancho, grosor, merma y rendimiento del saco) con volumen y sacos.
+  Lógica pura en `MaterialsMath`.
+- **Tablas de taller** (Utilidades): roscas métricas de M3 a M24 con paso,
+  broca para roscar y broca de paso; roscas Whitworth BSW con TPI y broca en
+  milímetros; tacos por diámetro de broca con tornillo, carga orientativa y
+  uso; guía rápida y buscador. Lógica pura en `WorkshopTablesMath`.
+- **Fuga de IP y DNS** (Red): consulta tres servicios de IP pública
+  (`api.ipify.org`, `ifconfig.me` e `icanhazip.com`), detecta la VPN activa y
+  los DNS del sistema, consulta dos resolvers DoH (Cloudflare y Google) y
+  valora IP incoherente, DNS local con VPN activa, VPN correcta o ausencia de
+  VPN. Lógica pura en `IpLeakMath`.
+- **Chequeo de segunda mano** (Diagnóstico): mide escritura y lectura en caché
+  (8 MiB), prueba de píxeles a pantalla completa con cinco colores, cuenta de
+  sensores y acelerómetro, salud, nivel y ciclos de batería; reúne todo en un
+  informe con desglose y puntuación sobre 100. Lógica pura en
+  `SecondHandMath`.
+- **Tabla periódica y moles** (Cálculo): 118 elementos offline con nombre,
+  símbolo, masa, grupo, período y familia, buscador y detalle; calculadora de
+  moles por masa, molaridad, masa de soluto para una disolución y dilución
+  C1·V1 = C2·V2, con botón para usar la masa del elemento elegido. Lógica pura
+  en `ChemistryMath`.
+- **Estadística** (Cálculo): resumen con media, mediana, desviación, mínimo,
+  máximo y percentiles 25, 50, 75 y 90; regresión lineal y polinómica de grado
+  1 a 3 con R² y ecuación; histograma de 1 a 20 barras con datos separados por
+  espacios, punto y coma o saltos de línea y coma o punto decimal. Lógica pura
+  en `StatisticsMath`.
+
+### QR de Wi-Fi
+
+- **QR de Wi-Fi** se mueve de Impresoras 3D a **Red > Wi-Fi**; Impresoras 3D
+  queda con 4 herramientas y Red con 32.
+- Nuevo interruptor de **red oculta** que añade `H:true` al texto `WIFI:` y
+  lector de QR de WiFi desde una imagen de la galería para rellenar SSID,
+  contraseña, seguridad y red oculta. Se añade `WifiQrMath.parse` y se reutiliza
+  el lector ZXing existente.
+- Textos de la herramienta y de la pantalla adaptados a Wi-Fi en general.
+
+### Revisado sin duplicar
+
+- **Cronómetro de intervalos** no se añade: ya existe en Salud el
+  **Temporizador de intervalos** con trabajo, descanso, rondas, voz, pitido y
+  vibración (`IntervalTimerScreen`). No se duplica.
+- El generador de tonos ya existía, pero el **Rango auditivo** es una
+  herramienta distinta de búsqueda del límite audible; se añade sin tocar el
+  generador. El test de píxeles, los sensores y la batería ya existían por
+  separado; el **Chequeo de segunda mano** los reúne en un informe con
+  puntuación. DNS y IP pública ya existían; la **Fuga de IP y DNS** compara IP,
+  VPN y DNS en una sola prueba.
+
+### Pruebas
+
+- Pruebas JVM nuevas de GPS, audición, reacción, materiales de obra, tablas de
+  taller, fuga de IP/DNS, chequeo de segunda mano, química, estadística y QR de
+  Wi-Fi (red oculta y lectura), además del recuento del hub (160 herramientas).
+
+## [1.39.1] — 2026-12-30
+
+**Combinación de diseño: Instrumento, Salto y Tarea.** Solo cambia la parte
+visual: `versionCode` pasa a **54** y `versionName` a **1.39.1**; se mantienen
+las **151 herramientas** en **20 secciones**. Sin herramientas nuevas, sin
+dependencias nuevas y Room sigue en 36.
+
+### Inicio (Salto + Instrumento)
+
+- El buscador es la acción principal: campo grande a ancho completo que abre
+  una búsqueda a pantalla completa con cursor, resultados en vivo (icono,
+  nombre, sección y descripción corta), primer resultado resaltado y bloque
+  «Ir a una sección». Sin teclado propio.
+- «Sigue donde lo dejaste»: hasta tres últimas herramientas abiertas, guardadas
+  en DataStore (persistentes), como filas limpias con «Sección · hace 12 min».
+  Se oculta si no hay historial.
+- Grupos por intención con chips que abren herramienta o sección: Comprobar y
+  medir (Velocidad, Wi‑Fi, Puertos, DNS), Escanear (QR, NFC, Bluetooth,
+  Cámaras), Crear y convertir (STL, PDF, Texto, Imágenes), Salud (Deporte,
+  Comida, Mente) y Sistema (Batería, Almacenamiento, Apps). «Ver las 20
+  secciones» despliega el índice completo; no se pierde ninguna sección.
+- Se mantienen Favoritos y «Tareas en curso». Iconos monocromos, contadores
+  alineados y filas planas con líneas finas en los tres temas.
+
+### Herramientas (Tarea) e Instrumento
+
+- Componentes comunes `AsvTaskScaffold`, `AsvResultPanel` y `ActiveTaskChip`:
+  cabecera con título grande que se pliega al hacer scroll, chip discreto de
+  tarea en curso que vuelve al bloque de tareas del inicio, panel de resultado
+  fijo inferior con cifra grande y acciones «Copiar», «Compartir» y limpiar,
+  botón primario de 56 dp y áreas táctiles de al menos 48 dp.
+- El patrón de cabecera se aplica a todas las herramientas con panel (Calculadora,
+  Conversor de texto, Finanzas, RF, Coordenadas, Morse, Tonos, Duplicados,
+  Paquetes e historial de códigos) y al test de velocidad. El panel fijo
+  inferior se aplica a Calculadora (Propina, porcentajes, regla de tres,
+  unidades y tallas), Conversor de texto y test de velocidad. Los escáneres,
+  historiales y listas quedan fuera del panel fijo donde no aporta.
+- Cifras tabulares (`tnum`) en los estilos de número de los tres temas y un solo
+  acento por pantalla para la tarea, la acción primaria y la selección activa.
+  Se mantienen Luz, Cristal y Sereno con su selector y sus tokens.
+
+### Pruebas
+
+- Nuevas pruebas de búsqueda ordenada, recientes persistentes y grupos por
+  intención. Total: **1588 pruebas**.
+
+## [1.39.0] — 2026-12-30
+
+**Gestor central de tareas en curso.** `versionCode` pasa a **53** y
+`versionName` a **1.39.0**; el hub mantiene las **151 entradas** en **20
+secciones**. Sin dependencias nuevas y Room sigue en 36.
+
+### Núcleo de tareas
+
+- `TaskManager` es un singleton con `StateFlow<List<RunningTask>>`: guarda id,
+  herramienta, título, estado, progreso 0..1 o indeterminado, fase, si se puede
+  cancelar y hora de inicio. Las corrutinas viven en un scope ligado a la
+  Application, así que siguen al salir de la pantalla.
+- Cancelación cooperativa con `CancellationException` y aviso opcional al motor
+  de la herramienta (`onCancel`). Una sola instancia por tarea: lanzar la misma
+  dos veces no la duplica; dos tareas distintas sí avanzan a la vez.
+- Soporte de tareas externas (`registerExternal`/`finishExternal`) para el
+  monitor de estabilidad y la descarga de actualizaciones.
+- `TaskCoordinator` enlaza el gestor con Android: un servicio en primer plano
+  `specialUse` (`TaskService`) solo mientras hay tareas y notificaciones de
+  progreso/resultado. Se apaga solo cuando la lista queda vacía.
+
+### Hub y notificaciones
+
+- Bloque «Tareas en curso» arriba del hub con una tarjeta por tarea (icono,
+  nombre, barra animada, fase, «Abrir» y «Cancelar»). Se oculta si no hay
+  tareas. En Luz y Cristal usa las tarjetas del tema; en Sereno, filas con
+  línea fina sin caja pesada.
+- Notificación persistente por tarea con barra, fase, botón «Cancelar» y toque
+  que abre la herramienta con el enlace `asvtools://tool/<toolId>` (las claves
+  de tarea se resuelven además de las secciones del hub). Canal propio de baja
+  importancia, silencioso y con `setOnlyAlertOnce`.
+- Al terminar, aviso breve «Listo» o «No se pudo completar» que se descarta al
+  tocarlo o a los 8 segundos. Cancelar no deja aviso de error.
+- En Android 13+ el hub muestra un aviso discreto para activar
+  `POST_NOTIFICATIONS` cuando hay tareas activas, sin bloquear su ejecución.
+
+### Herramientas integradas
+
+- Analizador de red, descubrimiento, escáner de puertos, test de velocidad,
+  bufferbloat, traceroute, monitor de estabilidad, duplicados por SHA-256,
+  analizador de almacenamiento, exportar APK, imágenes a PDF, STL (reparar,
+  transformar al guardar/escalar, cortar y convertir) y descarga de
+  actualizaciones.
+- El estado de las herramientas principales se comparte para mostrar el
+  progreso real al volver a la pantalla. Se retira la cancelación automática al
+  pasar a segundo plano; el monitor de estabilidad y la descarga de
+  actualizaciones quedan enganchados al gestor y el servicio propio del monitor
+  deja de lanzarse (lo mantiene `TaskService`).
+
+### Pruebas
+
+- `TaskManagerTest`: estado y progreso, no duplicar la misma tarea, cancelación
+  con aviso al motor, dos tareas simultáneas con progreso independiente y
+  tareas externas. Total: **1575 pruebas**.
+
+## [1.38.1] — 2026-12-30
+
+**Tres temas visuales: Luz, Cristal y Sereno.** Solo cambia la parte visual:
+`versionCode` pasa a **52** y `versionName` a **1.38.1**; el hub mantiene las
+**151 entradas** en **20 secciones**. Sin herramientas nuevas, sin cambios de
+comportamiento ni de datos, sin dependencias nuevas y Room sigue en 36.
+
+### Ajustes: selector de tema
+
+- **Ajustes → Aspecto → Tema** muestra las tres opciones con una miniatura de
+  cada una: **Luz**, **Cristal** y **Sereno**. Al tocar se aplica al instante,
+  sin reiniciar, y se guarda en DataStore con la misma preferencia (`theme_mode`).
+- Por defecto queda **Cristal**, para que quien actualice desde 1.38.0 note
+  continuidad. El antiguo «Sistema» y «Oscuro» se migran a Cristal y «Claro» a
+  Luz; la opción de seguir al sistema se retira sin dejar ajustes duplicados.
+
+### Tres direcciones visuales
+
+- **Luz:** modo claro con fondo `#F3F5FA`, tarjetas blancas `#FFFFFF` con sombra
+  ligera, texto `#0F172A`, secundario `#64748B` y líneas `#E7EBF3`. Los acentos
+  de sección son vivos y legibles sobre blanco.
+- **Cristal:** modo oscuro con fondo `#0E131D` y una luz azul tenue muy
+  difuminada, tarjetas translúcidas `#161C26` con borde sutil e iconos con un
+  poco de brillo, texto `#EEF2F8` y secundario `#8A96A8`. Sin desenfoques
+  costosos: solo color y un borde, para que vaya suave.
+- **Sereno:** modo oscuro sin tarjetas, fondo `#0C0F13`, listas limpias con
+  líneas finas `#1E2532`, un solo acento `#7C9CFF`, texto `#F2F5F9` y
+  secundario `#8B95A5`. En el hub, las secciones y los grupos son filas con
+  línea fina en vez de tarjetas.
+- Los tokens comunes (color, formas, sombras, bordes, fondo, iconos y acento de
+  sección) se aplican a hub, secciones, buscador, cabeceras, todas las
+  herramientas, tarjetas, listas, gráficas que usan el tema, diálogos, hojas de
+  ajustes (también las seis con `ModalBottomSheet` propia) y barras de estado y
+  navegación.
+
+### Pruebas
+
+- Pruebas JVM del nuevo `ThemeMode`: valor por defecto, ida y vuelta de los
+  tres temas y migración desde `LIGHT`, `DARK` y `SYSTEM`. Total: **1571
+  pruebas**.
+
+## [1.38.0] — 2026-12-30
+
+**Calculadora financiera y duplicados por SHA-256.** `versionCode` pasa a
+**51** y `versionName` a **1.38.0**; el hub tiene **151 entradas** en **20
+secciones**. Sin dependencias nuevas ni permisos nuevos y Room sigue en 36.
+
+### Cálculo y medición: calculadora financiera
+
+- Nueva herramienta con cuatro modos: **interés compuesto y simple** (capital,
+  aporte por período, tipo anual, años y frecuencia de capitalización, con
+  total, intereses, aportado y una gráfica sencilla de evolución), **cuota de
+  préstamo** (importe, tipo y años: cuota mensual, total pagado e intereses),
+  **descuento e IVA** (IVA configurable al 21 % por defecto, descuento en % y
+  opción de precio con o sin impuesto) y **margen y ROI** (coste, precio de
+  venta, beneficio, margen y retorno).
+- Campos numéricos libres con coma o punto; todo offline, sin divisas ni
+  cotizaciones. Lógica pura en `FinanceMath`.
+
+### Utilidades: duplicados por SHA-256
+
+- Nueva herramienta que elige una o varias carpetas con el selector del
+  sistema (sin permisos nuevos) y agrupa archivos idénticos comparando primero
+  el tamaño y después el SHA-256, para no leer lo que no hace falta.
+- Lista por grupos con nombre, tamaño, fecha y ruta; total de espacio
+  recuperable. Cada grupo conserva siempre al menos un archivo y no se puede
+  borrar el último. El borrado pide confirmación con el resumen (cuántos
+  archivos y cuántos MB); si un borrado falla, se avisa y se sigue con el
+  resto.
+- Progreso por fases y botón de cancelar en la búsqueda; tope de seguridad de
+  5000 archivos. Lógica pura en `DuplicateMath` y acceso SAF en
+  `DuplicateScanner`.
+
+### Revisado sin duplicar
+
+- «QR de Wi-Fi» ya existía en la app como **QR de WiFi de la placa**
+  (Impresoras 3D): genera el texto `WIFI:` con WPA/WEP/abierta, guarda PNG y
+  comparte. No se duplica; queda pendiente, si se pide, añadirle la red oculta
+  y la lectura desde una imagen.
+
+### Pruebas
+
+- Pruebas JVM nuevas de la calculadora financiera (interés compuesto y
+  simple, aportes, préstamo, descuento con IVA, margen y ROI, límites) y del
+  agrupado de duplicados (tamaño, hash, conservar uno, borrado con fallos) y
+  del catálogo del hub. Total: **1566 pruebas**.
+
+## [1.37.0] — 2026-12-29
+
+**Submenús plegables por grupos en las secciones grandes.** `versionCode` pasa a
+**50** y `versionName` a **1.37.0**; el hub tiene **149 entradas** en **20
+secciones**. Sin dependencias nuevas ni permisos nuevos y Room sigue en 36.
+
+### Hub: grupos plegables
+
+- Siete secciones con muchas herramientas se reparten en grupos: Herramientas de
+  Red (5), Salud (3), Texto y datos (3), STL y modelos (3), Batería y sistema
+  (2), NFC (2) y Seguridad práctica (2).
+- Cada grupo es una fila fina con icono, nombre, número de herramientas y
+  chevrón. Al tocar se despliega su cuadrícula de herramientas en el mismo
+  sitio; al tocar de nuevo se cierra. Un solo grupo abierto por sección y el
+  primero abierto por defecto al entrar.
+- Los grupos cerrados quedan como filas finas y las secciones pequeñas siguen
+  planas, como estaban.
+- El buscador de la sección busca en todas las herramientas, también en las de
+  grupos cerrados, y enseña los resultados en plano.
+- La cabecera de la sección indica el total, por ejemplo «30 herramientas ·
+  5 grupos». El grupo abierto se recuerda por sección durante la sesión, sin
+  guardarlo en disco.
+- Ajustes de catálogo: «Bobinas de filamento» queda solo en Impresoras 3D (se
+  quita el duplicado de NFC) y la sección de clientes pasa a llamarse
+  «Clientes»; la herramienta «Altas y cuentas de clientes» conserva su nombre.
+
+### Pruebas
+
+- Pruebas JVM nuevas del agrupado: cada herramienta en un solo grupo, sin
+  perder ninguna, nombres y contadores de los grupos, claves únicas, duplicado
+  de bobinas, renombrado de Clientes y memoria del grupo abierto. Total: **1546
+  pruebas**.
+
+## [1.36.0] — 2026-12-29
+
+**Mapa offline MBTiles, historial y comprobador de carga, y detector de
+metales.** `versionCode` pasa a **49** y `versionName` a **1.36.0**; el hub
+tiene **150 entradas** en **20 secciones**. Room sube a **36** con la tabla
+`charging_sessions`. Sin dependencias nuevas ni permisos nuevos.
+
+### Mapas y GPS: mapa offline MBTiles
+
+- Nueva herramienta que usa un archivo **`.mbtiles`** local (SQLite con teselas
+  ráster) elegido con el selector de Android. El archivo se copia dentro de la
+  app, se valida con el SQLite del sistema y se puede cambiar o borrar de la
+  lista; se recuerda el archivo activo y se muestran sus metadatos (formato,
+  zoom mínimo y máximo, zona).
+- Vista propia con arrastre y zoom (botones y pinza), teselas leídas de la
+  tabla `tiles` y convertidas de la fila TMS a XYZ. Sin red y sin cuentas.
+- Integrada con el mapa que ya existía: pinta la posición actual y la flecha
+  de rumbo con la brújula del móvil, con el mismo permiso de ubicación y los
+  mismos sensores; el mapa sin conexión con osmdroid sigue igual.
+- Lógica pura en `MbTilesMath` (teselas, arrastre, teselas visibles, nombres y
+  metadatos).
+
+### Sistema: historial de carga y comprobador de cargador
+
+- Nueva herramienta **Historial de carga**: con la pantalla abierta registra
+  cada sesión al enchufar y la guarda al desenchufar o al salir. Guarda nivel al
+  empezar y al acabar, duración, tipo de enchufe (AC, USB, inalámbrico u otro),
+  temperatura máxima y muestras de nivel y temperatura para dibujar las dos
+  gráficas de cada sesión.
+- Filtros **semana / mes / todo**, lista desplegable por sesión y exportación a
+  **CSV** para compartir con el selector de Android. Tabla `charging_sessions`
+  en Room 36 con migración 35 → 36.
+- El **diagnóstico de carga** existente se amplía con el comprobador de
+  cargador: media de corriente y potencia de las últimas 10 lecturas, pico de
+  la sesión, etiqueta escrita a mano para guardar la media de cada cargador en
+  DataStore y comparación con la lectura actual. Se reutilizan el
+  `BatteryReader`, la comparación antes/después y el diagnóstico; no se añaden
+  servicios ni canales de notificación.
+- Lógica pura en `ChargingHistoryMath` y `ChargerMath`.
+
+### Sensores: detector de metales
+
+- Nueva herramienta con el magnetómetro: magnitud total del campo en µT,
+  niveles **nada / cerca / muy cerca** con umbral ajustable (5–200 µT), barra
+  de intensidad y curva de los últimos 60 segundos con la línea del umbral.
+- Botón para tomar el valor actual como referencia (puesta a cero) y otro para
+  reiniciar; aviso visual y vibración al pasar el umbral, con histéresis para
+  no repetir en cada lectura.
+- Si el móvil no tiene magnetómetro, lo dice con claridad y no dibuja controles
+  vacíos. Lógica pura en `MetalDetectorMath`.
+
+### Pruebas
+
+- Pruebas JVM nuevas: matemática MBTiles (9), historial de carga (7),
+  comprobador de cargador (7), detector de metales (7), migración 35 → 36 (3) y
+  1 prueba del catálogo del hub. Total: **1538 pruebas**.
+
+## [1.35.0] — 2026-12-28
+
+**Avisos de carga, conversor de datos y escaneo de varios códigos a la vez.**
+`versionCode` pasa a **48** y `versionName` a **1.35.0**; el hub tiene **147
+entradas** en **20 secciones**. Sin dependencias nuevas ni permisos nuevos y
+Room sigue en 35.
+
+### Sistema: avisos de carga
+
+- Nueva herramienta «Avisos de carga» junto al diagnóstico de batería.
+- Tres tipos de aviso: **carga alta** (al llegar a un nivel, por ejemplo 90 %),
+  **carga baja** (al bajar de un nivel, por ejemplo 20 %) y **temperatura
+  alta** (por encima de un valor, por ejemplo 42 °C).
+- Varios avisos guardados en local (DataStore), cada uno con su interruptor
+  para activarlo o desactivarlo, y opción de editarlo o borrarlo.
+- La notificación usa un canal de importancia alta con sonido y vibración. Con
+  la pantalla abierta la batería se revisa cada 2 s; con la app cerrada,
+  WorkManager la revisa cada 15 minutos (mínimo de Android).
+- Cada aviso se dispara una vez por cruce y espera histeresis (3 % de nivel o
+  2 °C) para volver a armarse, así no repite la notificación en cada lectura.
+
+### Texto y datos: conversor de datos
+
+- Nueva herramienta con cuatro modos: **CSV → JSON**, **JSON → CSV**,
+  **unidades de datos** y **epoch ↔ fecha local**.
+- CSV ↔ JSON en los dos sentidos: detecta si el delimitador es coma o punto y
+  coma, soporta comillas escapadas y saltos de línea dentro de un campo, avisa
+  de filas con más o menos columnas que la cabecera y conserva los ceros a la
+  izquierda guardando los valores como texto.
+- Unidades de datos SI (KB, MB, GB, TB) e IEC (KiB, MiB, GiB, TiB), además de
+  bytes, con campos numéricos libres.
+- Marcas de tiempo epoch en segundos o milisegundos a fecha local (y al
+  revés), usando la zona horaria del móvil.
+- Lógica pura separada en `DataConverterMath`.
+
+### Códigos: escaneo de varios códigos a la vez
+
+- Nueva herramienta en Códigos para detectar **varios QR o códigos en una
+  misma imagen o en la vista de cámara**; reutiliza ZXing con el lector
+  múltiple y la vista previa de cámara existentes.
+- Los códigos detectados se acumulan en una cola sin duplicados. Tocar uno abre
+  su detalle y la cola ofrece **«Copiar todo»**, **«Compartir todo»** y
+  **«Vaciar»**.
+- Si el contenido es un IMEI de 15 dígitos, se valida el dígito de control
+  con Luhn y se marca como **válido** o **no válido**.
+- No había antes escaneo múltiple ni validación de IMEI en la app; no se
+  duplica nada.
+
+### Pruebas
+
+- Pruebas JVM nuevas: avisos de carga (7), conversor de datos (12), escaneo
+  múltiple e IMEI (6) y 1 prueba del catálogo del hub. Total: **1504
+  pruebas**.
+
+## [1.34.0] — 2026-12-26
+
+**Apertura en la ficha EXIF, escritura NFC por lotes y calculadoras de RF y
+electrónica.** `versionCode` pasa a **47** y `versionName` a **1.34.0**; el hub
+tiene **144 entradas** en **20 secciones**. Sin dependencias nuevas ni permisos
+nuevos y Room sigue en 35.
+
+### Imágenes: apertura (f-number) en «Limpiar metadatos»
+
+- La ficha EXIF lee `FNumber` y enseña la apertura junto a la distancia focal,
+  por ejemplo **f/1.8**. Acepta valores decimales y racionales EXIF (`18/10`).
+- El limpiador ya conservaba `FNumber` como etiqueta técnica; no cambia qué se
+  borra ni qué se copia.
+
+### NFC: escritura por lotes
+
+- Nueva herramienta en la sección NFC para grabar la misma etiqueta NDEF (URL,
+  texto, WiFi, vCard o app) en varias etiquetas seguidas.
+- Se elige cuántas etiquetas (1–100), se confirma el contenido una vez y la app
+  pide «Acerca la siguiente etiqueta» con el contador (`3 de 6`). Se puede
+  detener el lote cuando se quiera.
+- Resumen por etiqueta con estado **escrita**, **protegida** (solo lectura) o
+  **fallida** (con el motivo), y recuento final. Cada etiqueta escrita se guarda
+  en el historial NFC.
+- Reutiliza el formulario, la previsualización, el lector en primer plano, el
+  escritor NDEF y la confirmación del escritor que ya existía.
+
+### Cálculo: RF y electrónica
+
+- Nueva herramienta con campos numéricos libres (coma o punto) en cinco modos:
+  - **Longitud de onda**: λ, λ/2 y λ/4 a partir de la frecuencia en MHz.
+  - **Espacio libre**: pérdida FSPL en dB para frecuencia y distancia.
+  - **dBm y mW**: conversión en ambos sentidos.
+  - **Divisor**: tensión de salida y corriente con dos resistencias.
+  - **LED**: resistencia serie y potencia disipada con tensión, Vf y corriente.
+- Cada modo enseña la fórmula, el resultado y los pasos con los números
+  sustituidos. La lógica está separada en `RfCalcMath`.
+
+### Mapas: conversor de coordenadas y declinación (ya existía)
+
+- No se duplica: el **conversor de coordenadas** ya convierte entre decimal,
+  GMS, GDM, UTM y MGRS, y la **brújula** ya calcula la declinación magnética con
+  `GeomagneticField`, muestra el norte verdadero y corrige el rumbo. Se salta
+  esta idea.
+
+### Pruebas
+
+- Pruebas JVM nuevas: apertura EXIF (2), reglas del lote NFC (5), fórmulas de
+  RF y electrónica (9) y 1 prueba del catálogo del hub. Total: **1478
+  pruebas**.
+
+## [1.33.0] — 2026-12-26
+
+**Tres herramientas nuevas: bobinas de filamento, póster en varias hojas y
+utilidades de PDF.** `versionCode` pasa a **46** y `versionName` a **1.33.0**;
+Room sube a **35** con la tabla `filament_spools`; el hub tiene **142 entradas**
+en **20 secciones** (Bobinas de filamento aparece en NFC y en Impresoras 3D).
+Sin dependencias nuevas ni permisos nuevos. Las tres ideas eran nuevas: el
+analizador de G-code, el lector/escritor NFC y «Imágenes a PDF» ya existían,
+pero no cubrían estas funciones.
+
+### Impresoras 3D y NFC: bobinas de filamento
+
+- **Inventario local** en Room: marca, material, color (nombre y HEX),
+  diámetro, peso inicial, peso restante, precio y fecha de compra, con gramos y
+  porcentaje restante. Se puede editar, borrar y consultar cada bobina.
+- **Consumo**: a mano (gramos a restar) o desde un archivo de G-code: se analiza
+  con el analizador de G-code existente usando el diámetro y el material de la
+  bobina, se muestra el filamento que gasta y se pide confirmación antes de
+  restarlo.
+- **Etiquetas NFC OpenSpool**: lectura y escritura con el lector y el escritor
+  NFC que ya tiene la app. Un registro MIME `application/json` con `protocol`,
+  `version`, `type`, `color_hex`, `brand`, `weight`, `diameter`, `min_temp`,
+  `max_temp`, `bed_min_temp` y `bed_max_temp`; al leer una etiqueta se abre el
+  formulario con los datos para revisarlos y guardarlos. Sin Spoolman ni
+  servidores.
+
+### Imágenes y documentos: póster en varias hojas
+
+- **Origen**: una imagen o una página concreta de un PDF.
+- **Rejilla**: A4 o carta, filas y columnas libres (1–20) o escala en
+  porcentaje (50–1000 %), solape y márgenes de la impresora en milímetros,
+  marcas de corte y etiqueta de fila y columna en cada hoja.
+- **Vista previa** del plano de hojas y PDF generado con `PdfDocument`, una
+  página por hoja, con la imagen encajada o a la escala pedida. Guardado con el
+  selector del sistema (SAF).
+
+### Documentos: utilidades de PDF
+
+- **Unir** varios PDF con orden libre (subir, bajar y quitar archivos).
+- **Separar** un PDF por páginas (un archivo por página) o por rangos como
+  `1-3, 5, 7-9`, con archivos sueltos en la carpeta elegida.
+- **Comprimir** volviendo a dibujar cada página a 100, 150 o 200 ppp.
+- **Pasar a JPG** cada página, numerada, en la carpeta elegida.
+- Solo `PdfRenderer` y `PdfDocument` del sistema, sin dependencias nuevas; toda
+  la salida pasa por SAF y se guarda donde elija el usuario.
+
+### Pruebas
+
+- Pruebas JVM nuevas: cálculo de filamento restante y validación de bobinas
+  (6), JSON OpenSpool (5), matemática de la rejilla del póster (10), rangos,
+  orden al unir y separar, nombres y render de PDF (9), migración 34 → 35 (3) y
+  1 prueba del catálogo del hub. Total: **1461 pruebas**.
+
+## [1.32.0] — 2026-12-25
+
+**Una herramienta nueva: el mapa de topología de la red local.** `versionCode`
+pasa a **45** y `versionName` a **1.32.0**; Room sigue en **34**, con **20
+secciones** y **138 herramientas**. Sin dependencias nuevas ni permisos nuevos.
+«Limpiar metadatos», el afinador y el metrónomo de cadencia ya existían, así que
+no se duplican.
+
+### Red
+
+- **Mapa de topología**: dibuja con Compose el router en el centro y los
+  dispositivos del último escaneo guardado a su alrededor, agrupados por tipo
+  (router, móvil, ordenador, impresora, IoT y desconocido) y repartidos en uno,
+  dos o tres anillos según cuántos haya. Usa la IP, la MAC, el fabricante OUI y
+  el nombre que ya guarda el analizador de red, con leyenda de tipos. Al tocar
+  un nodo se abre su ficha y se abren las herramientas existentes para ese
+  dispositivo: escáner de puertos con el host relleno, Wake-on-LAN con la MAC
+  rellena (si existe) y el analizador de red.
+
+### Pruebas
+
+- Pruebas JVM nuevas de la topología: grupos de tipos, router central con y sin
+  puerta de enlace, orden por tipo e IP, colocación en anillos sin repetir
+  posiciones, descarte de IP vacías o repetidas, recuentos de la leyenda y
+  etiqueta corta, más 1 prueba del catálogo del hub. Total: **1427 pruebas**.
+
+## [1.31.0] — 2026-12-23
+
+**Cuatro herramientas nuevas y la ficha TLS ampliada, con código propio.**
+`versionCode` pasa a **44** y `versionName` a **1.31.0**; Room sigue en **34**,
+con **20 secciones** y **137 herramientas**. Sin dependencias nuevas ni permisos
+nuevos. El nivel de burbuja y la calculadora de subred ya existían, así que no
+se duplican; la regla y el transportador son la parte que faltaba de «Nivel y
+regla».
+
+### Audio
+
+- **Analizador de espectro**: escucha el micrófono y dibuja el espectro en vivo
+  con FFT (ventana de 1024 o 2048 muestras, con ventana de Hann), escala
+  logarítmica de frecuencias, frecuencia dominante interpolada y pico en dB.
+  Botón de pausa y selector de ventana y escala. El micrófono se detiene al
+  salir de la pantalla.
+
+### Cálculo y medida
+
+- **Regla y transportador**: regla de 20 cm con centímetros y pulgadas usando
+  el DPI real del móvil, con calibración manual frente a una tarjeta de crédito
+  (85,6 mm). Transportador en pantalla de 0° a 180° que se toca o se arrastra.
+
+### Imágenes y privacidad
+
+- **Cuentagotas con la cámara**: lee el color medio del centro de la vista
+  previa, lo fija y muestra HEX, RGB y HSL con copiar al portapapeles y lista
+  de colores guardados durante la sesión.
+
+### Red
+
+- **Servicios mDNS**: explorador propio, aparte del descubrimiento general, que
+  escucha multicast DNS y agrupa impresoras, AirPlay, Google Cast y otros
+  servicios por tipo, con nombre, host, puerto, IPv4 y resumen del TXT. Botones
+  de escanear y parar.
+- **Certificado TLS ampliado**: la ficha de los puertos 443 y 8443 añade las
+  versiones de TLS aceptadas (1.2 y 1.3), si la cadena de confianza es válida,
+  si el nombre coincide con CN/SAN, los días para caducar y si responde con
+  cabecera HSTS.
+
+### Pruebas
+
+- Pruebas JVM nuevas de lógica pura: FFT, frecuencia dominante, pico y barras
+  logarítmicas; regla, calibración con tarjeta y lectura del transportador;
+  color HEX/RGB/HSL y YUV; parseo mDNS y resumen TXT; nombre de host, días de
+  caducidad y detalle TLS. Total: **1416 pruebas**.
+
+## [1.30.0] — 2026-12-23
+
+**Cinco herramientas nuevas, con código propio.** `versionCode` pasa a **43** y
+`versionName` a **1.30.0**; Room sigue en **34**, con **20 secciones** y **133
+herramientas**. Sin dependencias nuevas y sin permisos nuevos. El altímetro y
+«Redimensionar y comprimir» ya existían, así que en su lugar se añadieron
+Wi-Fi Direct/Aware y la copia de etiquetas NFC.
+
+### Red
+
+- **Distancia al router (Wi-Fi RTT)**: lista los puntos de acceso compatibles
+  con 802.11mc, lanza una `RangingRequest` y muestra distancia en metros, error
+  estimado y número de medidas, con botón para repetir. Comprueba
+  `PackageManager.FEATURE_WIFI_RTT` y el servicio `WifiRttManager`; si el móvil
+  o el AP no lo soportan, lo explica con la lista vacía.
+- **Wi-Fi Direct y Aware**: descubre dispositivos cercanos con
+  `WifiP2pManager` y con una sesión de `WifiAwareManager` que publica y busca el
+  servicio de AsvTools. Muestra nombre, dirección, estado y WPS; solo lista, no
+  conecta ni envía datos.
+
+### Brújula y ruta
+
+- **Rumbo del sol y de la luna**: con la hora y la ubicación GPS calcula
+  acimut y elevación del sol y de la luna en tiempo real, con brújula de aguja,
+  salida y puesta del sol y aviso de que no usa el magnetómetro. Cálculo
+  astronómico propio (fórmulas NOAA y series de Meeus/Schlyter), sin red.
+
+### Seguridad
+
+- **Ocultar texto en una imagen**: esteganografía LSB propia en una copia PNG
+  guardada en `Pictures/AsvTools`; segunda pantalla para leerla. Cifrado
+  opcional con PBKDF2-HMAC-SHA256 + AES-GCM. Indica capacidad disponible y
+  avisa si el texto no cabe.
+
+### NFC
+
+- **Copiar etiqueta**: lee el mensaje NDEF de una etiqueta y lo escribe tal
+  cual, byte a byte, en otra. Reintentar y cambiar de origen sin repetir todo;
+  avisa de solo lectura, capacidad insuficiente, NDEF ausente o etiqueta
+  retirada.
+
+### Pruebas
+
+- 32 pruebas JVM nuevas (31 de lógica pura y la del catálogo del hub):
+  posición solar y lunar (incluido el ejemplo 47.a de Meeus), salida y puesta,
+  direcciones; esteganografía con y sin cifrado, contraseña incorrecta,
+  capacidad y cabeceras dañadas; validaciones de RTT, Wi-Fi Direct/Aware y
+  copia NFC. Total: **1389 pruebas**.
+
 ## [1.29.0] — 2026-12-21
 
 **Actualizaciones desde GitHub.** Nueva mejora de la app (no es una herramienta

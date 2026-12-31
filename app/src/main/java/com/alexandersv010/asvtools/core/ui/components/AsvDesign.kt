@@ -2,6 +2,7 @@ package com.alexandersv010.asvtools.core.ui.components
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -17,6 +18,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
@@ -57,6 +59,7 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -78,8 +81,10 @@ import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import androidx.navigation.NavBackStackEntry
 import android.widget.Toast
 import com.alexandersv010.asvtools.R
+import com.alexandersv010.asvtools.core.theme.LocalAppTheme
 import com.alexandersv010.asvtools.core.theme.Radius
 import com.alexandersv010.asvtools.core.theme.Spacing
+import com.alexandersv010.asvtools.core.theme.ThemeMode
 import com.alexandersv010.asvtools.core.theme.sectionAccent
 import com.alexandersv010.asvtools.core.tools.HubCatalog
 import com.alexandersv010.asvtools.core.tools.ToolId
@@ -105,15 +110,108 @@ val LocalAsvToolSection = staticCompositionLocalOf<ToolId?> { null }
 /** Permite apagar la franja de sección en pantallas especiales. */
 val LocalAsvToolHeaderEnabled = staticCompositionLocalOf { true }
 
-private val AsvCardShape = RoundedCornerShape(Radius.group)
+@Composable
+private fun asvCardShape(): Shape = when (LocalAppTheme.current) {
+    ThemeMode.SERENO -> RoundedCornerShape(Radius.medium)
+    else -> RoundedCornerShape(Radius.group)
+}
 
 @Composable
 private fun asvCardColors(): CardColors = CardDefaults.cardColors(
-    containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+    containerColor = if (LocalAppTheme.current == ThemeMode.SERENO) {
+        Color.Transparent
+    } else {
+        MaterialTheme.colorScheme.surfaceContainerLow
+    },
+    contentColor = MaterialTheme.colorScheme.onSurface,
 )
 
 @Composable
-private fun asvCardElevation(): CardElevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
+private fun asvCardElevation(): CardElevation = CardDefaults.cardElevation(
+    defaultElevation = if (LocalAppTheme.current == ThemeMode.LUZ) 2.dp else 0.dp,
+)
+
+/** Borde de tarjeta: sombra y filo claro en Luz, brillo sutil en Cristal, nada en Sereno. */
+@Composable
+private fun asvCardBorder(): BorderStroke? = when (LocalAppTheme.current) {
+    ThemeMode.LUZ -> BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f))
+    ThemeMode.CRISTAL -> BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+    ThemeMode.SERENO -> null
+}
+
+@Composable
+private fun asvOutlinedCardBorder(): BorderStroke = when (LocalAppTheme.current) {
+    ThemeMode.LUZ -> BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+    ThemeMode.CRISTAL -> BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+    ThemeMode.SERENO -> BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+}
+
+@Composable
+private fun asvOutlinedCardColors(): CardColors = CardDefaults.outlinedCardColors(
+    containerColor = if (LocalAppTheme.current == ThemeMode.SERENO) {
+        Color.Transparent
+    } else {
+        MaterialTheme.colorScheme.surfaceContainerLow
+    },
+    contentColor = MaterialTheme.colorScheme.onSurface,
+)
+
+/**
+ * Cuadro de icono con el acento de la sección.
+ *
+ * Luz: fondo pastel suave. Cristal: fondo radial con un poco de brillo y un
+ * filo tenue. Sereno: círculo limpio, sin tarjeta.
+ */
+@Composable
+fun AsvIconBadge(
+    icon: ImageVector,
+    accent: Color,
+    modifier: Modifier = Modifier,
+    size: Dp = 40.dp,
+    iconSize: Dp = 22.dp,
+    contentDescription: String? = null,
+) {
+    val theme = LocalAppTheme.current
+    val shape = if (theme == ThemeMode.SERENO) {
+        CircleShape
+    } else {
+        RoundedCornerShape(Radius.small)
+    }
+    val background: Brush? = if (theme == ThemeMode.CRISTAL) {
+        Brush.radialGradient(
+            colors = listOf(accent.copy(alpha = 0.40f), accent.copy(alpha = 0.13f)),
+        )
+    } else {
+        null
+    }
+    val badgeModifier = modifier
+        .size(size)
+        .clip(shape)
+        .then(
+            if (background != null) {
+                Modifier.background(background)
+            } else {
+                Modifier.background(
+                    accent.copy(alpha = if (theme == ThemeMode.LUZ) 0.12f else 0.16f),
+                )
+            },
+        )
+        .then(
+            if (theme == ThemeMode.CRISTAL) {
+                Modifier.border(1.dp, accent.copy(alpha = 0.22f), shape)
+            } else {
+                Modifier
+            },
+        )
+    Box(modifier = badgeModifier, contentAlignment = Alignment.Center) {
+        Icon(
+            imageVector = icon,
+            contentDescription = contentDescription,
+            tint = accent,
+            modifier = Modifier.size(iconSize),
+        )
+    }
+}
 
 /** Sección de la herramienta visible según la ruta de navegación actual. */
 @Composable
@@ -133,32 +231,22 @@ fun AsvSectionStrip(
 ) {
     val tool = ToolRegistry.tools.firstOrNull { item -> item.id == section }
     val accent = sectionAccent(section)
-    Surface(
-        modifier = modifier
-            .fillMaxWidth()
-            .padding(horizontal = Spacing.lg, vertical = Spacing.sm),
-        shape = RoundedCornerShape(Radius.group),
-        color = accent.copy(alpha = 0.14f),
-    ) {
+    val theme = LocalAppTheme.current
+    val row: @Composable () -> Unit = {
         Row(
-            modifier = Modifier.padding(horizontal = Spacing.md, vertical = Spacing.sm),
+            modifier = Modifier.padding(
+                horizontal = if (theme == ThemeMode.SERENO) Spacing.xs else Spacing.md,
+                vertical = Spacing.sm,
+            ),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Box(
-                modifier = Modifier
-                    .size(36.dp)
-                    .clip(RoundedCornerShape(Radius.small))
-                    .background(accent.copy(alpha = 0.22f)),
-                contentAlignment = Alignment.Center,
-            ) {
-                if (tool != null) {
-                    Icon(
-                        imageVector = tool.icon,
-                        contentDescription = null,
-                        tint = accent,
-                        modifier = Modifier.size(20.dp),
-                    )
-                }
+            if (tool != null) {
+                AsvIconBadge(
+                    icon = tool.icon,
+                    accent = accent,
+                    size = 36.dp,
+                    iconSize = 20.dp,
+                )
             }
             Spacer(modifier = Modifier.width(Spacing.md))
             Text(
@@ -171,6 +259,34 @@ fun AsvSectionStrip(
             )
         }
     }
+    if (theme == ThemeMode.SERENO) {
+        Column(
+            modifier = modifier
+                .fillMaxWidth()
+                .padding(horizontal = Spacing.lg, vertical = Spacing.sm),
+        ) {
+            row()
+            androidx.compose.material3.HorizontalDivider(
+                color = MaterialTheme.colorScheme.outlineVariant,
+            )
+        }
+    } else {
+        Surface(
+            modifier = modifier
+                .fillMaxWidth()
+                .padding(horizontal = Spacing.lg, vertical = Spacing.sm),
+            shape = RoundedCornerShape(Radius.group),
+            color = if (theme == ThemeMode.CRISTAL) {
+                accent.copy(alpha = 0.12f)
+            } else {
+                MaterialTheme.colorScheme.surfaceContainerLow
+            },
+            border = asvCardBorder(),
+            shadowElevation = if (theme == ThemeMode.LUZ) 1.dp else 0.dp,
+        ) {
+            row()
+        }
+    }
 }
 
 /** Tarjeta grande de sección, como la del hub, para índices y portadas. */
@@ -181,36 +297,39 @@ fun AsvSectionHero(
 ) {
     val tool = ToolRegistry.tools.firstOrNull { item -> item.id == section }
     val accent = sectionAccent(section)
-    Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(Radius.group))
-            .background(accent.copy(alpha = 0.14f))
-            .padding(Spacing.lg),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Box(
-            modifier = Modifier
-                .size(56.dp)
-                .clip(RoundedCornerShape(Radius.medium))
-                .background(accent.copy(alpha = 0.22f)),
-            contentAlignment = Alignment.Center,
+    val theme = LocalAppTheme.current
+    val row: @Composable () -> Unit = {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(Spacing.lg),
+            verticalAlignment = Alignment.CenterVertically,
         ) {
             if (tool != null) {
-                Icon(
-                    imageVector = tool.icon,
-                    contentDescription = null,
-                    tint = accent,
-                    modifier = Modifier.size(30.dp),
+                AsvIconBadge(
+                    icon = tool.icon,
+                    accent = accent,
+                    size = 56.dp,
+                    iconSize = 30.dp,
                 )
             }
+            Spacer(modifier = Modifier.size(Spacing.md))
+            Text(
+                text = stringResource(id = sectionIntroRes(section)),
+                style = MaterialTheme.typography.bodyMedium,
+                modifier = Modifier.weight(1f),
+            )
         }
-        Spacer(modifier = Modifier.size(Spacing.md))
-        Text(
-            text = stringResource(id = sectionIntroRes(section)),
-            style = MaterialTheme.typography.bodyMedium,
-            modifier = Modifier.weight(1f),
-        )
+    }
+    if (theme == ThemeMode.SERENO) {
+        Column(modifier = modifier.fillMaxWidth()) {
+            row()
+            androidx.compose.material3.HorizontalDivider(
+                color = MaterialTheme.colorScheme.outlineVariant,
+            )
+        }
+    } else {
+        Card(modifier = modifier.fillMaxWidth()) {
+            row()
+        }
     }
 }
 
@@ -301,8 +420,8 @@ fun Scaffold(
     bottomBar: @Composable () -> Unit = {},
     snackbarHost: @Composable () -> Unit = {},
     floatingActionButton: @Composable () -> Unit = {},
-    containerColor: Color = MaterialTheme.colorScheme.background,
-    contentColor: Color = contentColorFor(containerColor),
+    containerColor: Color = Color.Transparent,
+    contentColor: Color = MaterialTheme.colorScheme.onBackground,
     contentWindowInsets: androidx.compose.foundation.layout.WindowInsets =
         ScaffoldDefaults.contentWindowInsets,
     content: @Composable (PaddingValues) -> Unit,
@@ -341,8 +460,8 @@ fun TopAppBar(
     windowInsets: androidx.compose.foundation.layout.WindowInsets =
         M3TopAppBarDefaults.windowInsets,
     colors: TopAppBarColors = M3TopAppBarDefaults.topAppBarColors(
-        containerColor = MaterialTheme.colorScheme.background,
-        scrolledContainerColor = MaterialTheme.colorScheme.background,
+        containerColor = Color.Transparent,
+        scrolledContainerColor = Color.Transparent,
     ),
     scrollBehavior: TopAppBarScrollBehavior? = null,
 ) {
@@ -362,10 +481,10 @@ fun TopAppBar(
 @Composable
 fun Card(
     modifier: Modifier = Modifier,
-    shape: Shape = AsvCardShape,
+    shape: Shape = asvCardShape(),
     colors: CardColors = asvCardColors(),
     elevation: CardElevation = asvCardElevation(),
-    border: BorderStroke? = null,
+    border: BorderStroke? = asvCardBorder(),
     content: @Composable ColumnScope.() -> Unit,
 ) {
     M3Card(
@@ -383,10 +502,10 @@ fun Card(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    shape: Shape = AsvCardShape,
+    shape: Shape = asvCardShape(),
     colors: CardColors = asvCardColors(),
     elevation: CardElevation = asvCardElevation(),
-    border: BorderStroke? = null,
+    border: BorderStroke? = asvCardBorder(),
     interactionSource: MutableInteractionSource? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
@@ -407,12 +526,10 @@ fun Card(
 @Composable
 fun OutlinedCard(
     modifier: Modifier = Modifier,
-    shape: Shape = AsvCardShape,
-    colors: CardColors = CardDefaults.outlinedCardColors(
-        containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-    ),
+    shape: Shape = asvCardShape(),
+    colors: CardColors = asvOutlinedCardColors(),
     elevation: CardElevation = asvCardElevation(),
-    border: BorderStroke = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+    border: BorderStroke = asvOutlinedCardBorder(),
     content: @Composable ColumnScope.() -> Unit,
 ) {
     M3OutlinedCard(
@@ -430,12 +547,10 @@ fun OutlinedCard(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    shape: Shape = AsvCardShape,
-    colors: CardColors = CardDefaults.outlinedCardColors(
-        containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-    ),
+    shape: Shape = asvCardShape(),
+    colors: CardColors = asvOutlinedCardColors(),
     elevation: CardElevation = asvCardElevation(),
-    border: BorderStroke = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+    border: BorderStroke = asvOutlinedCardBorder(),
     interactionSource: MutableInteractionSource? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
@@ -460,7 +575,10 @@ fun Button(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     shape: Shape = AsvButtonShape,
-    colors: ButtonColors = ButtonDefaults.buttonColors(),
+    colors: ButtonColors = ButtonDefaults.buttonColors(
+        disabledContainerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+        disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+    ),
     elevation: ButtonElevation? = ButtonDefaults.buttonElevation(),
     border: BorderStroke? = null,
     contentPadding: PaddingValues = ButtonDefaults.ContentPadding,
@@ -487,7 +605,9 @@ fun OutlinedButton(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     shape: Shape = AsvButtonShape,
-    colors: ButtonColors = ButtonDefaults.outlinedButtonColors(),
+    colors: ButtonColors = ButtonDefaults.outlinedButtonColors(
+        disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+    ),
     border: BorderStroke? = ButtonDefaults.outlinedButtonBorder(enabled),
     contentPadding: PaddingValues = ButtonDefaults.ContentPadding,
     interactionSource: MutableInteractionSource? = null,
@@ -512,7 +632,10 @@ fun FilledTonalButton(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     shape: Shape = AsvButtonShape,
-    colors: ButtonColors = ButtonDefaults.filledTonalButtonColors(),
+    colors: ButtonColors = ButtonDefaults.filledTonalButtonColors(
+        disabledContainerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+        disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+    ),
     elevation: ButtonElevation? = ButtonDefaults.filledTonalButtonElevation(),
     border: BorderStroke? = null,
     contentPadding: PaddingValues = ButtonDefaults.ContentPadding,
@@ -539,7 +662,9 @@ fun TextButton(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     shape: Shape = AsvButtonShape,
-    colors: ButtonColors = ButtonDefaults.textButtonColors(),
+    colors: ButtonColors = ButtonDefaults.textButtonColors(
+        disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+    ),
     contentPadding: PaddingValues = ButtonDefaults.TextButtonContentPadding,
     interactionSource: MutableInteractionSource? = null,
     content: @Composable RowScope.() -> Unit,
@@ -847,6 +972,17 @@ fun AsvErrorState(
     }
 }
 
+/** Forma de las hojas inferiores: redondeada arriba, algo más contenida en Sereno. */
+@Composable
+fun asvSheetShape(): Shape = RoundedCornerShape(
+    topStart = if (LocalAppTheme.current == ThemeMode.SERENO) Radius.group else Radius.large,
+    topEnd = if (LocalAppTheme.current == ThemeMode.SERENO) Radius.group else Radius.large,
+)
+
+/** Fondo de las hojas inferiores según el tema (blanco, translúcido u oscuro plano). */
+@Composable
+fun asvSheetContainerColor(): Color = MaterialTheme.colorScheme.surfaceContainerLow
+
 /** Hoja de ajustes común, con título y contenido con scroll. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -861,8 +997,8 @@ fun AsvSettingsSheet(
         onDismissRequest = onDismiss,
         modifier = modifier,
         sheetState = sheetState,
-        shape = RoundedCornerShape(topStart = Radius.large, topEnd = Radius.large),
-        containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+        shape = asvSheetShape(),
+        containerColor = asvSheetContainerColor(),
     ) {
         Column(
             modifier = Modifier

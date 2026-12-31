@@ -43,11 +43,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.text.KeyboardOptions
 import com.alexandersv010.asvtools.R
+import com.alexandersv010.asvtools.core.theme.warningColor
 
 /** Color del semáforo; el gris queda para lo que no se pudo comprobar. */
+@Composable
 private fun stateColor(state: CheckState, error: Color, muted: Color): Color = when (state) {
-    CheckState.OK -> Color(0xFF2E7D32)
-    CheckState.WARNING -> Color(0xFFF9A825)
+    CheckState.OK -> MaterialTheme.colorScheme.tertiary
+    CheckState.WARNING -> warningColor()
     CheckState.PROBLEM -> error
     CheckState.UNKNOWN -> muted
 }

@@ -51,4 +51,38 @@ class HubSearchTest {
         assertFalse(HubSearch.matches("", fields))
         assertFalse(HubSearch.matches("   ", fields))
     }
+
+    @Test
+    fun `el orden de busqueda pone primero el titulo que empieza por la consulta`() {
+        val candidates = listOf(
+            SearchCandidate("a", "Calculadora de subred", "Red", "CIDR, máscara, hosts"),
+            SearchCandidate("b", "Mi IP", "Red", "IP pública y local"),
+            SearchCandidate("c", "Ping", "Red", "Latencia a un host"),
+            SearchCandidate("d", "IP de puerta de enlace", "Red", "IP del router"),
+        )
+        val ranked = HubSearch.rank("ip", candidates)
+        assertEquals(listOf("d", "b"), ranked.map { hit -> hit.key })
+    }
+
+    @Test
+    fun `el orden de busqueda desempata por seccion y descripcion`() {
+        val candidates = listOf(
+            SearchCandidate("a", "Escáner de puertos", "Red", "Comprueba puertos abiertos"),
+            SearchCandidate("b", "Test de velocidad", "Red", "Mide descarga y ping"),
+            SearchCandidate("c", "Puertos", "Sistema", "Lista puertos locales"),
+        )
+        val ranked = HubSearch.rank("puertos", candidates)
+        assertEquals(listOf("c", "a"), ranked.map { hit -> hit.key })
+    }
+
+    @Test
+    fun `el orden de busqueda vacio no devuelve nada y filtra palabras`() {
+        val candidates = listOf(
+            SearchCandidate("a", "Calculadora de subred", "Red", "CIDR, máscara, hosts"),
+            SearchCandidate("b", "Test de velocidad", "Red", "Mide descarga y ping"),
+        )
+        assertTrue(HubSearch.rank("   ", candidates).isEmpty())
+        assertTrue(HubSearch.rank("zzz", candidates).isEmpty())
+        assertEquals(listOf("b"), HubSearch.rank("descarga", candidates).map { hit -> hit.key })
+    }
 }

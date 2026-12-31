@@ -7,10 +7,15 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.alexandersv010.asvtools.R
+import com.alexandersv010.asvtools.core.tasks.TaskManager
+import com.alexandersv010.asvtools.core.tasks.TaskReporter
+import com.alexandersv010.asvtools.core.tasks.TaskTool
 import com.alexandersv010.asvtools.feature.images.ImageIo
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -63,10 +68,11 @@ data class ImagesToPdfUiState(
 class ImagesToPdfViewModel @Inject constructor(
     @ApplicationContext private val context: Context,
     private val store: PdfImageStore,
+    private val taskManager: TaskManager,
 ) : ViewModel() {
 
-    private val mutableUiState = MutableStateFlow(ImagesToPdfUiState())
-    val uiState: StateFlow<ImagesToPdfUiState> = mutableUiState.asStateFlow()
+    private val mutableUiState: MutableStateFlow<ImagesToPdfUiState> get() = sharedState
+    val uiState: StateFlow<ImagesToPdfUiState> = sharedState.asStateFlow()
 
     fun addImages(uris: List<Uri>) {
         if (uris.isEmpty() || mutableUiState.value.isAdding) return
@@ -152,11 +158,12 @@ class ImagesToPdfViewModel @Inject constructor(
     /** Genera el PDF en la caché con los ajustes actuales. */
     fun generate() {
         val state = mutableUiState.value
-        if (state.isGenerating) return
+        if (state.isGenerating || taskManager.isActive(GENERATE_TASK_ID)) return
         if (state.pages.isEmpty()) {
             mutableUiState.update { current -> current.copy(notice = PdfNotice.NO_PAGES) }
             return
         }
+        val generating = context.getString(R.string.task_phase_generating)
         mutableUiState.update { current ->
             current.copy(
                 isGenerating = true,
@@ -168,17 +175,44 @@ class ImagesToPdfViewModel @Inject constructor(
         }
         val pageWidthPt = state.customPageSize?.widthPt ?: state.pageFormat.widthPt
         val pageHeightPt = state.customPageSize?.heightPt ?: state.pageFormat.heightPt
-        viewModelScope.launch {
-            val pdf = store.generate(
+        taskManager.launch(
+            id = GENERATE_TASK_ID,
+            toolId = TaskTool.IMAGES_TO_PDF.key,
+            title = context.getString(R.string.task_tool_images_to_pdf),
+            phase = generating,
+        ) {
+            runGenerate(
                 pageUris = state.pages.map { page -> page.uriString },
                 pageWidthPt = pageWidthPt,
                 pageHeightPt = pageHeightPt,
                 fit = state.fit,
                 quality = state.quality,
+                phase = generating,
+            )
+        }
+    }
+
+    private suspend fun TaskReporter.runGenerate(
+        pageUris: List<String>,
+        pageWidthPt: Int,
+        pageHeightPt: Int,
+        fit: PdfImageFit,
+        quality: PdfImageQuality,
+        phase: String,
+    ) {
+        try {
+            val pdf = store.generate(
+                pageUris = pageUris,
+                pageWidthPt = pageWidthPt,
+                pageHeightPt = pageHeightPt,
+                fit = fit,
+                quality = quality,
                 onProgress = { done, total ->
                     mutableUiState.update { current ->
                         current.copy(progressDone = done, progressTotal = total)
                     }
+                    val fraction = if (total > 0) done.toFloat() / total.toFloat() else null
+                    update(fraction, phase)
                 },
             )
             mutableUiState.update { current ->
@@ -188,6 +222,16 @@ class ImagesToPdfViewModel @Inject constructor(
                     notice = if (pdf == null) PdfNotice.FAILED else null,
                 )
             }
+            if (pdf == null) throw IllegalStateException("pdf failed")
+            update(1f, phase)
+        } catch (cancelled: CancellationException) {
+            mutableUiState.update { current -> current.copy(isGenerating = false) }
+            throw cancelled
+        } catch (error: Exception) {
+            mutableUiState.update { current ->
+                current.copy(isGenerating = false, notice = PdfNotice.FAILED)
+            }
+            throw error
         }
     }
 
@@ -262,5 +306,7 @@ class ImagesToPdfViewModel @Inject constructor(
 
     private companion object {
         const val THUMBNAIL_PX = 220
+        const val GENERATE_TASK_ID = "images_to_pdf"
+        val sharedState = MutableStateFlow(ImagesToPdfUiState())
     }
 }

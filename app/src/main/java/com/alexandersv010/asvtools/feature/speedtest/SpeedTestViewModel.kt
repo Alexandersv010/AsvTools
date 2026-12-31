@@ -1,7 +1,12 @@
 package com.alexandersv010.asvtools.feature.speedtest
 
+import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.alexandersv010.asvtools.R
+import com.alexandersv010.asvtools.core.tasks.TaskManager
+import com.alexandersv010.asvtools.core.tasks.TaskReporter
+import com.alexandersv010.asvtools.core.tasks.TaskTool
 import com.alexandersv010.asvtools.data.local.entity.SpeedTestRecordEntity
 import com.alexandersv010.asvtools.data.local.entity.SpeedTestResultEntity
 import com.alexandersv010.asvtools.data.repository.SpeedHistoryRepository
@@ -11,6 +16,7 @@ import com.alexandersv010.asvtools.feature.networkscan.NetworkLookupResult
 import com.alexandersv010.asvtools.feature.speedtest.data.SpeedTestNearbyServersRepository
 import com.alexandersv010.asvtools.feature.speedtest.data.SpeedTestTargetsRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -48,10 +54,12 @@ class SpeedTestViewModel @Inject constructor(
     private val historyRepository: SpeedHistoryRepository,
     private val networkInfoProvider: NetworkInfoProvider,
     private val pingMeasurer: SpeedTestPingMeasurer,
+    private val taskManager: TaskManager,
+    @ApplicationContext private val context: Context,
 ) : ViewModel() {
 
-    private val _uiState = MutableStateFlow(SpeedTestUiState())
-    val uiState: StateFlow<SpeedTestUiState> = _uiState.asStateFlow()
+    private val _uiState: MutableStateFlow<SpeedTestUiState> get() = sharedState
+    val uiState: StateFlow<SpeedTestUiState> = sharedState.asStateFlow()
 
     private val _serverSelection = MutableStateFlow(SpeedTestServerSelectionUiState())
     val serverSelection: StateFlow<SpeedTestServerSelectionUiState> =
@@ -64,7 +72,6 @@ class SpeedTestViewModel @Inject constructor(
         initialValue = SpeedTestTargets(),
     )
 
-    private var testJob: Job? = null
     private var cancelledByBackground = false
 
     private var currentTargets = SpeedTestTargets()
@@ -190,12 +197,17 @@ class SpeedTestViewModel @Inject constructor(
 
     /** Lanza un test completo; si ya hay uno en marcha, no hace nada. */
     fun startTest() {
-        if (testJob?.isActive == true) return
+        if (taskManager.isActive(TASK_ID) || _uiState.value.isRunning) return
 
         val selection = _serverSelection.value
         val selectedServer = selection.effectiveServer ?: return
         val useNearby = selection.selectedServerId == SpeedTestServerCatalog.NEARBY_ID
         cancelledByBackground = false
+        val initialPhase = if (useNearby) {
+            context.getString(R.string.speed_test_phase_selecting)
+        } else {
+            context.getString(R.string.speed_test_phase_latency)
+        }
 
         _uiState.value = SpeedTestUiState(
             phase = if (useNearby) SpeedTestPhase.SELECTING else SpeedTestPhase.LATENCY,
@@ -205,7 +217,13 @@ class SpeedTestViewModel @Inject constructor(
             serverHost = if (useNearby) null else selectedServer.hostLabel,
         )
 
-        testJob = viewModelScope.launch {
+        taskManager.launch(
+            id = TASK_ID,
+            toolId = TaskTool.SPEED_TEST.key,
+            title = context.getString(R.string.task_tool_speed_test),
+            phase = initialPhase,
+            onCancel = { engine.cancelActiveTransfer() },
+        ) {
             val startedAt = System.currentTimeMillis()
 
             try {
@@ -238,7 +256,7 @@ class SpeedTestViewModel @Inject constructor(
                 }
 
                 try {
-                    runMeasurement(server = server, startedAt = startedAt)
+                    runMeasurement(server = server, startedAt = startedAt, reporter = this)
                 } catch (error: SpeedTestException) {
                     if (!server.isNearby || error.error == SpeedTestError.NO_NETWORK) throw error
                     // El servidor cercano falló: se repite el test con Cloudflare y se avisa.
@@ -251,7 +269,11 @@ class SpeedTestViewModel @Inject constructor(
                         serverHost = fallback.hostLabel,
                         usedCloudflareFallback = true,
                     )
-                    runMeasurement(server = fallback, startedAt = System.currentTimeMillis())
+                    runMeasurement(
+                        server = fallback,
+                        startedAt = System.currentTimeMillis(),
+                        reporter = this,
+                    )
                 }
             } catch (cancelled: CancellationException) {
                 _uiState.update { state ->
@@ -261,6 +283,7 @@ class SpeedTestViewModel @Inject constructor(
                         instantMbps = 0.0,
                     )
                 }
+                throw cancelled
             } catch (error: SpeedTestException) {
                 _uiState.update { state ->
                     state.copy(
@@ -272,6 +295,7 @@ class SpeedTestViewModel @Inject constructor(
                             error.error != SpeedTestError.NO_NETWORK,
                     )
                 }
+                throw error
             } catch (error: Exception) {
                 _uiState.update { state ->
                     state.copy(
@@ -280,6 +304,7 @@ class SpeedTestViewModel @Inject constructor(
                         instantMbps = 0.0,
                     )
                 }
+                throw error
             }
         }
     }
@@ -296,7 +321,11 @@ class SpeedTestViewModel @Inject constructor(
     }
 
     /** Mide latencia, descarga y subida con [server] y guarda el resultado. */
-    private suspend fun runMeasurement(server: SpeedTestServer, startedAt: Long) {
+    private suspend fun runMeasurement(
+        server: SpeedTestServer,
+        startedAt: Long,
+        reporter: TaskReporter,
+    ) {
         val serverTargets = SpeedTestTargets(
             downloadUrl = server.downloadUrl,
             uploadUrl = server.uploadUrl.orEmpty(),
@@ -336,6 +365,10 @@ class SpeedTestViewModel @Inject constructor(
                     peakMbps = 0.0,
                 )
             }
+            reporter.update(
+                progress.fraction * 0.15f,
+                context.getString(R.string.speed_test_phase_latency),
+            )
         }
 
         _uiState.update { state ->
@@ -358,6 +391,10 @@ class SpeedTestViewModel @Inject constructor(
                     peakMbps = progress.peakMbps,
                 )
             }
+            reporter.update(
+                0.15f + progress.fraction * 0.50f,
+                context.getString(R.string.speed_test_phase_download),
+            )
         }
 
         val upload = if (uploadSupported) {
@@ -381,6 +418,10 @@ class SpeedTestViewModel @Inject constructor(
                         peakMbps = progress.peakMbps,
                     )
                 }
+                reporter.update(
+                    0.65f + progress.fraction * 0.35f,
+                    context.getString(R.string.speed_test_phase_upload),
+                )
             }
         } else {
             // Servidor de solo descarga: no se lanza la fase de subida.
@@ -449,25 +490,19 @@ class SpeedTestViewModel @Inject constructor(
                 completedAt = System.currentTimeMillis(),
             )
         }
+        reporter.update(1f, context.getString(R.string.speed_test_phase_finished))
     }
 
     /** Cancela el test en marcha (botón "Cancelar"). */
     fun cancelTest() {
         if (!_uiState.value.isRunning) return
         cancelledByBackground = false
-        // Primero cancelar el job y luego cerrar la E/S: así la IOException
-        // resultante se detecta como cancelación y no como error de red.
-        testJob?.cancel()
         engine.cancelActiveTransfer()
+        taskManager.cancel(TASK_ID)
     }
 
-    /** La app pasa a segundo plano: se cancela y se avisa. */
-    fun onAppMovedToBackground() {
-        if (!_uiState.value.isRunning) return
-        cancelledByBackground = true
-        testJob?.cancel()
-        engine.cancelActiveTransfer()
-    }
+    /** La app pasa a segundo plano: el test sigue con su notificación. */
+    fun onAppMovedToBackground() = Unit
 
     private fun rebuildServers(targets: SpeedTestTargets) {
         val custom = SpeedTestServerCatalog.customServer(targets)
@@ -558,5 +593,10 @@ class SpeedTestViewModel @Inject constructor(
             isRefreshingNearby = isRefreshingNearby,
             nearbyRefreshResult = nearbyRefreshResult,
         )
+    }
+
+    private companion object {
+        const val TASK_ID = "speed_test"
+        val sharedState = MutableStateFlow(SpeedTestUiState())
     }
 }

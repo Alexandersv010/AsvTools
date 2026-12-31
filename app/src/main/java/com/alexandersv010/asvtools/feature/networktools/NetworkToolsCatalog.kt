@@ -7,6 +7,8 @@ import androidx.compose.material.icons.outlined.AccountTree
 import androidx.compose.material.icons.outlined.DataUsage
 import androidx.compose.material.icons.outlined.Dns
 import androidx.compose.material.icons.outlined.Power
+import androidx.compose.material.icons.outlined.QrCode2
+import androidx.compose.material.icons.outlined.Security
 import androidx.compose.material.icons.outlined.Public
 import androidx.compose.material.icons.outlined.NetworkCheck
 import androidx.compose.material.icons.outlined.PhoneAndroid
@@ -22,12 +24,15 @@ import androidx.compose.material.icons.outlined.TravelExplore
 import androidx.compose.material.icons.outlined.Sensors
 import androidx.compose.material.icons.outlined.SettingsEthernet
 import androidx.compose.material.icons.outlined.Speed
+import androidx.compose.material.icons.outlined.Straighten
 import androidx.compose.material.icons.outlined.Wifi
+import androidx.compose.material.icons.outlined.WifiTethering
 import androidx.compose.material.icons.outlined.Tv
 import androidx.compose.material.icons.outlined.Videocam
 import androidx.compose.material.icons.outlined.WifiFind
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.alexandersv010.asvtools.R
+import com.alexandersv010.asvtools.core.tools.CatalogGroup
 import com.alexandersv010.asvtools.core.tools.CatalogTool
 import com.alexandersv010.asvtools.core.navigation.BufferbloatRoute
 import com.alexandersv010.asvtools.core.navigation.CameraDiscoveryRoute
@@ -38,9 +43,11 @@ import com.alexandersv010.asvtools.core.navigation.CarrierQualityRoute
 import com.alexandersv010.asvtools.core.navigation.DnsLookupRoute
 import com.alexandersv010.asvtools.core.navigation.DnsTestRoute
 import com.alexandersv010.asvtools.core.navigation.GamePingRoute
+import com.alexandersv010.asvtools.core.navigation.IpLeakTestRoute
 import com.alexandersv010.asvtools.core.navigation.NetworkAlertsRoute
 import com.alexandersv010.asvtools.core.navigation.NetworkReportRoute
 import com.alexandersv010.asvtools.core.navigation.NetworkScanRoute
+import com.alexandersv010.asvtools.core.navigation.NetworkTopologyRoute
 import com.alexandersv010.asvtools.core.navigation.PortScanRoute
 import com.alexandersv010.asvtools.core.navigation.PublicIpRoute
 import com.alexandersv010.asvtools.core.navigation.RouterDiagnosisRoute
@@ -53,22 +60,32 @@ import com.alexandersv010.asvtools.core.navigation.TracerouteRoute
 import com.alexandersv010.asvtools.core.navigation.SelfPortsRoute
 import com.alexandersv010.asvtools.core.navigation.WhoisRoute
 import com.alexandersv010.asvtools.core.navigation.WifiCoverageRoute
+import com.alexandersv010.asvtools.core.navigation.MdnsServicesRoute
+import com.alexandersv010.asvtools.core.navigation.NearbyWifiRoute
+import com.alexandersv010.asvtools.core.navigation.WifiRttRoute
 import com.alexandersv010.asvtools.core.navigation.WolRoute
+import com.alexandersv010.asvtools.core.navigation.WifiQrRoute
 import com.alexandersv010.asvtools.core.navigation.WifiRoute
 
 /** Herramientas de la sección, con identidad estable para las claves de la UI. */
 enum class NetworkToolId {
     WIFI,
+    WIFI_RTT,
+    NEARBY_WIFI,
+    WIFI_QR,
     NETWORK_ALERTS,
     SPEED_TEST,
     SPEED_HISTORY,
     STABILITY,
     BUFFERBLOAT,
     NETWORK_SCAN,
+    TOPOLOGY,
     NETWORK_REPORT,
     DATA_USAGE,
     MDNS_SSDP,
+    MDNS_SERVICES,
     DNS,
+    IP_LEAK,
     PUBLIC_IP,
     WHOIS,
     DNS_LOOKUP,
@@ -104,9 +121,9 @@ data class NetworkTool(
 
 /** Grupo de herramientas con su título visible. */
 data class NetworkToolsGroup(
-    @StringRes val titleRes: Int,
-    val tools: List<NetworkTool>,
-)
+    @StringRes override val titleRes: Int,
+    override val tools: List<NetworkTool>,
+) : CatalogGroup
 
 /**
  * Catálogo de la sección «Herramientas de Red».
@@ -130,11 +147,32 @@ object NetworkToolsCatalog {
                     route = WifiRoute,
                 ),
                 NetworkTool(
+                    id = NetworkToolId.WIFI_RTT,
+                    titleRes = R.string.network_tool_rtt_title,
+                    descriptionRes = R.string.network_tool_rtt_description,
+                    icon = Icons.Outlined.Straighten,
+                    route = WifiRttRoute,
+                ),
+                NetworkTool(
+                    id = NetworkToolId.NEARBY_WIFI,
+                    titleRes = R.string.network_tool_nearby_wifi_title,
+                    descriptionRes = R.string.network_tool_nearby_wifi_description,
+                    icon = Icons.Outlined.WifiTethering,
+                    route = NearbyWifiRoute,
+                ),
+                NetworkTool(
                     id = NetworkToolId.WIFI_COVERAGE,
                     titleRes = R.string.network_tool_coverage_title,
                     descriptionRes = R.string.network_tool_coverage_description,
                     icon = Icons.Outlined.Home,
                     route = WifiCoverageRoute,
+                ),
+                NetworkTool(
+                    id = NetworkToolId.WIFI_QR,
+                    titleRes = R.string.tool_wifiqr_title,
+                    descriptionRes = R.string.tool_wifiqr_description,
+                    icon = Icons.Outlined.QrCode2,
+                    route = WifiQrRoute,
                 ),
             ),
         ),
@@ -196,25 +234,11 @@ object NetworkToolsCatalog {
                     route = NetworkScanRoute,
                 ),
                 NetworkTool(
-                    id = NetworkToolId.NETWORK_REPORT,
-                    titleRes = R.string.network_tool_report_title,
-                    descriptionRes = R.string.network_tool_report_description,
-                    icon = Icons.Outlined.PictureAsPdf,
-                    route = NetworkReportRoute,
-                ),
-                NetworkTool(
-                    id = NetworkToolId.NETWORK_ALERTS,
-                    titleRes = R.string.network_tool_alerts_title,
-                    descriptionRes = R.string.network_tool_alerts_description,
-                    icon = Icons.Outlined.WifiFind,
-                    route = NetworkAlertsRoute,
-                ),
-                NetworkTool(
-                    id = NetworkToolId.DATA_USAGE,
-                    titleRes = R.string.network_tool_data_usage_title,
-                    descriptionRes = R.string.network_tool_data_usage_description,
-                    icon = Icons.Outlined.DataUsage,
-                    route = DataUsageRoute,
+                    id = NetworkToolId.TOPOLOGY,
+                    titleRes = R.string.network_tool_topology_title,
+                    descriptionRes = R.string.network_tool_topology_description,
+                    icon = Icons.Outlined.AccountTree,
+                    route = NetworkTopologyRoute,
                 ),
                 NetworkTool(
                     id = NetworkToolId.MDNS_SSDP,
@@ -222,6 +246,13 @@ object NetworkToolsCatalog {
                     descriptionRes = R.string.network_tool_mdns_description,
                     icon = Icons.Outlined.Sensors,
                     route = DiscoveryRoute,
+                ),
+                NetworkTool(
+                    id = NetworkToolId.MDNS_SERVICES,
+                    titleRes = R.string.network_tool_mdns_services_title,
+                    descriptionRes = R.string.network_tool_mdns_services_description,
+                    icon = Icons.Outlined.SettingsEthernet,
+                    route = MdnsServicesRoute,
                 ),
                 NetworkTool(
                     id = NetworkToolId.CAMERA_DISCOVERY,
@@ -242,7 +273,7 @@ object NetworkToolsCatalog {
                     titleRes = R.string.network_tool_wol_title,
                     descriptionRes = R.string.network_tool_wol_description,
                     icon = Icons.Outlined.Power,
-                    route = WolRoute,
+                    route = WolRoute(),
                 ),
             ),
         ),
@@ -255,6 +286,13 @@ object NetworkToolsCatalog {
                     descriptionRes = R.string.network_tool_dns_description,
                     icon = Icons.Outlined.Dns,
                     route = DnsTestRoute,
+                ),
+                NetworkTool(
+                    id = NetworkToolId.IP_LEAK,
+                    titleRes = R.string.network_tool_ip_leak_title,
+                    descriptionRes = R.string.network_tool_ip_leak_description,
+                    icon = Icons.Outlined.Security,
+                    route = IpLeakTestRoute,
                 ),
                 NetworkTool(
                     id = NetworkToolId.PUBLIC_IP,
@@ -290,11 +328,32 @@ object NetworkToolsCatalog {
             titleRes = R.string.network_tools_group_advanced,
             tools = listOf(
                 NetworkTool(
+                    id = NetworkToolId.NETWORK_REPORT,
+                    titleRes = R.string.network_tool_report_title,
+                    descriptionRes = R.string.network_tool_report_description,
+                    icon = Icons.Outlined.PictureAsPdf,
+                    route = NetworkReportRoute,
+                ),
+                NetworkTool(
+                    id = NetworkToolId.NETWORK_ALERTS,
+                    titleRes = R.string.network_tool_alerts_title,
+                    descriptionRes = R.string.network_tool_alerts_description,
+                    icon = Icons.Outlined.WifiFind,
+                    route = NetworkAlertsRoute,
+                ),
+                NetworkTool(
+                    id = NetworkToolId.DATA_USAGE,
+                    titleRes = R.string.network_tool_data_usage_title,
+                    descriptionRes = R.string.network_tool_data_usage_description,
+                    icon = Icons.Outlined.DataUsage,
+                    route = DataUsageRoute,
+                ),
+                NetworkTool(
                     id = NetworkToolId.PORT_SCAN,
                     titleRes = R.string.network_tool_port_scan_title,
                     descriptionRes = R.string.network_tool_port_scan_description,
                     icon = Icons.Outlined.SettingsEthernet,
-                    route = PortScanRoute,
+                    route = PortScanRoute(),
                 ),
                 NetworkTool(
                     id = NetworkToolId.SELF_PORTS,

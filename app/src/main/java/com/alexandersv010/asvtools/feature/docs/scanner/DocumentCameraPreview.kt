@@ -46,6 +46,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.alexandersv010.asvtools.R
+import com.alexandersv010.asvtools.core.theme.onColor
 
 /**
  * Vista previa de la cámara para el escáner, con obturador.
@@ -159,6 +160,7 @@ internal fun DocumentCameraPreview(
         )
     }
 
+    val shutterColor = if (capturing) MaterialTheme.colorScheme.surfaceVariant else Color.White
     Box(modifier = modifier.fillMaxSize().background(Color.Black)) {
         AndroidView(
             factory = { previewView },
@@ -189,13 +191,15 @@ internal fun DocumentCameraPreview(
                 onClick = { takePhoto() },
                 enabled = !capturing,
                 shape = CircleShape,
-                color = if (capturing) Color.Gray else Color.White,
+                color = shutterColor,
+                contentColor = onColor(shutterColor),
                 modifier = Modifier.size(76.dp),
             ) {
                 Box(contentAlignment = Alignment.Center) {
                     Text(
                         text = if (capturing) "…" else "",
                         style = MaterialTheme.typography.titleLarge,
+                        color = onColor(shutterColor),
                     )
                 }
             }

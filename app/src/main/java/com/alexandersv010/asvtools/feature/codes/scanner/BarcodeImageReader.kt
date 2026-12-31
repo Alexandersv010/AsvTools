@@ -32,6 +32,20 @@ internal object BarcodeImageReader {
         }
     }
 
+    /** Lee todos los códigos visibles en una imagen de la galería. */
+    suspend fun readAll(
+        context: Context,
+        uri: Uri,
+        formats: List<BarcodeFormat>,
+    ): List<ZxingScan> = withContext(Dispatchers.IO) {
+        val bitmap = loadSampledBitmap(context, uri) ?: return@withContext emptyList()
+        try {
+            ZxingDecoder.decodeBitmapMulti(bitmap, formats)
+        } finally {
+            bitmap.recycle()
+        }
+    }
+
     private fun loadSampledBitmap(context: Context, uri: Uri): Bitmap? {
         return try {
             val resolver = context.contentResolver

@@ -56,6 +56,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.alexandersv010.asvtools.R
 import com.alexandersv010.asvtools.core.theme.Radius
 import com.alexandersv010.asvtools.core.theme.Spacing
+import com.alexandersv010.asvtools.core.theme.onColor
 import com.alexandersv010.asvtools.core.ui.components.Notice
 
 /** Pantalla con ViewModel del mapa de calor WiFi. */
@@ -430,7 +431,7 @@ private fun RowScope.HeatCell(
                 Text(
                     text = point.label.take(6),
                     style = MaterialTheme.typography.labelSmall,
-                    color = Color.White,
+                    color = onColor(levelColor(WifiHeatmapMath.levelFor(point.rssiDbm))),
                     textAlign = TextAlign.Center,
                     maxLines = 1,
                 )

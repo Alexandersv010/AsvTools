@@ -33,6 +33,8 @@ import com.alexandersv010.asvtools.R
 import com.alexandersv010.asvtools.core.theme.Spacing
 import com.alexandersv010.asvtools.core.ui.components.SettingsChoiceRow
 import com.alexandersv010.asvtools.core.ui.components.SettingsGroupCard
+import com.alexandersv010.asvtools.core.ui.components.asvSheetContainerColor
+import com.alexandersv010.asvtools.core.ui.components.asvSheetShape
 import com.alexandersv010.asvtools.feature.printers.PrinterPreferences
 import com.alexandersv010.asvtools.feature.printers.gcode.FilamentMaterial
 import com.alexandersv010.asvtools.feature.printers.gcode.PrinterVolume
@@ -70,6 +72,8 @@ fun StlSettingsSheet(
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
+        shape = asvSheetShape(),
+        containerColor = asvSheetContainerColor(),
     ) {
         Column(
             modifier = Modifier

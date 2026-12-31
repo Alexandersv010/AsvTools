@@ -32,7 +32,7 @@ import com.alexandersv010.asvtools.core.tools.ToolId
 import com.alexandersv010.asvtools.core.ui.components.Notice
 import com.alexandersv010.asvtools.core.ui.components.ToolRow
 
-/** Índice de la sección «Utilidades», con sus cuatro herramientas. */
+/** Índice de la sección «Utilidades», con sus cinco herramientas. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun UtilitiesScreen(
@@ -74,11 +74,6 @@ fun UtilitiesScreen(
             items(items = UtilitiesCatalog.tools, key = { tool -> tool.titleRes }) { tool ->
                 Card(
                     modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(Radius.group),
-                    colors = CardDefaults.cardColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-                    ),
-                    elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
                 ) {
                     Column(modifier = Modifier.padding(horizontal = Spacing.md, vertical = Spacing.xs)) {
                         ToolRow(

@@ -29,6 +29,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import com.alexandersv010.asvtools.R
 import com.alexandersv010.asvtools.core.theme.Spacing
+import com.alexandersv010.asvtools.core.theme.warningColor
 import com.alexandersv010.asvtools.core.ui.components.Button
 import com.alexandersv010.asvtools.core.ui.components.Card
 import com.alexandersv010.asvtools.core.ui.components.Scaffold
@@ -248,17 +249,17 @@ private fun RootVerdictCard(report: RootReport) {
         RootVerdict.LIKELY_ROOTED -> Triple(
             R.string.root_verdict_likely,
             R.string.root_verdict_likely_hint,
-            Color(0xFFE65100),
+            MaterialTheme.colorScheme.error,
         )
         RootVerdict.POSSIBLE -> Triple(
             R.string.root_verdict_possible,
             R.string.root_verdict_possible_hint,
-            Color(0xFFF9A825),
+            warningColor(),
         )
         RootVerdict.NO_SIGNS -> Triple(
             R.string.root_verdict_none,
             R.string.root_verdict_none_hint,
-            Color(0xFF2E7D32),
+            MaterialTheme.colorScheme.tertiary,
         )
     }
 

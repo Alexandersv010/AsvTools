@@ -4,7 +4,9 @@ import com.alexandersv010.asvtools.data.repository.BtRepository
 import com.alexandersv010.asvtools.data.repository.ClientAccountRepository
 import com.alexandersv010.asvtools.data.repository.ClientVisitRepository
 import com.alexandersv010.asvtools.data.repository.DocumentRepository
+import com.alexandersv010.asvtools.data.repository.FilamentSpoolRepository
 import com.alexandersv010.asvtools.data.repository.BufferbloatRepository
+import com.alexandersv010.asvtools.data.repository.ChargingHistoryRepository
 import com.alexandersv010.asvtools.data.repository.GlobalHistoryRepository
 import com.alexandersv010.asvtools.data.repository.NetworkAlertsRepository
 import com.alexandersv010.asvtools.data.repository.MindRepository
@@ -18,9 +20,11 @@ import com.alexandersv010.asvtools.data.repository.WifiHeatmapRepository
 import com.alexandersv010.asvtools.data.repository.QrScanRepository
 import com.alexandersv010.asvtools.data.repository.RoomBtRepository
 import com.alexandersv010.asvtools.data.repository.RoomBufferbloatRepository
+import com.alexandersv010.asvtools.data.repository.RoomChargingHistoryRepository
 import com.alexandersv010.asvtools.data.repository.RoomClientAccountRepository
 import com.alexandersv010.asvtools.data.repository.RoomClientVisitRepository
 import com.alexandersv010.asvtools.data.repository.RoomDocumentRepository
+import com.alexandersv010.asvtools.data.repository.RoomFilamentSpoolRepository
 import com.alexandersv010.asvtools.data.repository.RoomGlobalHistoryRepository
 import com.alexandersv010.asvtools.data.repository.RoomCarrierQualityRepository
 import com.alexandersv010.asvtools.data.repository.RoomNetworkAlertsRepository
@@ -278,4 +282,16 @@ abstract class RepositoryModule {
     abstract fun bindPrintCostRepository(
         implementation: RoomPrintCostRepository,
     ): PrintCostRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindFilamentSpoolRepository(
+        implementation: RoomFilamentSpoolRepository,
+    ): FilamentSpoolRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindChargingHistoryRepository(
+        implementation: RoomChargingHistoryRepository,
+    ): ChargingHistoryRepository
 }

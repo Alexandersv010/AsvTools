@@ -70,6 +70,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.alexandersv010.asvtools.R
+import com.alexandersv010.asvtools.core.theme.onColor
 import com.alexandersv010.asvtools.feature.codes.scanner.BarcodeCameraPreview
 import com.alexandersv010.asvtools.feature.images.SectionCard
 import com.google.accompanist.permissions.ExperimentalPermissionsApi
@@ -434,7 +435,7 @@ private fun ScannerCard(
                 Text(
                     text = guideDescription,
                     style = MaterialTheme.typography.labelMedium,
-                    color = Color.White,
+                    color = onColor(Color.Black),
                     modifier = Modifier
                         .align(Alignment.BottomCenter)
                         .padding(12.dp)

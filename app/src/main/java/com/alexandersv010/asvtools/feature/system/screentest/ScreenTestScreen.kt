@@ -42,6 +42,7 @@ import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import com.alexandersv010.asvtools.R
+import com.alexandersv010.asvtools.core.theme.onColor
 
 /**
  * Test de pantalla completo.
@@ -64,11 +65,7 @@ fun ScreenTestScreen(
     KeepScreenBrightAndImmersive()
 
     val background = if (inMultitouch) Color(0xFF101010) else Color(SCREEN_TEST_COLORS[colorIndex])
-    val onBackground = if (inMultitouch || !isLightColor(SCREEN_TEST_COLORS[colorIndex])) {
-        Color.White
-    } else {
-        Color.Black
-    }
+    val onBackground = onColor(background)
 
     Box(
         modifier = modifier
@@ -144,13 +141,13 @@ fun ScreenTestScreen(
                         touchState.activePointers.size,
                         touchState.maxPointers,
                     ),
-                    color = Color.White,
+                    color = onBackground,
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.SemiBold,
                 )
                 Text(
                     text = stringResource(id = R.string.screen_test_touch_hint),
-                    color = Color.White,
+                    color = onBackground,
                     style = MaterialTheme.typography.bodyMedium,
                 )
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {

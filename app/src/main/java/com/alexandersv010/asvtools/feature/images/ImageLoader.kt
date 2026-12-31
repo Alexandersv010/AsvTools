@@ -44,6 +44,7 @@ class ImageLoader @Inject constructor(
                         ?: exif?.getAttribute(androidx.exifinterface.media.ExifInterface.TAG_ISO_SPEED_RATINGS),
                     exposureTime = exif?.getAttribute(androidx.exifinterface.media.ExifInterface.TAG_EXPOSURE_TIME),
                     focalLength = exif?.getAttribute(androidx.exifinterface.media.ExifInterface.TAG_FOCAL_LENGTH),
+                    aperture = exif?.getAttribute(androidx.exifinterface.media.ExifInterface.TAG_F_NUMBER),
                     latitude = latLong?.getOrNull(0)?.toDouble(),
                     longitude = latLong?.getOrNull(1)?.toDouble(),
                 )

@@ -3,6 +3,7 @@ package com.alexandersv010.asvtools.feature.device
 import androidx.annotation.StringRes
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Apps
+import androidx.compose.material.icons.outlined.FactCheck
 import androidx.compose.material.icons.outlined.GraphicEq
 import androidx.compose.material.icons.outlined.Memory
 import androidx.compose.material.icons.outlined.Sensors
@@ -17,6 +18,7 @@ import com.alexandersv010.asvtools.core.navigation.DeviceHardwareRoute
 import com.alexandersv010.asvtools.core.navigation.DeviceSensorsRoute
 import com.alexandersv010.asvtools.core.navigation.DeviceBenchmarkRoute
 import com.alexandersv010.asvtools.core.navigation.PackagesRoute
+import com.alexandersv010.asvtools.core.navigation.SecondHandCheckRoute
 
 /** Identidad estable de cada herramienta de diagnóstico. */
 enum class DeviceToolId {
@@ -25,6 +27,7 @@ enum class DeviceToolId {
     HARDWARE,
     AV_TEST,
     BENCHMARK,
+    SECOND_HAND,
     PACKAGES,
 }
 
@@ -89,6 +92,13 @@ object DeviceCatalog {
                     descriptionRes = R.string.device_tool_benchmark_description,
                     icon = Icons.Outlined.Speed,
                     route = DeviceBenchmarkRoute,
+                ),
+                DeviceTool(
+                    id = DeviceToolId.SECOND_HAND,
+                    titleRes = R.string.device_tool_second_hand_title,
+                    descriptionRes = R.string.device_tool_second_hand_description,
+                    icon = Icons.Outlined.FactCheck,
+                    route = SecondHandCheckRoute,
                 ),
             ),
         ),

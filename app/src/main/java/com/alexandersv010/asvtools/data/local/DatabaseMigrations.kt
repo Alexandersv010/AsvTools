@@ -1334,4 +1334,70 @@ object DatabaseMigrations {
             )
         }
     }
+
+    /**
+     * Versión 34 → 35: añade `filament_spools`, el inventario local de bobinas
+     * de filamento, con su índice por fecha de edición.
+     *
+     * El SQL coincide con [FilamentSpoolEntity]; Room valida el esquema al
+     * abrir la base de datos. No se toca ninguna tabla anterior.
+     */
+    val MIGRATION_34_35: Migration = object : Migration(34, 35) {
+        override fun migrate(database: SupportSQLiteDatabase) {
+            database.execSQL(
+                """
+                CREATE TABLE IF NOT EXISTS `filament_spools` (
+                    `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                    `brand` TEXT NOT NULL,
+                    `material` TEXT NOT NULL,
+                    `colorName` TEXT NOT NULL,
+                    `colorHex` TEXT NOT NULL,
+                    `diameterMm` REAL NOT NULL,
+                    `initialGrams` REAL NOT NULL,
+                    `remainingGrams` REAL NOT NULL,
+                    `price` REAL NOT NULL,
+                    `purchaseDate` TEXT NOT NULL,
+                    `minTempC` INTEGER NOT NULL,
+                    `maxTempC` INTEGER NOT NULL,
+                    `createdAt` INTEGER NOT NULL,
+                    `updatedAt` INTEGER NOT NULL
+                )
+                """.trimIndent(),
+            )
+            database.execSQL(
+                "CREATE INDEX IF NOT EXISTS `index_filament_spools_updatedAt` " +
+                    "ON `filament_spools` (`updatedAt`)",
+            )
+        }
+    }
+
+    /**
+     * Versión 35 → 36: añade `charging_sessions`, el historial de sesiones de
+     * carga con su índice por fecha de inicio.
+     *
+     * El SQL coincide con [ChargingSessionEntity]; Room valida el esquema al
+     * abrir la base de datos. No se toca ninguna tabla anterior.
+     */
+    val MIGRATION_35_36: Migration = object : Migration(35, 36) {
+        override fun migrate(database: SupportSQLiteDatabase) {
+            database.execSQL(
+                """
+                CREATE TABLE IF NOT EXISTS `charging_sessions` (
+                    `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                    `startedAt` INTEGER NOT NULL,
+                    `endedAt` INTEGER NOT NULL,
+                    `startLevel` INTEGER NOT NULL,
+                    `endLevel` INTEGER NOT NULL,
+                    `maxTempC` REAL NOT NULL,
+                    `plugType` TEXT NOT NULL,
+                    `samplesText` TEXT NOT NULL
+                )
+                """.trimIndent(),
+            )
+            database.execSQL(
+                "CREATE INDEX IF NOT EXISTS `index_charging_sessions_startedAt` " +
+                    "ON `charging_sessions` (`startedAt`)",
+            )
+        }
+    }
 }

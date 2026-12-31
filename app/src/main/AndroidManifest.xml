@@ -168,6 +168,23 @@
                 android:value="network latency and stability monitoring" />
         </service>
 
+        <!-- Gestor de tareas: mantiene vivas las tareas largas con la app en
+             segundo plano mientras haya alguna en curso. Se apaga solo. -->
+        <service
+            android:name=".core.tasks.TaskService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse"
+            android:stopWithTask="false">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="long running local utility tasks with progress notification" />
+        </service>
+
+        <!-- Botón Cancelar de la notificación de una tarea. -->
+        <receiver
+            android:name=".core.tasks.TaskActionReceiver"
+            android:exported="false" />
+
         <!-- Rastreador de ruta: sigue grabando con la pantalla apagada. La
              notificación muestra distancia y tiempo, y permite terminar. -->
         <service

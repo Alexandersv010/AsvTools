@@ -70,6 +70,11 @@ object ToolLaunch {
         _pendingHome.value = false
     }
 
+    /** Pide a la navegación que vuelva al inicio (para abrir el bloque de tareas). */
+    fun requestHome() {
+        _pendingHome.value = true
+    }
+
     /** Intent que abre la app en una herramienta concreta. */
     fun intentFor(context: Context, id: ToolId): Intent =
         Intent(context, MainActivity::class.java)

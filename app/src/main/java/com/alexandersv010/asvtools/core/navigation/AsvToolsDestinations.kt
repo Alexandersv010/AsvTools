@@ -30,13 +30,21 @@ data object NetworkToolsRoute
 @Serializable
 data object NetworkScanRoute
 
-/** Escáner de puertos TCP. */
+/** Mapa de topología: router en el centro y dispositivos alrededor. */
 @Serializable
-data object PortScanRoute
+data object NetworkTopologyRoute
+
+/** Escáner de puertos TCP; [host] llega relleno desde el mapa de topología. */
+@Serializable
+data class PortScanRoute(val host: String = "")
 
 /** Descubrimiento mDNS/Bonjour y SSDP/UPnP. */
 @Serializable
 data object DiscoveryRoute
+
+/** Explorador de servicios mDNS agrupados por tipo. */
+@Serializable
+data object MdnsServicesRoute
 
 /** Cámaras RTSP/ONVIF en la red local. */
 @Serializable
@@ -122,9 +130,12 @@ data object SpeedMonitorRoute
 @Serializable
 data object TracerouteRoute
 
-/** Wake-on-LAN: equipos guardados y paquete mágico. */
+/** Wake-on-LAN; [name] y [mac] llegan rellenos desde el mapa de topología. */
 @Serializable
-data object WolRoute
+data class WolRoute(
+    val name: String = "",
+    val mac: String = "",
+)
 
 /** Historial de escaneos guardados. */
 @Serializable
@@ -161,6 +172,10 @@ data object RouterDiagnosisRoute
 @Serializable
 data object NfcToolsRoute
 
+/** Copiar el NDEF de una etiqueta a otra. */
+@Serializable
+data object NfcCloneRoute
+
 /** Lector de etiquetas NFC. */
 @Serializable
 data object NfcReaderRoute
@@ -168,6 +183,10 @@ data object NfcReaderRoute
 /** Escritor de etiquetas NFC. */
 @Serializable
 data object NfcWriterRoute
+
+/** Escritura de la misma etiqueta NDEF en varias etiquetas seguidas. */
+@Serializable
+data object NfcBatchWriteRoute
 
 /** Emulador de etiqueta NFC Type 4. */
 @Serializable
@@ -192,6 +211,10 @@ data object CodesRoute
 /** Lector de códigos con la cámara o desde una imagen. */
 @Serializable
 data object CodesScannerRoute
+
+/** Escaneo de varios códigos a la vez, con cola y validación de IMEI. */
+@Serializable
+data object CodesMultiScanRoute
 
 /** Generador de QR; -1 significa un borrador nuevo. */
 @Serializable
@@ -245,6 +268,10 @@ data object TextCounterRoute
 @Serializable
 data object TextConverterRoute
 
+/** Conversor de datos: CSV ↔ JSON, unidades SI/IEC y epoch ↔ fecha local. */
+@Serializable
+data object TextDataConverterRoute
+
 /** Brújula y ruta: índice de orientación y recorridos. */
 @Serializable
 data object CompassToolsRoute
@@ -252,6 +279,10 @@ data object CompassToolsRoute
 /** Brújula: rumbo, precisión y declinación magnética. */
 @Serializable
 data object CompassRoute
+
+/** Rumbo del sol y de la luna con hora y GPS, sin magnetómetro. */
+@Serializable
+data object SunMoonRoute
 
 /** Rastreador de ruta: mapa OpenStreetMap, grabación y panel en vivo. */
 @Serializable
@@ -291,6 +322,10 @@ data class ImageHashRoute(val sharedFileUri: String = "")
 @Serializable
 data object ImagesToPdfRoute
 
+/** Póster en varias hojas: rejilla de A4 o carta con solape y marcas de corte. */
+@Serializable
+data object PosterRoute
+
 /** Cálculo y medición: índice de calculadoras y medidores. */
 @Serializable
 data object CalcMeasureRoute
@@ -303,9 +338,21 @@ data object CalculatorRoute
 @Serializable
 data object SoundMeterRoute
 
+/** Regla calibrada con DPI o tarjeta y transportador en pantalla. */
+@Serializable
+data object RulerRoute
+
 /** Medidor de luz con el sensor de luz ambiental. */
 @Serializable
 data object LightMeterRoute
+
+/** Calculadora financiera: interés, préstamos, descuento e IVA, margen y ROI. */
+@Serializable
+data object FinanceCalcRoute
+
+/** Calculadoras de radiofrecuencia y electrónica básica. */
+@Serializable
+data object RfCalcRoute
 
 /** Batería y sistema: índice de carga, pantalla, atajos e historial. */
 @Serializable
@@ -314,6 +361,14 @@ data object SystemToolsRoute
 /** Diagnóstico de carga en vivo y comparación de cargadores. */
 @Serializable
 data object ChargingDiagnosticRoute
+
+/** Avisos de carga por nivel alto, nivel bajo y temperatura. */
+@Serializable
+data object BatteryAlertsRoute
+
+/** Historial de sesiones de carga, con filtros, gráficas y CSV. */
+@Serializable
+data object ChargingHistoryRoute
 
 /** Test de colores, píxeles y multitáctil. */
 @Serializable
@@ -342,6 +397,10 @@ data object DocumentScannerRoute
 /** Documentos guardados: lista, búsqueda y acciones. */
 @Serializable
 data object DocumentLibraryRoute
+
+/** Utilidades de PDF: unir, separar, comprimir y pasar a JPG. */
+@Serializable
+data object PdfToolsRoute
 
 /** Diagnóstico del dispositivo: índice de sensores, hardware y apps. */
 @Serializable
@@ -407,6 +466,14 @@ data object SecuritySettingsRoute
 @Serializable
 data object RootDetectionRoute
 
+/** Ocultar texto en una imagen con esteganografía LSB. */
+@Serializable
+data object StegoHideRoute
+
+/** Leer el texto oculto en una imagen. */
+@Serializable
+data object StegoReadRoute
+
 /** Audio: índice de tonos, emergencias y morse. */
 @Serializable
 data object AudioRoute
@@ -415,6 +482,10 @@ data object AudioRoute
 @Serializable
 data object ToneGeneratorRoute
 
+/** Analizador de espectro de audio con FFT y escala logarítmica. */
+@Serializable
+data object SpectrumRoute
+
 /** Silbato y sirena de emergencia, con linterna opcional. */
 @Serializable
 data object AudioEmergencyRoute
@@ -422,6 +493,10 @@ data object AudioEmergencyRoute
 /** Morse con linterna, tonos o los dos. */
 @Serializable
 data object MorseRoute
+
+/** Cuentagotas: color del centro de la cámara en HEX, RGB y HSL. */
+@Serializable
+data object EyedropperRoute
 
 /** Códigos 2FA (TOTP) con las cuentas cifradas en el Keystore. */
 @Serializable
@@ -459,6 +534,10 @@ data class WaypointDetailRoute(val waypointId: Long)
 @Serializable
 data class OfflineMapRoute(val waypointId: Long = -1L)
 
+/** Mapa offline desde un archivo MBTiles local (teselas ráster). */
+@Serializable
+data object MbTilesMapRoute
+
 /** Sensores: índice de movimiento y entorno. */
 @Serializable
 data object SensorsRoute
@@ -466,6 +545,10 @@ data object SensorsRoute
 /** Nivel de burbuja con el acelerómetro y el cero guardado. */
 @Serializable
 data object BubbleLevelRoute
+
+/** Detector de metales con el magnetómetro y referencia ajustable. */
+@Serializable
+data object MetalDetectorRoute
 
 /** Altímetro y barómetro, con GPS opcional e historial de lecturas. */
 @Serializable
@@ -666,9 +749,21 @@ data object QuickNotesRoute
 @Serializable
 data object WifiHeatmapRoute
 
+/** Duplicados por SHA-256 en carpetas elegidas con el selector del sistema. */
+@Serializable
+data object DuplicateFinderRoute
+
 /** WiFi: redes cercanas e información de la red actual. */
 @Serializable
 data object WifiRoute
+
+/** Distancia al router con Wi-Fi RTT (802.11mc). */
+@Serializable
+data object WifiRttRoute
+
+/** Dispositivos cercanos con Wi-Fi Direct y Wi-Fi Aware. */
+@Serializable
+data object NearbyWifiRoute
 
 /** Impresoras 3D: índice de la sección. */
 @Serializable
@@ -705,6 +800,10 @@ data class PrintCostRoute(
 /** QR WiFi de la placa de la impresora. */
 @Serializable
 data object WifiQrRoute
+
+/** Bobinas de filamento: inventario local, consumo y etiquetas NFC OpenSpool. */
+@Serializable
+data object FilamentSpoolsRoute
 
 /** STL y modelos 3D: índice de la sección. */
 @Serializable
@@ -745,6 +844,42 @@ data object StlQrRoute
 /** STL: piezas paramétricas (caja, tubo, arandela, soporte, organizador...). */
 @Serializable
 data object StlParametricRoute
+
+/** Área por GPS: recorre el perímetro y calcula superficie y perímetro. */
+@Serializable
+data object GpsAreaRoute
+
+/** Rango auditivo: barrido de tono para estimar el límite audible. */
+@Serializable
+data object HearingRangeRoute
+
+/** Test de reacción táctil en milisegundos. */
+@Serializable
+data object ReactionTestRoute
+
+/** Calculadora de materiales de obra: pintura, baldosas, suelo y hormigón. */
+@Serializable
+data object MaterialsCalcRoute
+
+/** Tablas de taller: roscas, brocas y tacos. */
+@Serializable
+data object WorkshopTablesRoute
+
+/** Test de fuga de IP pública y DNS. */
+@Serializable
+data object IpLeakTestRoute
+
+/** Chequeo de móvil de segunda mano con puntuación. */
+@Serializable
+data object SecondHandCheckRoute
+
+/** Tabla periódica offline y calculadora de moles y disoluciones. */
+@Serializable
+data object PeriodicTableRoute
+
+/** Estadística: percentiles, regresiones e histograma. */
+@Serializable
+data object StatisticsRoute
 
 /** Ajustes de la app. */
 @Serializable

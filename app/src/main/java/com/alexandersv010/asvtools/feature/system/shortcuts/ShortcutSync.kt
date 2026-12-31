@@ -27,7 +27,7 @@ fun updateToolShortcuts(context: Context, favorites: List<ToolId>) {
             ShortcutInfoCompat.Builder(context, id.name)
                 .setShortLabel(title)
                 .setLongLabel(title)
-                .setIcon(IconCompat.createWithResource(context, R.drawable.ic_launcher_foreground))
+                .setIcon(IconCompat.createWithResource(context, R.mipmap.ic_launcher))
                 .setIntent(ToolLaunch.intentFor(context, id))
                 .setRank(favorites.indexOf(id))
                 .build()

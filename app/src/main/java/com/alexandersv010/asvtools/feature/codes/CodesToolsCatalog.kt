@@ -10,11 +10,13 @@ import com.alexandersv010.asvtools.R
 import com.alexandersv010.asvtools.core.tools.CatalogTool
 import com.alexandersv010.asvtools.core.navigation.BarcodeGeneratorRoute
 import com.alexandersv010.asvtools.core.navigation.CodesGeneratorRoute
+import com.alexandersv010.asvtools.core.navigation.CodesMultiScanRoute
 import com.alexandersv010.asvtools.core.navigation.CodesScannerRoute
 
 /** Identidad estable de cada herramienta de la sección Códigos. */
 enum class CodesToolId {
     SCANNER,
+    MULTI_SCANNER,
     GENERATOR,
     BARCODE_GENERATOR,
 }
@@ -49,6 +51,13 @@ object CodesToolsCatalog {
             descriptionRes = R.string.tool_codes_scanner_description,
             icon = Icons.Outlined.QrCodeScanner,
             route = CodesScannerRoute,
+        ),
+        CodesTool(
+            id = CodesToolId.MULTI_SCANNER,
+            titleRes = R.string.tool_codes_multi_title,
+            descriptionRes = R.string.tool_codes_multi_description,
+            icon = Icons.Outlined.QrCodeScanner,
+            route = CodesMultiScanRoute,
         ),
         CodesTool(
             id = CodesToolId.GENERATOR,

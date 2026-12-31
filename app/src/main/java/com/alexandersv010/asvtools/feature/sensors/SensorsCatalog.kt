@@ -5,18 +5,21 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.CenterFocusStrong
 import androidx.compose.material.icons.outlined.Height
 import androidx.compose.material.icons.outlined.MusicNote
+import androidx.compose.material.icons.outlined.Sensors
 import androidx.compose.material.icons.outlined.Speed
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.alexandersv010.asvtools.R
 import com.alexandersv010.asvtools.core.tools.CatalogTool
 import com.alexandersv010.asvtools.core.navigation.AltimeterRoute
 import com.alexandersv010.asvtools.core.navigation.BubbleLevelRoute
+import com.alexandersv010.asvtools.core.navigation.MetalDetectorRoute
 import com.alexandersv010.asvtools.core.navigation.SpeedometerRoute
 import com.alexandersv010.asvtools.core.navigation.TunerRoute
 
 /** Identidad estable de cada herramienta de la sección. */
 enum class SensorsToolId {
     BUBBLE_LEVEL,
+    METAL_DETECTOR,
     ALTIMETER,
     SPEEDOMETER,
     TUNER,
@@ -62,6 +65,13 @@ object SensorsCatalog {
                     descriptionRes = R.string.sensors_tool_bubble_description,
                     icon = Icons.Outlined.CenterFocusStrong,
                     route = BubbleLevelRoute,
+                ),
+                SensorsTool(
+                    id = SensorsToolId.METAL_DETECTOR,
+                    titleRes = R.string.tool_metal_detector_title,
+                    descriptionRes = R.string.tool_metal_detector_description,
+                    icon = Icons.Outlined.Sensors,
+                    route = MetalDetectorRoute,
                 ),
                 SensorsTool(
                     id = SensorsToolId.ALTIMETER,

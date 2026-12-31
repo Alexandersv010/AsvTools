@@ -59,6 +59,7 @@ import com.alexandersv010.asvtools.core.ui.components.AsvPanelDivider
 import com.alexandersv010.asvtools.core.ui.components.AsvPanelLabel
 import com.alexandersv010.asvtools.core.ui.components.AsvPanelScaffold
 import com.alexandersv010.asvtools.core.ui.components.AsvQuickChips
+import com.alexandersv010.asvtools.core.ui.components.AsvResultPanel
 import com.alexandersv010.asvtools.core.ui.components.AsvSwitchRow
 import com.alexandersv010.asvtools.core.ui.components.Card
 import com.alexandersv010.asvtools.core.ui.components.hubToolKey
@@ -176,6 +177,19 @@ fun CalculatorScreen(
         favoriteKey = hubToolKey(ToolId.CALC_MEASURE, R.string.calc_tool_calculator_title),
         modifier = modifier,
         snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
+        bottomPanel = {
+            AsvResultPanel(
+                label = stringResource(id = R.string.panel_result),
+                value = primaryCopy.orEmpty(),
+                accent = accent,
+                copyText = primaryCopy.orEmpty(),
+                onClear = clearCurrent,
+                onShare = shareValue?.let { value ->
+                    { shareText(context, value, shareChooserTitle) }
+                },
+                copiedMessage = copiedMessage,
+            )
+        },
     ) { innerPadding ->
         Column(
             modifier = Modifier
@@ -249,17 +263,6 @@ fun CalculatorScreen(
                         )
                     }
 
-                    AsvPanelDivider()
-                    AsvPanelActions(
-                        copyText = primaryCopy.orEmpty(),
-                        onClear = clearCurrent,
-                        onShare = shareValue?.let { value ->
-                            { shareText(context, value, shareChooserTitle) }
-                        },
-                        accent = accent,
-                        copiedMessage = copiedMessage,
-                        copyEnabled = primaryCopy != null,
-                    )
                 }
 
                 when (uiState.tab) {

@@ -34,6 +34,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import com.alexandersv010.asvtools.R
 import com.alexandersv010.asvtools.core.theme.Spacing
+import com.alexandersv010.asvtools.core.theme.warningColor
 import com.alexandersv010.asvtools.core.ui.components.Card
 import com.alexandersv010.asvtools.core.ui.components.Scaffold
 import com.alexandersv010.asvtools.core.ui.components.SettingsHint
@@ -249,7 +250,7 @@ private fun supportLabel(support: NfcPhoneSupport): String = stringResource(
 
 @Composable
 private fun supportColor(support: NfcPhoneSupport): Color = when (support) {
-    NfcPhoneSupport.YES -> Color(0xFF2E7D32)
-    NfcPhoneSupport.PARTIAL -> Color(0xFFF9A825)
+    NfcPhoneSupport.YES -> MaterialTheme.colorScheme.tertiary
+    NfcPhoneSupport.PARTIAL -> warningColor()
     NfcPhoneSupport.NO -> MaterialTheme.colorScheme.error
 }

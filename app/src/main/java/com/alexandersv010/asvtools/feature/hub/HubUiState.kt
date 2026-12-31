@@ -31,11 +31,14 @@ data class HubSectionUi(
     val tool: Tool,
 )
 
-/** Una herramienta reciente, leída de `tool_history`. */
+/** Una herramienta abierta hace poco, guardada para «Sigue donde lo dejaste». */
 data class HubRecent(
-    val title: String,
+    val key: String,
+    @androidx.annotation.StringRes val titleRes: Int,
+    @androidx.annotation.StringRes val sectionTitleRes: Int,
     val icon: ImageVector,
     val route: Any?,
+    val openedAt: Long,
 )
 
 /** Una herramienta marcada como favorita en el hub. */
@@ -53,7 +56,7 @@ data class HubUiState(
     val hasAnyData: Boolean = false,
     /** Herramientas favoritas, de la más antigua a la más nueva (máximo 4). */
     val favorites: List<HubFavoriteTool> = emptyList(),
-    /** Las 3 últimas acciones guardadas en `tool_history`. */
+    /** Las 3 últimas herramientas abiertas (persistente), de la más reciente a la más antigua. */
     val recent: List<HubRecent> = emptyList(),
     /** Orden actual de las secciones, ya saneado. */
     val order: List<ToolId> = emptyList(),

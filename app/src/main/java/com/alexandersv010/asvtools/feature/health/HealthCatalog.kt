@@ -18,6 +18,7 @@ import androidx.compose.material.icons.outlined.QrCodeScanner
 import androidx.compose.material.icons.outlined.Restaurant
 import androidx.compose.material.icons.outlined.SelfImprovement
 import androidx.compose.material.icons.outlined.Timer
+import androidx.compose.material.icons.outlined.TouchApp
 import androidx.compose.material.icons.outlined.WaterDrop
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.alexandersv010.asvtools.R
@@ -35,11 +36,13 @@ import com.alexandersv010.asvtools.core.navigation.IntervalTimerRoute
 import com.alexandersv010.asvtools.core.navigation.MacrosRoute
 import com.alexandersv010.asvtools.core.navigation.MealPlanRoute
 import com.alexandersv010.asvtools.core.navigation.RecipesRoute
+import com.alexandersv010.asvtools.core.navigation.ReactionTestRoute
 import com.alexandersv010.asvtools.core.navigation.WaterRoute
 import com.alexandersv010.asvtools.core.navigation.MetronomeRoute
 import com.alexandersv010.asvtools.core.navigation.StrengthCalcRoute
 import com.alexandersv010.asvtools.core.navigation.StretchingRoute
 import com.alexandersv010.asvtools.core.navigation.WorkoutDiaryRoute
+import com.alexandersv010.asvtools.core.tools.CatalogGroup
 import com.alexandersv010.asvtools.core.tools.CatalogTool
 
 /** Una herramienta de «Salud». */
@@ -52,9 +55,9 @@ data class HealthTool(
 
 /** Un grupo de la sección, con su título y sus herramientas. */
 data class HealthGroup(
-    @StringRes val titleRes: Int,
-    val tools: List<HealthTool>,
-)
+    @StringRes override val titleRes: Int,
+    override val tools: List<HealthTool>,
+) : CatalogGroup
 
 /**
  * Catálogo de «Salud».
@@ -93,6 +96,12 @@ object HealthCatalog {
                     route = MetronomeRoute,
                 ),
                 HealthTool(
+                    titleRes = R.string.health_reaction_title,
+                    descriptionRes = R.string.health_reaction_description,
+                    icon = Icons.Outlined.TouchApp,
+                    route = ReactionTestRoute,
+                ),
+                HealthTool(
                     titleRes = R.string.health_fitness_title,
                     descriptionRes = R.string.health_fitness_description,
                     icon = Icons.Outlined.DirectionsRun,
@@ -103,6 +112,12 @@ object HealthCatalog {
                     descriptionRes = R.string.health_stretch_description,
                     icon = Icons.Outlined.SelfImprovement,
                     route = StretchingRoute,
+                ),
+                HealthTool(
+                    titleRes = R.string.mind_break_title,
+                    descriptionRes = R.string.mind_break_description,
+                    icon = Icons.Outlined.DirectionsWalk,
+                    route = ActiveBreaksRoute,
                 ),
             ),
         ),
@@ -185,12 +200,6 @@ object HealthCatalog {
                     descriptionRes = R.string.mind_sleep_description,
                     icon = Icons.Outlined.Bedtime,
                     route = SleepRoute,
-                ),
-                HealthTool(
-                    titleRes = R.string.mind_break_title,
-                    descriptionRes = R.string.mind_break_description,
-                    icon = Icons.Outlined.DirectionsWalk,
-                    route = ActiveBreaksRoute,
                 ),
             ),
         ),

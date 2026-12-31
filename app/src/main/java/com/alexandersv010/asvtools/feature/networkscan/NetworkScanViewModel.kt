@@ -1,12 +1,18 @@
 package com.alexandersv010.asvtools.feature.networkscan
 
+import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.alexandersv010.asvtools.R
+import com.alexandersv010.asvtools.core.tasks.TaskManager
+import com.alexandersv010.asvtools.core.tasks.TaskReporter
+import com.alexandersv010.asvtools.core.tasks.TaskTool
 import com.alexandersv010.asvtools.data.local.entity.DeviceEntity
 import com.alexandersv010.asvtools.data.local.entity.ScanEntity
 import com.alexandersv010.asvtools.data.repository.ScanRepository
 import com.alexandersv010.asvtools.feature.networkscan.identify.DeviceKind
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -33,12 +39,13 @@ class NetworkScanViewModel @Inject constructor(
     private val networkScanner: NetworkScanner,
     private val scanRepository: ScanRepository,
     private val deviceMemoryRepository: DeviceMemoryRepository,
+    private val taskManager: TaskManager,
+    @ApplicationContext private val context: Context,
 ) : ViewModel() {
 
-    private val _uiState = MutableStateFlow(NetworkScanUiState())
-    val uiState: StateFlow<NetworkScanUiState> = _uiState.asStateFlow()
+    private val _uiState: MutableStateFlow<NetworkScanUiState> get() = sharedState
+    val uiState: StateFlow<NetworkScanUiState> = sharedState.asStateFlow()
 
-    private var scanJob: Job? = null
     private var storedDevicesJob: Job? = null
     private var cancelNotice: ScanNotice? = null
 
@@ -108,7 +115,7 @@ class NetworkScanViewModel @Inject constructor(
 
     /** Lanza un escaneo completo y guarda el resultado al terminar. */
     fun startScan() {
-        if (scanJob?.isActive == true || _uiState.value.isScanning) return
+        if (taskManager.isActive(TASK_ID) || _uiState.value.isScanning) return
 
         val snapshot = _uiState.value.network
         if (snapshot == null) {
@@ -123,6 +130,7 @@ class NetworkScanViewModel @Inject constructor(
         }
 
         cancelNotice = null
+        val scanningPhase = context.getString(R.string.task_phase_scanning)
         _uiState.update { state ->
             state.copy(
                 phase = ScanPhase.SCANNING,
@@ -140,95 +148,111 @@ class NetworkScanViewModel @Inject constructor(
             )
         }
 
-        scanJob = viewModelScope.launch {
-            val result = try {
-                networkScanner.scan(plan) { progress ->
-                    _uiState.update { state ->
-                        state.copy(
-                            stage = progress.stage,
-                            scannedHosts = progress.scanned,
-                            totalHosts = progress.total,
-                            foundIps = progress.foundIps,
-                        )
-                    }
-                }
-            } catch (cancelled: CancellationException) {
+        taskManager.launch(
+            id = TASK_ID,
+            toolId = TaskTool.NETWORK_SCAN.key,
+            title = context.getString(R.string.task_tool_network_scan),
+            phase = scanningPhase,
+        ) {
+            runNetworkScan(snapshot, plan, scanningPhase)
+        }
+    }
+
+    private suspend fun TaskReporter.runNetworkScan(
+        snapshot: NetworkSnapshot,
+        plan: ScanPlan,
+        scanningPhase: String,
+    ) {
+        val result = try {
+            networkScanner.scan(plan) { progress ->
                 _uiState.update { state ->
                     state.copy(
-                        phase = ScanPhase.CANCELLED,
-                        notice = cancelNotice ?: ScanNotice.CANCELLED,
+                        stage = progress.stage,
+                        scannedHosts = progress.scanned,
+                        totalHosts = progress.total,
+                        foundIps = progress.foundIps,
                     )
                 }
-                return@launch
-            } catch (error: Exception) {
-                _uiState.update { state ->
-                    state.copy(phase = ScanPhase.FAILED, notice = ScanNotice.FAILED)
+                val fraction = if (progress.total > 0) {
+                    progress.scanned.toFloat() / progress.total.toFloat()
+                } else {
+                    null
                 }
-                return@launch
+                update(fraction, scanningPhase)
             }
-
-            val savedScanId = try {
-                persistScan(snapshot, plan, result)
-            } catch (cancelled: CancellationException) {
-                // Cancelado justo al guardar: no se deja la pantalla "escaneando".
-                _uiState.update { state ->
-                    state.copy(
-                        phase = ScanPhase.CANCELLED,
-                        notice = cancelNotice ?: ScanNotice.CANCELLED,
-                    )
-                }
-                return@launch
-            }
-
-            val freshByIp = result.devices.associateBy { device -> device.ip }
-            val rows = try {
-                withContext(Dispatchers.IO) {
-                    deviceMemoryRepository.remember(
-                        network = networkKey(snapshot),
-                        devices = result.devices,
-                        now = System.currentTimeMillis(),
-                    )
-                }
-            } catch (cancelled: CancellationException) {
-                throw cancelled
-            } catch (error: Exception) {
-                emptyList()
-            }
-
+        } catch (cancelled: CancellationException) {
             _uiState.update { state ->
                 state.copy(
-                    phase = ScanPhase.FINISHED,
-                    stage = ScanStage.PORTS,
-                    scannedHosts = plan.totalHosts,
-                    totalHosts = plan.totalHosts,
-                    foundIps = result.devices.map { device -> device.ip },
-                    freshDevices = freshByIp,
-                    devices = if (rows.isNotEmpty()) {
-                        rows.map { row -> row.toCardModel(freshByIp[row.ip]) }
-                    } else {
-                        result.devices.map { device -> device.toCardModel() }
-                    },
-                    savedScanId = savedScanId,
-                    macAvailable = result.macAvailable,
-                    notice = if (savedScanId != null) ScanNotice.SAVED else ScanNotice.SAVE_FAILED,
+                    phase = ScanPhase.CANCELLED,
+                    notice = cancelNotice ?: ScanNotice.CANCELLED,
                 )
             }
+            throw cancelled
+        } catch (error: Exception) {
+            _uiState.update { state ->
+                state.copy(phase = ScanPhase.FAILED, notice = ScanNotice.FAILED)
+            }
+            throw error
         }
+
+        val savedScanId = try {
+            persistScan(snapshot, plan, result)
+        } catch (cancelled: CancellationException) {
+            // Cancelado justo al guardar: no se deja la pantalla "escaneando".
+            _uiState.update { state ->
+                state.copy(
+                    phase = ScanPhase.CANCELLED,
+                    notice = cancelNotice ?: ScanNotice.CANCELLED,
+                )
+            }
+            throw cancelled
+        }
+
+        val freshByIp = result.devices.associateBy { device -> device.ip }
+        val rows = try {
+            withContext(Dispatchers.IO) {
+                deviceMemoryRepository.remember(
+                    network = networkKey(snapshot),
+                    devices = result.devices,
+                    now = System.currentTimeMillis(),
+                )
+            }
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (error: Exception) {
+            emptyList()
+        }
+
+        _uiState.update { state ->
+            state.copy(
+                phase = ScanPhase.FINISHED,
+                stage = ScanStage.PORTS,
+                scannedHosts = plan.totalHosts,
+                totalHosts = plan.totalHosts,
+                foundIps = result.devices.map { device -> device.ip },
+                freshDevices = freshByIp,
+                devices = if (rows.isNotEmpty()) {
+                    rows.map { row -> row.toCardModel(freshByIp[row.ip]) }
+                } else {
+                    result.devices.map { device -> device.toCardModel() }
+                },
+                savedScanId = savedScanId,
+                macAvailable = result.macAvailable,
+                notice = if (savedScanId != null) ScanNotice.SAVED else ScanNotice.SAVE_FAILED,
+            )
+        }
+        update(1f, scanningPhase)
     }
 
     /** Cancela el escaneo en marcha (botón "Cancelar"). */
     fun cancelScan() {
         if (!_uiState.value.isScanning) return
         cancelNotice = ScanNotice.CANCELLED
-        scanJob?.cancel()
+        taskManager.cancel(TASK_ID)
     }
 
-    /** La app pasa a segundo plano: se cancela el escaneo y se avisa. */
-    fun onAppMovedToBackground() {
-        if (!_uiState.value.isScanning) return
-        cancelNotice = ScanNotice.CANCELLED_BY_BACKGROUND
-        scanJob?.cancel()
-    }
+    /** La app pasa a segundo plano: la tarea sigue en curso con notificación. */
+    fun onAppMovedToBackground() = Unit
 
     /** Al volver a primer plano se relee la red por si cambió. */
     fun onScreenResumed() {
@@ -315,5 +339,7 @@ class NetworkScanViewModel @Inject constructor(
 
     private companion object {
         const val ETHERNET_KEY = "Ethernet"
+        const val TASK_ID = "network_scan"
+        val sharedState = MutableStateFlow(NetworkScanUiState())
     }
 }

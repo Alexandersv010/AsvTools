@@ -8,10 +8,12 @@ import com.alexandersv010.asvtools.data.local.entity.BtSightingEntity
 import com.alexandersv010.asvtools.data.local.entity.BtWatchSessionEntity
 import com.alexandersv010.asvtools.data.local.entity.BufferbloatResultEntity
 import com.alexandersv010.asvtools.data.local.entity.CarrierQualitySampleEntity
+import com.alexandersv010.asvtools.data.local.entity.ChargingSessionEntity
 import com.alexandersv010.asvtools.data.local.entity.ClientAccountEntity
 import com.alexandersv010.asvtools.data.local.entity.ClientVisitEntity
 import com.alexandersv010.asvtools.data.local.entity.DeviceEntity
 import com.alexandersv010.asvtools.data.local.entity.FastEntity
+import com.alexandersv010.asvtools.data.local.entity.FilamentSpoolEntity
 import com.alexandersv010.asvtools.data.local.entity.FoodEntryEntity
 import com.alexandersv010.asvtools.data.local.entity.FoodProductEntity
 import com.alexandersv010.asvtools.data.local.entity.ActiveBreakEntity
@@ -59,6 +61,11 @@ import com.alexandersv010.asvtools.data.local.entity.WorkoutSetEntity
 
 /**
  * Base de datos local de AsvTools.
+ *
+ * Versión 36: añade `charging_sessions` (historial de sesiones de carga con
+ * nivel, duración, enchufe, temperatura máxima y muestras para las gráficas).
+ *
+ * Versión 35: añade `filament_spools` (inventario local de bobinas de filamento).
  *
  * Versión 34: añade `quote_documents` (presupuestos y recibos con sus líneas
  * en JSON y los importes en céntimos) y `quote_clients` (clientes guardados).
@@ -170,8 +177,10 @@ import com.alexandersv010.asvtools.data.local.entity.WorkoutSetEntity
         PrintCostEstimateEntity::class,
         QuoteDocumentEntity::class,
         QuoteClientEntity::class,
+        FilamentSpoolEntity::class,
+        ChargingSessionEntity::class,
     ],
-    version = 34,
+    version = 36,
     exportSchema = true,
 )
 abstract class AsvToolsDatabase : RoomDatabase() {
@@ -244,10 +253,14 @@ abstract class AsvToolsDatabase : RoomDatabase() {
 
     abstract fun dashboardDao(): DashboardDao
 
+    abstract fun filamentSpoolDao(): FilamentSpoolDao
+
+    abstract fun chargingSessionDao(): ChargingSessionDao
+
     companion object {
         const val DATABASE_NAME = "asvtools.db"
 
         /** Versión actual; la copia de seguridad la usa para validar el archivo. */
-        const val VERSION = 34
+        const val VERSION = 36
     }
 }

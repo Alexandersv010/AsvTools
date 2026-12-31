@@ -12,28 +12,41 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.alexandersv010.asvtools.R
+import com.alexandersv010.asvtools.core.theme.LocalAppTheme
 import com.alexandersv010.asvtools.core.theme.Radius
 import com.alexandersv010.asvtools.core.theme.Spacing
+import com.alexandersv010.asvtools.core.theme.ThemeMode
 
-/** Campo de búsqueda del hub. */
+/**
+ * Campo de búsqueda del hub y de las secciones.
+ *
+ * Luz: campo blanco en píldora con sombra suave. Cristal: píldora translúcida
+ * con filo tenue. Sereno: sin caja, solo texto y una línea fina debajo.
+ */
 @Composable
 fun AsvSearchField(
     value: String,
@@ -41,33 +54,98 @@ fun AsvSearchField(
     modifier: Modifier = Modifier,
     onClear: () -> Unit = {},
     placeholder: String = stringResource(id = R.string.hub_search_hint),
+    focusRequester: FocusRequester? = null,
 ) {
-    OutlinedTextField(
-        value = value,
-        onValueChange = onValueChange,
-        modifier = modifier.fillMaxWidth(),
-        singleLine = true,
-        shape = RoundedCornerShape(Radius.medium),
-        placeholder = { Text(text = placeholder) },
-        leadingIcon = {
-            Icon(
-                imageVector = Icons.Outlined.Search,
-                contentDescription = null,
-            )
-        },
-        trailingIcon = if (value.isNotEmpty()) {
-            {
-                IconButton(onClick = onClear) {
-                    Icon(
-                        imageVector = Icons.Outlined.Close,
-                        contentDescription = stringResource(id = R.string.hub_search_clear),
-                    )
+    val theme = LocalAppTheme.current
+    val scheme = MaterialTheme.colorScheme
+    val shape = if (theme == ThemeMode.SERENO) {
+        RoundedCornerShape(0.dp)
+    } else {
+        RoundedCornerShape(Radius.large)
+    }
+    val colors = if (theme == ThemeMode.SERENO) {
+        OutlinedTextFieldDefaults.colors(
+            focusedContainerColor = Color.Transparent,
+            unfocusedContainerColor = Color.Transparent,
+            disabledContainerColor = Color.Transparent,
+            focusedBorderColor = Color.Transparent,
+            unfocusedBorderColor = Color.Transparent,
+            disabledBorderColor = Color.Transparent,
+            cursorColor = scheme.primary,
+            focusedTextColor = scheme.onSurface,
+            unfocusedTextColor = scheme.onSurface,
+            focusedPlaceholderColor = scheme.onSurfaceVariant,
+            unfocusedPlaceholderColor = scheme.onSurfaceVariant,
+            focusedLeadingIconColor = scheme.onSurfaceVariant,
+            unfocusedLeadingIconColor = scheme.onSurfaceVariant,
+            focusedTrailingIconColor = scheme.onSurfaceVariant,
+            unfocusedTrailingIconColor = scheme.onSurfaceVariant,
+        )
+    } else {
+        OutlinedTextFieldDefaults.colors(
+            focusedContainerColor = scheme.surfaceContainerLow,
+            unfocusedContainerColor = scheme.surfaceContainerLow,
+            disabledContainerColor = scheme.surfaceContainerLow,
+            focusedBorderColor = scheme.outlineVariant,
+            unfocusedBorderColor = scheme.outlineVariant,
+            disabledBorderColor = scheme.outlineVariant,
+            cursorColor = scheme.primary,
+            focusedTextColor = scheme.onSurface,
+            unfocusedTextColor = scheme.onSurface,
+            focusedPlaceholderColor = scheme.onSurfaceVariant,
+            unfocusedPlaceholderColor = scheme.onSurfaceVariant,
+            focusedLeadingIconColor = scheme.onSurfaceVariant,
+            unfocusedLeadingIconColor = scheme.onSurfaceVariant,
+            focusedTrailingIconColor = scheme.onSurfaceVariant,
+            unfocusedTrailingIconColor = scheme.onSurfaceVariant,
+        )
+    }
+    val fieldModifier = if (theme == ThemeMode.LUZ) {
+        Modifier.fillMaxWidth().shadow(1.dp, shape, clip = false)
+    } else {
+        Modifier.fillMaxWidth()
+    }
+    Column(modifier = modifier) {
+        OutlinedTextField(
+            value = value,
+            onValueChange = onValueChange,
+            modifier = if (focusRequester != null) {
+                fieldModifier.focusRequester(focusRequester)
+            } else {
+                fieldModifier
+            },
+            singleLine = true,
+            shape = shape,
+            colors = colors,
+            placeholder = {
+                Text(
+                    text = placeholder,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            },
+            leadingIcon = {
+                Icon(
+                    imageVector = Icons.Outlined.Search,
+                    contentDescription = null,
+                )
+            },
+            trailingIcon = if (value.isNotEmpty()) {
+                {
+                    IconButton(onClick = onClear) {
+                        Icon(
+                            imageVector = Icons.Outlined.Close,
+                            contentDescription = stringResource(id = R.string.hub_search_clear),
+                        )
+                    }
                 }
-            }
-        } else {
-            null
-        },
-    )
+            } else {
+                null
+            },
+        )
+        if (theme == ThemeMode.SERENO) {
+            HorizontalDivider(color = scheme.outlineVariant, thickness = 1.dp)
+        }
+    }
 }
 
 /** Cabecera de sección plegable, con icono, contador y estado. */
@@ -104,6 +182,7 @@ fun HubSectionHeader(
             Text(
                 text = title,
                 style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onSurface,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -162,6 +241,7 @@ fun ToolRow(
             Text(
                 text = title,
                 style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurface,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -203,6 +283,7 @@ fun DataRow(
         Text(
             text = value,
             style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurface,
             modifier = Modifier.weight(1f),
         )
     }

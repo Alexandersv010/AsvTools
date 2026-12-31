@@ -22,6 +22,7 @@ import com.alexandersv010.asvtools.core.navigation.StlRepairRoute
 import com.alexandersv010.asvtools.core.navigation.StlTextRoute
 import com.alexandersv010.asvtools.core.navigation.StlTransformRoute
 import com.alexandersv010.asvtools.core.navigation.StlViewerRoute
+import com.alexandersv010.asvtools.core.tools.CatalogGroup
 import com.alexandersv010.asvtools.core.tools.CatalogTool
 
 /** Herramientas de la sección «STL y modelos». */
@@ -65,67 +66,88 @@ data class StlToolEntry(
     val tool: StlTool? = null,
 ) : CatalogTool
 
+/** Grupo de herramientas de «STL y modelos». */
+data class StlToolsGroup(
+    @StringRes override val titleRes: Int,
+    override val tools: List<StlToolEntry>,
+) : CatalogGroup
+
 object StlToolsCatalog {
 
-    val tools: List<StlToolEntry> = listOf(
-        StlToolEntry(
-            titleRes = R.string.tool_stl_viewer_title,
-            descriptionRes = R.string.tool_stl_viewer_description,
-            icon = Icons.Outlined.ViewInAr,
-            route = StlViewerRoute,
-            tool = StlTool.VIEWER,
+    private val viewer = StlToolEntry(
+        titleRes = R.string.tool_stl_viewer_title,
+        descriptionRes = R.string.tool_stl_viewer_description,
+        icon = Icons.Outlined.ViewInAr,
+        route = StlViewerRoute,
+        tool = StlTool.VIEWER,
+    )
+    private val repair = StlToolEntry(
+        titleRes = R.string.tool_stl_repair_title,
+        descriptionRes = R.string.tool_stl_repair_description,
+        icon = Icons.Outlined.Build,
+        route = StlRepairRoute,
+        tool = StlTool.REPAIR,
+    )
+    private val transform = StlToolEntry(
+        titleRes = R.string.tool_stl_transform_title,
+        descriptionRes = R.string.tool_stl_transform_description,
+        icon = Icons.Outlined.OpenWith,
+        route = StlTransformRoute,
+        tool = StlTool.TRANSFORM,
+    )
+    private val cut = StlToolEntry(
+        titleRes = R.string.tool_stl_cut_title,
+        descriptionRes = R.string.tool_stl_cut_description,
+        icon = Icons.Outlined.ContentCut,
+        route = StlCutRoute,
+        tool = StlTool.CUT,
+    )
+    private val convert = StlToolEntry(
+        titleRes = R.string.tool_stl_convert_title,
+        descriptionRes = R.string.tool_stl_convert_description,
+        icon = Icons.Outlined.SwapHoriz,
+        route = StlConvertRoute,
+        tool = StlTool.CONVERT,
+    )
+    private val fromImage = StlToolEntry(
+        titleRes = R.string.tool_stl_image_title,
+        descriptionRes = R.string.tool_stl_image_description,
+        icon = Icons.Outlined.Image,
+        route = StlImageRoute,
+    )
+    private val fromText = StlToolEntry(
+        titleRes = R.string.tool_stl_text_title,
+        descriptionRes = R.string.tool_stl_text_description,
+        icon = Icons.Outlined.TextFields,
+        route = StlTextRoute,
+    )
+    private val fromQr = StlToolEntry(
+        titleRes = R.string.tool_stl_qr_title,
+        descriptionRes = R.string.tool_stl_qr_description,
+        icon = Icons.Outlined.QrCode2,
+        route = StlQrRoute,
+    )
+    private val parametric = StlToolEntry(
+        titleRes = R.string.tool_stl_parametric_title,
+        descriptionRes = R.string.tool_stl_parametric_description,
+        icon = Icons.Outlined.Category,
+        route = StlParametricRoute,
+    )
+
+    val groups: List<StlToolsGroup> = listOf(
+        StlToolsGroup(
+            titleRes = R.string.stl_tools_group_view,
+            tools = listOf(viewer, repair),
         ),
-        StlToolEntry(
-            titleRes = R.string.tool_stl_repair_title,
-            descriptionRes = R.string.tool_stl_repair_description,
-            icon = Icons.Outlined.Build,
-            route = StlRepairRoute,
-            tool = StlTool.REPAIR,
+        StlToolsGroup(
+            titleRes = R.string.stl_tools_group_transform,
+            tools = listOf(transform, cut, convert),
         ),
-        StlToolEntry(
-            titleRes = R.string.tool_stl_transform_title,
-            descriptionRes = R.string.tool_stl_transform_description,
-            icon = Icons.Outlined.OpenWith,
-            route = StlTransformRoute,
-            tool = StlTool.TRANSFORM,
-        ),
-        StlToolEntry(
-            titleRes = R.string.tool_stl_cut_title,
-            descriptionRes = R.string.tool_stl_cut_description,
-            icon = Icons.Outlined.ContentCut,
-            route = StlCutRoute,
-            tool = StlTool.CUT,
-        ),
-        StlToolEntry(
-            titleRes = R.string.tool_stl_convert_title,
-            descriptionRes = R.string.tool_stl_convert_description,
-            icon = Icons.Outlined.SwapHoriz,
-            route = StlConvertRoute,
-            tool = StlTool.CONVERT,
-        ),
-        StlToolEntry(
-            titleRes = R.string.tool_stl_image_title,
-            descriptionRes = R.string.tool_stl_image_description,
-            icon = Icons.Outlined.Image,
-            route = StlImageRoute,
-        ),
-        StlToolEntry(
-            titleRes = R.string.tool_stl_text_title,
-            descriptionRes = R.string.tool_stl_text_description,
-            icon = Icons.Outlined.TextFields,
-            route = StlTextRoute,
-        ),
-        StlToolEntry(
-            titleRes = R.string.tool_stl_qr_title,
-            descriptionRes = R.string.tool_stl_qr_description,
-            icon = Icons.Outlined.QrCode2,
-            route = StlQrRoute,
-        ),
-        StlToolEntry(
-            titleRes = R.string.tool_stl_parametric_title,
-            descriptionRes = R.string.tool_stl_parametric_description,
-            icon = Icons.Outlined.Category,
-            route = StlParametricRoute,
+        StlToolsGroup(
+            titleRes = R.string.stl_tools_group_create,
+            tools = listOf(fromImage, fromText, fromQr, parametric),
         ),
     )
+
+    val tools: List<StlToolEntry> = groups.flatMap { group -> group.tools }
 }

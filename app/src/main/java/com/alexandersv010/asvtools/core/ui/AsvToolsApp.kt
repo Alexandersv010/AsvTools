@@ -57,7 +57,9 @@ import android.net.Uri
 import android.provider.Settings
 import androidx.compose.ui.platform.LocalContext
 import com.alexandersv010.asvtools.core.navigation.AvTestRoute
+import com.alexandersv010.asvtools.core.navigation.BatteryAlertsRoute
 import com.alexandersv010.asvtools.core.navigation.ChargingDiagnosticRoute
+import com.alexandersv010.asvtools.core.navigation.ChargingHistoryRoute
 import com.alexandersv010.asvtools.core.navigation.DeviceBenchmarkRoute
 import com.alexandersv010.asvtools.core.navigation.DeviceBatteryRoute
 import com.alexandersv010.asvtools.core.navigation.DeviceHardwareRoute
@@ -82,6 +84,8 @@ import com.alexandersv010.asvtools.core.navigation.ShortcutsWidgetRoute
 import com.alexandersv010.asvtools.core.navigation.StorageAnalyzerRoute
 import com.alexandersv010.asvtools.core.navigation.SystemToolsRoute
 import com.alexandersv010.asvtools.core.navigation.ToolLaunch
+import com.alexandersv010.asvtools.core.tasks.TaskTool
+import com.alexandersv010.asvtools.core.tasks.TaskToolLaunch
 import com.alexandersv010.asvtools.core.navigation.WidgetToolRoute
 import com.alexandersv010.asvtools.core.tools.ToolRegistry
 import com.alexandersv010.asvtools.core.navigation.AudioRoute
@@ -105,12 +109,19 @@ import com.alexandersv010.asvtools.core.navigation.CalculatorRoute
 import com.alexandersv010.asvtools.core.navigation.CodesGeneratorRoute
 import com.alexandersv010.asvtools.core.navigation.CodesHistoryRoute
 import com.alexandersv010.asvtools.core.navigation.CodesRoute
+import com.alexandersv010.asvtools.core.navigation.CodesMultiScanRoute
 import com.alexandersv010.asvtools.core.navigation.CodesScannerRoute
 import com.alexandersv010.asvtools.core.navigation.CompassRoute
 import com.alexandersv010.asvtools.core.navigation.CompassToolsRoute
 import com.alexandersv010.asvtools.core.navigation.CoordinateConverterRoute
 import com.alexandersv010.asvtools.core.navigation.CameraDiscoveryRoute
 import com.alexandersv010.asvtools.core.navigation.DiscoveryRoute
+import com.alexandersv010.asvtools.core.navigation.EyedropperRoute
+import com.alexandersv010.asvtools.core.navigation.MdnsServicesRoute
+import com.alexandersv010.asvtools.core.navigation.RulerRoute
+import com.alexandersv010.asvtools.core.navigation.FinanceCalcRoute
+import com.alexandersv010.asvtools.core.navigation.RfCalcRoute
+import com.alexandersv010.asvtools.core.navigation.SpectrumRoute
 import com.alexandersv010.asvtools.core.navigation.DlnaDiscoveryRoute
 import com.alexandersv010.asvtools.core.navigation.CarrierQualityRoute
 import com.alexandersv010.asvtools.core.navigation.DnsTestRoute
@@ -124,7 +135,10 @@ import com.alexandersv010.asvtools.core.navigation.ImageCompressRoute
 import com.alexandersv010.asvtools.core.navigation.ImageHashRoute
 import com.alexandersv010.asvtools.core.navigation.ImageMetadataRoute
 import com.alexandersv010.asvtools.core.navigation.ImagesToolsRoute
+import com.alexandersv010.asvtools.core.navigation.FilamentSpoolsRoute
 import com.alexandersv010.asvtools.core.navigation.ImagesToPdfRoute
+import com.alexandersv010.asvtools.core.navigation.PdfToolsRoute
+import com.alexandersv010.asvtools.core.navigation.PosterRoute
 import com.alexandersv010.asvtools.core.navigation.LightMeterRoute
 import com.alexandersv010.asvtools.core.navigation.MapsGpsRoute
 import com.alexandersv010.asvtools.core.navigation.SoundMeterRoute
@@ -132,6 +146,7 @@ import com.alexandersv010.asvtools.core.navigation.ToneGeneratorRoute
 import com.alexandersv010.asvtools.core.navigation.TotpRoute
 import com.alexandersv010.asvtools.core.navigation.NetworkReportRoute
 import com.alexandersv010.asvtools.core.navigation.NetworkScanRoute
+import com.alexandersv010.asvtools.core.navigation.NetworkTopologyRoute
 import com.alexandersv010.asvtools.core.navigation.NetworkToolsRoute
 import com.alexandersv010.asvtools.core.navigation.NfcCardReferenceRoute
 import com.alexandersv010.asvtools.core.navigation.NfcDetailRoute
@@ -140,6 +155,7 @@ import com.alexandersv010.asvtools.core.navigation.NfcHistoryRoute
 import com.alexandersv010.asvtools.core.navigation.NfcReaderRoute
 import com.alexandersv010.asvtools.core.navigation.NfcToolsRoute
 import com.alexandersv010.asvtools.core.navigation.NfcWriterRoute
+import com.alexandersv010.asvtools.core.navigation.NfcBatchWriteRoute
 import com.alexandersv010.asvtools.core.navigation.PortScanRoute
 import com.alexandersv010.asvtools.core.navigation.RouteDetailRoute
 import com.alexandersv010.asvtools.core.navigation.RouterDiagnosisRoute
@@ -166,6 +182,7 @@ import com.alexandersv010.asvtools.core.navigation.StabilityHistoryRoute
 import com.alexandersv010.asvtools.core.navigation.StabilityRoute
 import com.alexandersv010.asvtools.core.navigation.TextCodecRoute
 import com.alexandersv010.asvtools.core.navigation.TextConverterRoute
+import com.alexandersv010.asvtools.core.navigation.TextDataConverterRoute
 import com.alexandersv010.asvtools.core.navigation.TextCounterRoute
 import com.alexandersv010.asvtools.core.navigation.TextHashRoute
 import com.alexandersv010.asvtools.core.navigation.TextJsonRoute
@@ -175,16 +192,25 @@ import com.alexandersv010.asvtools.core.navigation.TextPasswordRoute
 import com.alexandersv010.asvtools.core.navigation.TextToolsRoute
 import com.alexandersv010.asvtools.core.navigation.TextUuidRoute
 import com.alexandersv010.asvtools.core.navigation.TunerRoute
+import com.alexandersv010.asvtools.core.navigation.MbTilesMapRoute
+import com.alexandersv010.asvtools.core.navigation.MetalDetectorRoute
 import com.alexandersv010.asvtools.core.navigation.OfflineMapRoute
 import com.alexandersv010.asvtools.core.navigation.WaypointDetailRoute
 import com.alexandersv010.asvtools.core.navigation.WaypointEditRoute
 import com.alexandersv010.asvtools.core.navigation.WaypointsRoute
 import com.alexandersv010.asvtools.core.navigation.WifiRoute
+import com.alexandersv010.asvtools.core.navigation.WifiRttRoute
+import com.alexandersv010.asvtools.core.navigation.NearbyWifiRoute
+import com.alexandersv010.asvtools.core.navigation.SunMoonRoute
+import com.alexandersv010.asvtools.core.navigation.NfcCloneRoute
+import com.alexandersv010.asvtools.core.navigation.StegoHideRoute
+import com.alexandersv010.asvtools.core.navigation.StegoReadRoute
 import com.alexandersv010.asvtools.core.navigation.UtilitiesRoute
 import com.alexandersv010.asvtools.core.navigation.DashboardRoute
 import com.alexandersv010.asvtools.core.navigation.BackupRoute
 import com.alexandersv010.asvtools.core.navigation.QuickNotesRoute
 import com.alexandersv010.asvtools.core.navigation.WifiHeatmapRoute
+import com.alexandersv010.asvtools.core.navigation.DuplicateFinderRoute
 import com.alexandersv010.asvtools.core.navigation.PrintersRoute
 import com.alexandersv010.asvtools.core.navigation.PrinterListRoute
 import com.alexandersv010.asvtools.core.navigation.PrinterFormRoute
@@ -194,7 +220,25 @@ import com.alexandersv010.asvtools.core.navigation.PrintCostRoute
 import com.alexandersv010.asvtools.core.navigation.WifiQrRoute
 import com.alexandersv010.asvtools.feature.printers.gcode.GcodeAnalyzerScreen
 import com.alexandersv010.asvtools.feature.printers.cost.PrintCostScreen
-import com.alexandersv010.asvtools.feature.printers.wifiqr.WifiQrScreen
+import com.alexandersv010.asvtools.feature.networktools.wifiqr.WifiQrScreen
+import com.alexandersv010.asvtools.feature.maps.area.GpsAreaScreen
+import com.alexandersv010.asvtools.feature.audio.hearing.HearingRangeScreen
+import com.alexandersv010.asvtools.feature.health.reaction.ReactionTestScreen
+import com.alexandersv010.asvtools.feature.calc.materials.MaterialsCalcScreen
+import com.alexandersv010.asvtools.feature.utilities.workshop.WorkshopTablesScreen
+import com.alexandersv010.asvtools.feature.networktools.ipleak.IpLeakTestScreen
+import com.alexandersv010.asvtools.feature.device.secondhand.SecondHandCheckScreen
+import com.alexandersv010.asvtools.feature.calc.chemistry.PeriodicTableScreen
+import com.alexandersv010.asvtools.feature.calc.statistics.StatisticsScreen
+import com.alexandersv010.asvtools.core.navigation.GpsAreaRoute
+import com.alexandersv010.asvtools.core.navigation.HearingRangeRoute
+import com.alexandersv010.asvtools.core.navigation.ReactionTestRoute
+import com.alexandersv010.asvtools.core.navigation.MaterialsCalcRoute
+import com.alexandersv010.asvtools.core.navigation.WorkshopTablesRoute
+import com.alexandersv010.asvtools.core.navigation.IpLeakTestRoute
+import com.alexandersv010.asvtools.core.navigation.SecondHandCheckRoute
+import com.alexandersv010.asvtools.core.navigation.PeriodicTableRoute
+import com.alexandersv010.asvtools.core.navigation.StatisticsRoute
 import com.alexandersv010.asvtools.core.navigation.StlsRoute
 import com.alexandersv010.asvtools.core.navigation.StlViewerRoute
 import com.alexandersv010.asvtools.core.navigation.StlRepairRoute
@@ -235,6 +279,20 @@ import com.alexandersv010.asvtools.feature.calc.light.LightMeterScreen
 import com.alexandersv010.asvtools.feature.calc.light.LightMeterViewModel
 import com.alexandersv010.asvtools.feature.calc.sound.SoundMeterScreen
 import com.alexandersv010.asvtools.feature.calc.sound.SoundMeterViewModel
+import com.alexandersv010.asvtools.feature.calc.ruler.RulerScreen
+import com.alexandersv010.asvtools.feature.calc.ruler.RulerViewModel
+import com.alexandersv010.asvtools.feature.calc.rf.RfCalcScreen
+import com.alexandersv010.asvtools.feature.calc.rf.RfCalcViewModel
+import com.alexandersv010.asvtools.feature.calc.finance.FinanceCalcScreen
+import com.alexandersv010.asvtools.feature.calc.finance.FinanceCalcViewModel
+import com.alexandersv010.asvtools.feature.audio.spectrum.SpectrumScreen
+import com.alexandersv010.asvtools.feature.audio.spectrum.SpectrumViewModel
+import com.alexandersv010.asvtools.feature.images.eyedropper.EyedropperScreen
+import com.alexandersv010.asvtools.feature.images.eyedropper.EyedropperViewModel
+import com.alexandersv010.asvtools.feature.networktools.mdnsservices.MdnsServicesScreen
+import com.alexandersv010.asvtools.feature.networktools.mdnsservices.MdnsServicesViewModel
+import com.alexandersv010.asvtools.feature.networktools.topology.NetworkTopologyScreen
+import com.alexandersv010.asvtools.feature.networktools.topology.TopologyViewModel
 import com.alexandersv010.asvtools.feature.audio.AudioScreen
 import com.alexandersv010.asvtools.feature.audio.emergency.EmergencyScreen
 import com.alexandersv010.asvtools.feature.audio.emergency.EmergencyViewModel
@@ -278,6 +336,9 @@ import com.alexandersv010.asvtools.feature.security.SecurityHistoryViewModel
 import com.alexandersv010.asvtools.feature.security.SecuritySettingsScreen
 import com.alexandersv010.asvtools.feature.security.SecuritySettingsViewModel
 import com.alexandersv010.asvtools.feature.system.SystemScreen
+import com.alexandersv010.asvtools.feature.system.battery.BatteryAlertsScreen
+import com.alexandersv010.asvtools.feature.system.charging.ChargingHistoryScreen
+import com.alexandersv010.asvtools.feature.system.charging.ChargingHistoryViewModel
 import com.alexandersv010.asvtools.feature.system.charging.ChargingScreen
 import com.alexandersv010.asvtools.feature.system.charging.ChargingViewModel
 import com.alexandersv010.asvtools.feature.system.history.GlobalHistoryScreen
@@ -298,16 +359,21 @@ import com.alexandersv010.asvtools.feature.maps.waypoints.WaypointEditScreen
 import com.alexandersv010.asvtools.feature.maps.waypoints.WaypointEditViewModel
 import com.alexandersv010.asvtools.feature.maps.waypoints.WaypointsScreen
 import com.alexandersv010.asvtools.feature.maps.waypoints.WaypointsViewModel
+import com.alexandersv010.asvtools.feature.maps.mbtiles.MbTilesMapScreen
+import com.alexandersv010.asvtools.feature.maps.mbtiles.MbTilesViewModel
 import com.alexandersv010.asvtools.feature.maps.offline.OfflineMapScreen
 import com.alexandersv010.asvtools.feature.maps.offline.OfflineMapViewModel
 import com.alexandersv010.asvtools.feature.codes.CodesToolsScreen
+import com.alexandersv010.asvtools.feature.codes.scanner.MultiScanScreen
 import com.alexandersv010.asvtools.feature.codes.barcode.BarcodeGeneratorScreen
 import com.alexandersv010.asvtools.feature.codes.generator.QrGeneratorScreen
 import com.alexandersv010.asvtools.feature.codes.generator.QrGeneratorViewModel
 import com.alexandersv010.asvtools.feature.texttools.TextToolsScreen
 import com.alexandersv010.asvtools.feature.texttools.converter.TextConverterScreen
+import com.alexandersv010.asvtools.feature.texttools.dataconv.DataConverterScreen
 import com.alexandersv010.asvtools.feature.utilities.UtilitiesScreen
 import com.alexandersv010.asvtools.feature.printers.PrintersScreen
+import com.alexandersv010.asvtools.feature.printers.spools.FilamentSpoolsScreen
 import com.alexandersv010.asvtools.feature.printers.PrinterListScreen
 import com.alexandersv010.asvtools.feature.printers.PrinterFormScreen
 import com.alexandersv010.asvtools.feature.printers.PrinterMonitorScreen
@@ -315,6 +381,8 @@ import com.alexandersv010.asvtools.feature.dashboard.DashboardRouteScreen
 import com.alexandersv010.asvtools.feature.backup.BackupRouteScreen
 import com.alexandersv010.asvtools.feature.utilities.notes.QuickNotesRouteScreen
 import com.alexandersv010.asvtools.feature.utilities.heatmap.WifiHeatmapRouteScreen
+import com.alexandersv010.asvtools.feature.utilities.duplicates.DuplicateFinderScreen
+import com.alexandersv010.asvtools.feature.utilities.duplicates.DuplicateFinderViewModel
 import com.alexandersv010.asvtools.feature.texttools.codec.TextCodecScreen
 import com.alexandersv010.asvtools.feature.texttools.counter.TextCounterScreen
 import com.alexandersv010.asvtools.feature.texttools.hash.HashScreen
@@ -346,6 +414,8 @@ import com.alexandersv010.asvtools.feature.images.PrivacyToolsScreen
 import com.alexandersv010.asvtools.feature.images.exif.MetadataScreen
 import com.alexandersv010.asvtools.feature.images.exif.MetadataViewModel
 import com.alexandersv010.asvtools.feature.images.pdf.ImagesToPdfScreen
+import com.alexandersv010.asvtools.feature.images.poster.PosterScreen
+import com.alexandersv010.asvtools.feature.docs.pdf.PdfToolsScreen
 import com.alexandersv010.asvtools.feature.images.resize.CompressScreen
 import com.alexandersv010.asvtools.feature.images.resize.CompressViewModel
 import com.alexandersv010.asvtools.feature.totp.TotpScreen
@@ -404,13 +474,29 @@ import com.alexandersv010.asvtools.feature.nfc.history.NfcHistoryScreen
 import com.alexandersv010.asvtools.feature.nfc.history.NfcHistoryViewModel
 import com.alexandersv010.asvtools.feature.nfc.reader.NfcReaderScreen
 import com.alexandersv010.asvtools.feature.nfc.reader.NfcReaderViewModel
+import com.alexandersv010.asvtools.feature.nfc.clone.NfcCloneScreen
+import com.alexandersv010.asvtools.feature.nfc.clone.NfcCloneViewModel
+import com.alexandersv010.asvtools.feature.networktools.wifirtt.WifiRttScreen
+import com.alexandersv010.asvtools.feature.networktools.wifirtt.WifiRttViewModel
+import com.alexandersv010.asvtools.feature.networktools.wifidirect.NearbyWifiScreen
+import com.alexandersv010.asvtools.feature.networktools.wifidirect.NearbyWifiViewModel
+import com.alexandersv010.asvtools.feature.compass.sunmoon.SunMoonScreen
+import com.alexandersv010.asvtools.feature.compass.sunmoon.SunMoonViewModel
+import com.alexandersv010.asvtools.feature.security.stego.StegoHideScreen
+import com.alexandersv010.asvtools.feature.security.stego.StegoHideViewModel
+import com.alexandersv010.asvtools.feature.security.stego.StegoReadScreen
+import com.alexandersv010.asvtools.feature.security.stego.StegoReadViewModel
 import com.alexandersv010.asvtools.feature.nfc.writer.NfcWriterScreen
 import com.alexandersv010.asvtools.feature.nfc.writer.NfcWriterViewModel
+import com.alexandersv010.asvtools.feature.nfc.batch.NfcBatchWriteScreen
+import com.alexandersv010.asvtools.feature.nfc.batch.NfcBatchWriteViewModel
 import com.alexandersv010.asvtools.feature.sensors.SensorsScreen
 import com.alexandersv010.asvtools.feature.sensors.altimeter.AltimeterScreen
 import com.alexandersv010.asvtools.feature.sensors.altimeter.AltimeterViewModel
 import com.alexandersv010.asvtools.feature.sensors.bubble.BubbleLevelScreen
 import com.alexandersv010.asvtools.feature.sensors.bubble.BubbleLevelViewModel
+import com.alexandersv010.asvtools.feature.sensors.metaldetector.MetalDetectorScreen
+import com.alexandersv010.asvtools.feature.sensors.metaldetector.MetalDetectorViewModel
 import com.alexandersv010.asvtools.feature.sensors.speedometer.SpeedometerScreen
 import com.alexandersv010.asvtools.feature.sensors.speedometer.SpeedometerViewModel
 import com.alexandersv010.asvtools.feature.sensors.tuner.TunerScreen
@@ -494,6 +580,17 @@ fun AsvToolsApp(
         } ?: navController.navigate(HubRoute) { popUpTo<HubRoute> { inclusive = true } }
     }
 
+    // La notificación o la tarjeta de una tarea piden su herramienta exacta.
+    val pendingTaskTool by TaskToolLaunch.pending.collectAsStateWithLifecycle()
+    LaunchedEffect(pendingTaskTool) {
+        val tool = pendingTaskTool ?: return@LaunchedEffect
+        TaskToolLaunch.consume()
+        navController.navigate(tool.route) {
+            popUpTo<HubRoute> { inclusive = false }
+            launchSingleTop = true
+        }
+    }
+
     // Un toque con una herramienta que ya no existe vuelve al hub.
     val pendingHome by ToolLaunch.pendingHome.collectAsStateWithLifecycle()
     LaunchedEffect(pendingHome) {
@@ -520,15 +617,20 @@ fun AsvToolsApp(
             val viewModel: HubViewModel = hiltViewModel()
             val uiState by viewModel.uiState.collectAsStateWithLifecycle()
             val updateState by viewModel.updateState.collectAsStateWithLifecycle()
+            val tasks by viewModel.tasks.collectAsStateWithLifecycle()
 
             HubScreen(
                 uiState = uiState,
-                onToolClick = { tool -> tool.route?.let { route -> navController.navigate(route) } },
+                onToolClick = { tool ->
+                    viewModel.recordToolOpen(tool.key)
+                    tool.route?.let { route -> navController.navigate(route) }
+                },
                 onSectionClick = { sectionId ->
                     navController.navigate(HubSectionRoute(sectionId = sectionId.name))
                 },
                 onToggleFavorite = viewModel::toggleFavorite,
                 onRecentClick = { recent ->
+                    viewModel.recordToolOpen(recent.key)
                     recent.route?.let { route -> navController.navigate(route) }
                 },
                 onMoveSection = viewModel::moveSection,
@@ -536,6 +638,16 @@ fun AsvToolsApp(
                 onDashboardClick = { navController.navigate(DashboardRoute) },
                 onSettingsClick = { navController.navigate(SettingsRoute) },
                 updateState = updateState,
+                tasks = tasks,
+                onTaskOpen = { toolKey ->
+                    TaskTool.fromKey(toolKey)?.route?.let { route ->
+                        navController.navigate(route) {
+                            popUpTo<HubRoute> { inclusive = false }
+                            launchSingleTop = true
+                        }
+                    }
+                },
+                onTaskCancel = viewModel::cancelTask,
                 onUpdateDownload = viewModel::downloadUpdate,
                 onUpdateCancel = viewModel::cancelUpdateDownload,
                 onUpdateInstall = viewModel::installUpdate,
@@ -554,7 +666,10 @@ fun AsvToolsApp(
                 sectionId = route.sectionId,
                 uiState = uiState,
                 onBack = { navController.popBackStack() },
-                onToolClick = { tool -> tool.route?.let { target -> navController.navigate(target) } },
+                onToolClick = { tool ->
+                    viewModel.recordToolOpen(tool.key)
+                    tool.route?.let { target -> navController.navigate(target) }
+                },
                 onToggleFavorite = viewModel::toggleFavorite,
             )
         }
@@ -563,6 +678,37 @@ fun AsvToolsApp(
             NetworkToolsScreen(
                 onBack = { navController.popBackStack() },
                 onOpenTool = { route -> navController.navigate(route) },
+            )
+        }
+
+        composable<WifiRttRoute> {
+            val viewModel: WifiRttViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+            WifiRttScreen(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onSearch = viewModel::search,
+                onPermissionChanged = viewModel::refreshSupport,
+                onShowDetailsChanged = viewModel::setShowDetails,
+                onOpenSettings = viewModel::openSettings,
+                onCloseSettings = viewModel::closeSettings,
+            )
+        }
+
+        composable<NearbyWifiRoute> {
+            val viewModel: NearbyWifiViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+            NearbyWifiScreen(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onStart = viewModel::start,
+                onStop = viewModel::stop,
+                onPermissionChanged = viewModel::refreshSupport,
+                onModeChanged = viewModel::setMode,
+                onOpenSettings = viewModel::openSettings,
+                onCloseSettings = viewModel::closeSettings,
             )
         }
 
@@ -672,6 +818,21 @@ fun AsvToolsApp(
             )
         }
 
+        composable<NetworkTopologyRoute> {
+            val viewModel: TopologyViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+            NetworkTopologyScreen(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onRefresh = viewModel::refresh,
+                onNodeSelected = viewModel::selectNode,
+                onOpenNetworkScan = { navController.navigate(NetworkScanRoute) },
+                onOpenPortScan = { host -> navController.navigate(PortScanRoute(host = host)) },
+                onOpenWol = { name, mac -> navController.navigate(WolRoute(name = name, mac = mac)) },
+            )
+        }
+
         composable<PortScanRoute> {
             val viewModel: PortScanViewModel = hiltViewModel()
             val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -698,6 +859,18 @@ fun AsvToolsApp(
                 onBack = { navController.popBackStack() },
                 onSearch = viewModel::startDiscovery,
                 onCancel = viewModel::cancelDiscovery,
+            )
+        }
+
+        composable<MdnsServicesRoute> {
+            val viewModel: MdnsServicesViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+            MdnsServicesScreen(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onScan = viewModel::scan,
+                onStop = viewModel::stop,
             )
         }
 
@@ -961,6 +1134,20 @@ fun AsvToolsApp(
             )
         }
 
+        composable<NfcCloneRoute> {
+            val viewModel: NfcCloneViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+            NfcCloneScreen(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onTagDiscovered = viewModel::onTagDiscovered,
+                onWriteAnother = viewModel::writeAnother,
+                onRetryTarget = viewModel::retryTarget,
+                onChangeSource = viewModel::changeSource,
+            )
+        }
+
         composable<NfcWriterRoute> {
             val viewModel: NfcWriterViewModel = hiltViewModel()
             val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -978,6 +1165,23 @@ fun AsvToolsApp(
                 onBackToForm = viewModel::backToForm,
                 onConfirmLock = viewModel::confirmLock,
                 onDismissLock = viewModel::dismissLockConfirmation,
+            )
+        }
+
+        composable<NfcBatchWriteRoute> {
+            val viewModel: NfcBatchWriteViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+            NfcBatchWriteScreen(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onOpenHistory = { navController.navigate(NfcHistoryRoute) },
+                onDraftChanged = viewModel::updateDraft,
+                onTotalChanged = viewModel::onTotalChanged,
+                onStartBatch = viewModel::startBatch,
+                onStopBatch = viewModel::stopBatch,
+                onRestartBatch = viewModel::restartBatch,
+                onBackToForm = viewModel::backToForm,
             )
         }
 
@@ -1045,6 +1249,23 @@ fun AsvToolsApp(
                 onScreenHidden = viewModel::onScreenHidden,
                 onTrueNorthChanged = viewModel::onTrueNorthChanged,
                 onKeepScreenOnChanged = viewModel::onKeepScreenOnChanged,
+            )
+        }
+
+        composable<SunMoonRoute> {
+            val viewModel: SunMoonViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+            SunMoonScreen(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onScreenVisible = viewModel::onScreenVisible,
+                onScreenHidden = viewModel::onScreenHidden,
+                onPermissionChanged = viewModel::refreshPermission,
+                onUse24HourChanged = viewModel::setUse24Hour,
+                onShowMoonChanged = viewModel::setShowMoon,
+                onOpenSettings = viewModel::openSettings,
+                onCloseSettings = viewModel::closeSettings,
             )
         }
 
@@ -1252,6 +1473,10 @@ fun AsvToolsApp(
             )
         }
 
+        composable<CodesMultiScanRoute> {
+            MultiScanScreen(onBack = { navController.popBackStack() })
+        }
+
         composable<CodesScannerRoute> {
             val viewModel: CodesScannerViewModel = hiltViewModel()
             val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -1363,6 +1588,10 @@ fun AsvToolsApp(
             )
         }
 
+        composable<TextDataConverterRoute> {
+            DataConverterScreen(onBack = { navController.popBackStack() })
+        }
+
         composable<ImagesToolsRoute> {
             PrivacyToolsScreen(
                 onBack = { navController.popBackStack() },
@@ -1433,6 +1662,22 @@ fun AsvToolsApp(
             )
         }
 
+        composable<EyedropperRoute> {
+            val viewModel: EyedropperViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+            EyedropperScreen(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onColorSampled = viewModel::onColorSampled,
+                onPinColor = viewModel::pinColor,
+                onSavePinned = viewModel::savePinned,
+                onRemoveSaved = viewModel::removeSaved,
+                onClearSaved = viewModel::clearSaved,
+                onCameraError = viewModel::onCameraError,
+            )
+        }
+
         composable<TotpRoute> {
             val viewModel: TotpViewModel = hiltViewModel()
             val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -1485,6 +1730,21 @@ fun AsvToolsApp(
                 onResetZero = viewModel::resetZero,
                 onSensitivityChanged = viewModel::setSensitivity,
                 onFeedbackChanged = viewModel::setFeedbackEnabled,
+            )
+        }
+
+        composable<MetalDetectorRoute> {
+            val viewModel: MetalDetectorViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+            MetalDetectorScreen(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onScreenVisible = viewModel::onScreenVisible,
+                onScreenHidden = viewModel::onScreenHidden,
+                onThresholdChanged = viewModel::setThreshold,
+                onSetReference = viewModel::setReference,
+                onReset = viewModel::reset,
             )
         }
 
@@ -1658,6 +1918,27 @@ fun AsvToolsApp(
             )
         }
 
+        composable<MbTilesMapRoute> {
+            val viewModel: MbTilesViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+            MbTilesMapScreen(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onScreenVisible = viewModel::onScreenVisible,
+                onScreenHidden = viewModel::onScreenHidden,
+                onRefreshPermissions = viewModel::refreshPermissions,
+                onImportFile = viewModel::importFile,
+                onSelectFile = viewModel::selectFile,
+                onDeleteFile = viewModel::deleteFile,
+                onPan = viewModel::panBy,
+                onZoomBy = viewModel::zoomBy,
+                onCenterLocation = viewModel::centerOnLocation,
+                onRequestTiles = viewModel::requestTiles,
+                onNoticeShown = viewModel::onNoticeShown,
+            )
+        }
+
         composable<CalculatorRoute> {
             val viewModel: CalculatorViewModel = hiltViewModel()
             val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -1708,6 +1989,50 @@ fun AsvToolsApp(
             )
         }
 
+        composable<RulerRoute> {
+            val viewModel: RulerViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+            RulerScreen(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onTabSelected = viewModel::setTab,
+                onProtractorAngleChanged = viewModel::setProtractorAngle,
+                onCalibrationModeChanged = viewModel::setCalibrationMode,
+                onCalibrationScaleChanged = viewModel::setCalibrationScale,
+                onResetCalibration = viewModel::resetCalibration,
+            )
+        }
+
+        composable<RfCalcRoute> {
+            val viewModel: RfCalcViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+            RfCalcScreen(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onOpenSettings = { navController.navigate(SettingsRoute) },
+                onModeSelected = viewModel::onModeSelected,
+                onFieldChanged = viewModel::onFieldChanged,
+            )
+        }
+
+        composable<FinanceCalcRoute> {
+            val viewModel: FinanceCalcViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+            FinanceCalcScreen(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onOpenSettings = { navController.navigate(SettingsRoute) },
+                onModeSelected = viewModel::onModeSelected,
+                onInterestKindSelected = viewModel::onInterestKindSelected,
+                onFrequencySelected = viewModel::onFrequencySelected,
+                onPriceIncludesVatChanged = viewModel::onPriceIncludesVatChanged,
+                onFieldChanged = viewModel::onFieldChanged,
+            )
+        }
+
         composable<LightMeterRoute> {
             val viewModel: LightMeterViewModel = hiltViewModel()
             val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -1718,6 +2043,22 @@ fun AsvToolsApp(
                 onReset = viewModel::reset,
                 onScreenVisible = viewModel::onScreenVisible,
                 onScreenHidden = viewModel::onScreenHidden,
+            )
+        }
+
+        composable<SpectrumRoute> {
+            val viewModel: SpectrumViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+            SpectrumScreen(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onScreenVisible = viewModel::onScreenVisible,
+                onScreenHidden = viewModel::onScreenHidden,
+                onPermissionChanged = viewModel::onPermissionChanged,
+                onTogglePause = viewModel::togglePause,
+                onWindowChanged = viewModel::setWindow,
+                onScaleChanged = viewModel::setScale,
             )
         }
 
@@ -1806,6 +2147,10 @@ fun AsvToolsApp(
             )
         }
 
+        composable<BatteryAlertsRoute> {
+            BatteryAlertsScreen(onBack = { navController.popBackStack() })
+        }
+
         composable<ChargingDiagnosticRoute> {
             val viewModel: ChargingViewModel = hiltViewModel()
             val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -1817,6 +2162,28 @@ fun AsvToolsApp(
                 onClearComparison = viewModel::onClearComparison,
                 onSaveToHistory = viewModel::onSaveToHistory,
                 onSavedNoticeShown = viewModel::onSavedNoticeShown,
+                onChargerLabelChanged = viewModel::onChargerLabelChanged,
+                onSaveCharger = viewModel::onSaveCharger,
+                onDeleteCharger = viewModel::onDeleteCharger,
+                onChargerNoticeShown = viewModel::onChargerNoticeShown,
+            )
+        }
+
+        composable<ChargingHistoryRoute> {
+            val viewModel: ChargingHistoryViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+            val exportState by viewModel.exportState.collectAsStateWithLifecycle()
+
+            ChargingHistoryScreen(
+                uiState = uiState,
+                exportState = exportState,
+                onBack = { navController.popBackStack() },
+                onScreenVisible = viewModel::onScreenVisible,
+                onScreenHidden = viewModel::onScreenHidden,
+                onFinishActive = viewModel::finishActiveSession,
+                onRangeSelected = viewModel::onRangeSelected,
+                onExportCsv = viewModel::exportCsv,
+                onExportHandled = viewModel::onExportHandled,
             )
         }
 
@@ -1866,7 +2233,20 @@ fun AsvToolsApp(
                 onBack = { navController.popBackStack() },
                 onScan = { navController.navigate(DocumentScannerRoute) },
                 onLibrary = { navController.navigate(DocumentLibraryRoute) },
+                onPdfTools = { navController.navigate(PdfToolsRoute) },
             )
+        }
+
+        composable<PdfToolsRoute> {
+            PdfToolsScreen(onBack = { navController.popBackStack() })
+        }
+
+        composable<PosterRoute> {
+            PosterScreen(onBack = { navController.popBackStack() })
+        }
+
+        composable<FilamentSpoolsRoute> {
+            FilamentSpoolsScreen(onBack = { navController.popBackStack() })
         }
 
         composable<DocumentScannerRoute> {
@@ -2041,6 +2421,39 @@ fun AsvToolsApp(
                 uiState = uiState,
                 onBack = { navController.popBackStack() },
                 onCheckAgain = viewModel::runDetection,
+            )
+        }
+
+        composable<StegoHideRoute> {
+            val viewModel: StegoHideViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+            StegoHideScreen(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onOpenRead = { navController.navigate(StegoReadRoute) },
+                onImagePicked = viewModel::onImagePicked,
+                onMessageChanged = viewModel::onMessageChanged,
+                onEncryptChanged = viewModel::onEncryptChanged,
+                onPasswordChanged = viewModel::onPasswordChanged,
+                onTogglePasswordVisible = viewModel::togglePasswordVisible,
+                onSave = viewModel::save,
+                onPermissionDenied = viewModel::onPermissionDenied,
+                onNoticeShown = viewModel::onNoticeShown,
+            )
+        }
+
+        composable<StegoReadRoute> {
+            val viewModel: StegoReadViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+            StegoReadScreen(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onImagePicked = viewModel::onImagePicked,
+                onPasswordChanged = viewModel::onPasswordChanged,
+                onTogglePasswordVisible = viewModel::togglePasswordVisible,
+                onRead = viewModel::read,
             )
         }
 
@@ -2427,6 +2840,42 @@ fun AsvToolsApp(
             WifiQrScreen(onBack = { navController.popBackStack() })
         }
 
+        composable<GpsAreaRoute> {
+            GpsAreaScreen(onBack = { navController.popBackStack() })
+        }
+
+        composable<HearingRangeRoute> {
+            HearingRangeScreen(onBack = { navController.popBackStack() })
+        }
+
+        composable<ReactionTestRoute> {
+            ReactionTestScreen(onBack = { navController.popBackStack() })
+        }
+
+        composable<MaterialsCalcRoute> {
+            MaterialsCalcScreen(onBack = { navController.popBackStack() })
+        }
+
+        composable<WorkshopTablesRoute> {
+            WorkshopTablesScreen(onBack = { navController.popBackStack() })
+        }
+
+        composable<IpLeakTestRoute> {
+            IpLeakTestScreen(onBack = { navController.popBackStack() })
+        }
+
+        composable<SecondHandCheckRoute> {
+            SecondHandCheckScreen(onBack = { navController.popBackStack() })
+        }
+
+        composable<PeriodicTableRoute> {
+            PeriodicTableScreen(onBack = { navController.popBackStack() })
+        }
+
+        composable<StatisticsRoute> {
+            StatisticsScreen(onBack = { navController.popBackStack() })
+        }
+
         composable<StlsRoute> {
             StlSectionScreen(
                 onBack = { navController.popBackStack() },
@@ -2507,6 +2956,26 @@ fun AsvToolsApp(
 
         composable<WifiHeatmapRoute> {
             WifiHeatmapRouteScreen(onBack = { navController.popBackStack() })
+        }
+
+        composable<DuplicateFinderRoute> {
+            val viewModel: DuplicateFinderViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+            DuplicateFinderScreen(
+                uiState = uiState,
+                onBack = { navController.popBackStack() },
+                onOpenSettings = { navController.navigate(SettingsRoute) },
+                onAddFolder = viewModel::addFolder,
+                onRemoveFolder = viewModel::removeFolder,
+                onStartScan = viewModel::startScan,
+                onCancelScan = viewModel::cancelScan,
+                onToggleFile = viewModel::toggle,
+                onSelectExtras = viewModel::selectExtras,
+                onRequestDelete = viewModel::requestDelete,
+                onDismissConfirm = viewModel::dismissConfirm,
+                onConfirmDelete = viewModel::confirmDelete,
+            )
         }
 
         composable<SettingsRoute> {

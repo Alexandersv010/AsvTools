@@ -142,28 +142,14 @@ class StabilityViewModel @Inject constructor(
         val state = mutableUiState.value
         if (!state.canStart) return
 
-        val host = state.host.trim()
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
-            ContextCompat.checkSelfPermission(
-                context,
-                Manifest.permission.POST_NOTIFICATIONS,
-            ) != PackageManager.PERMISSION_GRANTED
-        ) {
-            startLocal()
-            return
-        }
-
-        val started = runCatching {
-            ContextCompat.startForegroundService(
-                context,
-                StabilityMonitorService.startIntent(context, host, state.intervalMs),
-            )
-        }.isSuccess
-
-        if (!started) {
-            mutableUiState.update { current -> current.copy(serviceStartFailed = true) }
-            monitor.start(host = host, intervalMs = state.intervalMs, mode = StabilityRunMode.LOCAL)
-        }
+        // El gestor central mantiene vivo el proceso con su servicio en primer
+        // plano y su notificación; ya no hace falta el servicio propio.
+        mutableUiState.update { current -> current.copy(serviceStartFailed = false) }
+        monitor.start(
+            host = state.host.trim(),
+            intervalMs = state.intervalMs,
+            mode = StabilityRunMode.SERVICE,
+        )
     }
 
     /** Mide solo mientras la app está abierta, sin servicio ni notificación. */
@@ -184,26 +170,11 @@ class StabilityViewModel @Inject constructor(
      * guarda la sesión; si corre en local, se guarda directamente.
      */
     fun stop() {
-        val live = mutableUiState.value.live
-        if (live.mode == StabilityRunMode.SERVICE) {
-            val stopped = runCatching {
-                context.stopService(
-                    android.content.Intent(context, StabilityMonitorService::class.java),
-                )
-            }.getOrDefault(false)
-            if (!stopped) monitor.stopAndSave()
-        } else {
-            monitor.stopAndSave()
-        }
+        monitor.stopAndSave()
     }
 
-    /** En local no se mide en segundo plano: al salir se para y se guarda. */
-    fun onAppMovedToBackground() {
-        val state = mutableUiState.value
-        if (state.live.mode == StabilityRunMode.LOCAL && state.isRunning) {
-            monitor.stopAndSave()
-        }
-    }
+    /** La tarea sigue en curso al salir de la pantalla, con su notificación. */
+    fun onAppMovedToBackground() = Unit
 
     fun onServiceStartErrorDismissed() {
         mutableUiState.update { state -> state.copy(serviceStartFailed = false) }

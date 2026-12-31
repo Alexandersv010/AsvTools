@@ -12,6 +12,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
+import androidx.compose.material.icons.outlined.Delete
 import com.alexandersv010.asvtools.core.ui.components.Button
 import com.alexandersv010.asvtools.core.ui.components.Card
 import androidx.compose.material3.CardDefaults
@@ -21,6 +22,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import com.alexandersv010.asvtools.core.ui.components.OutlinedButton
 import com.alexandersv010.asvtools.core.ui.components.Scaffold
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import com.alexandersv010.asvtools.core.ui.components.TextButton
 import com.alexandersv010.asvtools.core.ui.components.TopAppBar
@@ -33,6 +35,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.alexandersv010.asvtools.R
 import com.alexandersv010.asvtools.feature.calc.formatNumber
+import java.util.Locale
 
 /** Diagnóstico de carga en vivo, con comparación antes y después. */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -44,6 +47,10 @@ fun ChargingScreen(
     onClearComparison: () -> Unit,
     onSaveToHistory: () -> Unit,
     onSavedNoticeShown: () -> Unit,
+    onChargerLabelChanged: (String) -> Unit,
+    onSaveCharger: () -> Unit,
+    onDeleteCharger: (Long) -> Unit,
+    onChargerNoticeShown: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Scaffold(
@@ -255,6 +262,14 @@ fun ChargingScreen(
                 }
             }
 
+            ChargerCheckerCard(
+                uiState = uiState,
+                onChargerLabelChanged = onChargerLabelChanged,
+                onSaveCharger = onSaveCharger,
+                onDeleteCharger = onDeleteCharger,
+                onChargerNoticeShown = onChargerNoticeShown,
+            )
+
             Card(
                 modifier = Modifier.fillMaxWidth(),
                 colors = CardDefaults.cardColors(
@@ -274,6 +289,161 @@ fun ChargingScreen(
                     )
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun ChargerCheckerCard(
+    uiState: ChargingUiState,
+    onChargerLabelChanged: (String) -> Unit,
+    onSaveCharger: () -> Unit,
+    onDeleteCharger: (Long) -> Unit,
+    onChargerNoticeShown: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Card(modifier = modifier.fillMaxWidth()) {
+        Column(
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Text(
+                text = stringResource(id = R.string.charger_checker_title),
+                style = MaterialTheme.typography.titleSmall,
+            )
+            Text(
+                text = stringResource(id = R.string.charger_checker_body),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            val averageCurrent = uiState.averageCurrentMa
+            val averagePower = uiState.averagePowerW
+            val peakPower = uiState.peakPowerW
+            Text(
+                text = if (averageCurrent != null && averagePower != null) {
+                    stringResource(
+                        id = R.string.charger_checker_average10,
+                        formatNumber(averageCurrent, 0),
+                        formatNumber(averagePower, 2),
+                    )
+                } else {
+                    stringResource(id = R.string.charger_checker_waiting)
+                },
+                style = MaterialTheme.typography.bodyMedium,
+                fontWeight = FontWeight.SemiBold,
+            )
+            Text(
+                text = if (peakPower != null) {
+                    stringResource(
+                        id = R.string.charger_checker_peak,
+                        formatNumber(peakPower, 2),
+                    )
+                } else {
+                    stringResource(id = R.string.charger_checker_peak_none)
+                },
+                style = MaterialTheme.typography.bodyMedium,
+            )
+            OutlinedTextField(
+                value = uiState.chargerLabel,
+                onValueChange = onChargerLabelChanged,
+                label = { Text(text = stringResource(id = R.string.charger_checker_label)) },
+                singleLine = true,
+                isError = uiState.chargerLabelError,
+                supportingText = if (uiState.chargerLabelError) {
+                    {
+                        Text(
+                            text = stringResource(id = R.string.charger_checker_label_error),
+                        )
+                    }
+                } else {
+                    null
+                },
+                modifier = Modifier.fillMaxWidth(),
+            )
+            Button(
+                onClick = onSaveCharger,
+                enabled = uiState.reading != null && uiState.samples.isNotEmpty(),
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Text(text = stringResource(id = R.string.charger_checker_save))
+            }
+            if (uiState.chargerSavedNotice) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        text = stringResource(id = R.string.charger_checker_saved),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.weight(1f),
+                    )
+                    TextButton(onClick = onChargerNoticeShown) {
+                        Text(text = stringResource(id = R.string.action_dismiss))
+                    }
+                }
+            }
+            if (uiState.savedChargers.isNotEmpty()) {
+                Text(
+                    text = stringResource(id = R.string.charger_checker_saved_title),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                uiState.savedChargers.forEach { record ->
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = record.label,
+                                style = MaterialTheme.typography.bodyMedium,
+                                fontWeight = FontWeight.SemiBold,
+                            )
+                            Text(
+                                text = stringResource(
+                                    id = R.string.charger_checker_record,
+                                    formatNumber(record.averagePowerW, 2),
+                                    formatNumber(record.averageCurrentMa, 0),
+                                    formatNumber(record.peakPowerW, 2),
+                                ),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                            ChargerMath.powerDifference(averagePower, record)?.let { diff ->
+                                Text(
+                                    text = stringResource(
+                                        id = R.string.charger_checker_diff,
+                                        ChargerMath.formatSignedWatts(diff),
+                                    ),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.primary,
+                                )
+                            }
+                        }
+                        IconButton(onClick = { onDeleteCharger(record.id) }) {
+                            Icon(
+                                imageVector = Icons.Outlined.Delete,
+                                contentDescription = stringResource(
+                                    id = R.string.action_delete,
+                                ),
+                            )
+                        }
+                    }
+                }
+            }
+            Text(
+                text = stringResource(
+                    id = R.string.charger_checker_current,
+                    String.format(
+                        Locale.US,
+                        "%.1f",
+                        uiState.reading?.powerW ?: 0.0,
+                    ).replace('.', ','),
+                ),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
     }
 }

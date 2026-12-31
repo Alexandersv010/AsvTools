@@ -11,6 +11,7 @@ import com.google.zxing.PlanarYUVLuminanceSource
 import com.google.zxing.RGBLuminanceSource
 import com.google.zxing.common.HybridBinarizer
 import com.google.zxing.common.GlobalHistogramBinarizer
+import com.google.zxing.multi.GenericMultipleBarcodeReader
 import java.util.EnumMap
 import kotlin.math.max
 import kotlin.math.min
@@ -86,6 +87,89 @@ internal object ZxingDecoder {
             )
         } finally {
             if (scaled !== bitmap) scaled.recycle()
+        }
+    }
+
+    /** Decodifica todos los códigos visibles en una imagen de galería. */
+    fun decodeBitmapMulti(
+        bitmap: Bitmap,
+        formats: List<BarcodeFormat>,
+    ): List<ZxingScan> {
+        if (bitmap.width <= 0 || bitmap.height <= 0) return emptyList()
+
+        val longestSide = max(bitmap.width, bitmap.height)
+        val scaled = if (longestSide > MAX_IMAGE_SIDE) {
+            val ratio = MAX_IMAGE_SIDE.toFloat() / longestSide
+            val width = max(1, (bitmap.width * ratio).toInt())
+            val height = max(1, (bitmap.height * ratio).toInt())
+            Bitmap.createScaledBitmap(bitmap, width, height, true)
+        } else {
+            bitmap
+        }
+
+        return try {
+            val pixels = IntArray(scaled.width * scaled.height)
+            scaled.getPixels(pixels, 0, scaled.width, 0, 0, scaled.width, scaled.height)
+            decodeLuminanceMulti(
+                source = RGBLuminanceSource(scaled.width, scaled.height, pixels),
+                formats = formats,
+                tryHarder = true,
+            )
+        } finally {
+            if (scaled !== bitmap) scaled.recycle()
+        }
+    }
+
+    /** Decodifica todos los códigos visibles en un fotograma de cámara. */
+    fun decodeImageProxyMulti(
+        image: ImageProxy,
+        formats: List<BarcodeFormat>,
+    ): List<ZxingScan> {
+        val gray = image.toGray() ?: return emptyList()
+        val rotated = gray.rotate(image.imageInfo.rotationDegrees)
+        val scaled = rotated.scaleToMaxSide(MAX_LIVE_SIDE)
+        return decodeLuminanceMulti(
+            source = scaled.toLuminanceSource(),
+            formats = formats,
+            tryHarder = false,
+        )
+    }
+
+    private fun decodeLuminanceMulti(
+        source: LuminanceSource,
+        formats: List<BarcodeFormat>,
+        tryHarder: Boolean,
+    ): List<ZxingScan> {
+        val hints = EnumMap<DecodeHintType, Any>(DecodeHintType::class.java).apply {
+            put(DecodeHintType.POSSIBLE_FORMATS, formats)
+            if (tryHarder) put(DecodeHintType.TRY_HARDER, true)
+        }
+        val reader = MultiFormatReader()
+        val multi = GenericMultipleBarcodeReader(reader)
+        return try {
+            reader.setHints(hints)
+            val binarizer = if (tryHarder) {
+                HybridBinarizer(source)
+            } else {
+                GlobalHistogramBinarizer(source)
+            }
+            multi.decodeMultiple(BinaryBitmap(binarizer))
+                .mapNotNull { result ->
+                    val text = result.text
+                    if (text.isNullOrBlank()) {
+                        null
+                    } else {
+                        ZxingScan(
+                            format = BarcodeFormats.nameOf(result.barcodeFormat),
+                            text = text,
+                        )
+                    }
+                }
+                .distinctBy { scan -> scan.text }
+        } catch (_: Exception) {
+            emptyList()
+        } finally {
+            reader.reset()
         }
     }
 
@@ -217,6 +301,26 @@ internal object ZxingDecoder {
             }
         }
         return GrayImage(output, outSide, outSide)
+    }
+
+    /** Reduce la imagen para que el lado mayor no supere [maxSide]. */
+    private fun GrayImage.scaleToMaxSide(maxSide: Int): GrayImage {
+        val longest = max(width, height)
+        if (longest <= maxSide) return this
+        val ratio = maxSide.toFloat() / longest
+        val outWidth = max(1, (width * ratio).toInt())
+        val outHeight = max(1, (height * ratio).toInt())
+        val output = ByteArray(outWidth * outHeight)
+        for (y in 0 until outHeight) {
+            val sourceY = ((y * height) / outHeight).coerceAtMost(height - 1)
+            val sourceRow = sourceY * width
+            val outRow = y * outWidth
+            for (x in 0 until outWidth) {
+                val sourceX = ((x * width) / outWidth).coerceAtMost(width - 1)
+                output[outRow + x] = data[sourceRow + sourceX]
+            }
+        }
+        return GrayImage(output, outWidth, outHeight)
     }
 
     private fun GrayImage.toLuminanceSource(): LuminanceSource =

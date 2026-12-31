@@ -2,12 +2,16 @@ package com.alexandersv010.asvtools.feature.hub
 
 import android.content.Context
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -17,25 +21,27 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.ArrowBack
+import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.outlined.ArrowDownward
-import androidx.compose.material.icons.outlined.Dashboard
 import androidx.compose.material.icons.outlined.ArrowUpward
+import androidx.compose.material.icons.outlined.Dashboard
 import androidx.compose.material.icons.outlined.Download
 import androidx.compose.material.icons.outlined.DragHandle
+import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.StarBorder
-import androidx.compose.material3.AssistChip
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -45,7 +51,9 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -57,15 +65,15 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -74,20 +82,24 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import com.alexandersv010.asvtools.BuildConfig
 import com.alexandersv010.asvtools.R
-import com.alexandersv010.asvtools.core.theme.Motion
+import com.alexandersv010.asvtools.core.tasks.RunningTask
+import com.alexandersv010.asvtools.core.theme.LocalAppTheme
 import com.alexandersv010.asvtools.core.theme.Radius
 import com.alexandersv010.asvtools.core.theme.Spacing
-import com.alexandersv010.asvtools.core.theme.sectionAccent
+import com.alexandersv010.asvtools.core.theme.ThemeMode
+import com.alexandersv010.asvtools.core.tools.HubCatalog
 import com.alexandersv010.asvtools.core.tools.HubFavoritesMath
+import com.alexandersv010.asvtools.core.tools.HubIntentGroups
+import com.alexandersv010.asvtools.core.tools.HubIntentTarget
 import com.alexandersv010.asvtools.core.tools.HubSearch
 import com.alexandersv010.asvtools.core.tools.HubTool
+import com.alexandersv010.asvtools.core.tools.SearchCandidate
 import com.alexandersv010.asvtools.core.tools.ToolId
 import com.alexandersv010.asvtools.core.tools.ToolRegistry
 import com.alexandersv010.asvtools.core.ui.components.AsvSearchField
 import com.alexandersv010.asvtools.core.ui.components.EmptyState
 import com.alexandersv010.asvtools.core.ui.components.IconAction
 import com.alexandersv010.asvtools.core.ui.components.Notice
-import com.alexandersv010.asvtools.core.ui.components.ToolRow
 import com.alexandersv010.asvtools.core.ui.relativeTimeText
 import com.alexandersv010.asvtools.feature.nfc.reader.nfcTagLabel
 import com.alexandersv010.asvtools.feature.updates.UpdatePanel
@@ -95,12 +107,12 @@ import com.alexandersv010.asvtools.feature.updates.UpdateUiState
 import kotlinx.coroutines.launch
 
 /**
- * Hub de AsvTools.
+ * Inicio de AsvTools («Salto» + «Instrumento»).
  *
- * Cabecera con nombre, subtítulo y accesos al cuadro de mando y a Ajustes.
- * Debajo, buscador, favoritas, recientes y las secciones en tarjetas de dos
- * columnas con su color. Tocar una tarjeta abre la pantalla de la sección. El
- * modo «Ordenar» permite arrastrar o mover con flechas y guarda el orden.
+ * El buscador es la acción principal y abre una búsqueda a pantalla completa.
+ * Debajo van las tareas en curso, «Sigue donde lo dejaste», favoritos y los
+ * grupos por intención; «Ver las 20 secciones» despliega el índice completo.
+ * Las filas son planas con líneas finas y los iconos monocromos.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -115,6 +127,9 @@ fun HubScreen(
     onDashboardClick: () -> Unit,
     onSettingsClick: () -> Unit,
     updateState: UpdateUiState,
+    tasks: List<RunningTask>,
+    onTaskOpen: (String) -> Unit,
+    onTaskCancel: (String) -> Unit,
     onUpdateDownload: () -> Unit,
     onUpdateCancel: () -> Unit,
     onUpdateInstall: () -> Unit,
@@ -125,48 +140,98 @@ fun HubScreen(
 ) {
     val context = LocalContext.current
     val focusManager = LocalFocusManager.current
+    val keyboard = LocalSoftwareKeyboardController.current
 
     // Al volver del instalador o del ajuste de permisos se relee el estado.
     LifecycleEventEffect(event = Lifecycle.Event.ON_RESUME) {
         onUpdateRefreshPermission()
     }
-    val focusRequester = remember { FocusRequester() }
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
+    val searchFocus = remember { FocusRequester() }
 
     var query by rememberSaveable { mutableStateOf("") }
-    var searchFocused by remember { mutableStateOf(false) }
+    var searchOpen by rememberSaveable { mutableStateOf(false) }
     var editing by rememberSaveable { mutableStateOf(false) }
+    var showAllSections by rememberSaveable { mutableStateOf(false) }
 
-    val searching = query.isNotBlank()
-    BackHandler(enabled = searching || searchFocused || editing) {
+    BackHandler(enabled = searchOpen || editing) {
         when {
-            searching -> query = ""
-            searchFocused -> {
+            searchOpen -> {
+                searchOpen = false
+                query = ""
                 focusManager.clearFocus()
-                searchFocused = false
+                keyboard?.hide()
             }
 
             editing -> editing = false
         }
     }
 
+    if (searchOpen) {
+        LaunchedEffect(Unit) {
+            searchFocus.requestFocus()
+            keyboard?.show()
+        }
+        FullScreenSearch(
+            query = query,
+            onQueryChange = { value -> query = value },
+            uiState = uiState,
+            focusRequester = searchFocus,
+            onBack = {
+                searchOpen = false
+                query = ""
+                focusManager.clearFocus()
+                keyboard?.hide()
+            },
+            onToolClick = { tool ->
+                onToolClick(tool)
+                searchOpen = false
+                query = ""
+                keyboard?.hide()
+            },
+            onSectionClick = { sectionId ->
+                onSectionClick(sectionId)
+                searchOpen = false
+                query = ""
+                keyboard?.hide()
+            },
+            onToggleFavorite = { key ->
+                val message = favoriteNoticeText(context, uiState.favorites, key)
+                onToggleFavorite(key)
+                scope.launch { snackbarHostState.showSnackbar(message) }
+            },
+            snackbarHostState = snackbarHostState,
+            modifier = modifier,
+        )
+        return
+    }
+
     Scaffold(
         modifier = modifier,
+        containerColor = Color.Transparent,
         snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
         topBar = {
             TopAppBar(
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = Color.Transparent,
+                    scrolledContainerColor = Color.Transparent,
+                ),
                 title = {
                     if (editing) {
                         Text(
                             text = stringResource(id = R.string.hub_order_title),
                             style = MaterialTheme.typography.titleLarge,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onBackground,
                         )
                     } else {
                         Column {
                             Text(
                                 text = stringResource(id = R.string.hub_title),
                                 style = MaterialTheme.typography.titleLarge,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onBackground,
                             )
                             Text(
                                 text = stringResource(
@@ -183,7 +248,10 @@ fun HubScreen(
                 actions = {
                     if (editing) {
                         TextButton(onClick = { editing = false }) {
-                            Text(text = stringResource(id = R.string.hub_order_done))
+                            Text(
+                                text = stringResource(id = R.string.hub_order_done),
+                                color = MaterialTheme.colorScheme.primary,
+                            )
                         }
                     } else {
                         IconAction(
@@ -208,75 +276,67 @@ fun HubScreen(
             )
         },
     ) { innerPadding ->
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(innerPadding),
-        ) {
-            if (!editing) {
-                AsvSearchField(
-                    value = query,
-                    onValueChange = { value -> query = value },
-                    onClear = { query = "" },
-                    modifier = Modifier
-                        .padding(horizontal = Spacing.lg, vertical = Spacing.sm)
-                        .focusRequester(focusRequester)
-                        .onFocusChanged { state -> searchFocused = state.isFocused },
-                )
-            }
-
-            when {
-                searching -> SearchResults(
-                    query = query,
-                    uiState = uiState,
-                    onToolClick = onToolClick,
-                    onToggleFavorite = { key ->
-                        val message = favoriteNoticeText(context, uiState.favorites, key)
-                        onToggleFavorite(key)
-                        scope.launch { snackbarHostState.showSnackbar(message) }
-                    },
-                    onClear = { query = "" },
-                )
-
-                editing -> OrderList(
-                    uiState = uiState,
-                    onMoveSection = onMoveSection,
-                    onResetOrder = onResetOrder,
-                )
-
-                else -> HubContent(
-                    uiState = uiState,
-                    updateState = updateState,
-                    onSectionClick = onSectionClick,
-                    onToolClick = onToolClick,
-                    onRecentClick = onRecentClick,
-                    onUpdateDownload = onUpdateDownload,
-                    onUpdateCancel = onUpdateCancel,
-                    onUpdateInstall = onUpdateInstall,
-                    onUpdateIgnore = onUpdateIgnore,
-                    onUpdateOpenInstallSettings = onUpdateOpenInstallSettings,
-                )
-            }
+        if (editing) {
+            OrderList(
+                uiState = uiState,
+                onMoveSection = onMoveSection,
+                onResetOrder = onResetOrder,
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(innerPadding),
+            )
+        } else {
+            HomeContent(
+                uiState = uiState,
+                updateState = updateState,
+                tasks = tasks,
+                showAllSections = showAllSections,
+                onShowAllSectionsChange = { showAllSections = it },
+                onSearchClick = { searchOpen = true },
+                onTaskOpen = onTaskOpen,
+                onTaskCancel = onTaskCancel,
+                onSectionClick = onSectionClick,
+                onToolClick = onToolClick,
+                onRecentClick = onRecentClick,
+                onToggleFavorite = onToggleFavorite,
+                onUpdateDownload = onUpdateDownload,
+                onUpdateCancel = onUpdateCancel,
+                onUpdateInstall = onUpdateInstall,
+                onUpdateIgnore = onUpdateIgnore,
+                onUpdateOpenInstallSettings = onUpdateOpenInstallSettings,
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(innerPadding),
+            )
         }
     }
 }
 
-/** Contenido normal: favoritas, recientes y secciones en dos columnas. */
+/** Contenido normal del inicio: buscador, tareas, recientes, favoritos y grupos. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun HubContent(
+private fun HomeContent(
     uiState: HubUiState,
     updateState: UpdateUiState,
+    tasks: List<RunningTask>,
+    showAllSections: Boolean,
+    onShowAllSectionsChange: (Boolean) -> Unit,
+    onSearchClick: () -> Unit,
+    onTaskOpen: (String) -> Unit,
+    onTaskCancel: (String) -> Unit,
     onSectionClick: (ToolId) -> Unit,
     onToolClick: (HubTool) -> Unit,
     onRecentClick: (HubRecent) -> Unit,
+    onToggleFavorite: (String) -> Unit,
     onUpdateDownload: () -> Unit,
     onUpdateCancel: () -> Unit,
     onUpdateInstall: () -> Unit,
     onUpdateIgnore: () -> Unit,
     onUpdateOpenInstallSettings: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     LazyColumn(
-        modifier = Modifier.fillMaxSize(),
+        modifier = modifier,
         contentPadding = PaddingValues(
             start = Spacing.lg,
             end = Spacing.lg,
@@ -284,11 +344,18 @@ private fun HubContent(
         ),
         verticalArrangement = Arrangement.spacedBy(Spacing.md),
     ) {
-        item(key = "favorites") {
-            FavoritesBlock(
-                favorites = uiState.favorites,
-                onToolClick = onToolClick,
-            )
+        item(key = "search") {
+            HomeSearchAction(onClick = onSearchClick)
+        }
+
+        if (tasks.isNotEmpty()) {
+            item(key = "tasks") {
+                HubTasksBlock(
+                    tasks = tasks,
+                    onTaskOpen = onTaskOpen,
+                    onTaskCancel = onTaskCancel,
+                )
+            }
         }
 
         if (updateState.available != null) {
@@ -306,70 +373,74 @@ private fun HubContent(
 
         if (uiState.recent.isNotEmpty()) {
             item(key = "recent") {
-                CompactRow(title = stringResource(id = R.string.hub_recent_title)) {
-                    LazyRow(horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
-                        items(items = uiState.recent, key = { recent -> recent.title }) { recent ->
-                            AssistChip(
-                                onClick = { onRecentClick(recent) },
-                                label = {
-                                    Text(
-                                        text = recent.title,
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis,
-                                    )
-                                },
-                                leadingIcon = {
-                                    Icon(
-                                        imageVector = recent.icon,
-                                        contentDescription = null,
-                                        modifier = Modifier.size(18.dp),
-                                    )
-                                },
-                            )
-                        }
-                    }
-                }
-            }
-        }
-
-        item(key = "sections-header") {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(top = Spacing.xs),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween,
-            ) {
-                Text(
-                    text = stringResource(id = R.string.hub_sections_title),
-                    style = MaterialTheme.typography.titleMedium,
-                )
-                Text(
-                    text = uiState.sections.size.toString(),
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                ContinueBlock(
+                    recent = uiState.recent,
+                    onRecentClick = onRecentClick,
                 )
             }
         }
 
-        items(
-            items = uiState.sections.chunked(2),
-            key = { row -> row.joinToString(separator = "|") { item -> item.section.id.name } },
-        ) { row ->
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
+        item(key = "favorites") {
+            FavoritesBlock(
+                favorites = uiState.favorites,
+                onToolClick = onToolClick,
+                onToggleFavorite = onToggleFavorite,
+            )
+        }
+
+        item(key = "intents") {
+            IntentGroupsBlock(
+                onToolClick = onToolClick,
+                onSectionClick = onSectionClick,
+            )
+        }
+
+        item(key = "sections-toggle") {
+            TextButton(
+                onClick = { onShowAllSectionsChange(!showAllSections) },
+                modifier = Modifier.heightIn(min = 48.dp),
             ) {
-                row.forEach { sectionUi ->
-                    SectionCard(
-                        sectionUi = sectionUi,
-                        modifier = Modifier.weight(1f),
-                        onClick = { onSectionClick(sectionUi.section.id) },
+                Text(
+                    text = stringResource(
+                        id = if (showAllSections) {
+                            R.string.hub_hide_all_sections
+                        } else {
+                            R.string.hub_show_all_sections
+                        },
+                    ),
+                    color = MaterialTheme.colorScheme.primary,
+                )
+            }
+        }
+
+        if (showAllSections) {
+            item(key = "sections-header") {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                ) {
+                    Text(
+                        text = stringResource(id = R.string.hub_sections_title),
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.onBackground,
+                    )
+                    Text(
+                        text = uiState.sections.size.toString(),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
-                if (row.size == 1) {
-                    Spacer(modifier = Modifier.weight(1f))
-                }
+            }
+            items(
+                items = uiState.sections,
+                key = { sectionUi -> sectionUi.section.id.name },
+            ) { sectionUi ->
+                SectionRow(
+                    sectionUi = sectionUi,
+                    onClick = { onSectionClick(sectionUi.section.id) },
+                )
             }
         }
 
@@ -383,7 +454,281 @@ private fun HubContent(
     }
 }
 
-/** Tarjeta discreta del hub con la actualización disponible y sus acciones. */
+/** Campo grande del inicio: al tocarlo se abre la búsqueda a pantalla completa. */
+@Composable
+private fun HomeSearchAction(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val theme = LocalAppTheme.current
+    val shape = if (theme == ThemeMode.SERENO) {
+        RoundedCornerShape(0.dp)
+    } else {
+        RoundedCornerShape(Radius.large)
+    }
+    Column(modifier = modifier.fillMaxWidth()) {
+        Surface(
+            onClick = onClick,
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(min = 56.dp),
+            shape = shape,
+            color = if (theme == ThemeMode.SERENO) {
+                Color.Transparent
+            } else {
+                MaterialTheme.colorScheme.surfaceContainerLow
+            },
+            border = if (theme == ThemeMode.SERENO) {
+                null
+            } else {
+                BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+            },
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 56.dp)
+                    .padding(horizontal = Spacing.lg),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Icon(
+                    imageVector = Icons.Outlined.Search,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.size(22.dp),
+                )
+                Spacer(modifier = Modifier.width(Spacing.md))
+                Text(
+                    text = stringResource(id = R.string.hub_search_hint),
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+        }
+        if (theme == ThemeMode.SERENO) {
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+        }
+    }
+}
+
+/** «Sigue donde lo dejaste»: hasta tres últimas herramientas abiertas. */
+@Composable
+private fun ContinueBlock(
+    recent: List<HubRecent>,
+    onRecentClick: (HubRecent) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Column(modifier = modifier.fillMaxWidth()) {
+        BlockTitle(text = stringResource(id = R.string.hub_continue_title))
+        recent.forEachIndexed { index, recentItem ->
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 60.dp)
+                    .clip(RoundedCornerShape(Radius.small))
+                    .clickable { onRecentClick(recentItem) }
+                    .padding(vertical = Spacing.sm),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Icon(
+                    imageVector = recentItem.icon,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.size(22.dp),
+                )
+                Spacer(modifier = Modifier.width(Spacing.md))
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = stringResource(id = recentItem.titleRes),
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.onBackground,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                    Text(
+                        text = stringResource(
+                            id = R.string.hub_continue_subtitle,
+                            stringResource(id = recentItem.sectionTitleRes),
+                            relativeTimeText(recentItem.openedAt),
+                        ),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+                Icon(
+                    imageVector = Icons.AutoMirrored.Outlined.KeyboardArrowRight,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.size(20.dp),
+                )
+            }
+            if (index != recent.lastIndex) {
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            }
+        }
+    }
+}
+
+/** Grupos por intención con chips que abren una herramienta o una sección. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun IntentGroupsBlock(
+    onToolClick: (HubTool) -> Unit,
+    onSectionClick: (ToolId) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Column(
+        modifier = modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(Spacing.md),
+    ) {
+        HubIntentGroups.groups.forEach { group ->
+            Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                Text(
+                    text = stringResource(id = group.titleRes),
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.onBackground,
+                )
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
+                    verticalArrangement = Arrangement.spacedBy(Spacing.xs),
+                ) {
+                    group.chips.forEach { chip ->
+                        IntentChip(
+                            label = stringResource(id = chip.labelRes),
+                            onClick = {
+                                when (val target = chip.target) {
+                                    is HubIntentTarget.Tool -> {
+                                        HubIntentGroups.resolve(target)?.let { ref ->
+                                            onToolClick(ref.tool)
+                                        }
+                                    }
+
+                                    is HubIntentTarget.Section -> onSectionClick(target.sectionId)
+                                }
+                            },
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** Chip de intención: pastilla plana, sin color de sección y con toque de 48 dp. */
+@Composable
+private fun IntentChip(
+    label: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Surface(
+        onClick = onClick,
+        modifier = modifier.heightIn(min = 48.dp),
+        shape = RoundedCornerShape(50),
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        contentColor = MaterialTheme.colorScheme.onSurface,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+    ) {
+        Box(
+            modifier = Modifier.padding(horizontal = Spacing.lg, vertical = Spacing.xs),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(
+                text = label,
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.onSurface,
+                maxLines = 1,
+            )
+        }
+    }
+}
+
+/** Fila de favoritos como pastillas planas, sin tarjetas ni color de sección. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun FavoritesBlock(
+    favorites: List<HubFavoriteTool>,
+    onToolClick: (HubTool) -> Unit,
+    onToggleFavorite: (String) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Column(modifier = modifier.fillMaxWidth()) {
+        BlockTitle(text = stringResource(id = R.string.hub_favorites_title))
+        if (favorites.isEmpty()) {
+            Text(
+                text = stringResource(id = R.string.hub_favorites_hint),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        } else {
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
+                verticalArrangement = Arrangement.spacedBy(Spacing.xs),
+            ) {
+                favorites.forEach { favorite ->
+                    Surface(
+                        onClick = { onToolClick(favorite.tool) },
+                        modifier = Modifier.heightIn(min = 48.dp),
+                        shape = RoundedCornerShape(50),
+                        color = Color.Transparent,
+                        contentColor = MaterialTheme.colorScheme.onSurface,
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(
+                                start = Spacing.md,
+                                end = Spacing.xs,
+                                top = Spacing.xs,
+                                bottom = Spacing.xs,
+                            ),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Icon(
+                                imageVector = favorite.tool.icon,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.size(18.dp),
+                            )
+                            Spacer(modifier = Modifier.width(Spacing.sm))
+                            Text(
+                                text = stringResource(id = favorite.tool.titleRes),
+                                style = MaterialTheme.typography.labelLarge,
+                                color = MaterialTheme.colorScheme.onSurface,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                            IconAction(
+                                icon = Icons.Filled.Star,
+                                description = stringResource(id = R.string.hub_favorite_remove),
+                                onClick = { onToggleFavorite(favorite.key) },
+                                tint = MaterialTheme.colorScheme.primary,
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** Título de bloque del inicio. */
+@Composable
+private fun BlockTitle(text: String, modifier: Modifier = Modifier) {
+    Text(
+        text = text,
+        style = MaterialTheme.typography.titleSmall,
+        fontWeight = FontWeight.SemiBold,
+        color = MaterialTheme.colorScheme.onBackground,
+        modifier = modifier.padding(bottom = Spacing.xs),
+    )
+}
+
+/** Tarjeta discreta del inicio con la actualización disponible y sus acciones. */
 @Composable
 private fun UpdateHubCard(
     state: UpdateUiState,
@@ -393,13 +738,11 @@ private fun UpdateHubCard(
     onIgnore: () -> Unit,
     onOpenInstallSettings: () -> Unit,
 ) {
-    Card(
-        shape = RoundedCornerShape(Radius.group),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-        ),
-        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
+    Surface(
         modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(Radius.group),
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
     ) {
         Column(modifier = Modifier.padding(Spacing.md)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -429,160 +772,348 @@ private fun UpdateHubCard(
     }
 }
 
-/** Fila de hasta cuatro favoritas; si no hay, una pista corta. */
+/** Fila plana de sección: icono monocromo, nombre, contador alineado y chevrón. */
 @Composable
-private fun FavoritesBlock(
-    favorites: List<HubFavoriteTool>,
-    onToolClick: (HubTool) -> Unit,
-) {
-    Column(modifier = Modifier.fillMaxWidth()) {
-        Text(
-            text = stringResource(id = R.string.hub_favorites_title),
-            style = MaterialTheme.typography.titleSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(bottom = Spacing.xs),
-        )
-        if (favorites.isEmpty()) {
-            Text(
-                text = stringResource(id = R.string.hub_favorites_hint),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        } else {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
-            ) {
-                favorites.forEach { favorite ->
-                    FavoriteTile(
-                        favorite = favorite,
-                        modifier = Modifier.weight(1f),
-                        onClick = { onToolClick(favorite.tool) },
-                    )
-                }
-                repeat(HubFavoritesMath.MAX_FAVORITES - favorites.size) {
-                    Spacer(modifier = Modifier.weight(1f))
-                }
-            }
-        }
-    }
-}
-
-/** Acceso grande con icono teñido y nombre de una herramienta favorita. */
-@Composable
-private fun FavoriteTile(
-    favorite: HubFavoriteTool,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    val accent = sectionAccent(favorite.sectionId)
-    Column(
-        modifier = modifier
-            .clip(RoundedCornerShape(Radius.small))
-            .clickable(onClick = onClick)
-            .padding(vertical = Spacing.xs),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Box(
-            modifier = Modifier
-                .size(56.dp)
-                .clip(RoundedCornerShape(Radius.medium))
-                .background(accent.copy(alpha = 0.18f)),
-            contentAlignment = Alignment.Center,
-        ) {
-            Icon(
-                imageVector = favorite.tool.icon,
-                contentDescription = null,
-                tint = accent,
-                modifier = Modifier.size(26.dp),
-            )
-        }
-        Spacer(modifier = Modifier.height(Spacing.xs))
-        Text(
-            text = stringResource(id = favorite.tool.titleRes),
-            style = MaterialTheme.typography.labelSmall,
-            textAlign = TextAlign.Center,
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis,
-        )
-    }
-}
-
-/** Título de fila compacta con su contenido horizontal. */
-@Composable
-private fun CompactRow(title: String, content: @Composable () -> Unit) {
-    Column(modifier = Modifier.fillMaxWidth()) {
-        Text(
-            text = title,
-            style = MaterialTheme.typography.titleSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(bottom = Spacing.xs),
-        )
-        content()
-    }
-}
-
-/** Tarjeta de sección en dos columnas, con su icono y su color. */
-@Composable
-private fun SectionCard(
+private fun SectionRow(
     sectionUi: HubSectionUi,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val accent = sectionAccent(sectionUi.section.id)
-    val shape = RoundedCornerShape(Radius.group)
-    Card(
-        shape = shape,
-        colors = CardDefaults.cardColors(
-            containerColor = accent.copy(alpha = 0.12f),
-        ),
-        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
-        modifier = modifier
-            .height(104.dp)
-            .clip(shape)
-            .clickable(onClick = onClick),
-    ) {
-        Column(
+    val count = stringResource(
+        id = R.string.hub_section_count_short,
+        sectionUi.section.toolCount,
+    )
+    Column(modifier = modifier.fillMaxWidth()) {
+        Row(
             modifier = Modifier
-                .fillMaxSize()
-                .padding(Spacing.md),
+                .fillMaxWidth()
+                .heightIn(min = 56.dp)
+                .clip(RoundedCornerShape(Radius.small))
+                .clickable(onClick = onClick)
+                .padding(vertical = Spacing.sm),
+            verticalAlignment = Alignment.CenterVertically,
         ) {
+            Icon(
+                imageVector = sectionUi.tool.icon,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.size(22.dp),
+            )
+            Spacer(modifier = Modifier.width(Spacing.md))
+            Text(
+                text = stringResource(id = sectionUi.tool.titleRes),
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onBackground,
+                modifier = Modifier.weight(1f),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Spacer(modifier = Modifier.width(Spacing.sm))
+            Text(
+                text = count,
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Spacer(modifier = Modifier.width(Spacing.xs))
+            Icon(
+                imageVector = Icons.AutoMirrored.Outlined.KeyboardArrowRight,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.size(20.dp),
+            )
+        }
+        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+    }
+}
+
+/** Búsqueda a pantalla completa: campo con cursor, resultados en vivo y secciones. */
+@Composable
+private fun FullScreenSearch(
+    query: String,
+    onQueryChange: (String) -> Unit,
+    uiState: HubUiState,
+    focusRequester: FocusRequester,
+    onBack: () -> Unit,
+    onToolClick: (HubTool) -> Unit,
+    onSectionClick: (ToolId) -> Unit,
+    onToggleFavorite: (String) -> Unit,
+    snackbarHostState: SnackbarHostState,
+    modifier: Modifier = Modifier,
+) {
+    val context = LocalContext.current
+    val favoriteKeys = remember(uiState.favorites) { uiState.favorites.map { it.key }.toSet() }
+    val sectionTitles = remember(uiState.sections) {
+        uiState.sections.associate { sectionUi ->
+            sectionUi.section.id to sectionUi.tool.titleRes
+        }
+    }
+    val candidates = remember(uiState.allTools, sectionTitles) {
+        uiState.allTools.flatMap { (sectionId, tools) ->
+            val sectionTitleRes = sectionTitles[sectionId]
+            val sectionLabel = sectionTitleRes?.let { id -> context.getString(id) }.orEmpty()
+            tools.map { tool ->
+                SearchCandidate(
+                    key = tool.key,
+                    title = context.getString(tool.titleRes),
+                    section = sectionLabel,
+                    description = context.getString(tool.descriptionRes),
+                )
+            }
+        }
+    }
+    val ranked = remember(query, candidates) { HubSearch.rank(query, candidates) }
+    val hits = remember(ranked, sectionTitles) {
+        ranked.mapNotNull { candidate ->
+            val ref = HubCatalog.byKey[candidate.key] ?: return@mapNotNull null
+            val sectionTitleRes = sectionTitles[ref.sectionId] ?: return@mapNotNull null
+            SearchHit(
+                sectionId = ref.sectionId,
+                tool = ref.tool,
+                sectionTitle = context.getString(sectionTitleRes),
+            )
+        }
+    }
+    val sectionHits = remember(query, hits, uiState.sections) {
+        if (query.isBlank()) {
+            emptyList()
+        } else {
+            val hitSections = hits.map { hit -> hit.sectionId }.toSet()
+            uiState.sections.filter { sectionUi ->
+                val title = context.getString(sectionUi.tool.titleRes)
+                sectionUi.section.id in hitSections ||
+                    HubSearch.matches(query, listOf(title))
+            }
+        }
+    }
+
+    Scaffold(
+        modifier = modifier,
+        containerColor = Color.Transparent,
+        snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
+        topBar = {
             Row(
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .statusBarsPadding()
+                    .padding(start = Spacing.xs, end = Spacing.lg, top = Spacing.sm, bottom = Spacing.sm),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Box(
-                    modifier = Modifier
-                        .size(40.dp)
-                        .clip(RoundedCornerShape(Radius.small))
-                        .background(accent.copy(alpha = 0.20f)),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Icon(
-                        imageVector = sectionUi.tool.icon,
-                        contentDescription = null,
-                        tint = accent,
-                        modifier = Modifier.size(22.dp),
+                IconAction(
+                    icon = Icons.AutoMirrored.Outlined.ArrowBack,
+                    description = stringResource(id = R.string.action_back),
+                    onClick = onBack,
+                )
+                AsvSearchField(
+                    value = query,
+                    onValueChange = onQueryChange,
+                    onClear = { onQueryChange("") },
+                    focusRequester = focusRequester,
+                    modifier = Modifier.weight(1f),
+                )
+            }
+        },
+    ) { innerPadding ->
+        LazyColumn(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(innerPadding),
+            contentPadding = PaddingValues(
+                start = Spacing.lg,
+                end = Spacing.lg,
+                bottom = Spacing.xl,
+            ),
+        ) {
+            if (query.isBlank()) {
+                item(key = "prompt") {
+                    Text(
+                        text = stringResource(id = R.string.hub_search_prompt),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(vertical = Spacing.lg),
                     )
                 }
-                Spacer(modifier = Modifier.weight(1f))
+            } else {
+                item(key = "count") {
+                    Text(
+                        text = stringResource(id = R.string.hub_search_results, hits.size),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(top = Spacing.xs, bottom = Spacing.sm),
+                    )
+                }
+                if (hits.isEmpty()) {
+                    item(key = "empty") {
+                        EmptyState(
+                            text = stringResource(id = R.string.hub_search_empty),
+                            actionLabel = stringResource(id = R.string.hub_search_clear),
+                            onAction = { onQueryChange("") },
+                        )
+                    }
+                } else {
+                    itemsIndexed(
+                        items = hits,
+                        key = { _, hit -> hit.tool.key },
+                    ) { index, hit ->
+                        SearchResultRow(
+                            hit = hit,
+                            highlighted = index == 0,
+                            isFavorite = hit.tool.key in favoriteKeys,
+                            onClick = { onToolClick(hit.tool) },
+                            onToggleFavorite = { onToggleFavorite(hit.tool.key) },
+                        )
+                    }
+                }
+                if (sectionHits.isNotEmpty()) {
+                    item(key = "sections-title") {
+                        Text(
+                            text = stringResource(id = R.string.hub_search_sections_title),
+                            style = MaterialTheme.typography.titleSmall,
+                            fontWeight = FontWeight.SemiBold,
+                            color = MaterialTheme.colorScheme.onBackground,
+                            modifier = Modifier.padding(top = Spacing.lg, bottom = Spacing.xs),
+                        )
+                    }
+                    items(
+                        items = sectionHits,
+                        key = { sectionUi -> "search-section-${sectionUi.section.id.name}" },
+                    ) { sectionUi ->
+                        SearchSectionRow(
+                            sectionUi = sectionUi,
+                            onClick = { onSectionClick(sectionUi.section.id) },
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** Resultado de búsqueda: icono, nombre, sección, descripción corta y favorito. */
+@Composable
+private fun SearchResultRow(
+    hit: SearchHit,
+    highlighted: Boolean,
+    isFavorite: Boolean,
+    onClick: () -> Unit,
+    onToggleFavorite: () -> Unit,
+) {
+    val shape = RoundedCornerShape(Radius.medium)
+    Column(modifier = Modifier.fillMaxWidth()) {
+        Surface(
+            onClick = onClick,
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(min = 64.dp),
+            shape = shape,
+            color = if (highlighted) {
+                MaterialTheme.colorScheme.primary.copy(alpha = 0.12f)
+            } else {
+                Color.Transparent
+            },
+            contentColor = MaterialTheme.colorScheme.onSurface,
+        ) {
+            Row(
+                modifier = Modifier.padding(horizontal = Spacing.sm, vertical = Spacing.xs),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Icon(
+                    imageVector = hit.tool.icon,
+                    contentDescription = null,
+                    tint = if (highlighted) {
+                        MaterialTheme.colorScheme.primary
+                    } else {
+                        MaterialTheme.colorScheme.onSurfaceVariant
+                    },
+                    modifier = Modifier.size(22.dp),
+                )
+                Spacer(modifier = Modifier.width(Spacing.md))
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = stringResource(id = hit.tool.titleRes),
+                        style = MaterialTheme.typography.bodyLarge,
+                        fontWeight = if (highlighted) FontWeight.SemiBold else FontWeight.Normal,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                    Text(
+                        text = "${hit.sectionTitle} · ${stringResource(id = hit.tool.descriptionRes)}",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+                IconAction(
+                    icon = if (isFavorite) Icons.Filled.Star else Icons.Outlined.StarBorder,
+                    description = stringResource(
+                        id = if (isFavorite) {
+                            R.string.hub_favorite_remove
+                        } else {
+                            R.string.hub_favorite_add
+                        },
+                    ),
+                    onClick = onToggleFavorite,
+                    tint = if (isFavorite) {
+                        MaterialTheme.colorScheme.primary
+                    } else {
+                        MaterialTheme.colorScheme.onSurfaceVariant
+                    },
+                )
+            }
+        }
+        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+    }
+}
+
+/** Sección sugerida debajo de los resultados. */
+@Composable
+private fun SearchSectionRow(
+    sectionUi: HubSectionUi,
+    onClick: () -> Unit,
+) {
+    Column(modifier = Modifier.fillMaxWidth()) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(min = 60.dp)
+                .clip(RoundedCornerShape(Radius.small))
+                .clickable(onClick = onClick)
+                .padding(vertical = Spacing.sm),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(
+                imageVector = sectionUi.tool.icon,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.size(22.dp),
+            )
+            Spacer(modifier = Modifier.width(Spacing.md))
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = stringResource(id = sectionUi.tool.titleRes),
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = MaterialTheme.colorScheme.onBackground,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
                 Text(
                     text = stringResource(
-                        id = R.string.hub_section_count_short,
+                        id = R.string.hub_section_count,
                         sectionUi.section.toolCount,
                     ),
-                    style = MaterialTheme.typography.labelSmall,
+                    style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
-            Spacer(modifier = Modifier.height(Spacing.sm))
-            Text(
-                text = stringResource(id = sectionUi.tool.titleRes),
-                style = MaterialTheme.typography.titleSmall,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
+            Icon(
+                imageVector = Icons.AutoMirrored.Outlined.KeyboardArrowRight,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.size(20.dp),
             )
         }
+        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
     }
 }
 
@@ -593,96 +1124,20 @@ private data class SearchHit(
     val sectionTitle: String,
 )
 
-/** Resultados de búsqueda en las 119 herramientas. */
-@Composable
-private fun SearchResults(
-    query: String,
-    uiState: HubUiState,
-    onToolClick: (HubTool) -> Unit,
-    onToggleFavorite: (String) -> Unit,
-    onClear: () -> Unit,
-) {
-    val context = LocalContext.current
-    val favoriteKeys = remember(uiState.favorites) { uiState.favorites.map { it.key }.toSet() }
-    val hits = uiState.allTools.flatMap { (id, tools) ->
-        val sectionTitle = ToolRegistry.tools.firstOrNull { tool -> tool.id == id }
-            ?.let { tool -> context.getString(tool.titleRes) }
-            ?: id.name
-        tools.mapNotNull { tool ->
-            val matches = HubSearch.matches(
-                query = query,
-                fields = listOf(
-                    context.getString(tool.titleRes),
-                    sectionTitle,
-                    context.getString(tool.descriptionRes),
-                ),
-            )
-            if (matches) SearchHit(sectionId = id, tool = tool, sectionTitle = sectionTitle) else null
-        }
-    }
-
-    if (hits.isEmpty()) {
-        EmptyState(
-            text = stringResource(id = R.string.hub_search_empty),
-            actionLabel = stringResource(id = R.string.hub_search_clear),
-            onAction = onClear,
-        )
-        return
-    }
-
-    LazyColumn(
-        modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(
-            start = Spacing.lg,
-            end = Spacing.lg,
-            bottom = Spacing.xl,
-        ),
-        verticalArrangement = Arrangement.spacedBy(Spacing.sm),
-    ) {
-        items(items = hits, key = { hit -> hit.tool.key }) { hit ->
-            val isFavorite = hit.tool.key in favoriteKeys
-            ToolRow(
-                title = stringResource(id = hit.tool.titleRes),
-                description = hit.sectionTitle,
-                icon = hit.tool.icon,
-                accent = sectionAccent(hit.sectionId),
-                onClick = { onToolClick(hit.tool) },
-                trailing = {
-                    IconAction(
-                        icon = if (isFavorite) Icons.Filled.Star else Icons.Outlined.StarBorder,
-                        description = stringResource(
-                            id = if (isFavorite) {
-                                R.string.hub_favorite_remove
-                            } else {
-                                R.string.hub_favorite_add
-                            },
-                        ),
-                        onClick = { onToggleFavorite(hit.tool.key) },
-                        tint = if (isFavorite) {
-                            MaterialTheme.colorScheme.primary
-                        } else {
-                            MaterialTheme.colorScheme.onSurfaceVariant
-                        },
-                    )
-                },
-            )
-        }
-    }
-}
-
 /** Lista para ordenar: asa de arrastre y flechas accesibles. */
 @Composable
 private fun OrderList(
     uiState: HubUiState,
     onMoveSection: (ToolId, Int) -> Unit,
     onResetOrder: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     var draggingId by remember { mutableStateOf<ToolId?>(null) }
     var dragOffset by remember { mutableFloatStateOf(0f) }
     var rowHeight by remember { mutableFloatStateOf(72f) }
 
     LazyColumn(
-        modifier = Modifier.fillMaxSize(),
+        modifier = modifier,
         contentPadding = PaddingValues(
             start = Spacing.lg,
             end = Spacing.lg,
@@ -701,11 +1156,11 @@ private fun OrderList(
             val id = sectionUi.section.id
             val isDragging = draggingId == id
             Surface(
-                shape = RoundedCornerShape(Radius.group),
+                shape = RoundedCornerShape(Radius.small),
                 color = if (isDragging) {
                     MaterialTheme.colorScheme.surfaceVariant
                 } else {
-                    MaterialTheme.colorScheme.surfaceContainerLow
+                    Color.Transparent
                 },
                 modifier = Modifier
                     .fillMaxWidth()
@@ -717,7 +1172,7 @@ private fun OrderList(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(vertical = Spacing.xs, horizontal = Spacing.md),
+                        .padding(vertical = Spacing.xs, horizontal = Spacing.xs),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Icon(
@@ -757,7 +1212,7 @@ private fun OrderList(
                     Icon(
                         imageVector = sectionUi.tool.icon,
                         contentDescription = null,
-                        tint = sectionAccent(id),
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.size(20.dp),
                     )
                     Spacer(modifier = Modifier.width(Spacing.sm))
@@ -765,14 +1220,23 @@ private fun OrderList(
                         Text(
                             text = stringResource(id = sectionUi.tool.titleRes),
                             style = MaterialTheme.typography.bodyLarge,
+                            color = MaterialTheme.colorScheme.onBackground,
                             maxLines = 2,
                             overflow = TextOverflow.Ellipsis,
                         )
                         Text(
-                            text = stringResource(
-                                id = R.string.hub_section_count,
-                                sectionUi.section.toolCount,
-                            ),
+                            text = if (sectionUi.section.isGrouped) {
+                                stringResource(
+                                    id = R.string.hub_section_count_groups,
+                                    sectionUi.section.toolCount,
+                                    sectionUi.section.groupCount,
+                                )
+                            } else {
+                                stringResource(
+                                    id = R.string.hub_section_count,
+                                    sectionUi.section.toolCount,
+                                )
+                            },
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -791,6 +1255,7 @@ private fun OrderList(
                     )
                 }
             }
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
         }
 
         item(key = "reset") {
@@ -798,7 +1263,10 @@ private fun OrderList(
                 onClick = onResetOrder,
                 modifier = Modifier.padding(top = Spacing.md),
             ) {
-                Text(text = stringResource(id = R.string.hub_order_reset))
+                Text(
+                    text = stringResource(id = R.string.hub_order_reset),
+                    color = MaterialTheme.colorScheme.primary,
+                )
             }
         }
     }

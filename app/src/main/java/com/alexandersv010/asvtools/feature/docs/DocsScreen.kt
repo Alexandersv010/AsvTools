@@ -14,6 +14,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.outlined.DocumentScanner
 import androidx.compose.material.icons.outlined.FolderOpen
+import androidx.compose.material.icons.outlined.PictureAsPdf
 import com.alexandersv010.asvtools.core.ui.components.Card
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -35,6 +36,7 @@ fun DocsScreen(
     onBack: () -> Unit,
     onScan: () -> Unit,
     onLibrary: () -> Unit,
+    onPdfTools: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Scaffold(
@@ -84,6 +86,14 @@ fun DocsScreen(
                         description = stringResource(id = R.string.docs_library_description),
                         icon = Icons.Outlined.FolderOpen,
                         onClick = onLibrary,
+                    )
+                }
+                item(key = "docs-pdf-tools") {
+                    DocsEntryCard(
+                        title = stringResource(id = R.string.pdf_tools_title),
+                        description = stringResource(id = R.string.pdf_tools_description),
+                        icon = Icons.Outlined.PictureAsPdf,
+                        onClick = onPdfTools,
                     )
                 }
             }

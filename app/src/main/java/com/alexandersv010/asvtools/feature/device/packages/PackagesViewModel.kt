@@ -6,11 +6,15 @@ import android.content.pm.PackageManager
 import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.alexandersv010.asvtools.R
+import com.alexandersv010.asvtools.core.tasks.TaskManager
+import com.alexandersv010.asvtools.core.tasks.TaskTool
 import com.alexandersv010.asvtools.feature.device.formatApkSize
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.io.File
 import javax.inject.Inject
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -65,10 +69,11 @@ data class PackagesUiState(
 class PackagesViewModel @Inject constructor(
     @ApplicationContext private val context: Context,
     private val exportStore: ApkExportStore,
+    private val taskManager: TaskManager,
 ) : ViewModel() {
 
-    private val mutableUiState = MutableStateFlow(PackagesUiState())
-    val uiState: StateFlow<PackagesUiState> = mutableUiState.asStateFlow()
+    private val mutableUiState: MutableStateFlow<PackagesUiState> get() = sharedState
+    val uiState: StateFlow<PackagesUiState> = sharedState.asStateFlow()
 
     private var allApps: List<AppRow> = emptyList()
     private var allGroups: List<PermissionGroup> = emptyList()
@@ -203,22 +208,49 @@ class PackagesViewModel @Inject constructor(
     /** Copia el APK al destino elegido con el selector del sistema. */
     fun exportTo(destination: Uri) {
         val row = mutableUiState.value.pendingExport ?: return
+        if (taskManager.isActive(EXPORT_TASK_ID)) return
+        val copying = context.getString(R.string.task_phase_copying)
         mutableUiState.update { state ->
             state.copy(pendingExport = null, working = true, notice = null)
         }
-        viewModelScope.launch {
-            val copied = withContext(Dispatchers.IO) {
-                runCatching {
+        taskManager.launch(
+            id = EXPORT_TASK_ID,
+            toolId = TaskTool.EXPORT_APK.key,
+            title = context.getString(R.string.task_tool_export_apk),
+            phase = copying,
+        ) {
+            try {
+                val source = File(row.sourceDir)
+                val total = source.length().coerceAtLeast(1L)
+                var copied = 0L
+                withContext(Dispatchers.IO) {
                     context.contentResolver.openOutputStream(destination)?.use { output ->
-                        File(row.sourceDir).inputStream().use { input -> input.copyTo(output) }
-                    } != null
-                }.getOrDefault(false)
-            }
-            mutableUiState.update { state ->
-                state.copy(
-                    working = false,
-                    notice = if (copied) PackagesNotice.EXPORTED else PackagesNotice.EXPORT_FAILED,
-                )
+                        source.inputStream().use { input ->
+                            val buffer = ByteArray(64 * 1024)
+                            while (true) {
+                                ensureActive()
+                                val read = input.read(buffer)
+                                if (read < 0) break
+                                output.write(buffer, 0, read)
+                                copied += read
+                                update((copied.toFloat() / total.toFloat()).coerceIn(0f, 1f), copying)
+                            }
+                            output.flush()
+                        }
+                    } ?: throw IllegalStateException("no output")
+                }
+                mutableUiState.update { state ->
+                    state.copy(working = false, notice = PackagesNotice.EXPORTED)
+                }
+                update(1f, copying)
+            } catch (cancelled: CancellationException) {
+                mutableUiState.update { state -> state.copy(working = false) }
+                throw cancelled
+            } catch (error: Exception) {
+                mutableUiState.update { state ->
+                    state.copy(working = false, notice = PackagesNotice.EXPORT_FAILED)
+                }
+                throw error
             }
         }
     }
@@ -238,5 +270,10 @@ class PackagesViewModel @Inject constructor(
 
     fun onNoticeShown() {
         mutableUiState.update { state -> state.copy(notice = null) }
+    }
+
+    private companion object {
+        const val EXPORT_TASK_ID = "export_apk"
+        val sharedState = MutableStateFlow(PackagesUiState())
     }
 }
