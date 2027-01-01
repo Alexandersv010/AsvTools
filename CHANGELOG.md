@@ -21,6 +21,12 @@ nuevas, sin tocar herramientas (siguen **160**) y sin cambios en Room ni en
   xxxhdpi. El icono normal muestra la cuadrícula al 95 % sobre el fondo
   redondeado; el redondeado encaja la cuadrícula dentro del círculo.
 
+### Publicación
+
+- **Memoria de compilación**: `gradle.properties` sube la memoria de Gradle a
+  4096 MB y la del compilador de Kotlin a 3584 MB para que el build de
+  GitHub Actions termine sin errores de memoria.
+
 ## [1.40.3] — 2026-12-31
 
 **Nuevo icono de la app.** `versionCode` pasa a **58** y `versionName` a
