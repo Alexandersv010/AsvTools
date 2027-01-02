@@ -19,6 +19,7 @@ import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material.icons.outlined.SignalCellularAlt
 import androidx.compose.material.icons.outlined.History
 import androidx.compose.material.icons.outlined.Home
+import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material.icons.outlined.SportsEsports
 import androidx.compose.material.icons.outlined.TravelExplore
 import androidx.compose.material.icons.outlined.Sensors
@@ -38,6 +39,7 @@ import com.alexandersv010.asvtools.core.navigation.BufferbloatRoute
 import com.alexandersv010.asvtools.core.navigation.CameraDiscoveryRoute
 import com.alexandersv010.asvtools.core.navigation.DiscoveryRoute
 import com.alexandersv010.asvtools.core.navigation.DlnaDiscoveryRoute
+import com.alexandersv010.asvtools.core.navigation.CaptivePortalRoute
 import com.alexandersv010.asvtools.core.navigation.DataUsageRoute
 import com.alexandersv010.asvtools.core.navigation.CarrierQualityRoute
 import com.alexandersv010.asvtools.core.navigation.DnsLookupRoute
@@ -85,6 +87,7 @@ enum class NetworkToolId {
     MDNS_SSDP,
     MDNS_SERVICES,
     DNS,
+    CAPTIVE_PORTAL,
     IP_LEAK,
     PUBLIC_IP,
     WHOIS,
@@ -286,6 +289,13 @@ object NetworkToolsCatalog {
                     descriptionRes = R.string.network_tool_dns_description,
                     icon = Icons.Outlined.Dns,
                     route = DnsTestRoute,
+                ),
+                NetworkTool(
+                    id = NetworkToolId.CAPTIVE_PORTAL,
+                    titleRes = R.string.network_tool_captive_portal_title,
+                    descriptionRes = R.string.network_tool_captive_portal_description,
+                    icon = Icons.Outlined.Language,
+                    route = CaptivePortalRoute,
                 ),
                 NetworkTool(
                     id = NetworkToolId.IP_LEAK,

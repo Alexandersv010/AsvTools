@@ -18,7 +18,7 @@ import org.junit.Test
 class ToolSectionMapperTest {
 
     @Test
-    fun `las 160 entradas del catalogo resuelven su seccion`() {
+    fun `las 162 entradas del catalogo resuelven su seccion`() {
         val sectionsByRoute = mutableMapOf<String, MutableSet<ToolId>>()
         HubCatalog.sections.forEach { section ->
             section.tools.forEach { tool ->
@@ -40,7 +40,7 @@ class ToolSectionMapperTest {
                 count += 1
             }
         }
-        assertEquals(160, count)
+        assertEquals(162, count)
         assertEquals(20, HubCatalog.sections.size)
     }
 

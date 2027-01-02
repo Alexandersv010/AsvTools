@@ -226,6 +226,8 @@ import com.alexandersv010.asvtools.feature.audio.hearing.HearingRangeScreen
 import com.alexandersv010.asvtools.feature.health.reaction.ReactionTestScreen
 import com.alexandersv010.asvtools.feature.calc.materials.MaterialsCalcScreen
 import com.alexandersv010.asvtools.feature.utilities.workshop.WorkshopTablesScreen
+import com.alexandersv010.asvtools.feature.utilities.alarm.AlarmChallengeScreen
+import com.alexandersv010.asvtools.feature.utilities.alarm.AlarmLaunch
 import com.alexandersv010.asvtools.feature.networktools.ipleak.IpLeakTestScreen
 import com.alexandersv010.asvtools.feature.device.secondhand.SecondHandCheckScreen
 import com.alexandersv010.asvtools.feature.calc.chemistry.PeriodicTableScreen
@@ -239,6 +241,8 @@ import com.alexandersv010.asvtools.core.navigation.IpLeakTestRoute
 import com.alexandersv010.asvtools.core.navigation.SecondHandCheckRoute
 import com.alexandersv010.asvtools.core.navigation.PeriodicTableRoute
 import com.alexandersv010.asvtools.core.navigation.StatisticsRoute
+import com.alexandersv010.asvtools.core.navigation.QrAlarmRoute
+import com.alexandersv010.asvtools.core.navigation.CaptivePortalRoute
 import com.alexandersv010.asvtools.core.navigation.StlsRoute
 import com.alexandersv010.asvtools.core.navigation.StlViewerRoute
 import com.alexandersv010.asvtools.core.navigation.StlRepairRoute
@@ -431,6 +435,7 @@ import com.alexandersv010.asvtools.feature.networkscan.ScanHistoryViewModel
 import com.alexandersv010.asvtools.feature.networktools.NetworkToolsScreen
 import com.alexandersv010.asvtools.feature.networktools.alerts.NetworkAlertsScreen
 import com.alexandersv010.asvtools.feature.networktools.datausage.DataUsageScreen
+import com.alexandersv010.asvtools.feature.networktools.captiveportal.CaptivePortalScreen
 import com.alexandersv010.asvtools.feature.networktools.carrierquality.CarrierQualityScreen
 import com.alexandersv010.asvtools.feature.networktools.dns.DnsLookupScreen
 import com.alexandersv010.asvtools.feature.networktools.selfports.SelfPortsScreen
@@ -586,6 +591,17 @@ fun AsvToolsApp(
         val tool = pendingTaskTool ?: return@LaunchedEffect
         TaskToolLaunch.consume()
         navController.navigate(tool.route) {
+            popUpTo<HubRoute> { inclusive = false }
+            launchSingleTop = true
+        }
+    }
+
+    // La notificación de la alarma pide abrir su pantalla.
+    val pendingAlarm by AlarmLaunch.pending.collectAsStateWithLifecycle()
+    LaunchedEffect(pendingAlarm) {
+        if (!pendingAlarm) return@LaunchedEffect
+        AlarmLaunch.consume()
+        navController.navigate(QrAlarmRoute) {
             popUpTo<HubRoute> { inclusive = false }
             launchSingleTop = true
         }
@@ -1008,6 +1024,10 @@ fun AsvToolsApp(
                 onShare = viewModel::shareResult,
                 onShareHandled = viewModel::onShareHandled,
             )
+        }
+
+        composable<CaptivePortalRoute> {
+            CaptivePortalScreen(onBack = { navController.popBackStack() })
         }
 
         composable<ScanHistoryRoute> {
@@ -2874,6 +2894,10 @@ fun AsvToolsApp(
 
         composable<StatisticsRoute> {
             StatisticsScreen(onBack = { navController.popBackStack() })
+        }
+
+        composable<QrAlarmRoute> {
+            AlarmChallengeScreen(onBack = { navController.popBackStack() })
         }
 
         composable<StlsRoute> {

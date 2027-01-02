@@ -90,6 +90,10 @@ data object NetworkAlertsRoute
 @Serializable
 data object DataUsageRoute
 
+/** Comprobador de portal cautivo con la URL de detección del sistema. */
+@Serializable
+data object CaptivePortalRoute
+
 /** IP pública con país, ciudad, ASN, proveedor y estado de VPN. */
 @Serializable
 data object PublicIpRoute
@@ -864,6 +868,10 @@ data object MaterialsCalcRoute
 /** Tablas de taller: roscas, brocas y tacos. */
 @Serializable
 data object WorkshopTablesRoute
+
+/** Alarma o temporizador que se quita con un QR, un código o una frase. */
+@Serializable
+data object QrAlarmRoute
 
 /** Test de fuga de IP pública y DNS. */
 @Serializable

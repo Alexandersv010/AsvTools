@@ -19,6 +19,7 @@ import com.alexandersv010.asvtools.core.tasks.TaskToolLaunch
 import com.alexandersv010.asvtools.core.theme.AsvToolsTheme
 import com.alexandersv010.asvtools.core.ui.AsvToolsApp
 import com.alexandersv010.asvtools.feature.nfc.writer.NfcWriteDispatcher
+import com.alexandersv010.asvtools.feature.utilities.alarm.AlarmLaunch
 import com.alexandersv010.asvtools.settings.SettingsViewModel
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -84,6 +85,7 @@ class MainActivity : ComponentActivity() {
 
     /** Publica la herramienta pedida y avisa si el id ya no existe. */
     private fun notifyUnknownTool(intent: Intent?) {
+        if (AlarmLaunch.publishFromIntent(intent)) return
         if (TaskToolLaunch.publishFromIntent(intent)) return
         if (ToolLaunch.publishFromIntent(intent)) {
             Toast.makeText(this, R.string.widget_tool_unknown, Toast.LENGTH_SHORT).show()

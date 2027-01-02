@@ -185,6 +185,21 @@
             android:name=".core.tasks.TaskActionReceiver"
             android:exported="false" />
 
+        <!-- Alarma con QR o frase: disparo del sistema y sonido persistente
+             hasta que se cumple el reto. -->
+        <receiver
+            android:name=".feature.utilities.alarm.AlarmReceiver"
+            android:exported="false" />
+        <service
+            android:name=".feature.utilities.alarm.AlarmRingService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse"
+            android:stopWithTask="false">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="local QR or phrase challenge alarm clock and timer" />
+        </service>
+
         <!-- Rastreador de ruta: sigue grabando con la pantalla apagada. La
              notificación muestra distancia y tiempo, y permite terminar. -->
         <service

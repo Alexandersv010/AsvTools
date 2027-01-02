@@ -29,13 +29,13 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** Recuento del hub: 20 secciones y 160 herramientas en la 1.40.0. */
+/** Recuento del hub: 20 secciones y 162 herramientas en la 1.41.0. */
 class HubCatalogTest {
 
     @Test
     fun `el hub tiene veinte secciones y ciento sesenta herramientas`() {
         assertEquals(20, HubCatalog.sections.size)
-        assertEquals(160, HubCatalog.totalTools)
+        assertEquals(162, HubCatalog.totalTools)
     }
 
     @Test
@@ -115,7 +115,7 @@ class HubCatalogTest {
     fun `la seccion de utilidades trae las seis herramientas`() {
         val utilities = HubCatalog.byId.getValue(ToolId.UTILITIES)
 
-        assertEquals(6, utilities.toolCount)
+        assertEquals(7, utilities.toolCount)
         assertTrue(UtilitiesRoutes.all.any { route -> utilities.tools.any { it.route == route } })
     }
 
@@ -128,7 +128,7 @@ class HubCatalogTest {
         assertTrue(routes.any { route -> route == com.alexandersv010.asvtools.core.navigation.DlnaDiscoveryRoute })
         assertTrue(routes.any { route -> route == com.alexandersv010.asvtools.core.navigation.NfcCardReferenceRoute })
         assertTrue(routes.any { route -> route == com.alexandersv010.asvtools.core.navigation.RootDetectionRoute })
-        assertEquals(32, HubCatalog.byId.getValue(ToolId.NETWORK_TOOLS).toolCount)
+        assertEquals(33, HubCatalog.byId.getValue(ToolId.NETWORK_TOOLS).toolCount)
         assertEquals(6, HubCatalog.byId.getValue(ToolId.NFC).toolCount)
         assertEquals(8, HubCatalog.byId.getValue(ToolId.SECURITY).toolCount)
     }
@@ -167,7 +167,7 @@ class HubCatalogTest {
         assertTrue(
             routes.any { route -> route == com.alexandersv010.asvtools.core.navigation.NetworkTopologyRoute },
         )
-        assertEquals(32, HubCatalog.byId.getValue(ToolId.NETWORK_TOOLS).toolCount)
+        assertEquals(33, HubCatalog.byId.getValue(ToolId.NETWORK_TOOLS).toolCount)
     }
 
     @Test
@@ -245,7 +245,7 @@ class HubCatalogTest {
         assertTrue(routes.any { route -> route == FinanceCalcRoute })
         assertTrue(routes.any { route -> route == DuplicateFinderRoute })
         assertEquals(9, HubCatalog.byId.getValue(ToolId.CALC_MEASURE).toolCount)
-        assertEquals(6, HubCatalog.byId.getValue(ToolId.UTILITIES).toolCount)
+        assertEquals(7, HubCatalog.byId.getValue(ToolId.UTILITIES).toolCount)
     }
 
     @Test
@@ -269,14 +269,25 @@ class HubCatalogTest {
         val printers = HubCatalog.byId.getValue(ToolId.PRINTERS)
         assertTrue(network.tools.any { tool -> tool.route == WifiQrRoute })
         assertTrue(printers.tools.none { tool -> tool.route == WifiQrRoute })
-        assertEquals(32, network.toolCount)
+        assertEquals(33, network.toolCount)
         assertEquals(4, printers.toolCount)
         assertEquals(9, HubCatalog.byId.getValue(ToolId.CALC_MEASURE).toolCount)
         assertEquals(20, HubCatalog.byId.getValue(ToolId.HEALTH).toolCount)
         assertEquals(5, HubCatalog.byId.getValue(ToolId.AUDIO).toolCount)
         assertEquals(5, HubCatalog.byId.getValue(ToolId.MAPS_GPS).toolCount)
         assertEquals(7, HubCatalog.byId.getValue(ToolId.DEVICE).toolCount)
-        assertEquals(6, HubCatalog.byId.getValue(ToolId.UTILITIES).toolCount)
+        assertEquals(7, HubCatalog.byId.getValue(ToolId.UTILITIES).toolCount)
+    }
+
+    @Test
+    fun `la 1_41_0 anade alarma con reto y comprobador de portal cautivo`() {
+        val routes = HubCatalog.sections.flatMap { section ->
+            section.tools.map { tool -> tool.route }
+        }
+        assertTrue(routes.any { route -> route == com.alexandersv010.asvtools.core.navigation.QrAlarmRoute })
+        assertTrue(routes.any { route -> route == com.alexandersv010.asvtools.core.navigation.CaptivePortalRoute })
+        assertEquals(33, HubCatalog.byId.getValue(ToolId.NETWORK_TOOLS).toolCount)
+        assertEquals(7, HubCatalog.byId.getValue(ToolId.UTILITIES).toolCount)
     }
 
     @Test
@@ -286,7 +297,7 @@ class HubCatalogTest {
                 R.string.network_tools_group_wifi to 5,
                 R.string.network_tools_group_speed to 6,
                 R.string.network_tools_group_devices to 7,
-                R.string.network_tools_group_internet to 6,
+                R.string.network_tools_group_internet to 7,
                 R.string.network_tools_group_advanced to 8,
             ),
             ToolId.HEALTH to listOf(
@@ -355,8 +366,8 @@ class HubCatalogTest {
         val toolKeys = HubCatalog.sections.flatMap { section ->
             section.tools.map { tool -> tool.key }
         }
-        assertEquals(160, toolKeys.size)
-        assertEquals(160, toolKeys.distinct().size)
+        assertEquals(162, toolKeys.size)
+        assertEquals(162, toolKeys.distinct().size)
     }
 
     @Test
@@ -389,9 +400,9 @@ class HubCatalogTest {
 
     @Test
     fun `el indice por clave cubre las ciento cuarenta y nueve herramientas`() {
-        assertEquals(160, HubCatalog.allKeys.size)
-        assertEquals(160, HubCatalog.allKeys.distinct().size)
-        assertEquals(160, HubCatalog.byKey.size)
+        assertEquals(162, HubCatalog.allKeys.size)
+        assertEquals(162, HubCatalog.allKeys.distinct().size)
+        assertEquals(162, HubCatalog.byKey.size)
         HubCatalog.byKey.forEach { (key, ref) ->
             assertEquals(key, ref.tool.key)
         }

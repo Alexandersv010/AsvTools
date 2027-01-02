@@ -2,6 +2,7 @@ package com.alexandersv010.asvtools.feature.utilities
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.StickyNote2
+import androidx.compose.material.icons.outlined.Alarm
 import androidx.compose.material.icons.outlined.Backup
 import androidx.compose.material.icons.outlined.Build
 import androidx.compose.material.icons.outlined.ContentCopy
@@ -12,6 +13,7 @@ import com.alexandersv010.asvtools.R
 import com.alexandersv010.asvtools.core.navigation.BackupRoute
 import com.alexandersv010.asvtools.core.navigation.DashboardRoute
 import com.alexandersv010.asvtools.core.navigation.DuplicateFinderRoute
+import com.alexandersv010.asvtools.core.navigation.QrAlarmRoute
 import com.alexandersv010.asvtools.core.navigation.QuickNotesRoute
 import com.alexandersv010.asvtools.core.navigation.WorkshopTablesRoute
 import com.alexandersv010.asvtools.core.navigation.WifiHeatmapRoute
@@ -71,6 +73,12 @@ object UtilitiesCatalog {
             descriptionRes = R.string.tool_workshop_description,
             icon = Icons.Outlined.Build,
             route = WorkshopTablesRoute,
+        ),
+        UtilityTool(
+            titleRes = R.string.tool_alarm_title,
+            descriptionRes = R.string.tool_alarm_description,
+            icon = Icons.Outlined.Alarm,
+            route = QrAlarmRoute,
         ),
     )
 }

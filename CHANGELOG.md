@@ -1,5 +1,56 @@
 # Registro de cambios de AsvTools
 
+## [1.41.0] — 2027-01-02
+
+**Alarma con QR o frase y comprobador de portal cautivo.** `versionCode` pasa a
+**60** y `versionName` a **1.41.0**; el hub tiene **162 herramientas** en **20
+secciones**. Sin dependencias nuevas ni cambios en Room (sigue en 36). Las
+notas quedan en local: sin push, sin tag y sin Release.
+
+### Utilidades: alarma con QR o frase
+
+- Nueva herramienta para programar una alarma por hora o un temporizador en
+  minutos. La alarma solo deja de sonar al escanear el código guardado (QR o
+  Code 128) o al escribir la frase larga elegida (mínimo 20 caracteres,
+  comparada sin distinguir mayúsculas ni espacios repetidos).
+- Guarda etiqueta, tipo de reto, código, formato, frase y hora en DataStore.
+  Se puede reescoger el código con «Nuevo código», cambiar entre QR y Code 128,
+  editar la etiqueta y la frase, cancelar la alarma y ver la cuenta atrás.
+- Vista previa del código con Guardar PNG en `Pictures/AsvTools`, Imprimir en
+  A4 con el impresor del sistema y Compartir como imagen.
+- Usa `AlarmManager.setAlarmClock` y un servicio en primer plano con sonido
+  por `USAGE_ALARM` (volumen de alarma del sistema) y vibración si el móvil no
+  está en silencio. La notificación persistente no ofrece cerrar la alarma y
+  el botón Atrás se bloquea mientras suena. Al abrir la herramienta se pide el
+  permiso de notificaciones; la cámara solo se pide al tocar «Escanear».
+- Lógica pura en `AlarmChallengeMath` y pruebas de código, frase, validación,
+  hora siguiente, temporizador y cuentas atrás.
+
+### Red: comprobador de portal cautivo
+
+- Nueva herramienta en Red > Internet y DNS. Lee la URL de detección de
+  conectividad de los ajustes globales del sistema (`captive_portal_http_url`,
+  `captive_portal_https_url`, `captive_portal_server`) y hace una sola
+  petición GET sin seguir redirecciones.
+- Muestra código HTTP, tipo y tamaño del contenido, redirección y vista previa
+  del cuerpo. Interpreta la respuesta como red abierta (204 vacío), redirigida,
+  portal cautivo (HTML, página de acceso o 511) o respuesta manipulada, e
+  incluye botón «Abrir portal». Solo lectura: no cambia ajustes del sistema.
+- Lógica pura en `CaptivePortalMath` y pruebas de URL del sistema, redirección
+  absoluta y relativa, portal HTML, 511, manipulación, error y vista previa.
+
+### Revisado sin duplicar
+
+- **Estadística de una lista** no se añade: la herramienta **Estadística** ya
+  existe en Cálculo desde 1.40.0 con resumen, percentiles, regresión lineal y
+  polinómica de grado 1 a 3 e histograma ajustable. También se descarta
+  **Consumo de datos por app**, que ya está en Red > Red avanzada.
+
+### Pruebas
+
+- Pruebas JVM nuevas de la alarma con reto, del comprobador de portal cautivo y
+  del catálogo del hub y su armazón. Total: **1678 pruebas**.
+
 ## [1.40.4] — 2026-12-31
 
 **Baldosas del icono al 95 % del lienzo.** `versionCode` pasa a **59** y

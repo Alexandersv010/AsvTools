@@ -33,8 +33,8 @@ android {
         applicationId = "com.alexandersv010.asvtools"
         minSdk = 26
         targetSdk = 35
-        versionCode = 59
-        versionName = "1.40.4"
+        versionCode = 60
+        versionName = "1.41.0"
     }
 
     signingConfigs {
